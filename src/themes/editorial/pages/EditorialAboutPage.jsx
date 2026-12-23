@@ -4,6 +4,7 @@ import { editorialAudio } from '../editorialAudio';
 import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/EditorialIcons';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 
 const PORTRAIT_SRC = '/assets/about-portrait.jpg';
 
@@ -77,13 +78,13 @@ export default function EditorialAboutPage() {
           </a>
 
           <EditorialLink
-            href="/work.html"
+            href={WORK_COMING_SOON ? '/contact.html' : '/work.html'}
             className="editorial-hero-secondary-btn"
-            data-text="VIEW WORK →"
+            data-text={WORK_COMING_SOON ? 'CONTACT ME →' : 'VIEW WORK →'}
             onClick={() => editorialAudio.playClick()}
           >
             <span className="editorial-btn-frame" aria-hidden="true" />
-            <span>VIEW WORK</span>
+            <span>{WORK_COMING_SOON ? 'CONTACT ME' : 'VIEW WORK'}</span>
             <IconArrow size={11} />
           </EditorialLink>
         </div>
@@ -254,7 +255,7 @@ export default function EditorialAboutPage() {
                           ))}
                         </div>
 
-                        {exp.hasRelatedWork && (
+                        {exp.hasRelatedWork && !WORK_COMING_SOON && (
                           <EditorialLink
                             href="/work.html"
                             className="editorial-exp-work-link"

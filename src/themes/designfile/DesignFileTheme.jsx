@@ -5,6 +5,7 @@ import './styles/figmaShell.css';
 import './styles/liveCursors.css';
 import LiveCursors from './live/LiveCursors';
 import { dealProjects, prefersStill } from './live/canvasFlight';
+import { isSoundOn, play, setSoundOn } from './board/sound';
 
 import LeftIconRail from './components/LeftIconRail';
 import LeftSidebar, { FILE_NAME } from './components/LeftSidebar';
@@ -242,13 +243,13 @@ export default function DesignFileTheme() {
     showToast('Restored original portfolio file');
   }, [showToast]);
 
-  // Switch to Default Theme (Editorial)
+  // Switch to the default theme (Super Naveen)
   const handleSwitchToDefault = useCallback(() => {
     try {
-      sessionStorage.setItem('naveen_portfolio_theme', 'editorial');
-      localStorage.setItem('naveen_portfolio_theme', 'editorial');
+      sessionStorage.setItem('naveen_portfolio_theme', THEMES.GAMING);
+      localStorage.setItem('naveen_portfolio_theme', THEMES.GAMING);
     } catch {}
-    setTheme(THEMES.EDITORIAL);
+    setTheme(THEMES.GAMING);
   }, [setTheme]);
 
   // Share Action: copies live portfolio URL to clipboard with toast
@@ -622,7 +623,8 @@ export default function DesignFileTheme() {
   }, []);
 
   /* ── Moving between pages: a flight over the canvas, or a short fade on touch layouts ── */
-  const [flight, setFlight] = useState(null); // { kind: 'page' | 'case', to, slug, short }
+  const [flight, setFlight] = useState(null); // { kind: 'page' | 'case', to, slug, byHand, short, who }
+  const [hasClicked, setHasClicked] = useState(false); // the new page has been clicked in the side panel
   const flightCount = useRef(0);
 
   const travel = useCallback((plan, commit) => {
@@ -634,7 +636,9 @@ export default function DesignFileTheme() {
     if (!isMobile) {
       flightCount.current += 1;
       setIsTopMenuOpen(false);
-      setFlight({ ...plan, short: flightCount.current > 3 });
+      setHasClicked(Boolean(plan.byHand));
+      setActiveLeftView('file');
+      setFlight({ ...plan, short: flightCount.current > 3, who: ['Intern', 'Client', 'Developer'][flightCount.current % 3] });
       return;
     }
     const board = document.querySelector('.df-mobile-viewport');
@@ -654,7 +658,7 @@ export default function DesignFileTheme() {
     board.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' }).finished.then(arrive, arrive);
   }, [flight, isMobile]);
 
-  const handlePageChange = useCallback((pageId) => {
+  const handlePageChange = useCallback((pageId, byHand = false) => {
     const safePage = PAGE_FRAMES[pageId] ? pageId : 'home';
     if (safePage === activePage) {
       if (safePage === 'work' && getActiveCaseStudySlug()) {
@@ -662,8 +666,10 @@ export default function DesignFileTheme() {
       }
       return;
     }
-    travel({ kind: 'page', to: safePage }, () => commitPage(safePage));
+    travel({ kind: 'page', to: safePage, byHand: byHand === true }, () => commitPage(safePage));
   }, [activePage, travel, commitPage, commitCaseStudy]);
+
+  const handlePanelPage = useCallback((pageId) => handlePageChange(pageId, true), [handlePageChange]);
 
   const handleOpenCaseStudy = useCallback((slug) => {
     travel({ kind: 'case', to: 'work', slug }, () => commitCaseStudy(slug));
@@ -692,6 +698,7 @@ export default function DesignFileTheme() {
       return !on;
     });
   }, []);
+  const [hasSound, setHasSound] = useState(isSoundOn);
   const [chaosKey, setChaosKey] = useState(0);
   const handleUnsupervised = useCallback(() => {
     handleFitCanvas();
@@ -738,7 +745,7 @@ export default function DesignFileTheme() {
 
   const currentFrames = PAGE_FRAMES[activePage] || PAGE_FRAMES.home;
 
-  // Theme switching sits where Figma keeps its own: Preferences > Theme, and the Present menu
+  // Every other theme is in the main menu, the Present menu and the page footer
   const otherThemes = [
     { label: 'Futuristic', action: () => setTheme(THEMES.EDITORIAL) },
     { label: 'Windows 98', action: () => setTheme(THEMES.WINDOWS98) },
@@ -747,17 +754,20 @@ export default function DesignFileTheme() {
   ];
   const presentMenu = otherThemes.map((t) => ({ ...t, label: `Present as ${t.label}` }));
   const themeMenu = {
-    label: 'Preferences',
-    items: [
-      {
-        label: 'Theme',
-        items: [{ label: 'Design File', checked: true }, ...otherThemes.map((t) => ({ ...t, checked: false }))]
-      }
-    ]
+    label: 'Themes',
+    items: [{ label: 'Design File', checked: true }, ...otherThemes.map((t) => ({ ...t, checked: false }))]
   };
   const openActions = () => setIsCommandPaletteOpen(true);
-  const shownPage = flight ? flight.to : activePage; // the panels follow the click at once
+  const shownPage = flight && hasClicked ? flight.to : activePage; // the panels follow the click
   const cursorItem = { label: showCursors ? 'Hide multiplayer cursors' : 'Show multiplayer cursors', action: toggleCursors };
+  const soundItem = {
+    label: hasSound ? 'Mute sound effects' : 'Turn on sound effects',
+    action: () => {
+      setSoundOn(!hasSound);
+      setHasSound(!hasSound);
+      play('tick');
+    }
+  };
   const canRunWild = !isEditMode && !isDevMode && !prefersReducedMotion;
   const unsupervisedItem = { label: 'Leave the client unsupervised', action: handleUnsupervised };
   const downloadCv = { label: 'Download CV', href: '/assets/Naveen_Pandey_CV.pdf' };
@@ -772,7 +782,8 @@ export default function DesignFileTheme() {
         { label: 'Zoom to 100%', action: transformHook.zoomTo100 },
         { label: showRulers ? 'Hide rulers' : 'Show rulers', shortcut: '⇧R', action: () => setShowRulers((v) => !v) },
         { label: isMinimized ? 'Expand UI' : 'Minimize UI', shortcut: '⌘\\', action: () => setIsMinimized((v) => !v) },
-        cursorItem
+        cursorItem,
+        soundItem
       ]
     },
     ...(canRunWild ? [unsupervisedItem] : []),
@@ -788,6 +799,7 @@ export default function DesignFileTheme() {
     })),
     { divider: true },
     cursorItem,
+    soundItem,
     ...(canRunWild ? [unsupervisedItem] : []),
     themeMenu
   ];
@@ -812,7 +824,7 @@ export default function DesignFileTheme() {
             activePage={shownPage}
             activeCaseSlug={shownPage === 'work' && !flight ? caseSlug : flight?.slug || null}
             onOpenCaseStudy={handleOpenCaseStudy}
-            onPageChange={handlePageChange}
+            onPageChange={handlePanelPage}
             selectedId={selectedId}
             onSelectLayer={handleSelectLayer}
             onHoverLayer={setHoveredLayerId}
@@ -860,6 +872,8 @@ export default function DesignFileTheme() {
             onNavigatePage={handlePageChange}
             onOpenCaseStudy={handleOpenCaseStudy}
             flight={flight}
+            hasClicked={hasClicked}
+            onFlightClick={() => setHasClicked(true)}
             onFlightSwap={handleFlightSwap}
             onFlightEnd={handleFlightEnd}
             comments={comments}

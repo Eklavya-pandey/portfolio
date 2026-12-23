@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTheme, THEMES } from '../../context/ThemeContext';
 import { PROJECTS } from './editorialData';
+import { WORK_COMING_SOON } from '../../data/workStatus';
 import { editorialAudio } from './editorialAudio';
 
 import { useEditorialPage, EditorialLink, getActiveCaseStudySlug } from './editorialRouter';
@@ -31,6 +32,8 @@ import {
   IconUiSounds,
   IconWin98,
   IconDesignFile,
+  IconGame,
+  IconCube,
   IconCommand,
   EditorialCornerTicks,
   CadColumnGrid
@@ -60,6 +63,13 @@ export const HERO_CONFIG = {
   photoLabel: 'PROFILE.IMG',
   photoScale: '1:1'
 };
+
+const OTHER_THEMES = [
+  { id: THEMES.GAMING, label: 'Super Naveen', Icon: IconGame },
+  { id: THEMES.WINDOWS98, label: 'Windows 98', Icon: IconWin98 },
+  { id: THEMES.DESIGNFILE, label: 'Design File', Icon: IconDesignFile },
+  { id: THEMES.SCROLL3D, label: '3D Scroll', Icon: IconCube }
+];
 
 export default function EditorialTheme() {
   const { theme, setTheme } = useTheme();
@@ -718,43 +728,24 @@ export default function EditorialTheme() {
                     <span className="editorial-nav-tools-item-kbd">B</span>
                   </button>
 
-                  {/* Win 98 Theme */}
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="editorial-nav-tools-item"
-                    onClick={() => {
-                      setIsNavToolsOpen(false);
-                      setTheme(THEMES.WINDOWS98);
-                    }}
-                  >
-                    <span className="editorial-nav-tools-item-left">
-                      <span className="editorial-nav-tools-item-icon"><IconWin98 size={16} /></span>
-                      <span className="editorial-nav-tools-item-label">WIN 98</span>
-                    </span>
-                    <span className="editorial-nav-tools-item-badge">SYS</span>
-                  </button>
-
-                  {/* Design File theme */}
-                  <button
-                    type="button"
-                    role="menuitem"
-                    id="editorial-designfile-toggle"
-                    aria-pressed={theme === THEMES.DESIGNFILE}
-                    className={`editorial-nav-tools-item ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}
-                    onClick={() => {
-                      setIsNavToolsOpen(false);
-                      setTheme(THEMES.DESIGNFILE);
-                    }}
-                  >
-                    <span className="editorial-nav-tools-item-left">
-                      <span className="editorial-nav-tools-item-icon"><IconDesignFile size={16} /></span>
-                      <span className="editorial-nav-tools-item-label">DESIGN FILE</span>
-                    </span>
-                    <span className={`editorial-nav-tools-item-badge ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}>
-                      {theme === THEMES.DESIGNFILE ? 'ON' : 'OFF'}
-                    </span>
-                  </button>
+                  <span className="editorial-nav-tools-sec">// OTHER THEMES</span>
+                  {OTHER_THEMES.map(({ id, label, Icon }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="menuitem"
+                      className="editorial-nav-tools-item"
+                      onClick={() => {
+                        setIsNavToolsOpen(false);
+                        setTheme(id);
+                      }}
+                    >
+                      <span className="editorial-nav-tools-item-left">
+                        <span className="editorial-nav-tools-item-icon"><Icon size={16} /></span>
+                        <span className="editorial-nav-tools-item-label">{label.toUpperCase()}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -903,36 +894,28 @@ export default function EditorialTheme() {
                       <span>{mode === 'blueprint' ? 'PAPER' : 'BLUEPRINT'}</span>
                     </span>
                   </button>
-                  <button
-                    type="button"
-                    className="editorial-nav-mobile-tool-btn"
-                    onClick={() => {
-                      setIsMobileNavOpen(false);
-                      setTheme(THEMES.WINDOWS98);
-                    }}
-                  >
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <IconWin98 size={16} />
-                      <span>WIN 98</span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={theme === THEMES.DESIGNFILE}
-                    className={`editorial-nav-mobile-tool-btn ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}
-                    onClick={() => {
-                      setIsMobileNavOpen(false);
-                      setTheme(THEMES.DESIGNFILE);
-                    }}
-                  >
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <IconDesignFile size={16} />
-                      <span>DESIGN FILE</span>
-                    </span>
-                    <span className={`editorial-nav-tools-item-badge ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}>
-                      {theme === THEMES.DESIGNFILE ? 'ON' : 'OFF'}
-                    </span>
-                  </button>
+                </div>
+              </div>
+
+              <div className="editorial-nav-mobile-section">
+                <span className="editorial-nav-mobile-sec-lbl">// OTHER THEMES</span>
+                <div className="editorial-nav-mobile-tools">
+                  {OTHER_THEMES.map(({ id, label, Icon }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="editorial-nav-mobile-tool-btn"
+                      onClick={() => {
+                        setIsMobileNavOpen(false);
+                        setTheme(id);
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <Icon size={16} />
+                        <span>{label.toUpperCase()}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -955,7 +938,7 @@ export default function EditorialTheme() {
           )}
 
           {currentPage === 'work' && (
-            fullPageProject ? (
+            fullPageProject && !WORK_COMING_SOON ? (
               <EditorialCaseStudyPage
                 project={fullPageProject}
                 allProjects={PROJECTS}
@@ -1017,20 +1000,24 @@ export default function EditorialTheme() {
               <IconCommand size={13} className="editorial-footer-btn-icon" />
               <span>Command Menu (⌘K)</span>
             </button>
-            <button
-              type="button"
-              className="editorial-footer-btn"
-              onClick={() => {
-                editorialAudio.playClick();
-                setTheme(THEMES.WINDOWS98);
-              }}
-              title="Try the retro theme"
-              aria-label="Switch to Windows 98 theme"
-            >
-              <IconWin98 size={13} className="editorial-footer-btn-icon" />
-              <span>Switch to Windows 98</span>
-            </button>
           </div>
+          <nav className="editorial-footer-themes" aria-label="Other themes">
+            <span>See this portfolio as</span>
+            {OTHER_THEMES.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                className="editorial-footer-btn"
+                onClick={() => {
+                  editorialAudio.playClick();
+                  setTheme(id);
+                }}
+              >
+                <Icon size={13} className="editorial-footer-btn-icon" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </nav>
         </div>
       </footer>
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Egg, Hen } from './drawings';
+import { Chick, Egg, Hen } from './drawings';
+import { play, stopSizzle } from './sound';
 
 const isStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,6 +25,7 @@ export function Thing({ id, x, y, tilt = 0, order = 0, depth = 14, className = '
     if (!g.moved && Math.hypot(dx, dy) < 5) return;
     if (!g.moved) {
       g.moved = true;
+      play('pick');
       ref.current.setPointerCapture(e.pointerId);
       ref.current.classList.add('is-held');
       const things = [...ref.current.parentElement.querySelectorAll('.bd-thing')];
@@ -40,6 +42,7 @@ export function Thing({ id, x, y, tilt = 0, order = 0, depth = 14, className = '
   };
   const onUp = () => {
     if (grab.current?.moved) {
+      play('drop');
       // The release is not a click on whatever lies on this object
       const swallow = (e) => {
         e.preventDefault();
@@ -94,6 +97,7 @@ export function HenEggGame() {
   useEffect(() => {
     if (turn !== 'egg' || over) return undefined;
     const t = setTimeout(() => {
+      play('egg');
       setBoard((b) => {
         const i = eggMove(b);
         return b.map((c, j) => (j === i ? 'egg' : c));
@@ -103,7 +107,13 @@ export function HenEggGame() {
     return () => clearTimeout(t);
   }, [turn, over]);
 
+  const result = line ? (board[line[0]] === 'hen' ? 'win' : 'lose') : over ? 'draw' : null;
+  useEffect(() => {
+    if (result) play(result);
+  }, [result]);
+
   const restart = () => {
+    play('paper');
     setBoard(Array(9).fill(null));
     setTurn('hen');
   };
@@ -113,7 +123,7 @@ export function HenEggGame() {
 
   if (!open) {
     return (
-      <button type="button" className="bd-game-closed" aria-label="Open the hen or egg game" onClick={() => setOpen(true)}>
+      <button type="button" className="bd-game-closed" aria-label="Open the hen or egg game" onClick={() => { play('egg'); setOpen(true); }}>
         <Egg />
       </button>
     );
@@ -135,6 +145,7 @@ export function HenEggGame() {
             aria-disabled={Boolean(cell) || over || turn !== 'hen'}
             onClick={() => {
               if (cell || over || turn !== 'hen') return;
+              play('hen');
               setBoard(board.map((c, j) => (j === i ? 'hen' : c)));
               setTurn('egg');
             }}
@@ -146,7 +157,7 @@ export function HenEggGame() {
       </div>
       <div className="bd-game-actions">
         <button type="button" onClick={restart}>Restart</button>
-        <button type="button" onClick={() => setOpen(false)}>Close</button>
+        <button type="button" onClick={() => { play('paper'); setOpen(false); }}>Close</button>
       </div>
     </div>
   );
@@ -154,19 +165,21 @@ export function HenEggGame() {
 
 /* ── Fry, flip, serve ── */
 const STEPS = [
-  { text: 'Click to fry.', label: 'Crack the egg into the pan' },
-  { text: 'Click to flip.', label: 'Flip the omelette' },
-  { text: 'Click to serve.', label: 'Serve it on the plate' },
-  { text: 'Breakfast is served.', label: 'Cook another egg' }
+  { text: 'Click to fry.', sound: 'crack', label: 'Crack the egg into the pan' },
+  { text: 'Click to flip.', sound: 'flip', label: 'Flip the omelette' },
+  { text: 'Click to serve.', sound: 'serve', label: 'Serve it on the plate' },
+  { text: 'Breakfast is served.', sound: 'fresh', label: 'Cook another egg' }
 ];
 
 export function FryEgg() {
   const [step, setStep] = useState(0);
   const busy = useRef(false);
+  useEffect(() => () => stopSizzle(), []);
   const next = () => {
     if (busy.current) return;
     busy.current = true;
     setTimeout(() => (busy.current = false), isStill() ? 0 : 800);
+    play(STEPS[step].sound);
     setStep((step + 1) % 4);
   };
   return (
@@ -240,7 +253,7 @@ export function Clock() {
 export function Coin() {
   const [turns, setTurns] = useState(0);
   return (
-    <button type="button" className="bd-coin" aria-label={`Flip the coin. It shows ${turns % 2 ? 'an egg' : 'a rupee sign'}`} onClick={() => setTurns(turns + 1)}>
+    <button type="button" className="bd-coin" aria-label={`Flip the coin. It shows ${turns % 2 ? 'an egg' : 'a rupee sign'}`} onClick={() => { play('coin'); setTurns(turns + 1); }}>
       <span style={{ transform: `rotateY(${turns * 900}deg)` }}>
         <b>₹</b>
         <b><Egg /></b>
@@ -253,10 +266,29 @@ export function Coin() {
 export function LayingHen() {
   const [eggs, setEggs] = useState(0);
   return (
-    <button type="button" className="bd-sticker" aria-label={`Hen. ${eggs} ${eggs === 1 ? 'egg' : 'eggs'} so far`} onClick={() => setEggs(eggs < 4 ? eggs + 1 : 0)}>
+    <button type="button" className="bd-sticker" aria-label={`Hen. ${eggs} ${eggs === 1 ? 'egg' : 'eggs'} so far`} onClick={() => { play(eggs < 4 ? 'lay' : 'hen'); setEggs(eggs < 4 ? eggs + 1 : 0); }}>
       <span key={eggs} className={eggs ? 'is-laying' : ''}><Hen /></span>
       {Array.from({ length: eggs }, (_, i) => <i key={i} style={{ left: -34 + i * 40 }}><Egg /></i>)}
     </button>
+  );
+}
+
+const HATCHED = ['Tap an egg. It might be a case study.', 'A chick. Not a case study.', 'Also a chick.', 'Three chicks. The case studies need a little longer.'];
+
+/** Stands in for the projects while they are being prepared */
+export function HatchEggs() {
+  const [open, setOpen] = useState([]);
+  return (
+    <div className="bd-hatch">
+      <div>
+        {[0, 1, 2].map((i) => (
+          <button key={i} type="button" className={open.includes(i) ? 'is-open' : ''} aria-label={open.includes(i) ? 'A chick' : `Egg ${i + 1}, tap to hatch`} onClick={() => { play(open.includes(i) ? 'egg' : 'hatch'); setOpen(open.includes(i) ? open : [...open, i]); }}>
+            {open.includes(i) ? <Chick hatching /> : <Egg />}
+          </button>
+        ))}
+      </div>
+      <p role="status">{HATCHED[open.length]}</p>
+    </div>
   );
 }
 
@@ -266,7 +298,7 @@ const TOOLS = [['Fi', 'Figma', '#A259FF'], ['Ps', 'Photoshop', '#0F6FC5'], ['Ai'
 export function Toolbox() {
   const [open, setOpen] = useState(false);
   return (
-    <button type="button" className={`bd-toolbox ${open ? 'is-open' : ''}`} aria-expanded={open} aria-label="My toolbox" onClick={() => setOpen(!open)}>
+    <button type="button" className={`bd-toolbox ${open ? 'is-open' : ''}`} aria-expanded={open} aria-label="My toolbox" onClick={() => { play('tools'); setOpen(!open); }}>
       <span className="bd-toolbox-back" />
       {TOOLS.map(([short, name, colour], i) => {
         const a = ((i / (TOOLS.length - 1)) * 150 - 165) * (Math.PI / 180);

@@ -392,4 +392,12 @@ export function IconDesignFile({ size = 16, className = '' }) {
   );
 }
 
+const themeIcon = (children) => ({ size = 16, className = '' }) => (
+  <svg className={`editorial-icon ${className}`} width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+export const IconGame = themeIcon(<><rect x="1.5" y="4" width="13" height="8.500" rx="2.500" /><path d="M5.300 6.500v3.500M3.500 8.250h3.500M10 9.500h.01M12.200 7.200h.01" /></>);
+export const IconCube = themeIcon(<path d="M8 1.700l5.500 3.150v6.300L8 14.300l-5.500-3.150v-6.300zM2.500 4.850L8 8l5.500-3.150M8 8v6.300" />);
+
 export default EditorialCornerTicks;

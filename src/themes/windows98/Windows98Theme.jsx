@@ -25,6 +25,7 @@ import HelloWindow from './windows/HelloWindow';
 import RecycleBinWindow from './windows/RecycleBinWindow';
 import MyComputerWindow from './windows/MyComputerWindow';
 import MadeWindow from './windows/MadeWindow';
+import { WORK_COMING_SOON } from '../../data/workStatus';
 import NovaInvestWindow from './windows/NovaInvestWindow';
 import OneStepPrintWindow from './windows/OneStepPrintWindow';
 import DesktopContextMenu from './components/DesktopContextMenu';
@@ -576,7 +577,9 @@ export default function Windows98Theme() {
 
   // Open Window Handler
   const openWindow = useCallback(
-    (winKey) => {
+    (wanted) => {
+      // The case studies are not ready, so their links open the Made folder that says so
+      const winKey = WORK_COMING_SOON && (wanted === 'nova' || wanted === 'onestepprint') ? 'made' : wanted;
       if (typeof unlockAudio === 'function') unlockAudio();
       setWindows((prev) => {
         const current = prev[winKey];

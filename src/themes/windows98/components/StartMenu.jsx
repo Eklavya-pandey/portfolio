@@ -16,11 +16,14 @@ import { InternetExplorerIconSmall } from '../windows/apps/InternetExplorerWindo
 import { MediaPlayerIconSmall } from '../windows/apps/MediaPlayerWindow';
 import { WinampIconSmall } from '../windows/apps/WinampWindow';
 import { useSound } from '../../../context/SoundContext';
+import { useTheme, THEMES } from '../../../context/ThemeContext';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 
 const MAIN_ITEMS = [
   { key: 'programs', label: 'Programs', hasSubmenu: true, icon: <FolderIconSmall /> },
   { key: 'documents', label: 'Documents', hasSubmenu: true, icon: <FileIconSmall /> },
   { key: 'settings', label: 'Settings', hasSubmenu: true, icon: null },
+  { key: 'themes', label: 'Themes', hasSubmenu: true, icon: <ProgramIconSmall /> },
   { key: 'find', label: 'Find', hasSubmenu: true, icon: null },
   { key: 'help', label: 'Help', hasSubmenu: false, icon: null },
   { key: 'run', label: 'Run...', hasSubmenu: false, icon: null },
@@ -45,18 +48,24 @@ const SUBMENUS = {
     { key: 'skills', label: 'SKILLS.EXE', icon: <FolderIconSmall /> },
     { key: 'resume', label: 'RESUME.EXE', icon: <FolderIconSmall /> },
     { key: 'hello', label: 'HELLO.EXE', icon: <FolderIconSmall /> },
-    { key: 'nova', label: 'NOVA_INVEST.EXE', icon: <FolderIconSmall /> },
+    ...(WORK_COMING_SOON ? [] : [{ key: 'nova', label: 'NOVA_INVEST.EXE', icon: <FolderIconSmall /> }]),
     { key: 'myComputer', label: 'Me.exe', icon: <ProgramIconSmall /> },
   ],
   documents: [
     { key: 'resume', label: 'Resume.doc', icon: <FileIconSmall /> },
     { key: 'notepad', label: 'Resume.txt (Notepad)', icon: <NotepadIconSmall /> },
-    { key: 'nova', label: 'Case Study - Nova Invest', icon: <FileIconSmall /> },
-    { key: 'made', label: 'Projects Overview', icon: <FileIconSmall /> },
+    ...(WORK_COMING_SOON ? [] : [{ key: 'nova', label: 'Case Study - Nova Invest', icon: <FileIconSmall /> }]),
+    { key: 'made', label: WORK_COMING_SOON ? 'Projects (coming soon)' : 'Projects Overview', icon: <FileIconSmall /> },
   ],
   settings: [
     { key: 'myComputer', label: 'Control Panel', icon: <ProgramIconSmall /> },
     { key: 'myComputer', label: 'Taskbar & Start Menu...', icon: null },
+  ],
+  themes: [
+    { theme: THEMES.GAMING, key: 'theme-gaming', label: 'Super Naveen (Game)', icon: <ProgramIconSmall /> },
+    { theme: THEMES.EDITORIAL, key: 'theme-editorial', label: 'Futuristic', icon: <ProgramIconSmall /> },
+    { theme: THEMES.DESIGNFILE, key: 'theme-designfile', label: 'Design File', icon: <ProgramIconSmall /> },
+    { theme: THEMES.SCROLL3D, key: 'theme-scroll3d', label: '3D Scroll', icon: <ProgramIconSmall /> },
   ],
   find: [
     { key: 'made', label: 'Files or Folders...', icon: <FolderIconSmall /> },
@@ -65,6 +74,7 @@ const SUBMENUS = {
 
 export default function StartMenu({ isOpen, onClose, onSelectItem }) {
   const { playSound } = useSound();
+  const { setTheme } = useTheme();
   const [activeSubmenu, setActiveSubmenu] = useState(null);
   const [highlightedIndex, setHighlightedIndex] = useState(null);
   const [highlightedSubIndex, setHighlightedSubIndex] = useState(null);
@@ -172,6 +182,13 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
   if (!isOpen) return null;
 
   const handleItemClick = (key) => {
+    const picked = SUBMENUS.themes.find((t) => t.key === key);
+    if (picked) {
+      playSound('logoff');
+      onClose?.();
+      setTimeout(() => setTheme(picked.theme), 700);
+      return;
+    }
     playSound('ding');
     if (onSelectItem) onSelectItem(key);
     if (onClose) onClose();
@@ -413,7 +430,9 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
                   ? '26px'
                   : activeSubmenu === 'settings'
                   ? '52px'
-                  : '78px',
+                  : activeSubmenu === 'themes'
+                  ? '78px'
+                  : '104px',
               minWidth: '170px',
               background: '#C0C0C0',
               boxShadow:
@@ -466,6 +485,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
                   style={{
                     padding: '4px 12px 4px 6px',
                     display: 'flex',
+                    justifyContent: 'flex-start',
                     alignItems: 'center',
                     cursor: 'pointer',
                     minHeight: '24px',

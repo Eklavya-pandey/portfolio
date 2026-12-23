@@ -59,6 +59,18 @@
     "contact-behance": { label: "BEHANCE", title: "BEHANCE", pic: "picBehance", body: "behance.net/naveen_pandey", link: "https://behance.net/naveen_pandey", linkText: "OPEN BEHANCE", isContact: "behance" }
   };
 
+  // Until the real projects are in, the Work city says so. GamingTheme.jsx adds ?work=ready
+  // to the game's address when data/workStatus.js says the work can be shown.
+  window.WORK_COMING_SOON = !/[?&]work=ready/.test(window.location.search);
+  if (window.WORK_COMING_SOON) {
+    STAGE_META[5].title = "DELHI - WORK (COMING SOON)";
+    ENTRANCE_PIPES[2].title = ["WORK", "COMING SOON"];
+    INFO_CONTENT["onestepprint"] = { label: "WORK?", title: "COMING SOON", pic: "picBridge", body: "The case studies are still under construction. In Delhi, that is normal." };
+    INFO_CONTENT["stock-trading-app"] = { label: "TRAFFIC", title: "STUCK IN TRAFFIC", pic: "picWeb", body: "My projects left on time. They are now at a signal, two kilometres away." };
+    INFO_CONTENT["investment-modules"] = { label: "CHAI BREAK", title: "THE DESIGNER IS AT CHAI", pic: "picChai", body: "Finished work only, no half plates. It will be served hot." };
+    INFO_CONTENT["design-system"] = { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "Real case studies will be hiding in these blocks. Until then, my experience is in Jaipur." };
+  }
+
   var DEATH_LINES = [
     "ARRE YAAR!",
     "CHAI BREAK?",
@@ -1149,12 +1161,22 @@
     var body = "<div class='ip-grid'>" +
       "<button type='button' class='ip-btn' data-keep data-loc='1'>ABOUT ME</button>" +
       "<button type='button' class='ip-btn' data-keep data-loc='3'>EXPERIENCE</button>" +
-      "<button type='button' class='ip-btn' data-keep data-loc='5'>WORK</button>" +
+      "<button type='button' class='ip-btn' data-keep data-loc='5'>" + (window.WORK_COMING_SOON ? "WORK (SOON)" : "WORK") + "</button>" +
       "<button type='button' class='ip-btn' data-keep data-loc='9'>CONTACT</button>" +
       "<button type='button' class='ip-btn' data-keep data-loc='10'>OTHER THEMES</button>" +
       "<button type='button' class='ip-btn ip-btn-alt' data-keep data-loc='0'>BACK TO ROAD</button>" +
+    "</div>" +
+    "<p style='margin:14px 0 8px'>OR LEAVE THE GAME AND SEE ME AS</p><div class='ip-grid'>" +
+      [["editorial", "FUTURISTIC"], ["windows98", "WINDOWS 98"], ["designfile", "DESIGN FILE"], ["scroll3d", "3D SCROLL"]].map(function(t) {
+        return "<button type='button' class='ip-btn' data-keep data-theme='" + t[0] + "'>" + t[1] + "</button>";
+      }).join("") +
     "</div>";
     var modal = showModal("ip_map_dialog", "WHERE TO, BOSS?", body, "<button type='button' class='ip-btn ip-btn-alt' data-close>CLOSE</button>");
+    modal.dlg.querySelectorAll("[data-theme]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        (window.parent || window).location.href = "/?theme=" + btn.getAttribute("data-theme");
+      });
+    });
     modal.dlg.querySelectorAll("[data-loc]").forEach(function(btn) {
       btn.addEventListener("click", function() {
         var target = parseInt(btn.getAttribute("data-loc"), 10);

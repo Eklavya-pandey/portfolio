@@ -38,12 +38,12 @@
         var p = new URLSearchParams(window.location.search);
         var force = p.get('boot') === '1';
         var ut = p.get('theme');
-        var st = localStorage.getItem('naveen_portfolio_theme');
+        var st = sessionStorage.getItem('naveen_portfolio_theme') || localStorage.getItem('naveen_portfolio_theme');
         var theme = (ut || st || 'editorial').toLowerCase();
-        var isWin98 = theme === 'windows98';
+        var isNotEditorial = theme !== 'editorial';
         var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var seen = sessionStorage.getItem('nd_boot_seen') === '1';
-        if ((seen && !force) || isWin98 || rm) {
+        if ((seen && !force) || isNotEditorial || rm) {
           document.documentElement.classList.add('nd-boot-skip');
         }
       } catch(e) {

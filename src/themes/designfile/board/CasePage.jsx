@@ -1,12 +1,13 @@
 import React from 'react';
 import { CASE_STUDIES } from '../../../data/projectsData';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 import { Board } from './pages';
 import { ReadingText, Thing } from './play';
 
 /* CMYK, the four dots that run through the OneStepPrint site */
 const DOTS = ['#00A7E1', '#E5007D', '#FFD500', '#1D1D1F'];
 
-export const hasCase = (slug) => Boolean(CASE_STUDIES[slug]);
+export const hasCase = (slug) => !WORK_COMING_SOON && Boolean(CASE_STUDIES[slug]);
 
 export function CasePage({ slug, ctx, onBack }) {
   const c = CASE_STUDIES[slug];

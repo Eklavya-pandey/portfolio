@@ -1,13 +1,14 @@
 /**
  * Camera moves between pages: out of one frame, across the canvas, into the next.
  */
+import { play } from '../board/sound';
 import { createCursorElement } from './cursorEngine';
 
 export const PAGE_GAP = 1120 + 260;
 const FRAME_W = 1120;
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const quad = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+export const quad = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /* Same maths as CSS cubic-bezier() */
 const bezier = (x1, y1, x2, y2) => (x) => {
@@ -26,12 +27,11 @@ const bezier = (x1, y1, x2, y2) => (x) => {
 const zoomOutEase = bezier(0.55, 0, 0.18, 1);
 const zoomInEase = bezier(0.75, 0, 0.12, 1);
 
-/* Seconds: the slide starts before the zoom out has settled, then the view holds for a beat */
-export const TIMING = {
-  full: { out: 0.55, panAt: 0.45, pan: 0.6, zoomAt: 1.2, zoom: 0.6 },
-  short: { out: 0.35, panAt: 0.2, pan: 0.38, zoomAt: 0.55, zoom: 0.35 }
+/* Milliseconds. After a few trips the visitor knows the way, so it gets quicker */
+export const PACE = {
+  full: { out: 560, reach: 620, press: 170, pan: 480, zoom: 620 },
+  short: { out: 380, reach: 400, press: 110, pan: 340, zoom: 420 }
 };
-export const flightLength = (k) => (k.zoomAt + k.zoom) * 1000;
 
 /* Move between two cameras so that everything on screen travels in straight lines */
 const blend = (from, to, t) => {
@@ -58,28 +58,18 @@ export function animate(ms, step, isStopped) {
   });
 }
 
-export const pageCamera = (from, fit, view, dx, k) => (t) => {
-  const s = t * (k.zoomAt + k.zoom);
-  const far = overview(view.w, view.h, view.scale);
-  const out = blend(from, far, zoomOutEase(clamp01(s / k.out)));
-  const pan = quad(clamp01((s - k.panAt) / k.pan)) * dx;
-  const into = clamp01((s - k.zoomAt) / k.zoom);
-  const cam = into > 0 ? blend(far, fit, zoomInEase(into)) : out;
-  return { ...cam, x: cam.x - pan * cam.scale };
-};
-
 export const zoomCamera = (from, to) => {
   const curve = to.scale < from.scale ? zoomOutEase : zoomInEase;
   return (t) => blend(from, to, curve(t));
 };
 
 /* One cursor travels to an element and clicks it */
-export async function clickWithCursor(root, el, name, isStopped) {
+export async function clickWithCursor(root, el, name, isStopped, { reach, press }) {
   if (!el || isStopped()) return;
   const cursor = createCursorElement(name, root);
   cursor.classList.add('is-in', 'is-pilot');
   const from = { x: window.innerWidth * 0.55, y: window.innerHeight * 0.62 };
-  await animate(620, (t) => {
+  await animate(reach, (t) => {
     const r = el.getBoundingClientRect();
     const k = inOut(t);
     const x = from.x + (r.left + Math.min(r.width * 0.6, 200) - from.x) * k;
@@ -87,9 +77,13 @@ export async function clickWithCursor(root, el, name, isStopped) {
     cursor.style.transform = `translate(${x}px, ${y}px)`;
   }, isStopped);
   el.classList.add('is-pressed-by-cursor');
-  await animate(170, () => {}, isStopped);
+  cursor.classList.add('is-pressing');
+  if (!isStopped()) play('tick');
+  await animate(press, () => {}, isStopped);
   el.classList.remove('is-pressed-by-cursor');
-  setTimeout(() => cursor.remove(), 120);
+  cursor.classList.remove('is-pressing');
+  setTimeout(() => cursor.classList.remove('is-in'), 260);
+  setTimeout(() => cursor.remove(), 520);
 }
 
 /* Project cards arrive as a fanned deck, then take their places */

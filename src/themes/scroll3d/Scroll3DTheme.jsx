@@ -7,10 +7,10 @@ import { EMAIL, STATIONS, stationFromPath } from './stations';
 import './scroll3d.css';
 
 const OTHER_THEMES = [
+  [THEMES.GAMING, 'Super Naveen'],
   [THEMES.EDITORIAL, 'Futuristic'],
   [THEMES.WINDOWS98, 'Windows 98'],
-  [THEMES.DESIGNFILE, 'Design File'],
-  [THEMES.GAMING, 'Super Naveen']
+  [THEMES.DESIGNFILE, 'Design File']
 ];
 
 /** 3D Scroll: the career as a row of exhibits. One scroll, one stop. */
@@ -27,6 +27,7 @@ export default function Scroll3DTheme() {
   const [sound, setSoundOn] = useState(false);
   const [copied, setCopied] = useState(false);
   const [broken, setBroken] = useState(false);
+  const [picking, setPicking] = useState(false); // the Themes list
   caseRef.current = Boolean(caseSlug);
 
   useEffect(() => {
@@ -152,6 +153,7 @@ export default function Scroll3DTheme() {
         <button type="button" onClick={() => goTo(0)}>Naveen Pandey</button>
         <nav aria-label="Main">
           <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? 'on' : 'off'}</button>
+          <button type="button" aria-expanded={picking} onClick={() => setPicking(!picking)}>Themes</button>
           <a href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noreferrer">CV</a>
           <button type="button" onClick={() => goTo(STATIONS.length - 1)}>Contact</button>
         </nav>
@@ -203,7 +205,24 @@ export default function Scroll3DTheme() {
         </ol>
       </footer>
 
-      {broken && (
+      {picking && (
+        <aside
+          className="s3-broken is-themes"
+          aria-label="Other themes"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setPicking(false);
+          }}
+        >
+          <p>Same person, other websites:</p>
+          <div>
+            {OTHER_THEMES.map(([id, name], i) => (
+              <button key={id} type="button" autoFocus={i === 0} onClick={() => switchTheme(id)}>{name}</button>
+            ))}
+          </div>
+          <button type="button" className="s3-broken-close" aria-label="Close" onClick={() => setPicking(false)}>×</button>
+        </aside>
+      )}
+      {broken && !picking && (
         <aside className="s3-broken" role="status">
           <p>You threw away a letter. Fine, try another website of mine:</p>
           <div>

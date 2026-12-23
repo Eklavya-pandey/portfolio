@@ -19,7 +19,7 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
   const handleHelp = () => {
     playSound('notify');
     alert(
-      "Why would you want to leave? There's so much more to explore!\n\nTip: You can switch to the Futuristic, Design File or Super Naveen themes right from this Shut Down dialog!"
+      "Why would you want to leave? There's so much more to explore!\n\nTip: You can switch to the Futuristic, Design File, Super Naveen or 3D Scroll themes right here, or from Start > Themes."
     );
   };
 

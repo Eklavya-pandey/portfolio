@@ -12,6 +12,7 @@ import {
   SKILL_GROUPS
 } from '../editorial/editorialData';
 import { EDITORIAL_CONTENT } from '../editorial/editorialContent';
+import { WORK_COMING_SOON } from '../../data/workStatus';
 import { portfolioData } from '../../data/portfolioData';
 
 export {
@@ -88,7 +89,7 @@ export const PAGE_LAYERS = {
         ['desk-coin', 'Coin']
       ]],
       ['worked-with-group', 'Worked with', 'frame'],
-      ['featured-work-group', 'Selected work', 'frame', [
+      ['featured-work-group', 'Selected work', 'frame', WORK_COMING_SOON ? undefined : [
         ['onestepprint', 'OneStepPrint'],
         ['stock-trading-app', 'Stock trading app'],
         ['investment-modules', 'Investment modules'],
@@ -102,8 +103,10 @@ export const PAGE_LAYERS = {
   work: [
     ['frame-work', 'Work', 'frame', [
       HEADER,
-      ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']]],
-      ['work-grid', 'Projects', 'frame', WORK_ORDER.map((p) => [p.id, p.title.length > 24 ? `${p.title.slice(0, 22)}…` : p.title])],
+      ...(WORK_COMING_SOON ? [['work-soon', 'Coming soon', 'frame']] : [
+        ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']]],
+        ['work-grid', 'Projects', 'frame', WORK_ORDER.map((p) => [p.id, p.title.length > 24 ? `${p.title.slice(0, 22)}…` : p.title])]
+      ]),
       FOOTER
     ]]
   ].map(layer),

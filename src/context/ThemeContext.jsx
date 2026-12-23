@@ -18,6 +18,8 @@ export function ThemeProvider({ children }) {
         const params = new URLSearchParams(window.location.search);
         const urlTheme = params.get('theme');
         if (urlTheme && Object.values(THEMES).includes(urlTheme.toLowerCase())) {
+          // Kept for this visit, otherwise a reload without ?theme= lands somewhere else
+          sessionStorage.setItem('naveen_portfolio_theme', urlTheme.toLowerCase());
           return urlTheme.toLowerCase();
         }
         const sessionTheme = sessionStorage.getItem('naveen_portfolio_theme');
@@ -32,7 +34,9 @@ export function ThemeProvider({ children }) {
     } catch {
       // Fallback
     }
-    return THEMES.EDITORIAL;
+    // The front door is the game. A shared link to an inner page opens the theme that has that page
+    const path = typeof window === 'undefined' ? '/' : window.location.pathname;
+    return path === '/' || path === '/index.html' ? THEMES.GAMING : THEMES.EDITORIAL;
   };
 
   const [theme, setTheme] = useState(getInitialTheme);

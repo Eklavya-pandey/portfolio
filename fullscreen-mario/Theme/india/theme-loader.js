@@ -193,7 +193,7 @@
   var originalBlockBump = window.blockBump;
   window.blockBump = function(me, character) {
     originalBlockBump(me, character);
-    if(window.THEME === "india" && me.projectKey) {
+    if(window.THEME === "india" && me.projectKey && !window.WORK_COMING_SOON) {
       showProjectModal(me.projectKey);
     }
   };

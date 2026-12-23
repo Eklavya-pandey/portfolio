@@ -6,6 +6,8 @@ import EditorialTiltCard from '../components/EditorialTiltCard';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 import { PROJECTS as WORK_PROJECTS } from './EditorialWorkPage';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
+import EditorialWorkSoon from '../components/EditorialWorkSoon';
 
 const PORTRAIT_SRC = '/assets/me.mp4';
 const PORTRAIT_POSTER = '/assets/me-poster.webp';
@@ -91,12 +93,12 @@ export default function EditorialHomePage({
 
             <div className="editorial-hero-actions">
               <EditorialLink
-                href="work.html"
+                href={WORK_COMING_SOON ? 'about.html' : 'work.html'}
                 className="editorial-cta-btn"
-                data-text="VIEW WORK →"
+                data-text={WORK_COMING_SOON ? 'ABOUT ME →' : 'VIEW WORK →'}
                 onClick={() => editorialAudio.playClick()}
               >
-                <span>View work</span>
+                <span>{WORK_COMING_SOON ? 'About me' : 'View work'}</span>
                 <IconArrow size={11} />
               </EditorialLink>
 
@@ -182,6 +184,7 @@ export default function EditorialHomePage({
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
+        {WORK_COMING_SOON ? <EditorialWorkSoon /> : <>
         {/* 3 Featured Project Cards */}
         <div className="editorial-project-grid teaser-grid">
           {featuredProjects.map((project) => (
@@ -325,6 +328,7 @@ export default function EditorialHomePage({
             <IconArrow size={12} />
           </EditorialLink>
         </div>
+        </>}
       </section>
 
       {/* 3. 02 / ABOUT_ME (Teaser Section) */}

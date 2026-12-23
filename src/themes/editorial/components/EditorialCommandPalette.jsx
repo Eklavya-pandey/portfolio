@@ -1,3 +1,4 @@
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 import React, { useState, useEffect, useRef } from 'react';
 import { editorialAudio } from '../editorialAudio';
 import { EditorialCornerTicks } from './EditorialIcons';
@@ -51,15 +52,17 @@ export default function EditorialCommandPalette({
 
     // Navigation (no keyboard shortcuts wired in EditorialTheme.jsx)
     { id: 'nav-home', category: 'NAVIGATION', label: 'Go to Homepage', run: () => { window.history.pushState(null, '', 'index.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { id: 'nav-work', category: 'NAVIGATION', label: 'Go to 01 / WORK', run: () => { window.history.pushState(null, '', 'work.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    { id: 'nav-work', category: 'NAVIGATION', label: WORK_COMING_SOON ? 'Go to 01 / WORK (coming soon)' : 'Go to 01 / WORK', run: () => { window.history.pushState(null, '', 'work.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
     { id: 'nav-about', category: 'NAVIGATION', label: 'Go to 02 / ABOUT_ME', run: () => { window.history.pushState(null, '', 'about.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
     { id: 'nav-playground', category: 'NAVIGATION', label: 'Go to 03 / PLAYGROUND', run: () => { window.history.pushState(null, '', 'playground.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
     { id: 'nav-contact', category: 'NAVIGATION', label: 'Go to 04 / CONTACT', run: () => { window.history.pushState(null, '', 'contact.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
 
     // Projects (no keyboard shortcuts wired)
-    { id: 'proj-1', category: 'PROJECTS', label: 'Open: Stock Trading App (Fintech)', run: () => onSelectProject('stock-trading-app') },
-    { id: 'proj-2', category: 'PROJECTS', label: 'Open: IPO Application Flow (Dark UI)', run: () => onSelectProject('ipo-application-flow') },
-    { id: 'proj-3', category: 'PROJECTS', label: 'Open: Markets Overview (Design System)', run: () => onSelectProject('markets-overview') },
+    ...(WORK_COMING_SOON ? [] : [
+      { id: 'proj-1', category: 'PROJECTS', label: 'Open: Stock Trading App (Fintech)', run: () => onSelectProject('stock-trading-app') },
+      { id: 'proj-2', category: 'PROJECTS', label: 'Open: IPO Application Flow (Dark UI)', run: () => onSelectProject('ipo-application-flow') },
+      { id: 'proj-3', category: 'PROJECTS', label: 'Open: Markets Overview (Design System)', run: () => onSelectProject('markets-overview') },
+    ]),
 
     // Preferences & Modes
     {

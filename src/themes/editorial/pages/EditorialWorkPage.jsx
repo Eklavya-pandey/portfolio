@@ -6,6 +6,8 @@ import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 
 import { PROJECTS } from "../../../data/projectsData";
+import { WORK_COMING_SOON } from '../../../data/workStatus';
+import EditorialWorkSoon from '../components/EditorialWorkSoon';
 export { PROJECTS };
 
 const FILTER_CHIPS = [
@@ -68,6 +70,7 @@ export default function EditorialWorkPage({
           Trading apps, investment modules, design systems and internal tools.
         </p>
 
+        {!WORK_COMING_SOON && <>
         {/* Filter Strip */}
         <div className="editorial-filter-strip in-page">
           <div className="editorial-filter-pills">
@@ -90,9 +93,11 @@ export default function EditorialWorkPage({
             Showing {filteredProjects.length} of {PROJECTS.length} projects
           </span>
         </div>
+        </>}
       </section>
 
       {/* 2. Full Projects Grid */}
+      {WORK_COMING_SOON ? <EditorialWorkSoon withActions /> : (
       <section className="editorial-project-grid all-projects-grid">
         <EditorialCornerTicks />
         {filteredProjects.length === 0 ? (
@@ -237,6 +242,7 @@ export default function EditorialWorkPage({
           ))
         )}
       </section>
+      )}
 
       {/* 3. Bottom CTA Section */}
       <section className="editorial-bottom-cta">

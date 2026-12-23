@@ -1,4 +1,6 @@
 /* One stop on the scroll per entry. Dark and light rooms take turns. */
+import { WORK_COMING_SOON } from '../../data/workStatus';
+
 export const EMAIL = 'naveen85pandey@gmail.com';
 
 export const STATIONS = [
@@ -45,7 +47,17 @@ export const STATIONS = [
     heading: 'Five clients, five kites, one person holding the strings.',
     did: ['Web design for 5 clients', '100% approval at first launch', 'Responsive design, prototyping and developer handoff']
   },
-  {
+  WORK_COMING_SOON ? {
+    id: 'onestepprint',
+    tick: 'Work',
+    label: 'Work',
+    title: 'COMING SOON',
+    figure: 'printer',
+    years: 'Coming soon',
+    role: 'Case studies',
+    heading: 'The case studies are still printing. Please do not open the tray.',
+    text: 'I would rather show you finished work than half of it. Meanwhile, the next stops are real.'
+  } : {
     id: 'onestepprint',
     tick: 'Case',
     label: 'OneStepPrint',

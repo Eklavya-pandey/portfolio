@@ -1,3 +1,4 @@
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 import React, { useState, useEffect, useRef } from 'react';
 import FigmaMenu from './FigmaMenu';
 import {
@@ -334,6 +335,7 @@ export default function LeftSidebar({
                 const row = (
                   <li
                     key={page.id}
+                    id={`df-page-${page.id}`}
                     className={`df-page-nav-item ${isActive ? 'active' : ''}`}
                     onClick={() => onPageChange && onPageChange(page.id)}
                     role="tab"
@@ -349,7 +351,7 @@ export default function LeftSidebar({
                     <span className="df-page-nav-label">{page.label}</span>
                   </li>
                 );
-                if (page.id !== 'work' || !onOpenCaseStudy) return row;
+                if (page.id !== 'work' || !onOpenCaseStudy || WORK_COMING_SOON) return row;
                 return [
                   row,
                   ...PROJECTS.filter((p) => p.hasCaseStudy).map((p) => {

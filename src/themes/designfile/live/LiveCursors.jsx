@@ -27,9 +27,9 @@ export default function LiveCursors({ page, paused, chaosKey = 0, onUndone }) {
     if (paused) setChaos('off');
   }, [paused]);
 
-  // A new page starts clean, then gets its own welcome
+  // A new page starts clean, then waits for a quiet moment
   useEffect(() => {
-    engineRef.current?.interrupt(900);
+    engineRef.current?.interrupt();
     setChaos('off');
   }, [page]);
 

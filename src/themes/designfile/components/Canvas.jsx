@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { PAGES, PAGE_FRAMES, COMMENT_NOTES } from '../designfileData';
 import { getFitView } from '../hooks/useCanvasTransform';
-import { PAGE_GAP, TIMING, flightLength, animate, clickWithCursor, dealProjects, overview, pageCamera, zoomCamera } from '../live/canvasFlight';
+import { PACE, PAGE_GAP, animate, clickWithCursor, dealProjects, overview, quad, zoomCamera } from '../live/canvasFlight';
 import CanvasFrame from './CanvasFrame';
 
 /* FigJam-style dots: they pan and zoom with the board, but keep their size.
@@ -50,6 +50,8 @@ export default function Canvas({
   onNavigatePage,
   onOpenCaseStudy,
   flight = null,
+  hasClicked = false, // the page has been clicked in the panel
+  onFlightClick,
   onFlightSwap,
   onFlightEnd,
   comments = [],
@@ -150,7 +152,7 @@ export default function Canvas({
   const dotsRef = useRef(null);
   const flightCamera = useRef(null);
   const flightCallbacks = useRef({});
-  flightCallbacks.current = { onFlightSwap, onFlightEnd };
+  flightCallbacks.current = { onFlightClick, onFlightSwap, onFlightEnd };
   const [flightStage, setFlightStage] = useState('strip'); // 'strip' (all pages side by side) | 'single'
   const cssTransform = (t) => `translate3d(${t.x}px, ${t.y}px, 0) scale(${t.scale})`;
 
@@ -198,41 +200,55 @@ export default function Canvas({
 
     const fly = async () => {
       await animate(34, () => {}, isStopped); // let the other pages draw first
-      if (flight.kind === 'page') {
-        const timing = flight.short ? TIMING.short : TIMING.full;
-        const order = PAGES.map((p) => p.id);
-        const camera = pageCamera(start, fit, view, (order.indexOf(flight.to) - order.indexOf(activePage)) * PAGE_GAP, timing);
-        let dealt = false;
-        await animate(flightLength(timing), (t) => {
-          put(camera(t));
-          if (!dealt && t > 0.66 && t < 1 && flight.to === 'work') {
-            dealt = true;
-            dealProjects(boardRef.current);
-          }
-        }, isStopped);
-      } else {
-        const far = overview(view.w, view.h, view.scale);
-        const out = zoomCamera(start, far);
-        await animate(flight.short ? 350 : 550, (t) => put(out(t)), isStopped);
-        if (flight.slug && !flight.short) {
-          const row = document.getElementById(`df-page-case-${flight.slug}`);
-          const target = row?.offsetParent ? row : boardRef.current?.querySelector(`article[id="${flight.slug}"]`);
-          await clickWithCursor(root, target, 'Client', isStopped);
-        }
-        if (cancelled) return;
-        flushSync(() => {
+      const pace = flight.short ? PACE.short : PACE.full;
+      const isPage = flight.kind === 'page';
+      const order = PAGES.map((p) => p.id);
+      const dx = isPage ? (order.indexOf(flight.to) - order.indexOf(activePage)) * PAGE_GAP : 0;
+      const far = overview(view.w, view.h, view.scale);
+      const out = zoomCamera(start, far);
+      const into = zoomCamera(far, fit);
+
+      // 1. Step back. The panel comes in if it is not on screen
+      await animate(pace.out, (t) => {
+        if (t > 0.35 && !cancelled) root.dataset.visit = 'in';
+        put(out(t));
+      }, isStopped);
+
+      // 2. A teammate clicks the page in the panel, unless the visitor just did that
+      if (!flight.byHand && (isPage || flight.slug)) {
+        const row = document.getElementById(isPage ? `df-page-${flight.to}` : `df-page-case-${flight.slug}`);
+        const target = row?.offsetParent ? row : boardRef.current?.querySelector(`article[id="${flight.slug}"]`);
+        await clickWithCursor(root, target, flight.who, isStopped, pace);
+      }
+      if (cancelled) return;
+      flushSync(() => {
+        flightCallbacks.current.onFlightClick?.();
+        if (!isPage) {
           setFlightStage('single');
           flightCallbacks.current.onFlightSwap?.(flight);
-        });
-        const into = zoomCamera(far, fit);
-        await animate(flight.short ? 350 : 600, (t) => put(into(t)), isStopped);
-      }
+        }
+      });
+
+      // 3. Across to the page, then in, while the panel leaves
+      const beside = (cam, t) => ({ ...cam, x: cam.x - quad(t) * dx * cam.scale });
+      if (isPage) await animate(pace.pan, (t) => put(beside(far, t)), isStopped);
+      if (cancelled) return;
+      root.dataset.visit = 'out';
+      let dealt = false;
+      await animate(pace.zoom, (t) => {
+        put(beside(into(t), 1));
+        if (!dealt && isPage && t > 0.2 && t < 1 && flight.to === 'work') {
+          dealt = true;
+          dealProjects(boardRef.current);
+        }
+      }, isStopped);
       if (cancelled) return;
       flightCallbacks.current.onFlightEnd?.(flight, fit);
     };
     fly();
     return () => {
       cancelled = true;
+      delete root.dataset.visit;
       setFlightStage('strip');
       boardRef.current?.style.removeProperty('--far');
       types.forEach((t) => window.removeEventListener(t, skip, true));
@@ -243,14 +259,6 @@ export default function Canvas({
   useEffect(() => {
     if (activePage === 'work' && !flight) dealProjects(containerRef.current);
   }, []);
-
-  // E1 Presence Cursor Label state (offset 14px right & below)
-  const [presenceCursor, setPresenceCursor] = useState({
-    visible: false,
-    x: 0,
-    y: 0,
-    sectionName: 'Hero Section'
-  });
 
   // Comment pin placement draft card state
   const [commentDraft, setCommentDraft] = useState(null); // { x, y, text }
@@ -277,58 +285,9 @@ export default function Canvas({
   const shownFrames = isStrip ? PAGES.flatMap((p) => PAGE_FRAMES[p.id]) : frames;
   const activeIndex = PAGES.findIndex((p) => p.id === activePage);
 
-  // Real cursor tracking with 14px offset and section detection
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
-      setPresenceCursor((prev) => ({ ...prev, visible: false }));
-      return;
-    }
-
-    const rect = containerRef.current.getBoundingClientRect();
-    const relX = e.clientX - rect.left;
-    const relY = e.clientY - rect.top;
-
-    // Check what is under cursor
-    const elem = document.elementFromPoint(e.clientX, e.clientY);
-    if (elem?.closest('.proj, .bd-thing, .bd-toolbox')) {
-      // Cards and desk objects speak for themselves
-      setPresenceCursor((prev) => ({ ...prev, visible: false }));
-      return;
-    }
-    const frameEl = elem ? elem.closest('.df-canvas-frame') : null;
-
-    let sectionName = 'Hero Section';
-    if (frameEl) {
-      const containerEl = elem ? elem.closest('.df-canvas-frame-container') : null;
-      const titleEl = containerEl ? containerEl.querySelector('.df-frame-title') : null;
-      if (titleEl) {
-        sectionName = titleEl.textContent.trim();
-      } else {
-        const frameObj = frames.find((f) => f.id === frameEl.id);
-        if (frameObj) sectionName = frameObj.name;
-      }
-    } else {
-      const canvasY = (relY - transform.y) / transform.scale;
-      const approxIndex = Math.max(0, Math.min(frames.length - 1, Math.floor(Math.max(0, canvasY) / 550)));
-      sectionName = frames[approxIndex]?.name || 'Canvas';
-    }
-
-    setPresenceCursor({
-      visible: true,
-      x: relX + 14,
-      y: relY + 14,
-      sectionName
-    });
-
-    // Record Easter Egg 3 if Alt is held
-    if (isAltHeld && onRecordEasterEgg) {
-      onRecordEasterEgg(3);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setPresenceCursor((prev) => ({ ...prev, visible: false }));
+  const handleMouseMove = () => {
+    // Easter Egg 3: measuring with Alt held
+    if (isAltHeld && onRecordEasterEgg) onRecordEasterEgg(3);
   };
 
   // Close context menu on outside click or escape
@@ -672,7 +631,6 @@ export default function Canvas({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onMouseLeave={handleMouseLeave}
         tabIndex={0}
       >
         <div ref={dotsRef} className={`df-canvas-dots ${isDark(canvasBg) ? 'is-on-dark' : ''}`} aria-hidden="true">
@@ -706,7 +664,7 @@ export default function Canvas({
               const isFrameEntered = enteredId === frame.id;
               const frameStyle = nodeStyles[frame.id] || {};
               const isNeighbour = frame.page !== activePage;
-              const isTarget = flight && frame.page === flight.to;
+              const isTarget = flight && frame.page === (hasClicked ? flight.to : activePage);
               const place = isNeighbour
                 ? {
                     position: 'absolute',
@@ -899,49 +857,6 @@ export default function Canvas({
             )}
           </div>
         </div>
-
-        {/* Presence Cursor (hidden while a comment box is open) */}
-        {presenceCursor.visible && !commentDraft && !flight && (
-          <div
-            className="df-presence-cursor"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              pointerEvents: 'none',
-              transform: `translate3d(${presenceCursor.x}px, ${presenceCursor.y}px, 0)`,
-              zIndex: 500,
-              transition: 'transform 0.04s ease-out'
-            }}
-            aria-hidden="true"
-          >
-            {/* Real Figma Multiplayer Cursor Pointer */}
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              style={{ position: 'absolute', top: 0, left: 0, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))' }}
-            >
-              <path
-                d="M1 1L5.5 13L7.8 7.8L13 5.5L1 1Z"
-                fill="#0D99FF"
-                stroke="#FFFFFF"
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <div
-              className="df-presence-cursor-label"
-              style={{
-                marginLeft: '12px',
-                marginTop: '12px'
-              }}
-            >
-              <span>Naveen inspecting {presenceCursor.sectionName}...</span>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Context Menu (Easter Egg 7) */}

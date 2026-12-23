@@ -153,3 +153,7 @@
   .s3-case.is-leaving { transition: none; }
   .s3-line ol::after { transition: none; }
 }
+
+.s3-broken.is-themes { top: 76px; bottom: auto; z-index: 3; }
+@media (max-width: 420px) { .s3-top { font-size: 12px; } .s3-top nav { gap: 12px; } }
+@media (max-width: 350px) { .s3-top nav > :last-child { display: none; } }

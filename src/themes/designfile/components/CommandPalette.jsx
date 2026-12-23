@@ -1,3 +1,4 @@
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme, THEMES } from '../../../context/ThemeContext';
 import {
@@ -86,7 +87,7 @@ export default function CommandPalette({
     },
 
     // Projects directly from PROJECTS
-    ...PROJECTS.map((p) => ({
+    ...(WORK_COMING_SOON ? [] : PROJECTS).map((p) => ({
       id: `proj-${p.id}`,
       label: `Project: ${p.title}`,
       section: 'Projects',

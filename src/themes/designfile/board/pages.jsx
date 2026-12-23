@@ -2,7 +2,10 @@ import React, { useRef, useSyncExternalStore } from 'react';
 import { PROJECTS, WORK_ORDER } from '../designfileData';
 import { Chick, Cover, Egg, Goa, Hen } from './drawings';
 import { Count, follow, lean, useArrivals, useSlidingPill } from './motion';
-import { Clock, Coin, FryEgg, HenEggGame, LayingHen, ReadingText, Thing, Toolbox } from './play';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
+import { THEMES, useTheme } from '../../../context/ThemeContext';
+import { play } from './sound';
+import { Clock, Coin, FryEgg, HatchEggs, HenEggGame, LayingHen, ReadingText, Thing, Toolbox } from './play';
 
 /**
  * The pages on the canvas: a quiet desk with a few things on it that can be moved and played with.
@@ -83,7 +86,10 @@ function Header({ page, ctx }) {
   );
 }
 
+const OTHER_THEMES = [[THEMES.GAMING, 'Super Naveen'], [THEMES.EDITORIAL, 'Futuristic'], [THEMES.WINDOWS98, 'Windows 98'], [THEMES.SCROLL3D, '3D Scroll']];
+
 function Footer({ ctx, withCall }) {
+  const { setTheme } = useTheme();
   return (
     <footer>
       {withCall && <section data-rise id="cta-group" className={ctx.cls('cta-group', 'bd-cta')} onClick={(e) => ctx.act('cta-group', e)}>
@@ -103,6 +109,12 @@ function Footer({ ctx, withCall }) {
         </div>
         <i className="bd-cta-egg" aria-hidden="true"><Egg /></i>
       </section>}
+      <div className="bd-other">
+        <span>See this portfolio as</span>
+        {OTHER_THEMES.map(([id, name]) => (
+          <button key={id} type="button" onClick={(e) => { if (ctx.direct) { e.stopPropagation(); setTheme(id); } }}>{name}</button>
+        ))}
+      </div>
       <p className="bd-foot">© 2026 · Goa, India</p>
     </footer>
   );
@@ -169,7 +181,7 @@ export function HomePage({ ctx }) {
             </span>{' '}
             <span data-rise="" style={{ '--i': 1 }} className="bd-line">
               a product{' '}
-              <button id="hero-switch" type="button" role="switch" aria-checked={!night} aria-label="Lights" className={ctx.cls('hero-switch', 'bd-inline bd-switch')} onClick={(e) => { if (ctx.direct) { e.stopPropagation(); toggleLights(); } else ctx.act('hero-switch', e); }}>
+              <button id="hero-switch" type="button" role="switch" aria-checked={!night} aria-label="Lights" className={ctx.cls('hero-switch', 'bd-inline bd-switch')} onClick={(e) => { if (ctx.direct) { e.stopPropagation(); play('light'); toggleLights(); } else ctx.act('hero-switch', e); }}>
                 <i><svg viewBox="0 0 24 24" aria-hidden="true">{night ? <path d="M19 14.500A8 8 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600L7 7m10 10l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400" /></>}</svg></i>
               </button>{' '}
               designer
@@ -182,7 +194,9 @@ export function HomePage({ ctx }) {
             Senior product designer for trading and wealth apps.
           </p>
           <div data-rise style={{ '--i': 4 }} id="hero-ctas" className={ctx.cls('hero-ctas', 'btns')} onClick={(e) => ctx.act('hero-ctas', e)}>
-            <a className="btn is-dark" href="#work" onClick={(e) => ctx.act('hero-ctas', e, 'work')}>View work</a>
+            {WORK_COMING_SOON
+              ? <a className="btn is-dark" href="#experience" onClick={(e) => ctx.act('hero-ctas', e, 'experience')}>See my experience</a>
+              : <a className="btn is-dark" href="#work" onClick={(e) => ctx.act('hero-ctas', e, 'work')}>View work</a>}
             <a className="btn" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('hero-ctas', e)}>Download CV</a>
           </div>
         </div>
@@ -213,6 +227,7 @@ export function HomePage({ ctx }) {
       </section>
 
       <section id="featured-work-group" className={ctx.cls('featured-work-group', 'bd-section')} onClick={(e) => ctx.act('featured-work-group', e)}>
+        {WORK_COMING_SOON ? <WorkSoon as="h2" /> : <>
         <div className="bd-title" data-rise>
           <h2>Selected work</h2>
           <a id="home-view-all-cta" className={ctx.cls('home-view-all-cta', 'btn')} href="#work" onClick={(e) => ctx.act('home-view-all-cta', e, 'work')}>View all work</a>
@@ -220,6 +235,7 @@ export function HomePage({ ctx }) {
         <div className="bd-projects">
           {['onestepprint', 'stock-trading-app', 'investment-modules', 'markets-overview'].map((id, i) => <ProjectCard key={id} project={byId(id)} ctx={ctx} as="div" to="work" rise order={i} />)}
         </div>
+        </>}
       </section>
 
       <section id="about-teaser-group" className={ctx.cls('about-teaser-group', 'bd-section bd-story')} onClick={(e) => ctx.act('about-teaser-group', e)}>
@@ -251,9 +267,37 @@ export function HomePage({ ctx }) {
 }
 
 /* ══ Work ══ */
+function WorkSoon({ as: Heading, children }) {
+  return (
+    <div className="bd-soon" data-rise>
+      <div>
+        <p className="bd-soon-tag">Coming soon</p>
+        <Heading>My work is still hatching.</Heading>
+        <p className="bd-tag">I would rather show you finished case studies than half of one, so they are staying warm a little longer.</p>
+        {children}
+      </div>
+      <HatchEggs />
+    </div>
+  );
+}
+
 const FILTERS = [['ALL', 'All'], ['FINTECH', 'Fintech'], ['DESIGN SYSTEM', 'Design system'], ['AI', 'AI'], ['WEB', 'Web']];
 
 export function WorkPage({ ctx, filter, setFilter }) {
+  if (WORK_COMING_SOON) {
+    return (
+      <Board page="work" ctx={ctx}>
+        <section id="work-soon" className={ctx.cls('work-soon', 'bd-section is-soon-page')} onClick={(e) => ctx.act('work-soon', e)}>
+          <WorkSoon as="h1">
+            <div className="btns">
+              <a className="btn is-dark" href="#experience" onClick={(e) => ctx.act('work-soon', e, 'experience')}>See my experience</a>
+              <a className="btn" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('work-soon', e)}>Download CV</a>
+            </div>
+          </WorkSoon>
+        </section>
+      </Board>
+    );
+  }
   const shown = WORK_ORDER.filter((p) => filter === 'ALL' || [p.tag, ...p.categories].some((c) => c.toUpperCase() === filter));
   return (
     <Board page="work" ctx={ctx} arrivals={filter}>
@@ -308,7 +352,9 @@ export function AboutPage({ ctx }) {
           <p data-rise className="bd-tag">5 years designing fintech for web and mobile, from an AI voice-based trading app to mutual funds and wealth dashboards.</p>
           <div id="about-hero-ctas" className={ctx.cls('about-hero-ctas', 'btns')} onClick={(e) => ctx.act('about-hero-ctas', e)}>
             <a className="btn is-dark" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('about-hero-ctas', e)}>Download CV</a>
-            <a className="btn" href="#work" onClick={(e) => ctx.act('about-hero-ctas', e, 'work')}>View work</a>
+            {WORK_COMING_SOON
+              ? <a className="btn" href="#experience" onClick={(e) => ctx.act('about-hero-ctas', e, 'experience')}>See my experience</a>
+              : <a className="btn" href="#work" onClick={(e) => ctx.act('about-hero-ctas', e, 'work')}>View work</a>}
           </div>
         </div>
         <div className="bd-desk">

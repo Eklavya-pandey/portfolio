@@ -1893,3 +1893,15 @@ textarea:focus-visible {
     max-height: none !important;
   }
 }
+
+/* Made folder while the case studies are not ready */
+.made-soon { flex: 1; align-self: stretch; margin: 1px 4px; padding: 28px 20px; background: #FFF; border: 1px solid #808080; box-shadow: 1px 1px 0 #000 inset; box-sizing: border-box; overflow: auto; color: #000; font-size: 12px; line-height: 1.5; text-align: center; }
+.made-soon p { margin: 0 0 10px; }
+.made-soon-papers { position: relative; display: flex; justify-content: space-between; width: 180px; margin: 0 auto 16px; }
+.made-soon-papers i { position: absolute; left: 20px; top: 1px; width: 10px; height: 13px; background: #FFF; border: 1px solid #000; animation: made-fly 1.8s linear infinite; }
+.made-soon-papers i:nth-of-type(2) { animation-delay: -.6s; }
+.made-soon-papers i:nth-of-type(3) { animation-delay: -1.2s; }
+@keyframes made-fly { 50% { transform: translate(64px, -14px); } to { transform: translate(128px, 0); } }
+.made-soon-bar { width: min(280px, 100%); height: 16px; margin: 0 auto 18px; padding: 2px; border: 1px solid #808080; box-sizing: border-box; }
+.made-soon-bar i { display: block; width: 68%; height: 100%; background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); }
+@media (prefers-reduced-motion: reduce) { .made-soon-papers i { animation: none; } }

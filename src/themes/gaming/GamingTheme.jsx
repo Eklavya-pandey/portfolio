@@ -1,4 +1,5 @@
 import React from 'react';
+import { WORK_COMING_SOON } from '../../data/workStatus';
 import './gaming.css';
 
 /**
@@ -15,7 +16,7 @@ export default function GamingTheme() {
       <div className="gaming-stage__area">
         <iframe
           className="gaming-stage__frame"
-          src="/fullscreen-mario/mario.html"
+          src={`/fullscreen-mario/mario.html${WORK_COMING_SOON ? '' : '?work=ready'}`}
           title="Naveen Portfolio: Goa 1-1"
           allow="autoplay; fullscreen"
         />

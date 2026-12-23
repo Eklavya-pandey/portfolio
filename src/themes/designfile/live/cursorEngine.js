@@ -1,11 +1,14 @@
 /**
- * Runs the live cursors: they arrive on page load, act while the visitor is idle, and leave
+ * Runs the live cursors: they arrive once the visitor has been idle for a while, and leave
  * everything as it was. Plain DOM on purpose, so the canvas does not re-render on every frame.
  */
 import { ACTS, CAST } from './cursorActs';
 
-const IDLE_MS = 3500; // quiet time before the cursors come back after the visitor did something
-const FIRST_MS = 900;
+/* How long the visitor has to be idle before the cursors come, on landing and after every action.
+   Work is for reading, so there they only show up when nobody seems to be around */
+const IDLE_MS = 3000;
+const WORK_IDLE_MS = 12000;
+const BUSY_EVENTS = ['pointerdown', 'wheel', 'keydown', 'touchmove', 'scroll'];
 const GAP_MS = [1800, 3000];
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -37,7 +40,7 @@ export default class CursorEngine {
     this.saved = new Map();
     this.done = new Set();
     this.pointer = { x: -999, y: -999 };
-    this.quietAt = performance.now() + FIRST_MS;
+    this.quietAt = performance.now() + this.idle();
     this.paused = false;
     this.chaos = false;
     this.run = 0;
@@ -48,14 +51,16 @@ export default class CursorEngine {
 
     this.onMove = (e) => {
       this.pointer = { x: e.clientX, y: e.clientY };
+      // A moving mouse holds off the next visit, but does not chase away an act being watched
+      this.quietAt = Math.max(this.quietAt, performance.now() + this.idle());
     };
     this.onBusy = (e) => {
       if (this.chaos) return;
       if (e.type === 'keydown' && ['Shift', 'Alt', 'Meta', 'Control'].includes(e.key)) return;
-      this.interrupt(IDLE_MS);
+      this.interrupt();
     };
     window.addEventListener('pointermove', this.onMove, { passive: true });
-    ['pointerdown', 'wheel', 'keydown', 'touchmove'].forEach((t) =>
+    BUSY_EVENTS.forEach((t) =>
       window.addEventListener(t, this.onBusy, { passive: true, capture: true })
     );
     this.loop();
@@ -67,7 +72,7 @@ export default class CursorEngine {
     this.restoreAll();
     cancelAnimationFrame(this.raf);
     window.removeEventListener('pointermove', this.onMove);
-    ['pointerdown', 'wheel', 'keydown', 'touchmove'].forEach((t) =>
+    BUSY_EVENTS.forEach((t) =>
       window.removeEventListener(t, this.onBusy, { capture: true })
     );
     this.layer.replaceChildren();
@@ -76,12 +81,16 @@ export default class CursorEngine {
   setPaused(paused) {
     if (paused === this.paused) return;
     this.paused = paused;
-    if (paused) this.interrupt(FIRST_MS);
-    else this.quietAt = performance.now() + FIRST_MS;
+    if (paused) this.interrupt();
+    else this.quietAt = performance.now() + this.idle();
+  }
+
+  idle() {
+    return ['work', 'case'].includes(this.getPage()) ? WORK_IDLE_MS : IDLE_MS;
   }
 
   /* Stop whatever is happening, put the page back and wait for some quiet */
-  interrupt(wait) {
+  interrupt(wait = this.idle()) {
     this.quietAt = performance.now() + wait;
     if (!this.cursors.size && !this.saved.size) return;
     this.run += 1;
@@ -387,7 +396,7 @@ export default class CursorEngine {
       } catch (e) {
         if (!(e instanceof Stopped)) {
           console.warn('Live cursors stopped an act', e);
-          this.interrupt(IDLE_MS);
+          this.interrupt();
         }
       }
     }
@@ -438,7 +447,7 @@ export default class CursorEngine {
   }
 
   undoChaos() {
-    this.interrupt(IDLE_MS);
+    this.interrupt();
   }
 
   /* ── Draw: boxes follow their element, cursors stay inside the board ── */

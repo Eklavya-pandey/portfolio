@@ -1,3 +1,4 @@
+import { WORK_COMING_SOON } from '../../../../data/workStatus';
 import React, { useState, useEffect, useRef } from 'react';
 import Window from '../../components/Window';
 import AboutAppDialog from '../../components/AboutAppDialog';
@@ -542,7 +543,7 @@ export default function InternetExplorerWindow({
                       </a>
                     </div>
                     <div style={{ fontSize: '12px', color: '#555555' }}>
-                      Case studies, client projects and product design catalog.
+                      {WORK_COMING_SOON ? 'Case studies are coming soon.' : 'Case studies, client projects and product design catalog.'}
                     </div>
                   </div>
 

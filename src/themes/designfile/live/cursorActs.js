@@ -4,6 +4,8 @@
  * change(el, ctx) alters the element and returns a function that animates it back.
  * Every inline style and text is also restored by the engine if the act is interrupted.
  */
+import { WORK_COMING_SOON } from '../../../data/workStatus';
+
 export const CAST = {
   Client: '#C2410C',
   Developer: '#15803D',
@@ -214,7 +216,7 @@ export const ACTS = {
       who: 'Intern',
       find: 'main[data-page="work"] h1',
       label: 'Text',
-      change: retype('Selected work copy 4'),
+      change: retype(WORK_COMING_SOON ? 'My work is still hatching copy 4' : 'Selected work copy 4'),
       note: 'I made a backup.',
       reply: 'We have version history.'
     },

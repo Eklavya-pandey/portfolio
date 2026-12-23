@@ -13,7 +13,7 @@
     const forceBoot = params.get('boot') === '1';
     const urlTheme = params.get('theme');
     const savedTheme = sessionStorage.getItem('naveen_portfolio_theme') || localStorage.getItem('naveen_portfolio_theme');
-    const activeTheme = (urlTheme || savedTheme || 'editorial').toLowerCase();
+    const activeTheme = (urlTheme || savedTheme || (/^\/(index\.html)?$/.test(window.location.pathname) ? 'gaming' : 'editorial')).toLowerCase();
     const isNotEditorial = activeTheme !== 'editorial';
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasSeenBoot = sessionStorage.getItem('nd_boot_seen') === '1';

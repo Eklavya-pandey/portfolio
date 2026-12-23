@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import Window from '../components/Window';
 import { FolderIconSmall, GearFileIconSmall, GlobeFileIconSmall } from '../components/Icons';
 import { portfolioData } from '../../../data/portfolioData';
+import { WORK_COMING_SOON } from '../../../data/workStatus';
 import { useSound } from '../../../context/SoundContext';
 
 const PROJECT_NOTES = {
@@ -383,6 +384,19 @@ export default function MadeWindow({
           </div>
         </div>
 
+        {WORK_COMING_SOON ? (
+          <div className="made-soon" role="status">
+            <div className="made-soon-papers" aria-hidden="true">
+              <FolderIconSmall />
+              <i /><i /><i />
+              <FolderIconSmall />
+            </div>
+            <p>Copying projects...</p>
+            <div className="made-soon-bar" aria-hidden="true"><i /></div>
+            <p>Coming soon. The case studies are still being copied to this PC.</p>
+            <p>Time remaining: Windows is not sure. Neither am I.</p>
+          </div>
+        ) : <>
         {/* Content Wrapper: File List (native overflow scrollbar only when content overflows) */}
         <div
           data-layer="content-wrapper"
@@ -709,6 +723,8 @@ export default function MadeWindow({
           </div>
         </div>
 
+        </>}
+
         {/* Status Bar */}
         <div
           id="made-status-bar"
@@ -741,7 +757,7 @@ export default function MadeWindow({
             }}
           >
             <span style={{ color: '#000000', fontSize: '12px' }}>
-              {projects.length} object(s)
+              {WORK_COMING_SOON ? 0 : projects.length} object(s)
             </span>
           </div>
 
@@ -772,7 +788,7 @@ export default function MadeWindow({
                 textOverflow: 'ellipsis',
               }}
             >
-              {selectedProject?.name || ''}
+              {WORK_COMING_SOON ? 'Coming soon' : selectedProject?.name || ''}
             </span>
           </div>
         </div>

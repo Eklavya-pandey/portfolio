@@ -90,9 +90,6 @@ body[data-theme="designfile"],
 .df-mobile-top-bar *,
 .df-mobile-bottom-sheet,
 .df-mobile-bottom-sheet *,
-.df-presence-cursor,
-.df-presence-cursor *,
-.df-presence-cursor-label,
 .df-file-title-text,
 .df-version-chip-v4,
 .df-section-title,
@@ -1402,24 +1399,6 @@ body[data-theme="designfile"],
   opacity: 0.15 !important;
 }
 
-/* E1 Presence Cursor Label */
-.df-presence-cursor-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  background: var(--df-solid-blue);
-  color: #FFFFFF;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-family: var(--df-font-chrome);
-  font-weight: 500;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  z-index: 500;
-}
-
 /* Drifting N Avatar near Featured Work heading */
 .df-n-avatar-e1 {
   position: absolute;
@@ -1476,8 +1455,7 @@ body[data-theme="designfile"],
   .df-left-panel,
   .df-right-panel,
   .df-canvas-area,
-  .df-floating-bottom-container,
-  .df-presence-cursor-label {
+  .df-floating-bottom-container {
     display: none !important;
   }
 
