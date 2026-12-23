@@ -24,10 +24,10 @@ export default function InternetExplorerWindow({
   onOpenWindow,
 }) {
   const [history, setHistory] = useState([
-    { url: 'https://eklavya-designs-eklavya12.vercel.app', title: 'Welcome to Naveen Pandey Portfolio', type: 'home' },
+    { url: 'https://eklavyadesigns.vercel.app', title: 'Welcome to Naveen Pandey Portfolio', type: 'home' },
   ]);
   const [historyIndex, setHistoryIndex] = useState(0);
-  const [addressBar, setAddressBar] = useState('https://eklavya-designs-eklavya12.vercel.app');
+  const [addressBar, setAddressBar] = useState('https://eklavyadesigns.vercel.app');
   const [statusText, setStatusText] = useState('Done');
   const [isLoading, setIsLoading] = useState(false);
   const [showAboutDialog, setShowAboutDialog] = useState(false);
@@ -35,7 +35,7 @@ export default function InternetExplorerWindow({
   const loadTimerRef = useRef(null);
 
   const currentPage = history[historyIndex] || {
-    url: 'https://eklavya-designs-eklavya12.vercel.app',
+    url: 'https://eklavyadesigns.vercel.app',
     title: 'Welcome to Naveen Pandey Portfolio',
     type: 'home',
   };
@@ -56,7 +56,7 @@ export default function InternetExplorerWindow({
 
   const navigateTo = (inputUrl, pushHistory = true) => {
     let cleanUrl = inputUrl.trim();
-    if (!cleanUrl) cleanUrl = 'https://eklavya-designs-eklavya12.vercel.app';
+    if (!cleanUrl) cleanUrl = 'https://eklavyadesigns.vercel.app';
     if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
       cleanUrl = 'http://' + cleanUrl;
     }
@@ -68,15 +68,15 @@ export default function InternetExplorerWindow({
 
     loadTimerRef.current = setTimeout(() => {
       const isHome =
-        cleanUrl === 'https://eklavya-designs-eklavya12.vercel.app' ||
-        cleanUrl === 'https://eklavya-designs-eklavya12.vercel.app/' ||
-        cleanUrl === 'http://eklavya-designs-eklavya12.vercel.app' ||
-        cleanUrl === 'http://eklavya-designs-eklavya12.vercel.app/' ||
-        cleanUrl.toLowerCase().includes('eklavya-designs-eklavya12.vercel.app/home');
+        cleanUrl === 'https://eklavyadesigns.vercel.app' ||
+        cleanUrl === 'https://eklavyadesigns.vercel.app/' ||
+        cleanUrl === 'http://eklavyadesigns.vercel.app' ||
+        cleanUrl === 'http://eklavyadesigns.vercel.app/' ||
+        cleanUrl.toLowerCase().includes('eklavyadesigns.vercel.app/home');
 
       const newPage = isHome
         ? {
-            url: 'https://eklavya-designs-eklavya12.vercel.app',
+            url: 'https://eklavyadesigns.vercel.app',
             title: 'Welcome to Naveen Pandey Portfolio',
             type: 'home',
           }
@@ -131,7 +131,7 @@ export default function InternetExplorerWindow({
   };
 
   const handleHome = () => {
-    navigateTo('https://eklavya-designs-eklavya12.vercel.app');
+    navigateTo('https://eklavyadesigns.vercel.app');
   };
 
   const handleAddressSubmit = (e) => {
@@ -149,8 +149,8 @@ export default function InternetExplorerWindow({
     {
       label: 'File',
       items: [
-        { label: 'New Window', onClick: () => navigateTo('https://eklavya-designs-eklavya12.vercel.app') },
-        { label: 'Open...', onClick: () => navigateTo('https://eklavya-designs-eklavya12.vercel.app') },
+        { label: 'New Window', onClick: () => navigateTo('https://eklavyadesigns.vercel.app') },
+        { label: 'Open...', onClick: () => navigateTo('https://eklavyadesigns.vercel.app') },
         { isSeparator: true },
         { label: 'Save As...', disabled: true },
         { isSeparator: true },

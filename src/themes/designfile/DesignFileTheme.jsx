@@ -250,7 +250,7 @@ export default function DesignFileTheme() {
 
   // Share Action: copies live portfolio URL to clipboard with toast
   const handleShare = useCallback(() => {
-    const url = 'https://eklavya-designs-eklavya12.vercel.app';
+    const url = 'https://eklavyadesigns.vercel.app';
     try {
       navigator.clipboard.writeText(url);
       showToast('Link copied. Anyone can view.');

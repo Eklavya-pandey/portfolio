@@ -166,7 +166,7 @@ export default function EditorialTypingTest({ isOpen = true, onClose, themeMode 
     editorialAudio.playSuccess();
     const diff = wpm - NAVEEN_WPM;
     const diffText = diff >= 0 ? `+${diff} WPM faster` : `${Math.abs(diff)} WPM behind`;
-    const summary = `⌨️ Speed Typing Benchmark: ${wpm} WPM (${accuracy}% accuracy in ${duration}s mode) | Naveen: ${NAVEEN_WPM} WPM (${diffText}) — eklavya-designs-eklavya12.vercel.app`;
+    const summary = `⌨️ Speed Typing Benchmark: ${wpm} WPM (${accuracy}% accuracy in ${duration}s mode) | Naveen: ${NAVEEN_WPM} WPM (${diffText}) — eklavyadesigns.vercel.app`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summary);
