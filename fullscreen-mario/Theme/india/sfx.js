@@ -25,10 +25,14 @@
     var resume = function() {
       if(!isMuted) {
         getContext();
+        if(isBgmPlaying && bgmAudio && bgmAudio.paused) {
+          var p = bgmAudio.play();
+          if(p && typeof p.catch === "function") p.catch(function() {});
+        }
       } else if(ctx && ctx.state === "suspended") {
         ctx.resume();
       }
-      if(ctx && ctx.state === "running") {
+      if((!ctx || ctx.state === "running") && (!isBgmPlaying || !bgmAudio || !bgmAudio.paused)) {
         window.removeEventListener("keydown", resume);
         window.removeEventListener("click", resume);
         window.removeEventListener("touchstart", resume);
@@ -67,71 +71,40 @@
     osc.stop(ac.currentTime + duration);
   }
 
-  // Raag Bhoopali 8-bit BGM (Pentatonic: C4, D4, E4, G4, A4, C5)
-  var bhoopaliNotes = [
-    261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00,
-    329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66,
-    261.63, 329.63, 392.00, 440.00, 523.25, 659.25, 523.25, 440.00,
-    392.00, 440.00, 392.00, 329.63, 293.66, 329.63, 261.63, 261.63
-  ];
-  var bassNotes = [
-    130.81, 130.81, 164.81, 164.81, 196.00, 196.00, 164.81, 130.81,
-    130.81, 130.81, 164.81, 164.81, 196.00, 196.00, 164.81, 130.81,
-    130.81, 164.81, 196.00, 220.00, 261.63, 220.00, 196.00, 164.81,
-    130.81, 164.81, 196.00, 164.81, 130.81, 130.81, 130.81, 130.81
-  ];
+  // Background theme music (Mario theme MP3)
+  var bgmAudio = null;
 
-  var bgmTimer = null;
-  var bgmStep = 0;
-
-  function scheduleBgmStep() {
-    if(!isBgmPlaying || isMuted) return;
-    var ac = getContext();
-    if(!ac) return;
-
-    var note = bhoopaliNotes[bgmStep % bhoopaliNotes.length];
-    var bass = bassNotes[bgmStep % bassNotes.length];
-
-    // Melody: crisp 8-bit square wave
-    var osc1 = ac.createOscillator();
-    var gain1 = ac.createGain();
-    osc1.type = "square";
-    osc1.frequency.setValueAtTime(note, ac.currentTime);
-    gain1.gain.setValueAtTime(0.06, ac.currentTime);
-    gain1.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.16);
-    osc1.connect(gain1);
-    gain1.connect(ac.destination);
-    osc1.start(ac.currentTime);
-    osc1.stop(ac.currentTime + 0.18);
-
-    // Bass: warm triangle wave
-    var osc2 = ac.createOscillator();
-    var gain2 = ac.createGain();
-    osc2.type = "triangle";
-    osc2.frequency.setValueAtTime(bass, ac.currentTime);
-    gain2.gain.setValueAtTime(0.12, ac.currentTime);
-    gain2.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.18);
-    osc2.connect(gain2);
-    gain2.connect(ac.destination);
-    osc2.start(ac.currentTime);
-    osc2.stop(ac.currentTime + 0.19);
-
-    bgmStep++;
-    bgmTimer = setTimeout(scheduleBgmStep, 175);
+  function ensureBgmAudio() {
+    if(!bgmAudio && typeof Audio === "function") {
+      bgmAudio = new Audio("Sounds/mario-theme.mp3");
+      bgmAudio.loop = true;
+      bgmAudio.preload = "auto";
+      bgmAudio.volume = 0.5;
+    }
+    return bgmAudio;
   }
 
+  ensureBgmAudio();
+
   function startBgm() {
-    if(isBgmPlaying) return;
     isBgmPlaying = true;
-    bgmStep = 0;
-    scheduleBgmStep();
+    if(isMuted) return;
+    try {
+      var audio = ensureBgmAudio();
+      if(!audio) return;
+      audio.loop = true;
+      audio.volume = 0.5;
+      var p = audio.play();
+      if(p && typeof p.catch === "function") p.catch(function() {});
+    } catch(e) {}
   }
 
   function stopBgm() {
     isBgmPlaying = false;
-    if(bgmTimer) {
-      clearTimeout(bgmTimer);
-      bgmTimer = null;
+    if(bgmAudio && !bgmAudio.paused) {
+      try {
+        bgmAudio.pause();
+      } catch(e) {}
     }
   }
 
