@@ -158,7 +158,7 @@ const Socials = () => (
   <>
     <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     <a href="https://behance.net/naveen_pandey" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-    <a href="https://wa.me" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    <a href="https://wa.me/919634746009" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
   </>
 );
 
