@@ -286,7 +286,7 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
       uTime: { value: 0 },
       uSize: { value: 1 },
       uBurst: { value: 0.4 },
-      uLook: { value: new THREE.Vector2() },
+      uGaze: { value: new THREE.Vector3(0, 0, 0) }, // the point the eyes look at, and how much
       uBlink: { value: 0 },
       uTouch: { value: new THREE.Vector3(9, 9, 9) },
       uPush: { value: 0 },
@@ -296,9 +296,10 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
     `attribute vec3 aTo, aActA, aActB; attribute vec4 aSeed;
      attribute float aToneA, aToneB, aHotA, aHotB;
      uniform float uMix, uTime, uSize, uBurst, uBlink, uPush;
-     uniform vec2 uLook; uniform vec3 uTouch, uKnot; uniform float uScan;
+     uniform vec3 uGaze, uTouch, uKnot; uniform float uScan;
      varying float vTone, vHot;
      // Small lives of the figures: kind, phase, pivot
+     float lid = 1.0;
      vec3 alive(vec3 p, vec3 act) {
        float t = uTime, k = act.x;
        if (k < 0.5) return p;
@@ -315,7 +316,11 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
        } else if (k < 5.5) { // tail
          float out_ = clamp((act.z - p.x) * 2.0, 0.0, 1.0); p.y += sin(t * 2.4) * 0.13 * out_; p.z += cos(t * 2.4) * 0.1 * out_;
        } else if (k < 6.5) { // eyes
-         p.xy += uLook; p.y = mix(p.y, act.z, uBlink * 0.92);
+         // each eye aims for itself, the lids cover what leaves the opening
+         vec2 to = uGaze.xy - act.yz;
+         p.xy += to / (length(to) + 0.3) * vec2(0.04, 0.02) * uGaze.z;
+         vec2 in_ = (p.xy - act.yz) / vec2(0.072, 0.038 * (1.0 - uBlink));
+         lid = 1.0 - smoothstep(0.9, 1.0, dot(in_, in_));
        } else if (k < 7.5) { // print colours run through the scanner
          float run = fract(t * 0.13 + act.y); p.x += (run - 0.5) * 2.9; p.y += abs(sin(run * 12.566)) * 0.16;
        } else { // paper comes out line by line
@@ -342,7 +347,7 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
        p += aSeed.yzw * 0.003 * sin(uTime * 1.6 + aSeed.x * 40.0);
        // the visitor's pointer blows the dots aside
        vec2 off = p.xy - uTouch.xy;
-       float near = exp(-dot(off, off) / 0.05) * uPush;
+       float near = exp(-dot(off, off) / 0.05) * uPush * (aActB.x > 5.5 && aActB.x < 6.5 ? 0.0 : 1.0); // the eyes keep watching
        p.xy += normalize(off + 0.0001) * near * (0.02 + aSeed.x * aSeed.x * 0.24);
        p.z += near * 0.4 * aSeed.x * abs(aSeed.w);
        // the ring that travels up brightens and lifts what it passes
@@ -353,6 +358,8 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
        vTone = mix(aToneA, aToneB, k);
        vHot = k < 0.5 ? aHotA : aHotB;
        gl_PointSize = uSize * (0.9 + aSeed.x * 0.3) * (1.0 + ring * 0.7) / -mv.z;
+       gl_PointSize *= mix(1.0, lid, 1.0 - air);
+       if (gl_PointSize < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
        if (uKnot.z > 0.0 && aSeed.x > uKnot.z) gl_PointSize = 0.0;
      }`,
     `varying float vTone, vHot;
@@ -572,6 +579,8 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
   let raf = 0;
   let last = performance.now();
   let blinkIn = 3;
+  let glanceIn = 0;
+  const glance = new THREE.Vector2(0, 1.7);
   const local = new THREE.Vector3();
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
@@ -628,13 +637,24 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
       blinkIn -= dt;
       u.uBlink.value = blinkIn < 0.16 ? Math.sin((clamp(blinkIn, 0, 0.16) / 0.16) * Math.PI) : 0;
       if (blinkIn < 0) blinkIn = 2.5 + Math.random() * 3.5;
-      u.uLook.value.set(pointer.sx * 0.022, -pointer.sy * 0.012);
       // Where the pointer meets the figure
       ray.setFromCamera(mouse, camera);
       figure.getWorldPosition(local);
       plane2.setFromNormalAndCoplanarPoint(front, local);
-      if (pointer.on && ray.ray.intersectPlane(plane2, local)) {
-        figure.worldToLocal(local);
+      const met = pointer.on && ray.ray.intersectPlane(plane2, local);
+      if (met) figure.worldToLocal(local);
+      else if ((glanceIn -= dt) < 0) {
+        // Nobody to watch: the eyes wander, and often come back to the visitor
+        glanceIn = 1 + Math.random() * 2.2;
+        if (Math.random() < 0.4) glance.set(0, 1.7);
+        else glance.set((Math.random() - 0.5) * 3, 1.7 + (Math.random() - 0.5) * 1.2);
+      }
+      const gaze = u.uGaze.value;
+      const quick = Math.min(1, dt * (met ? 11 : 7));
+      gaze.x += (clamp(met ? local.x : glance.x, -4, 4) - gaze.x) * quick;
+      gaze.y += (clamp(met ? local.y : glance.y, -3, 5) - gaze.y) * quick;
+      gaze.z += (1 - gaze.z) * quick;
+      if (met) {
         u.uTouch.value.lerp(local, u.uPush.value < 0.02 ? 1 : Math.min(1, dt * 12));
         const over = now - pointer.at < 700 && Math.abs(local.x) < 1.6 && local.y > 0.35 && local.y < 2.8 && !bodies.holding && !trip;
         u.uPush.value += ((over ? 1 : 0) - u.uPush.value) * Math.min(1, dt * 6);
