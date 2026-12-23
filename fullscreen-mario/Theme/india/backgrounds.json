@@ -1,0 +1,70 @@
+{
+  "day": {
+    "sky": {
+      "top": "#6FC3D9",
+      "horizon": "#FFE9B8",
+      "cloud_color": "#E8F0F8",
+      "cloud_shadow": "#00897B",
+      "sun": {
+        "color": "#FF7A00",
+        "halo": "#FFE9B8",
+        "visible": true
+      }
+    },
+    "kites": [
+      { "color": "#FF7A00", "y": 60, "speed": 0.4 },
+      { "color": "#138808", "y": 95, "speed": 0.35 },
+      { "color": "#D62828", "y": 45, "speed": 0.5 }
+    ],
+    "birds": {
+      "color": "#1A0F0A",
+      "frequency_seconds": 18
+    },
+    "layers": [
+      {
+        "id": "far_skyline",
+        "speed": 0.2,
+        "description": "Goa coastal headland with Chapora fort silhouette and lighthouse"
+      },
+      {
+        "id": "midground",
+        "speed": 0.5,
+        "description": "Palm groves and pastel Portuguese houses in mustard, sky blue, terracotta"
+      },
+      {
+        "id": "foreground",
+        "speed": 1.0,
+        "description": "Sandy path with laterite stones and beach shacks"
+      }
+    ]
+  },
+  "sunset": {
+    "sky": {
+      "bands": [
+        "#2B2D8E",
+        "#A8226A",
+        "#FF7A00",
+        "#FFB300",
+        "#FFF1D0"
+      ],
+      "sun": {
+        "color": "#FF7A00",
+        "dipping": true,
+        "y_offset": 0.65
+      }
+    },
+    "kites": [
+      { "color": "#1A0F0A", "y": 60, "speed": 0.4 },
+      { "color": "#1A0F0A", "y": 95, "speed": 0.35 }
+    ],
+    "birds": {
+      "color": "#1A0F0A",
+      "frequency_seconds": 15
+    },
+    "diya_glow": {
+      "enabled": true,
+      "color": "#FFB300"
+    }
+  }
+}
+

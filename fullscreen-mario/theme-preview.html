@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai Glass Power-Up Preview (16x)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e0e0e0;
+      color: #1a0f0a;
+      font-family: 'Press Start 2P', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      font-size: 10px;
+      color: #444;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #d4d4d4;
+      border: 3px solid #1a0f0a;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 6px 6px 0 rgba(26, 15, 10, 0.25);
+    }
+    .card-title {
+      font-size: 11px;
+    }
+    canvas.preview-16x {
+      width: 256px;
+      height: 256px;
+      background: transparent;
+      border: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .status {
+      font-size: 10px;
+      padding: 10px 14px;
+      background: #d4d4d4;
+      border: 2px solid #1a0f0a;
+      margin-bottom: 16px;
+      line-height: 180%;
+      text-align: center;
+    }
+    .swatches {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      background: #f2f2f2;
+      border: 2px solid #1a0f0a;
+      padding: 6px 8px;
+    }
+    .chip {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #1a0f0a;
+    }
+    button {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      background: #e8a628;
+      color: #1a0f0a;
+      border: 2px solid #1a0f0a;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+  </style>
+  <script src="toned.js"></script>
+  <script src="utility.js"></script>
+  <script src="library.js"></script>
+  <script src="sprites.js"></script>
+  <script src="Theme/india/sprites.js"></script>
+  <script src="Theme/india/sfx.js"></script>
+</head>
+<body>
+  <h1>CHAI GLASS POWER-UP PREVIEW</h1>
+  <div class="subtitle">Rendered at 16x scale (16x16 px -> 256x256 px) via FullScreenMario palette &amp; decoder</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">FRAME 1 (chaiGlass.f1)</div>
+      <canvas id="canvas_f1" class="preview-16x" width="256" height="256"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">FRAME 2 (chaiGlass.f2)</div>
+      <canvas id="canvas_f2" class="preview-16x" width="256" height="256"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">SHIMMER (15f swap)</div>
+      <canvas id="canvas_anim" class="preview-16x" width="256" height="256"></canvas>
+    </div>
+  </div>
+
+  <div id="validation_status" class="status">Validating sprite data...</div>
+  <div id="palette_swatches" class="swatches"></div>
+  <button id="btn_test_sfx">TEST CHAI DRINK SFX</button>
+
+  <script>
+    (function() {
+      TonedJS(true);
+      window.scale = 1;
+      window.unitsize = 2;
+      window.unitsizet2 = 4;
+      window.unitsizet4 = 8;
+      resetLibrary();
+
+      function decodeToOffscreen16(encoded) {
+        var rgba = spriteGetArray(spriteExpand(spriteUnravel(encoded)));
+        var off = document.createElement("canvas");
+        off.width = 16;
+        off.height = 16;
+        var octx = off.getContext("2d");
+        var img = octx.createImageData(16, 16);
+        img.data.set(rgba);
+        octx.putImageData(img, 0, 0);
+        return { canvas: off, byteLength: rgba.length };
+      }
+
+      function draw16x(targetId, offCanvas) {
+        var cv = document.getElementById(targetId);
+        var ctx = cv.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, 256, 256);
+        ctx.drawImage(offCanvas, 0, 0, 256, 256);
+      }
+
+      var f1 = decodeToOffscreen16(window.IndiaSprites.chaiGlass.f1);
+      var f2 = decodeToOffscreen16(window.IndiaSprites.chaiGlass.f2);
+
+      draw16x("canvas_f1", f1.canvas);
+      draw16x("canvas_f2", f2.canvas);
+      draw16x("canvas_anim", f1.canvas);
+
+      var frameTick = 0;
+      var activeFrame = 0;
+      function animStep() {
+        frameTick++;
+        if(frameTick % 15 === 0) {
+          activeFrame = activeFrame === 0 ? 1 : 0;
+          draw16x("canvas_anim", activeFrame === 0 ? f1.canvas : f2.canvas);
+        }
+        requestAnimationFrame(animStep);
+      }
+      requestAnimationFrame(animStep);
+
+      var val = window.IndiaSprites.chaiValidation || {};
+      var ok = !!(val.f1Valid && val.f2Valid && f1.byteLength === 1024 && f2.byteLength === 1024);
+      window.__chaiPreviewResult = {
+        ok: ok,
+        f1Valid: !!val.f1Valid,
+        f2Valid: !!val.f2Valid,
+        f1Bytes: f1.byteLength,
+        f2Bytes: f2.byteLength,
+        paletteCount: window.palette.length
+      };
+      document.getElementById("validation_status").innerText =
+        ok
+          ? "VALIDATION OK: f1=16x16 (1024 bytes) | f2=16x16 (1024 bytes) | palette entries 0..42 verified"
+          : "VALIDATION ERROR: check console for invalid rows or palette digits";
+
+      var usedIndexes = [
+        [22, "Outline"],
+        [38, "Glass"],
+        [39, "Highlight"],
+        [40, "Chai Amber"],
+        [41, "Chai Light"],
+        [42, "Foam Brown"]
+      ];
+      var swatchWrap = document.getElementById("palette_swatches");
+      usedIndexes.forEach(function(item) {
+        var idx = item[0];
+        var rgba = window.palette[idx];
+        var el = document.createElement("div");
+        el.className = "swatch";
+        el.innerHTML =
+          '<span class="chip" style="background:rgba(' + rgba.join(",") + ')"></span>' +
+          '<span>' + idx + ': ' + item[1] + '</span>';
+        swatchWrap.appendChild(el);
+      });
+
+      document.getElementById("btn_test_sfx").addEventListener("click", function() {
+        if(window.IndiaSFX) window.IndiaSFX.play("Chai Drink");
+      });
+    })();
+  </script>
+</body>
+</html>
+

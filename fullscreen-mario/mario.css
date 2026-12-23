@@ -1,0 +1,1137 @@
+:root {
+  --hud-h: 44px;
+  --target-size: 28px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html, body {
+  background: #070812;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+html, body, .text, .display {
+  border: 0;
+  color: #FFF1D0;
+  text-align: center;
+  vertical-align: middle;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  z-index: 84;
+  -webkit-font-smoothing: none;
+  -webkit-user-select: none;
+}
+
+#game_main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-top: var(--hud-h);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#canvas_container {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #070812;
+  touch-action: none;
+}
+
+#canvas_container:focus {
+  outline: none;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  width: 100%;
+  height: auto;
+  max-width: calc((100vh - var(--hud-h)) * (16 / 9));
+  max-width: calc((100dvh - var(--hud-h)) * (16 / 9));
+  max-height: calc(100vh - var(--hud-h));
+  max-height: calc(100dvh - var(--hud-h));
+  aspect-ratio: 16 / 9;
+  display: block;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+/*
+ * Game objects
+ */ 
+#data_display {
+  position: absolute;
+  top: calc(var(--hud-h) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100% !important;
+  max-width: calc((100vh - var(--hud-h)) * (16 / 9));
+  max-width: calc((100dvh - var(--hud-h)) * (16 / 9));
+  font-size: clamp(7.5px, 2.05vw, 13px);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #1A0F0A;
+  z-index: 90;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: 0 max(4px, env(safe-area-inset-left, 0px)) 0 max(4px, env(safe-area-inset-right, 0px));
+}
+.FullScreenMario_value  {
+  margin: clamp(2px, 0.8vw, 8px) clamp(4px, 1.5vw, 18px) 0 clamp(4px, 1.5vw, 18px);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 14;
+} 
+
+@media (max-width: 767px) and (orientation: portrait) {
+  #game_main {
+    justify-content: flex-start;
+  }
+  #canvas_container {
+    flex: 0 0 auto;
+    width: calc(100% - 12px);
+    height: auto;
+    margin-top: clamp(8px, 2dvh, 20px);
+    border: 2px solid #2B2D8E;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 179, 0, 0.35);
+    border-radius: 4px;
+    background: #000000;
+  }
+  canvas {
+    width: 100%;
+    max-width: 100%;
+    max-height: 44dvh;
+    box-shadow: none;
+  }
+}
+
+.text {
+  position: absolute;
+  z-index: 14;
+  text-align: left;
+  line-height: 210%;
+  vertical-align: middle;
+  font-size: 11px;
+  color: #FFB300;
+  text-shadow: 2px 2px 0 #1A0F0A;
+  white-space: nowrap;
+}
+.text * {
+  margin: 0;
+}
+
+/* Editor */
+
+.editor #data_display {
+  display: none;
+}
+ 
+/* Editor - Sidebar */
+#sidebar {
+  background: black;
+  position: fixed;
+  right: -322px;
+  width: 343px;
+  height: 100%;
+  z-index: 96;
+  border-left: 2px solid #ccc;
+  transition: right 280ms;
+}
+#sidebar:hover , #sidebar.expanded { right: 0; }
+#sidebar * {
+  font-family: 'Press Start';
+  line-height: 140%;
+  color: #ddd;
+}
+#sidebar #sectionselect {
+  font-size: 1.4em;
+}
+#sidebar h1 {
+  font-size: 1.4em;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #999;
+}
+#sidebar .group {
+  padding: 7px;
+  width: 100%;
+  min-height: 70px;
+  line-height: 175%;
+}
+#sidebar .group select , #sidebar .group input{
+  padding-bottom: 3px;
+  height: 21px;
+  border: 1px solid #333;
+  border-radius: 3px;
+  background-color: black;
+}
+#sidebar #options {
+  font-size: 17px;
+}
+/* For the Characters / Solids / Etc. dropdown */
+#sidebar .options.big {
+  padding-top: 3px;
+  height: 28px;
+  text-align: center;
+  font-size: 21px;
+}
+/* General argument inputs */
+#sidebar #options h3.title {
+  margin-top: -21px;
+  padding-right: 105px;
+  border-bottom: 1px solid #777;
+  text-align: right;
+  font-size: 19px;
+}
+#sidebar #options input, #sidebar #options select {
+  margin-top: -14px;
+  padding: 3px;
+  max-width: 175px;
+  min-height: 24px;
+  background: black;
+  border: 1px solid #333;
+  text-align: left;
+}
+#sidebar #options .auto {
+  padding: 3px 7px;
+  text-align: left;
+}
+#sidebar #options input[type=Number] {
+  max-width: 63px;
+}
+/* Option labels */
+#sidebar #options .optspan {
+  margin-right: 3px;
+  font-size: 14px;
+  color: #aaa;
+}
+/* Stops the input after a label from being too high */
+#sidebar #options .optspan + input {
+  margin-top: -3px;
+}
+/* The #options td shenanigans */
+#options tr td:first-of-type {
+  text-align: right;
+}
+#options tr td:last-of-type {
+  text-align: left;
+}
+
+/* Editor - Sidebar - Controls */
+#controls {
+  position: absolute;
+  bottom: 0;
+  right: 3px;
+  transition: 70ms opacity;
+}
+.control {
+  float: right;
+  width: 64px;
+  height: 64px;
+  border: 2px solid #aaa;
+  cursor: pointer;
+  transition: 49ms opacity;
+  opacity: .7;
+}
+.control:hover, .control.enabled { opacity: 1; }
+.controltext {
+  padding-top: 21px;
+  font-size: 11px;
+  opacity: .49;
+}
+
+/* Editor - Bottom Bar */
+#bottombar {
+  position: absolute;
+  bottom: 68px; /* room for the controls */
+  background: #111;
+  transition: all 280ms, visibility 0;
+  opacity: .7;
+}
+#bottombar:hover { 
+  opacity: 1;
+}
+/* Each holder holds and frames a preview canvas (button) */
+#bottombar .holder {
+  float: left;
+  width: 64px;
+  height: 64px;
+  border: 2px solid white;
+  cursor: pointer;
+  overflow: hidden;
+}
+#bottombar canvas {
+  position: static;
+  max-height: 100%;
+}
+
+/* Editor - Maplines */
+#maplines {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  opacity: .49;
+  border-left: 2px dashed #ddd;
+  cursor: crosshair;
+}
+.mapline {
+  position: fixed;
+  padding: 1px;
+  width: 100%;
+  border-top: 2px dashed #eee;
+  text-align: left;
+  cursor: crosshair;
+}
+
+/* Erasing (cursor) */
+#erasing canvas, .erasing #maplines, .erasing .mapline, .erasing #follower {
+  cursor: url(Theme/EraserTip.gif), pointer;
+}
+
+/* The Editor Follower has the same cursor as the rest of the stuff */
+#follower {
+  cursor: crosshair;
+}
+
+/* Editor - Scrollers */
+
+.scroller {
+  position: fixed;
+  width: 64px;
+  height: 128px;
+  opacity: .21;
+  z-index: 7;
+  cursor: none;
+  background: url('Theme/Hand.gif') center center no-repeat;
+}
+.scroller:hover { opacity: .84; }
+.scroller.off {
+  display: none;
+  visibility: hidden;
+  z-index: -35;
+}
+
+.flipped {
+  -moz-transform: scaleX(-1);
+  -o-transform: scaleX(-1);
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+  filter: FlipH;
+  -ms-filter: "FlipH";
+}
+
+
+/* Editor - Input Window */
+
+/* Input window
+*/
+#input_window {
+  position: fixed;
+  height: 100%;
+  padding-top: 42px;
+  background: rgba(7,21,0,.84);
+  /* border-color: 1px solid rgba(210,210,210,.8); */
+  box-shadow: 0 0 210px rgba(0,0,1,.7) inset;
+  z-index: 98;
+}
+#input_window textarea {
+  margin-top: 35px;
+  padding: 7px 21px 14px 28px;
+  width: 100%;
+  height: 50%;
+  background-color: rgba(14, 14, 14, .77);
+  background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAGZmZv///yH5BAEAAAEALAAAAAABAAEAAAICRAEAOw==);
+  background-repeat: repeat-y;
+  background-position: 21px;
+  border-width: 1px 0 1px 0;
+  color: white;
+  vertical-align: top;
+  font-family: "Courier New", "Courier", monospace;
+}
+#input_window textarea:focus {
+  outline: 0;
+  border-color: gold;
+}
+#input_window .window_button {
+  float: right;
+  margin: 0 21px 0 0;
+  padding: 11px;
+  padding-bottom: 7px;
+  border: 3px solid rgba(175,175,175,.7);
+  border-top: 0;
+  border-bottom-right-radius: 7px;
+  border-bottom-left-radius: 7px;
+  cursor: pointer;
+}
+
+#window_submit { 
+  margin-right: 4%;
+  background: rgba(14,70,14,.84);
+  font-size: 21px;
+}
+#window_cancel {
+  margin-right: 14px;
+  background: rgba(70,14,14,.84);
+}
+
+
+
+
+/*
+  Thanks so much to the people who worked to recreate the 8-bit fonts!
+  Super Plumber Brothers: http://www.fontspace.com/category/mario
+  Press Start: http://www.zone38.net/font/ (see Fonts/LICENSE-PS.txt)
+*/
+
+/* Press Start (2P) is used for the vast majority of in-game fonts *//*
+@font-face {
+    font-family: 'Press Start';
+    src: url('Fonts/PressStart2P.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Super Plumber Bros is used for the main title screen in World 1-1 *//*
+@font-face {
+    font-family: 'Super Plumber Bros';
+    src: url('Fonts/Super Plumber Brothers.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+*/
+
+/* Indian Portfolio HUD, Dialogs, Title Screen & Mobile Arcade Controls */
+#india_theme_ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+}
+
+#hud_buttons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: max(6px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+  background: rgba(11, 12, 24, 0.94);
+  border-bottom: 2px solid #2B2D8E;
+  box-sizing: border-box;
+  z-index: 10010;
+}
+
+#hud_brand {
+  color: #FFB300;
+  font-size: clamp(8.5px, 2.4vw, 11px);
+  letter-spacing: 0.4px;
+  text-shadow: 2px 2px 0 #000000;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+
+#hud_actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 6px 10px;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  font-size: clamp(8px, 2.2vw, 9.5px);
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 2px;
+  transition: box-shadow 140ms ease-out, scale 120ms ease-out, background-color 140ms ease-out;
+}
+
+.hud-btn:hover {
+  box-shadow: 0 2px 10px rgba(255, 179, 0, 0.28);
+}
+
+.hud-btn:active {
+  scale: 0.97;
+}
+
+.hud-btn-pause {
+  background: #1A0F0A;
+  color: #FFB300;
+  border: 2px solid #FFB300;
+}
+
+.hud-btn-recruiter {
+  background: #B71C1C;
+  color: #FFFFFF;
+  border: 2px solid #FFF1D0;
+  font-weight: bold;
+}
+
+.hud-btn-themes {
+  background: #2B2D8E;
+  color: #FFF1D0;
+  border: 2px solid #FFF1D0;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid #FFB300;
+  outline-offset: 2px;
+}
+
+/* Title Screen Overlay */
+#nes_title_screen {
+  position: fixed;
+  top: var(--hud-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  z-index: 10002;
+  cursor: pointer;
+  container-type: inline-size;
+}
+
+.nes-title-panel {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2cqi, 14px);
+}
+
+.nes-title-banner {
+  background: #C65D2E;
+  border: 4px solid #FFF1D0;
+  box-shadow: 6px 6px 0 #1A0F0A, inset -4px -4px 0 rgba(0, 0, 0, 0.22);
+  padding: clamp(10px, 3cqi, 18px) clamp(14px, 4cqi, 28px);
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nes-title-h1 {
+  margin: 0;
+  font-size: clamp(18px, 6.2cqi, 32px);
+  line-height: 1.25;
+  color: #FFF1D0;
+  text-shadow: 3px 3px 0 #1A0F0A;
+  letter-spacing: 1.5px;
+  text-wrap: balance;
+}
+
+.nes-title-brand {
+  font-size: clamp(11px, 3.8cqi, 19px);
+  color: #fcd8a8;
+  letter-spacing: clamp(1.5px, 0.6cqi, 3px);
+  margin-bottom: 4px;
+  text-shadow: 2px 2px 0 #1A0F0A;
+}
+
+.nes-title-sub {
+  margin: 6px 0 0;
+  font-size: clamp(8px, 2.3cqi, 11px);
+  color: #FFF1D0;
+  text-shadow: 2px 2px 0 #1A0F0A;
+}
+
+.nes-title-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: min(360px, 100%);
+  background: rgba(11, 12, 24, 0.88);
+  border: 2px solid #2B2D8E;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.nes-title-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-block-size: var(--target-size);
+  padding: 8px 12px;
+  background: #1A0F0A;
+  color: #FFF1D0;
+  border: 2px solid #2B2D8E;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  font-size: clamp(10px, 2.8cqi, 13px);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000000;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out, scale 120ms ease-out;
+}
+
+.nes-opt-cursor {
+  margin-right: 10px;
+  color: transparent;
+}
+
+.nes-title-option[data-selected="true"] .nes-opt-cursor {
+  color: #FFB300;
+}
+
+.nes-title-option[data-selected="true"],
+.nes-title-option:hover {
+  border-color: #FFB300;
+  background: #271811;
+}
+
+.nes-title-option:active {
+  scale: 0.98;
+}
+
+.nes-title-top {
+  font-size: clamp(9px, 2.4cqi, 11px);
+  color: #FFB300;
+  background: rgba(11, 12, 24, 0.86);
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 179, 0, 0.35);
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.nes-title-footer {
+  background: rgba(11, 12, 24, 0.92);
+  border: 2px solid #2B2D8E;
+  padding: 8px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: clamp(8px, 2.1cqi, 9.5px);
+  line-height: 1.65;
+  color: #FFF1D0;
+  text-wrap: pretty;
+  text-align: center;
+}
+
+.nes-hint-mobile {
+  display: none;
+}
+
+.nes-credit {
+  margin-top: 6px;
+  color: #E6B87A;
+  font-size: clamp(7px, 1.8cqi, 8.5px);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .nes-hint-desktop { display: none; }
+  .nes-hint-mobile { display: inline; }
+}
+
+.nes-title-footer-hint {
+  color: #E6B87A;
+  margin-top: 4px;
+}
+
+/* Native Modal Dialogs */
+dialog.india-dialog {
+  pointer-events: auto;
+  margin: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  max-width: min(680px, 94vw);
+  width: 100%;
+  max-height: 90dvh;
+  color: #FFF1D0;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  container-type: inline-size;
+  overflow: visible;
+}
+
+dialog.india-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog.india-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.india-dialog::backdrop {
+  background: rgba(7, 8, 18, 0.84);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.india-modal-box {
+  background: #1A0F0A;
+  border: 4px solid #FFF1D0;
+  box-shadow: 0 0 0 4px #1A0F0A, 0 12px 32px rgba(0, 0, 0, 0.9);
+  width: 100%;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: clamp(14px, 4cqi, 24px);
+  color: #FFF1D0;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  font-size: clamp(8.5px, 2.4cqi, 10.5px);
+  line-height: 1.75;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.india-dialog--amber .india-modal-box { border-color: #FFB300; }
+.india-dialog--orange .india-modal-box { border-color: #FF7A00; }
+.india-dialog--danger .india-modal-box { border-color: #D62828; }
+
+.india-dialog-sub {
+  color: #E6B87A;
+  margin-bottom: 12px;
+  font-size: clamp(8.5px, 2.4cqi, 10px);
+}
+
+.india-sub-orange { color: #FF7A00; font-size: clamp(10px, 2.8cqi, 13px); }
+.india-sub-amber { color: #FFB300; font-size: clamp(10px, 2.8cqi, 13px); }
+
+.india-dialog-body {
+  margin: 0 0 14px;
+  color: #FFF1D0;
+  font-size: clamp(8.5px, 2.4cqi, 10.5px);
+  line-height: 1.8;
+}
+
+.india-timeline-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-left: 3px solid #FFB300;
+  font-size: clamp(8px, 2.2cqi, 9.5px);
+  line-height: 1.7;
+}
+
+.india-timeline-card strong { color: #FFB300; }
+.india-timeline-card--teal { border-left-color: #00897B; }
+.india-timeline-card--orange { border-left-color: #FF7A00; }
+.india-timeline-card--green { border-left-color: #138808; }
+
+.india-metric-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  font-size: clamp(8px, 2.2cqi, 9.5px);
+  line-height: 1.7;
+}
+
+.accent-teal { color: #4DB6AC; }
+.accent-amber { color: #FFB300; }
+
+.india-proj-metrics {
+  color: #4DB6AC;
+  margin-bottom: 10px;
+  font-size: clamp(8px, 2.3cqi, 10px);
+}
+
+.india-proj-desc {
+  color: #FFF1D0;
+  margin-bottom: 14px;
+  font-size: clamp(8.5px, 2.4cqi, 10px);
+  line-height: 1.8;
+}
+
+.india-title-hero { font-size: clamp(16px, 4.5cqi, 22px); color: #FFB300; margin-bottom: 8px; }
+.india-title-danger { color: #FF6B6B; }
+
+.india-modal-box.is-compact {
+  max-width: 520px;
+}
+
+.india-modal-box.is-centered {
+  max-width: 460px;
+  text-align: center;
+}
+
+.india-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 2px solid #FFB300;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.india-modal-title {
+  margin: 0;
+  font-size: clamp(12px, 3.6cqi, 16px);
+  color: #FFB300;
+  text-wrap: balance;
+}
+
+.india-modal-close {
+  background: #B71C1C;
+  color: #FFFFFF;
+  border: 2px solid #FFF1D0;
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: box-shadow 140ms ease-out, scale 120ms ease-out;
+}
+
+.india-modal-close:hover {
+  box-shadow: 0 2px 8px rgba(255, 241, 208, 0.3);
+}
+
+.india-modal-close:active {
+  scale: 0.96;
+}
+
+.india-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.india-section-label {
+  color: #FFB300;
+  font-size: 10px;
+  margin: 0 0 8px;
+}
+
+.india-list {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 9px;
+  color: #E6B87A;
+  text-wrap: pretty;
+}
+
+.india-list li {
+  margin-bottom: 6px;
+}
+
+.india-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.india-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 130px;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 10px 12px;
+  border: 2px solid #FFF1D0;
+  color: #FFFFFF;
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  font-size: clamp(9px, 2.5cqi, 10px);
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: box-shadow 140ms ease-out, scale 120ms ease-out;
+}
+
+.india-action-btn:hover {
+  box-shadow: 0 2px 10px rgba(255, 179, 0, 0.25);
+}
+
+.india-action-btn:active {
+  scale: 0.97;
+}
+
+.india-btn-teal { background: #00796B; }
+.india-btn-brick { background: #B84A24; }
+.india-btn-indigo { background: #2B2D8E; }
+.india-btn-gold { background: #FFB300; color: #1A0F0A; font-weight: bold; }
+
+/* Mobile Arcade Controls */
+#mobile_controls {
+  display: none;
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 10005;
+  touch-action: none;
+}
+
+#dpad_cluster {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  touch-action: none;
+}
+
+.dpad-lr-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#action_cluster {
+  pointer-events: auto;
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  touch-action: none;
+}
+
+.arcade-pad-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFF1D0;
+  color: #FFB300;
+  background: rgba(26, 15, 10, 0.86);
+  font-family: 'Press Start 2P', 'Press Start', monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 4px 0 #0B0C18;
+  transition: transform 60ms ease-out, background-color 60ms ease-out;
+}
+
+.dpad-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.action-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #FFF1D0;
+  font-size: 14px;
+}
+
+.action-btn-b {
+  background: rgba(184, 74, 36, 0.92);
+}
+
+.action-btn-a {
+  background: rgba(183, 28, 28, 0.94);
+  margin-bottom: 10px;
+}
+
+.pad-sublabel {
+  font-size: 6px;
+  color: #FFF1D0;
+  margin-top: 4px;
+  opacity: 0.9;
+  letter-spacing: 0;
+}
+
+.arcade-pad-btn.is-pressed {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: 0 1px 0 #0B0C18, 0 0 12px rgba(255, 179, 0, 0.55);
+  border-color: #FFB300;
+}
+
+.india-mobile-deck-hint {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 900px) {
+  body:not(.india-on-title) #mobile_controls {
+    display: flex !important;
+  }
+}
+
+/* Portrait Phone Framing & Ergonomics */
+@media (max-width: 767px) and (orientation: portrait) {
+  body.india-on-title #data_display {
+    opacity: 0 !important;
+  }
+  #nes_title_screen {
+    justify-content: flex-start;
+    padding-top: clamp(20px, 6dvh, 48px);
+    background: rgba(7, 8, 18, 0.58);
+  }
+  .india-mobile-deck-hint {
+    display: block;
+    margin-top: clamp(10px, 2.5dvh, 20px);
+    padding: 6px 12px;
+    border: 1px solid rgba(43, 45, 142, 0.85);
+    background: rgba(11, 12, 24, 0.9);
+    color: #E6B87A;
+    font-size: 7.5px;
+    line-height: 1.5;
+    max-width: min(340px, 90vw);
+  }
+  body.india-on-title .india-mobile-deck-hint {
+    display: none;
+  }
+  #mobile_controls {
+    bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    padding: 12px 6px 6px;
+    border-top: 2px solid rgba(43, 45, 142, 0.65);
+    background: linear-gradient(180deg, rgba(11, 12, 24, 0.45) 0%, rgba(7, 8, 18, 0.95) 100%);
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+/* Compact Landscape Mobile (keeps controls cleanly in side gutters!) */
+@media (max-height: 500px) {
+  body.india-on-title #data_display {
+    opacity: 0 !important;
+  }
+  #nes_title_screen {
+    padding: 6px 14px;
+    background: rgba(7, 8, 18, 0.45);
+  }
+  .nes-title-panel {
+    gap: 6px;
+    max-width: 500px;
+  }
+  .nes-title-banner {
+    padding: 7px 14px;
+  }
+  .nes-title-h1 {
+    font-size: clamp(15px, 4.2vw, 22px);
+  }
+  .nes-title-nav {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  .nes-title-option {
+    min-block-size: 36px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+  .nes-title-footer {
+    padding: 5px 10px;
+    font-size: 7.5px;
+    line-height: 1.45;
+  }
+  #mobile_controls {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    left: max(6px, env(safe-area-inset-left, 0px));
+    right: max(6px, env(safe-area-inset-right, 0px));
+  }
+  #dpad_cluster {
+    gap: 5px;
+  }
+  .dpad-lr-row {
+    gap: 6px;
+  }
+  .dpad-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+  #action_cluster {
+    gap: 6px;
+  }
+  .action-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 13px;
+  }
+  .action-btn-a {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .india-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #data_display td {
+    padding: 0 2px;
+  }
+  .FullScreenMario_value {
+    margin: 2px 3px 0 3px;
+  }
+}
+
+@media (max-width: 400px) {
+  #hud_brand {
+    font-size: 8px;
+  }
+  .hud-btn {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+  .dpad-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .action-btn {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-btn,
+  .nes-title-option,
+  .india-modal-close,
+  .india-action-btn,
+  .arcade-pad-btn {
+    transition: none;
+  }
+  .hud-btn:active,
+  .nes-title-option:active,
+  .india-modal-close:active,
+  .india-action-btn:active,
+  .arcade-pad-btn.is-pressed {
+    scale: none;
+    transform: none;
+  }
+}

@@ -7,7 +7,7 @@
     "predev": "node scripts/generate-media-manifest.js",
     "dev": "vite",
     "prebuild": "node scripts/generate-media-manifest.js",
-    "build": "vite build",
+    "build": "vite build && cp -r fullscreen-mario dist/",
     "preview": "vite preview"
   },
   "dependencies": {

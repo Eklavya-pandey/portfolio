@@ -1,0 +1,987 @@
+/* theme/india/theme-loader.js */
+// Portfolio HUD overlays, Classic Mario Sunset toggle, UI modals and controls for Naveen Portfolio
+
+(function() {
+  window.THEME = window.THEME || "india"; // One-line switch: change "india" to "classic" to revert Indian power-ups
+  window.onTitleScreen = true;
+
+  function decodeIndiaSprite(encoded) {
+    return spriteGetArray(spriteExpand(spriteUnravel(encoded)));
+  }
+
+  function applyIndiaPowerupSprites() {
+    if(
+      window.THEME !== "india" ||
+      !window.library ||
+      !window.library.sprites ||
+      !window.library.sprites.characters ||
+      !window.IndiaSprites ||
+      typeof spriteUnravel !== "function" ||
+      typeof spriteExpand !== "function" ||
+      typeof spriteGetArray !== "function"
+    ) {
+      return;
+    }
+
+    var chars = window.library.sprites.characters;
+    if(window.IndiaSprites.chaiGlass) {
+      chars.Mushroom = {
+        normal: decodeIndiaSprite(window.IndiaSprites.chaiGlass.f1),
+        two: decodeIndiaSprite(window.IndiaSprites.chaiGlass.f2)
+      };
+    }
+    if(window.IndiaSprites.chilli) {
+      chars.FireFlower = {
+        normal: decodeIndiaSprite(window.IndiaSprites.chilli.f1),
+        two: decodeIndiaSprite(window.IndiaSprites.chilli.f2)
+      };
+    }
+    if(window.IndiaSprites.fireChilli) {
+      chars.Fireball = {
+        normal: decodeIndiaSprite(window.IndiaSprites.fireChilli.f1),
+        two: decodeIndiaSprite(window.IndiaSprites.fireChilli.f2),
+        three: decodeIndiaSprite(window.IndiaSprites.fireChilli.f3),
+        four: decodeIndiaSprite(window.IndiaSprites.fireChilli.f4)
+      };
+    }
+    if(window.IndiaSprites.rickshaw) {
+      chars.Star = {
+        normal: decodeIndiaSprite(window.IndiaSprites.rickshaw.f1),
+        two: decodeIndiaSprite(window.IndiaSprites.rickshaw.f2),
+        three: decodeIndiaSprite(window.IndiaSprites.rickshaw.f3),
+        four: decodeIndiaSprite(window.IndiaSprites.rickshaw.f4)
+      };
+    }
+    if(window.IndiaSprites.ladoo) {
+      chars.Mushroom1Up = decodeIndiaSprite(window.IndiaSprites.ladoo);
+    }
+
+    var solids = window.library.sprites.solids;
+    if(solids && window.IndiaSprites.urn) {
+      var urnTopArr = decodeIndiaSprite(window.IndiaSprites.urn.top);
+      var urnBodyArr = decodeIndiaSprite(window.IndiaSprites.urn.body);
+      if(solids.Pipe) {
+        var pipeMulti = (typeof SpriteMultiple === "function")
+          ? new SpriteMultiple("vertical")
+          : { type: "vertical", multiple: true };
+        pipeMulti.top = urnTopArr;
+        pipeMulti.middle = urnBodyArr;
+        solids.Pipe.normal = pipeMulti;
+      }
+      if(solids.PipeVertical) {
+        solids.PipeVertical.normal = urnBodyArr;
+      }
+      if(solids.Floor && window.IndiaSprites.terracottaPaver) {
+        solids.Floor.normal = decodeIndiaSprite(window.IndiaSprites.terracottaPaver);
+      }
+    }
+
+    var scenery = window.library.sprites.scenery;
+    if(scenery && window.IndiaSprites.tajMahal) {
+      scenery.Castle = decodeIndiaSprite(window.IndiaSprites.tajMahal);
+    }
+
+    if(window.library.cache) {
+      var prefixes = ["Mushroom ", "Mushroom1Up ", "FireFlower ", "Fireball ", "Star ", "Pipe ", "PipeVertical ", "Floor ", "Castle "];
+      Object.keys(window.library.cache).forEach(function(key) {
+        for(var i = 0; i < prefixes.length; i++) {
+          if(key.indexOf(prefixes[i]) === 0) {
+            delete window.library.cache[key];
+            break;
+          }
+        }
+      });
+    }
+  }
+
+  var originalResetLibrary = window.resetLibrary;
+  window.resetLibrary = function() {
+    if(originalResetLibrary) originalResetLibrary.apply(this, arguments);
+    applyIndiaPowerupSprites();
+  };
+
+  function alignHudToCanvas() {
+    var hudBar = document.getElementById("hud_buttons");
+    if(hudBar) {
+      var barH = Math.ceil(hudBar.getBoundingClientRect().height) || 44;
+      document.documentElement.style.setProperty("--hud-h", barH + "px");
+    }
+    var cv = window.canvas || document.querySelector("#canvas_container canvas");
+    var hud = document.getElementById("data_display");
+    if(!cv || !hud) return;
+    if(!cv.hasAttribute("tabindex")) cv.setAttribute("tabindex", "-1");
+    var rect = cv.getBoundingClientRect();
+    if(rect.width > 0) {
+      var topOffset = Math.max(4, Math.min(8, Math.round(rect.height * 0.025)));
+      hud.style.top = Math.round(rect.top + topOffset) + "px";
+      hud.style.left = Math.round(rect.left) + "px";
+      hud.style.right = "auto";
+      hud.style.transform = "none";
+      hud.style.width = Math.round(rect.width) + "px";
+      hud.style.maxWidth = Math.round(rect.width) + "px";
+    }
+  }
+  window.addEventListener("resize", alignHudToCanvas);
+  window.addEventListener("orientationchange", function() {
+    setTimeout(alignHudToCanvas, 80);
+  });
+
+  // Live real-time clock under TIME when India theme is active
+  var lastIndiaClock = "";
+  function syncIndiaClock() {
+    if(window.THEME !== "india" || !window.StatsHolder || typeof window.getIndiaClockString !== "function") return;
+    var nowStr = window.getIndiaClockString();
+    if(nowStr !== lastIndiaClock) {
+      lastIndiaClock = nowStr;
+      StatsHolder.set("time", nowStr);
+    }
+  }
+  setInterval(syncIndiaClock, 500);
+
+  // Hook setMap to update HUD World and real-time clock without altering Classic Mario HUD
+  var originalSetMap = window.setMap;
+  window.setMap = function(name) {
+    if(!name) name = [1, 1];
+    originalSetMap(name);
+    window.currentmap = name;
+    if(window.THEME === "india" && window.StatsHolder) {
+      var worldLabel = "GOA " + (name[0] || 1) + "-" + (name[1] || 1);
+      StatsHolder.set("world", worldLabel);
+      lastIndiaClock = "";
+      syncIndiaClock();
+    }
+    setTimeout(alignHudToCanvas, 0);
+  };
+
+  // Hook block bump to show project card if projectKey exists in India theme
+  var originalBlockBump = window.blockBump;
+  window.blockBump = function(me, character) {
+    originalBlockBump(me, character);
+    if(window.THEME === "india" && me.projectKey) {
+      showProjectModal(me.projectKey);
+    }
+  };
+
+  // Hook endLevel handler to progress cleanly and show Hire Me modal at end of 1-3 in India theme
+  window.handleEndLevel = function() {
+    var cur = window.currentmap || (window.MapsManager && MapsManager.getMapName()) || [1, 1];
+    var world = cur[0] || 1;
+    var stage = cur[1] || 1;
+
+    if(window.THEME === "india" && world === 1 && stage === 3) {
+      showCelebrationModal();
+    } else if(stage < 4) {
+      setMap([world, stage + 1]);
+    } else {
+      setMap([1, 1]);
+    }
+  };
+
+  // 5. UI Overlays: Title Screen, Modals, Pause, Controls
+  var releaseTouchControls = function() {};
+  function injectThemeUI() {
+    if(document.getElementById("india_theme_ui")) return;
+
+    document.body.classList.add("india-on-title");
+
+    // Place the subtle below-stage portrait hint cleanly inside <main id="game_main"> when available
+    var gameMain = document.getElementById("game_main");
+    if(gameMain && !document.getElementById("india_mobile_deck_hint")) {
+      var deckHint = document.createElement("div");
+      deckHint.id = "india_mobile_deck_hint";
+      deckHint.className = "india-mobile-deck-hint";
+      deckHint.setAttribute("aria-hidden", "true");
+      deckHint.innerText = "TAP ? BLOCKS FOR CASE STUDIES | SLIDE D-PAD | B RUN | A JUMP";
+      gameMain.appendChild(deckHint);
+    }
+
+    var container = document.createElement("div");
+    container.id = "india_theme_ui";
+    container.innerHTML = `
+      <!-- HUD Top Bar above Canvas so HUD stays unobstructed -->
+      <header id="hud_buttons" aria-label="Portfolio Game Controls">
+        <div id="hud_brand">NAVEEN PORTFOLIO</div>
+        <div id="hud_actions">
+          <button type="button" id="btn_pause" class="hud-btn hud-btn-pause" title="Pause Game (P)" aria-pressed="false">PAUSE</button>
+          <button type="button" id="btn_recruiter" class="hud-btn hud-btn-recruiter" title="Recruiter Dossier">RECRUITER DOSSIER</button>
+          <button type="button" id="btn_exit_portfolio" class="hud-btn hud-btn-themes" title="Exit to Portfolio Themes">THEMES</button>
+        </div>
+      </header>
+
+      <!-- NES Authentic Title Screen Signboard Overlay -->
+      <div id="nes_title_screen">
+        <div class="nes-title-panel">
+          <div class="nes-title-banner">
+            <div class="nes-title-brand">NAVEEN</div>
+            <h1 class="nes-title-h1">PORTFOLIO</h1>
+            <div class="nes-title-sub">(C)1996 PRODUCT DESIGNER</div>
+          </div>
+
+          <nav class="nes-title-nav" aria-label="Portfolio Menu">
+            <button type="button" id="menu_opt_start" class="nes-title-option" data-selected="true">
+              <span id="cursor_start" class="nes-opt-cursor" aria-hidden="true">&gt;</span>
+              <span>START (PLAY LEVEL)</span>
+            </button>
+            <button type="button" id="menu_opt_contact" class="nes-title-option" data-selected="false">
+              <span id="cursor_contact" class="nes-opt-cursor" aria-hidden="true">&gt;</span>
+              <span>HIRE ME / CONTACT</span>
+            </button>
+            <div class="nes-title-top">TOP: FINTECH UX</div>
+          </nav>
+
+          <div class="nes-title-footer">
+            <span class="nes-hint-desktop">Press [ENTER] or [SPACE] or Click to Start | Arrow keys / WASD + Space</span>
+            <span class="nes-hint-mobile">Tap START or Screen to Play | Slide D-Pad, B Run, A Jump</span>
+            <div class="nes-credit">Engine by Josh Goldberg | Adapted for Naveen Portfolio</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recruiter Dossier Dialog -->
+      <dialog id="modal_recruiter" class="india-dialog india-dialog--amber" closedby="any" aria-labelledby="recruiter_dialog_title">
+        <div class="india-modal-box">
+          <div class="india-modal-header">
+            <h2 id="recruiter_dialog_title" class="india-modal-title">NAVEEN KUMAR PANDEY</h2>
+            <button type="button" id="btn_close_recruiter" class="india-modal-close" aria-label="Close Recruiter Dossier">[X]</button>
+          </div>
+          <div class="india-dialog-sub">Senior Product Designer (Fintech UX) | 5 Years Experience</div>
+
+          <div class="india-section-label">CAREER TIMELINE</div>
+          <div class="india-timeline-card india-timeline-card--teal">
+            <strong>Neo Wealth &amp; Asset Management</strong> (Dec 2025 - Present)<br>
+            Sr. Executive UI/UX Designer | Institutional &amp; retail wealth management platforms, high-density order terminals, tokenized design systems.
+          </div>
+          <div class="india-timeline-card india-timeline-card--orange">
+            <strong>BP Equities Pvt. Ltd.</strong> (Feb 2024 - Dec 2025)<br>
+            Sr. Executive UI/UX Designer | MOR Trading App, Options Chain terminal, Mutual Fund flows. Lifted conversion from 1.2% to 4.4%.
+          </div>
+          <div class="india-timeline-card india-timeline-card--green">
+            <strong>Skydreams Agency</strong> (May 2023 - Jan 2024)<br>
+            UI/UX Designer | 5 client digital web &amp; mobile applications.
+          </div>
+
+          <div class="india-section-label" style="margin-top:12px;">KEY METRICS &amp; SKILLS</div>
+          <div class="india-grid-2">
+            <div class="india-metric-box">
+              <span class="accent-teal">Conversion:</span> +266% (1.2% -&gt; 4.4%)<br>
+              <span class="accent-teal">Design Tokens:</span> 140+ synced<br>
+              <span class="accent-teal">Apps Shipped:</span> 6+ across mobile/web
+            </div>
+            <div class="india-metric-box">
+              <span class="accent-amber">Core Skills:</span> Fintech UX, Design Systems, Prototyping, UX Research, Accessibility.<br>
+              <span class="accent-amber">Tools:</span> Figma, FigJam, Claude, Framer.
+            </div>
+          </div>
+
+          <div class="india-btn-row">
+            <a class="india-action-btn india-btn-teal" href="mailto:naveen85pandey@gmail.com">EMAIL NAVEEN</a>
+            <a class="india-action-btn india-btn-indigo" href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noreferrer">LINKEDIN</a>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Project Case Study Dialog -->
+      <dialog id="modal_project" class="india-dialog india-dialog--orange" closedby="any" aria-labelledby="proj_modal_title">
+        <div class="india-modal-box is-compact">
+          <div class="india-modal-header">
+            <h2 id="proj_modal_title" class="india-modal-title">PROJECT TITLE</h2>
+            <button type="button" id="btn_close_project" class="india-modal-close" aria-label="Close Case Study">[X]</button>
+          </div>
+          <div id="proj_modal_metrics" class="india-proj-metrics">METRICS</div>
+          <div id="proj_modal_desc" class="india-proj-desc">Summary details...</div>
+          <div class="india-btn-row">
+            <button type="button" id="btn_resume_from_project" class="india-action-btn india-btn-teal">CONTINUE LEVEL</button>
+            <a id="proj_modal_link" class="india-action-btn india-btn-brick" href="https://naveen.design" target="_blank" rel="noreferrer">VIEW STUDY</a>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Pause Overlay Dialog -->
+      <dialog id="pause_overlay" class="india-dialog india-dialog--amber" closedby="any" aria-labelledby="pause_dialog_title">
+        <div class="india-modal-box is-centered">
+          <div class="india-modal-header">
+            <h2 id="pause_dialog_title" class="india-modal-title">PAUSED</h2>
+            <button type="button" id="btn_close_pause" class="india-modal-close" aria-label="Resume Game">[X]</button>
+          </div>
+          <p class="india-dialog-body">Goa adventure paused. Catch a breath and grab a hot cup of chai.</p>
+          <div class="india-btn-row">
+            <button type="button" id="btn_resume_pause" class="india-action-btn india-btn-teal">RESUME</button>
+            <button type="button" id="btn_restart_pause" class="india-action-btn india-btn-brick">RESTART LEVEL</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Victory / Hire Me Celebration Dialog -->
+      <dialog id="modal_celebration" class="india-dialog india-dialog--amber" closedby="none" aria-labelledby="celebration_dialog_title">
+        <div class="india-modal-box is-centered">
+          <h2 id="celebration_dialog_title" class="india-modal-title india-title-hero">SHABASH!</h2>
+          <div class="india-dialog-sub india-sub-orange">ALL GOA LEVELS COMPLETED</div>
+          <p class="india-dialog-body">
+            Thank you for exploring my interactive portfolio.<br>
+            I am currently open to high-impact Senior Product Design roles in Fintech and Digital Products.
+          </p>
+          <div class="india-btn-row">
+            <a class="india-action-btn india-btn-teal" href="mailto:naveen85pandey@gmail.com">EMAIL NAVEEN</a>
+            <a class="india-action-btn india-btn-indigo" href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noreferrer">LINKEDIN PROFILE</a>
+            <button type="button" id="btn_restart_game" class="india-action-btn india-btn-brick">PLAY AGAIN</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Game Over / Let's Talk Dialog -->
+      <dialog id="modal_gameover" class="india-dialog india-dialog--danger" closedby="none" aria-labelledby="gameover_dialog_title">
+        <div class="india-modal-box is-centered">
+          <h2 id="gameover_dialog_title" class="india-modal-title india-title-danger">GAME OVER</h2>
+          <div class="india-dialog-sub india-sub-amber">LET'S TALK ABOUT YOUR NEXT PRODUCT</div>
+          <p class="india-dialog-body">
+            Ran out of lives in Goa, but always ready to craft great UX.<br>
+            Reach out for Senior Product Design roles, consulting, or collaborations.
+          </p>
+          <div class="india-btn-row">
+            <a class="india-action-btn india-btn-teal" href="mailto:naveen85pandey@gmail.com">EMAIL NAVEEN</a>
+            <a class="india-action-btn india-btn-indigo" href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noreferrer">LINKEDIN</a>
+            <button type="button" id="btn_gameover_restart" class="india-action-btn india-btn-brick">PLAY AGAIN</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Mobile Touch Controls (Thumb-Sliding D-Pad & Ergonomic B/A Buttons) -->
+      <div id="mobile_controls" aria-label="Touch Controls">
+        <div id="dpad_cluster" class="touch-group dpad-cluster" role="group" aria-label="Directional Pad">
+          <div class="dpad-lr-row">
+            <button type="button" id="btn_touch_left" class="arcade-pad-btn dpad-btn" aria-label="Move Left">&lt;</button>
+            <button type="button" id="btn_touch_right" class="arcade-pad-btn dpad-btn" aria-label="Move Right">&gt;</button>
+          </div>
+          <button type="button" id="btn_touch_down" class="arcade-pad-btn dpad-btn dpad-down" aria-label="Crouch">v</button>
+        </div>
+        <div id="action_cluster" class="touch-group action-cluster" role="group" aria-label="Action Buttons">
+          <button type="button" id="btn_touch_b" class="arcade-pad-btn action-btn action-btn-b" aria-label="Sprint or Fireball">
+            <span>B</span><span class="pad-sublabel">RUN</span>
+          </button>
+          <button type="button" id="btn_touch_a" class="arcade-pad-btn action-btn action-btn-a" aria-label="Jump">
+            <span>A</span><span class="pad-sublabel">JUMP</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(container);
+
+    // Ensure HUD bar resize updates layout variables and HUD real-time clock ticks immediately
+    var hudBar = document.getElementById("hud_buttons");
+    if(hudBar && window.ResizeObserver) {
+      new ResizeObserver(alignHudToCanvas).observe(hudBar);
+    }
+    requestAnimationFrame(alignHudToCanvas);
+    syncIndiaClock();
+
+    // Flag touch-capable devices so CSS reveals #mobile_controls once gameplay begins
+    if(('ontouchstart' in window) || navigator.maxTouchPoints > 0 || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth < 768) {
+      document.body.classList.add("india-touch-device");
+    }
+
+    // Exit to Portfolio Themes
+    document.getElementById("btn_exit_portfolio").addEventListener("click", function() {
+      if(window.parent && window.parent !== window) {
+        window.parent.location.href = "/?theme=windows98";
+      } else {
+        window.location.href = "/?theme=windows98";
+      }
+    });
+
+    var touchResetters = [];
+    function releaseAllTouch() {
+      for(var i = 0; i < touchResetters.length; i++) {
+        touchResetters[i]();
+      }
+    }
+    releaseTouchControls = releaseAllTouch;
+
+    function updatePauseButtonState(isOpen) {
+      var btn = document.getElementById("btn_pause");
+      if(!btn) return;
+      btn.innerText = isOpen ? "RESUME" : "PAUSE";
+      btn.setAttribute("aria-pressed", isOpen ? "true" : "false");
+    }
+
+    function openDialog(id) {
+      releaseAllTouch();
+      var dlg = document.getElementById(id);
+      if(!dlg) return;
+
+      var openDialogs = document.querySelectorAll("dialog.india-dialog[open]");
+      for(var i = 0; i < openDialogs.length; i++) {
+        if(openDialogs[i] !== dlg) {
+          openDialogs[i].dataset.suppressUnpause = "1";
+          if(typeof openDialogs[i].close === "function") openDialogs[i].close();
+          else openDialogs[i].removeAttribute("open");
+        }
+      }
+
+      if(!window.paused && typeof pause === "function") {
+        pause(true);
+      }
+
+      if(!dlg.open) {
+        if(typeof dlg.showModal === "function") {
+          dlg.showModal();
+        } else {
+          dlg.setAttribute("open", "");
+        }
+      }
+      if(id === "pause_overlay") {
+        updatePauseButtonState(true);
+      }
+    }
+
+    function closeDialog(id, suppressUnpause) {
+      var dlg = document.getElementById(id);
+      if(!dlg || !dlg.open) return;
+      if(suppressUnpause) dlg.dataset.suppressUnpause = "1";
+      if(typeof dlg.close === "function") dlg.close();
+      else dlg.removeAttribute("open");
+    }
+
+    // Press+release outside backdrop fallback for browsers without closedby="any"
+    function enableDialogBackdropDismiss(dlg) {
+      var box = dlg.querySelector(".india-modal-box");
+      var pressedOutside = false;
+      function isOutside(e) {
+        if(!box) return e.target === dlg;
+        var r = box.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      }
+      dlg.addEventListener("pointerdown", function(e) { pressedOutside = isOutside(e); });
+      dlg.addEventListener("pointerup", function(e) {
+        if(pressedOutside && isOutside(e) && dlg.open) dlg.close();
+        pressedOutside = false;
+      });
+    }
+
+    function attachDismissDialog(id) {
+      var dlg = document.getElementById(id);
+      if(!dlg) return;
+      enableDialogBackdropDismiss(dlg);
+      dlg.addEventListener("close", function() {
+        var suppressed = dlg.dataset.suppressUnpause === "1";
+        delete dlg.dataset.suppressUnpause;
+        if(id === "pause_overlay") {
+          updatePauseButtonState(false);
+        }
+        if(!suppressed && !document.querySelector("dialog.india-dialog[open]") && !window.onTitleScreen && window.paused && typeof unpause === "function") {
+          unpause(true);
+        }
+        if(!window.onTitleScreen && !document.querySelector("dialog.india-dialog[open]") && window.canvas && typeof window.canvas.focus === "function") {
+          try { window.canvas.focus({ preventScroll: true }); } catch(err) {}
+        }
+      });
+    }
+
+    attachDismissDialog("modal_recruiter");
+    attachDismissDialog("modal_project");
+    attachDismissDialog("pause_overlay");
+
+    // Non-dismissible dialogs (Victory & Game Over) require explicit button choice
+    ["modal_celebration", "modal_gameover"].forEach(function(id) {
+      var dlg = document.getElementById(id);
+      if(!dlg) return;
+      dlg.addEventListener("cancel", function(e) {
+        e.preventDefault();
+      });
+    });
+
+    // Global Pause toggle wired to HUD PAUSE button and triggers.js KeyDownPause (P)
+    window.toggleIndiaPause = function() {
+      var pauseDlg = document.getElementById("pause_overlay");
+      if(window.onTitleScreen) return;
+      if(pauseDlg && pauseDlg.open) {
+        closeDialog("pause_overlay", false);
+        return;
+      }
+      var otherOpen = document.querySelector("dialog.india-dialog[open]");
+      if(otherOpen) return;
+      openDialog("pause_overlay");
+    };
+
+    document.getElementById("btn_pause").addEventListener("click", function() {
+      window.toggleIndiaPause();
+    });
+    document.getElementById("btn_close_pause").addEventListener("click", function() {
+      closeDialog("pause_overlay", false);
+    });
+    document.getElementById("btn_resume_pause").addEventListener("click", function() {
+      closeDialog("pause_overlay", false);
+    });
+    document.getElementById("btn_restart_pause").addEventListener("click", function() {
+      closeDialog("pause_overlay", true);
+      updatePauseButtonState(false);
+      var cur = window.currentmap || [1, 1];
+      window.onTitleScreen = false;
+      document.body.classList.remove("india-on-title");
+      if(window.paused && typeof unpause === "function") unpause(true);
+      setMap([cur[0] || 1, cur[1] || 1]);
+    });
+
+    // Recruiter Dossier Modal
+    document.getElementById("btn_recruiter").addEventListener("click", function() {
+      openDialog("modal_recruiter");
+    });
+    document.getElementById("btn_close_recruiter").addEventListener("click", function() {
+      closeDialog("modal_recruiter", false);
+    });
+
+    // Project Modal
+    document.getElementById("btn_close_project").addEventListener("click", function() {
+      closeDialog("modal_project", false);
+    });
+    document.getElementById("btn_resume_from_project").addEventListener("click", function() {
+      closeDialog("modal_project", false);
+    });
+
+    // Celebration Restart
+    document.getElementById("btn_restart_game").addEventListener("click", function() {
+      closeDialog("modal_celebration", true);
+      window.onTitleScreen = false;
+      document.body.classList.remove("india-on-title");
+      if(window.paused && typeof unpause === "function") unpause(true);
+      setMap([1, 1]);
+    });
+
+    // Game Over / Let's Talk Handler
+    window.handleGameOver = function() {
+      releaseAllTouch();
+      if(window.AudioPlayer) {
+        AudioPlayer.pauseTheme();
+        AudioPlayer.play("Game Over");
+      }
+      openDialog("modal_gameover");
+    };
+
+    document.getElementById("btn_gameover_restart").addEventListener("click", function() {
+      closeDialog("modal_gameover", true);
+      if(window.StatsHolder) StatsHolder.set("lives", 3);
+      window.onTitleScreen = false;
+      document.body.classList.remove("india-on-title");
+      window.gameon = true;
+      if(window.paused && typeof unpause === "function") unpause(true);
+      setMap([1, 1]);
+    });
+
+    // Title Screen Menu Handlers
+    var selectedOption = 0; // 0 = start, 1 = contact
+    function updateMenuSelection() {
+      var optStart = document.getElementById("menu_opt_start");
+      var optContact = document.getElementById("menu_opt_contact");
+      if(optStart) optStart.setAttribute("data-selected", selectedOption === 0 ? "true" : "false");
+      if(optContact) optContact.setAttribute("data-selected", selectedOption === 1 ? "true" : "false");
+    }
+
+    document.getElementById("menu_opt_start").addEventListener("click", function(e) {
+      e.stopPropagation();
+      selectedOption = 0;
+      updateMenuSelection();
+      startGame();
+    });
+    document.getElementById("menu_opt_start").addEventListener("focus", function() {
+      selectedOption = 0;
+      updateMenuSelection();
+    });
+    document.getElementById("menu_opt_contact").addEventListener("click", function(e) {
+      e.stopPropagation();
+      selectedOption = 1;
+      updateMenuSelection();
+      openDialog("modal_recruiter");
+    });
+    document.getElementById("menu_opt_contact").addEventListener("focus", function() {
+      selectedOption = 1;
+      updateMenuSelection();
+    });
+    document.getElementById("nes_title_screen").addEventListener("click", function(e) {
+      if(e.target && e.target.closest && e.target.closest("#menu_opt_contact")) return;
+      selectedOption = 0;
+      updateMenuSelection();
+      startGame();
+    });
+
+    function startGame() {
+      if(!window.onTitleScreen) return;
+      window.onTitleScreen = false;
+      document.body.classList.remove("india-on-title");
+      var titleScreen = document.getElementById("nes_title_screen");
+      if(titleScreen) titleScreen.style.display = "none";
+      setMap([1, 1]);
+      setTimeout(alignHudToCanvas, 0);
+      if(window.AudioPlayer) AudioPlayer.playTheme();
+      if(window.canvas && typeof window.canvas.focus === "function") {
+        try { window.canvas.focus({ preventScroll: true }); } catch(err) {}
+      }
+    }
+
+    window.addEventListener("keydown", function(e) {
+      // Allow P to close an open Pause dialog cleanly
+      var pauseDlg = document.getElementById("pause_overlay");
+      if(pauseDlg && pauseDlg.open && (e.keyCode === 80 || (e.key && e.key.toLowerCase() === "p"))) {
+        e.preventDefault();
+        closeDialog("pause_overlay", false);
+        return;
+      }
+
+      if(!window.onTitleScreen) return;
+      if(document.querySelector("dialog.india-dialog[open]")) return;
+
+      if(e.keyCode === 38 || e.keyCode === 87) { // Up
+        selectedOption = 0;
+        updateMenuSelection();
+      } else if(e.keyCode === 40 || e.keyCode === 83) { // Down
+        selectedOption = 1;
+        updateMenuSelection();
+      } else if(e.keyCode === 13 || e.keyCode === 32) { // Enter or Space
+        var active = document.activeElement;
+        if(active && (active.tagName === "BUTTON" || active.tagName === "A")) return;
+        e.preventDefault();
+        if(selectedOption === 0) startGame();
+        else openDialog("modal_recruiter");
+      }
+    });
+
+    // Smooth thumb-sliding D-Pad tracker on #dpad_cluster
+    function wireThumbSlideDpad() {
+      var cluster = document.getElementById("dpad_cluster");
+      var btnLeft = document.getElementById("btn_touch_left");
+      var btnRight = document.getElementById("btn_touch_right");
+      var btnDown = document.getElementById("btn_touch_down");
+      if(!cluster || !btnLeft || !btnRight || !btnDown) return;
+
+      var dirConfig = {
+        left:  { btn: btnLeft,  code: 37, active: false },
+        right: { btn: btnRight, code: 39, active: false },
+        down:  { btn: btnDown,  code: 40, active: false }
+      };
+      var pointerDirs = {}; // id -> "left"|"right"|"down"|null
+      var activePointerSeen = false;
+
+      function pipeKey(isDown, code) {
+        if(!window.InputWriter) return;
+        InputWriter.pipe(isDown ? "onkeydown" : "onkeyup", "keyCode")({ keyCode: code });
+      }
+
+      function syncDpadOutputs() {
+        var wanted = { left: false, right: false, down: false };
+        var ids = Object.keys(pointerDirs);
+        for(var i = 0; i < ids.length; i++) {
+          var d = pointerDirs[ids[i]];
+          if(d && wanted.hasOwnProperty(d)) wanted[d] = true;
+        }
+        var order = ["left", "right", "down"];
+        // Release deactivated directions first so opposite KeyUp never clobbers newly pressed KeyDown
+        for(var r = 0; r < order.length; r++) {
+          var k1 = order[r];
+          if(dirConfig[k1].active && !wanted[k1]) {
+            dirConfig[k1].active = false;
+            dirConfig[k1].btn.classList.remove("is-touch-active");
+            dirConfig[k1].btn.classList.remove("is-pressed");
+            pipeKey(false, dirConfig[k1].code);
+          }
+        }
+        for(var p = 0; p < order.length; p++) {
+          var k2 = order[p];
+          if(!dirConfig[k2].active && wanted[k2]) {
+            dirConfig[k2].active = true;
+            dirConfig[k2].btn.classList.add("is-touch-active");
+            dirConfig[k2].btn.classList.add("is-pressed");
+            pipeKey(true, dirConfig[k2].code);
+          }
+        }
+      }
+
+      function hitTestDir(clientX, clientY) {
+        var cr = cluster.getBoundingClientRect();
+        if(cr.width === 0) return null;
+        if(clientX < cr.left - 18 || clientX > cr.right + 18 ||
+           clientY < cr.top - 18 || clientY > cr.bottom + 18) {
+          return null;
+        }
+        var lr = btnLeft.getBoundingClientRect();
+        var rr = btnRight.getBoundingClientRect();
+        var dr = btnDown.getBoundingClientRect();
+        if(clientX >= lr.left && clientX <= lr.right && clientY >= lr.top && clientY <= lr.bottom) return "left";
+        if(clientX >= rr.left && clientX <= rr.right && clientY >= rr.top && clientY <= rr.bottom) return "right";
+        if(clientX >= dr.left && clientX <= dr.right && clientY >= dr.top && clientY <= dr.bottom) return "down";
+
+        // Bridge the tiny gap between buttons by picking nearest center inside the cluster
+        var candidates = [
+          { dir: "left", rect: lr },
+          { dir: "right", rect: rr },
+          { dir: "down", rect: dr }
+        ];
+        var best = null;
+        var bestD2 = Infinity;
+        for(var i = 0; i < candidates.length; i++) {
+          var rect = candidates[i].rect;
+          if(rect.width === 0) continue;
+          var dx = clientX - (rect.left + rect.width / 2);
+          var dy = clientY - (rect.top + rect.height / 2);
+          var d2 = dx * dx + dy * dy;
+          if(d2 < bestD2) {
+            bestD2 = d2;
+            best = candidates[i].dir;
+          }
+        }
+        return best;
+      }
+
+      function clearAllDpad() {
+        pointerDirs = {};
+        syncDpadOutputs();
+      }
+
+      touchResetters.push(clearAllDpad);
+      cluster.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+
+      if(window.PointerEvent) {
+        cluster.addEventListener("pointerdown", function(e) {
+          e.preventDefault();
+          activePointerSeen = true;
+          try { if(cluster.setPointerCapture) cluster.setPointerCapture(e.pointerId); } catch(err) {}
+          pointerDirs["p_" + e.pointerId] = hitTestDir(e.clientX, e.clientY);
+          syncDpadOutputs();
+        });
+        cluster.addEventListener("pointermove", function(e) {
+          var key = "p_" + e.pointerId;
+          if(!(key in pointerDirs)) return;
+          e.preventDefault();
+          pointerDirs[key] = hitTestDir(e.clientX, e.clientY);
+          syncDpadOutputs();
+        });
+        function endPointer(e) {
+          var key = "p_" + e.pointerId;
+          if(key in pointerDirs) {
+            e.preventDefault();
+            delete pointerDirs[key];
+            syncDpadOutputs();
+          }
+        }
+        cluster.addEventListener("pointerup", endPointer);
+        cluster.addEventListener("pointercancel", endPointer);
+        cluster.addEventListener("lostpointercapture", function(e) {
+          var key = "p_" + e.pointerId;
+          if(key in pointerDirs) {
+            delete pointerDirs[key];
+            syncDpadOutputs();
+          }
+        });
+      }
+
+      function syncTouchList(e) {
+        if(activePointerSeen) return;
+        e.preventDefault();
+        var nextDirs = {};
+        var touches = e.touches || [];
+        for(var i = 0; i < touches.length; i++) {
+          var t = touches[i];
+          var hit = hitTestDir(t.clientX, t.clientY);
+          if(hit) nextDirs["t_" + t.identifier] = hit;
+        }
+        // Preserve active PointerEvent entries if any, replace touch entries
+        var cleaned = {};
+        var oldKeys = Object.keys(pointerDirs);
+        for(var j = 0; j < oldKeys.length; j++) {
+          if(oldKeys[j].indexOf("p_") === 0) cleaned[oldKeys[j]] = pointerDirs[oldKeys[j]];
+        }
+        var newKeys = Object.keys(nextDirs);
+        for(var k = 0; k < newKeys.length; k++) {
+          cleaned[newKeys[k]] = nextDirs[newKeys[k]];
+        }
+        pointerDirs = cleaned;
+        syncDpadOutputs();
+      }
+      cluster.addEventListener("touchstart", syncTouchList, { passive: false });
+      cluster.addEventListener("touchmove", syncTouchList, { passive: false });
+      cluster.addEventListener("touchend", syncTouchList, { passive: false });
+      cluster.addEventListener("touchcancel", function(e) {
+        if(!activePointerSeen) e.preventDefault();
+        clearAllDpad();
+      }, { passive: false });
+    }
+
+    // Multi-touch, pointer-capture, and cancellation-safe virtual action buttons
+    function wireTouch(btnId, downFn, upFn) {
+      var btn = document.getElementById(btnId);
+      if(!btn) return;
+      var activeIds = {};
+      var activeCount = 0;
+      var isDown = false;
+      var activePointerSeen = false;
+
+      function press(id) {
+        var key = String(id === undefined || id === null ? "default" : id);
+        if(!activeIds[key]) {
+          activeIds[key] = true;
+          activeCount++;
+        }
+        if(!isDown) {
+          isDown = true;
+          btn.classList.add("is-touch-active");
+          btn.classList.add("is-pressed");
+          downFn();
+        }
+      }
+
+      function release(id) {
+        if(id === null) {
+          activeIds = {};
+          activeCount = 0;
+        } else {
+          var key = String(id === undefined ? "default" : id);
+          if(activeIds[key]) {
+            delete activeIds[key];
+            activeCount = Math.max(0, activeCount - 1);
+          }
+        }
+        if(isDown && activeCount === 0) {
+          isDown = false;
+          btn.classList.remove("is-touch-active");
+          btn.classList.remove("is-pressed");
+          upFn();
+        }
+      }
+
+      touchResetters.push(function() { release(null); });
+      btn.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+
+      if(window.PointerEvent) {
+        btn.addEventListener("pointerdown", function(e) {
+          e.preventDefault();
+          activePointerSeen = true;
+          try { if(btn.setPointerCapture) btn.setPointerCapture(e.pointerId); } catch(err) {}
+          press("p_" + e.pointerId);
+        });
+        btn.addEventListener("pointerup", function(e) {
+          e.preventDefault();
+          release("p_" + e.pointerId);
+        });
+        btn.addEventListener("pointercancel", function(e) {
+          e.preventDefault();
+          release("p_" + e.pointerId);
+        });
+        btn.addEventListener("lostpointercapture", function(e) {
+          release("p_" + e.pointerId);
+        });
+      }
+
+      btn.addEventListener("touchstart", function(e) {
+        if(activePointerSeen) return;
+        e.preventDefault();
+        press("touch");
+      }, { passive: false });
+      btn.addEventListener("touchend", function(e) {
+        if(activePointerSeen) return;
+        e.preventDefault();
+        release(null);
+      }, { passive: false });
+      btn.addEventListener("touchcancel", function(e) {
+        if(!activePointerSeen) e.preventDefault();
+        release(null);
+      }, { passive: false });
+
+      if(!window.PointerEvent) {
+        btn.addEventListener("mousedown", function(e) { e.preventDefault(); press("mouse"); });
+        btn.addEventListener("mouseup", function(e) { e.preventDefault(); release("mouse"); });
+        btn.addEventListener("mouseleave", function() { release("mouse"); });
+      }
+    }
+
+    window.addEventListener("blur", releaseAllTouch);
+    document.addEventListener("visibilitychange", function() {
+      if(document.hidden) releaseAllTouch();
+    });
+
+    wireThumbSlideDpad();
+    wireTouch("btn_touch_a",
+      function() { if(window.InputWriter) InputWriter.pipe("onkeydown", "keyCode")({ keyCode: 38 }); },
+      function() { if(window.InputWriter) InputWriter.pipe("onkeyup", "keyCode")({ keyCode: 38 }); }
+    );
+    wireTouch("btn_touch_b",
+      function() { if(window.InputWriter) InputWriter.pipe("onkeydown", "keyCode")({ keyCode: 16 }); },
+      function() { if(window.InputWriter) InputWriter.pipe("onkeyup", "keyCode")({ keyCode: 16 }); }
+    );
+  }
+
+  // Project Modal details catalog
+  var projectCatalog = {
+    "stock-trading-app": {
+      title: "Stock Trading App (MOR)",
+      metrics: "Fintech Mobile | Zero-latency order execution | 6 core screens",
+      desc: "End-to-end mobile trading experience engineered for high-frequency precision and instant order routing. Clean candlestick views and one-tap order entry.",
+      link: "https://naveen.design"
+    },
+    "investment-modules": {
+      title: "Investment Modules & Option Chain",
+      metrics: "Fintech Web & App | +266% conversion lift | BP Equities",
+      desc: "Comprehensive mutual funds discovery, options chain terminal, and WealthBasket thematic investment journeys for retail and high-net-worth investors.",
+      link: "https://naveen.design"
+    },
+    "design-system": {
+      title: "Neo Design System",
+      metrics: "Design Systems | 140+ design tokens | 4 synced products",
+      desc: "Unified multi-platform financial data visualization architecture powering 4 distinct investor applications with strict accessibility and density controls.",
+      link: "https://naveen.design"
+    },
+    "onestepprint": {
+      title: "OneStepPrint Redesign",
+      metrics: "Interactive Web Experience | CMYK scroll narrative",
+      desc: "Transformed a static single-page site into an interactive print narrative with interactive scroll mechanics and structured product discovery.",
+      link: "https://naveen.design"
+    }
+  };
+
+  function showProjectModal(key) {
+    if(window.THEME !== "india") return;
+    var data = projectCatalog[key] || {
+      title: "Featured Case Study",
+      metrics: "Fintech Product Design",
+      desc: "High-impact product design case study by Naveen Pandey.",
+      link: "https://naveen.design"
+    };
+
+    var modal = document.getElementById("modal_project");
+    if(!modal) return;
+
+    document.getElementById("proj_modal_title").innerText = data.title;
+    document.getElementById("proj_modal_metrics").innerText = data.metrics;
+    document.getElementById("proj_modal_desc").innerText = data.desc;
+    document.getElementById("proj_modal_link").href = data.link;
+
+    releaseTouchControls();
+    var otherOpen = document.querySelectorAll("dialog.india-dialog[open]");
+    for(var i = 0; i < otherOpen.length; i++) {
+      if(otherOpen[i] !== modal) {
+        otherOpen[i].dataset.suppressUnpause = "1";
+        if(typeof otherOpen[i].close === "function") otherOpen[i].close();
+      }
+    }
+    if(!window.paused && typeof pause === "function") pause(true);
+    if(!modal.open && typeof modal.showModal === "function") modal.showModal();
+    if(window.AudioPlayer) AudioPlayer.play("Powerup");
+  }
+  window.showProjectModal = showProjectModal;
+
+  function showCelebrationModal() {
+    if(window.THEME !== "india") return;
+    var modal = document.getElementById("modal_celebration");
+    if(modal) {
+      releaseTouchControls();
+      if(!window.paused && typeof pause === "function") pause(true);
+      if(!modal.open && typeof modal.showModal === "function") modal.showModal();
+      if(window.AudioPlayer) AudioPlayer.play("Stage Clear");
+    }
+  }
+  window.showCelebrationModal = showCelebrationModal;
+
+  // Initialize UI after DOM is loaded
+  if(document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectThemeUI);
+  } else {
+    injectThemeUI();
+  }
+})();
