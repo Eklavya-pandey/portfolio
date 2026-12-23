@@ -35,6 +35,7 @@ export default function LeftSidebar({
   activeView = 'file',
   onViewChange,
   onRestoreOriginal,
+  drawnElements = [],
   hiddenLayerIds = [],
   onToggleHideLayer,
   lockedLayerIds = [],
@@ -82,7 +83,7 @@ export default function LeftSidebar({
 
   const handleFinishRename = () => {
     if (editingLayerId && onRenameLayer) {
-      onRenameLayer(editingLayerId, editNameValue.trim());
+      editNameValue.trim() && onRenameLayer(editingLayerId, editNameValue.trim());
     }
     setEditingLayerId(null);
   };
@@ -179,7 +180,7 @@ export default function LeftSidebar({
                   aria-label={isHidden ? 'Show layer' : 'Hide layer'}
                   onClick={(e) => {
                     e.stopPropagation();
-                    onToggleHideLayer && onToggleHideLayer(node.id);
+                    onToggleHideLayer && onToggleHideLayer(node.projectId || node.id);
                   }}
                 >
                   {isHidden ? <EyeOffIcon /> : <EyeIcon />}
@@ -191,7 +192,7 @@ export default function LeftSidebar({
                   aria-label={isLocked ? 'Unlock layer' : 'Lock layer'}
                   onClick={(e) => {
                     e.stopPropagation();
-                    onToggleLockLayer && onToggleLockLayer(node.id);
+                    onToggleLockLayer && onToggleLockLayer(node.projectId || node.id);
                   }}
                 >
                   {isLocked ? <LockIcon /> : <UnlockIcon />}
@@ -210,7 +211,11 @@ export default function LeftSidebar({
     });
   };
 
-  const currentLayers = PAGE_LAYERS[activePage] || PAGE_LAYERS.home;
+  // What the visitor draws lies on top, so it is listed first
+  const currentLayers = [
+    ...drawnElements.map((it) => ({ id: it.id, label: (it.type === 'text' && it.text) || it.name, type: { path: 'vector', text: 'text' }[it.type] || 'frame' })).reverse(),
+    ...(PAGE_LAYERS[activePage] || PAGE_LAYERS.home)
+  ];
 
   const collapseAllLayers = () => {
     const groups = currentLayers.flatMap((n) => n.children || []).filter((n) => n.children?.length);
@@ -293,7 +298,7 @@ export default function LeftSidebar({
             <div key={item.id} className="df-assets-item-card">
               <div className="df-assets-item-header"><ComponentIcon /> {item.name}</div>
               <div className="df-assets-item-preview">{item.preview}</div>
-              <div style={{ fontSize: '10px', color: '#888', marginTop: '4px' }}>{item.type}</div>
+              <div style={{ fontSize: '10px', color: 'var(--df-text-secondary)', marginTop: '4px' }}>{item.type}</div>
             </div>
           ))}
         </div>
@@ -303,11 +308,11 @@ export default function LeftSidebar({
             Variables
           </div>
           {VARIABLES_TOKENS.map((token, i) => (
-            <div key={i} className="df-prop-row" style={{ borderBottom: '1px solid #F0F0F0', padding: '6px 0' }}>
+            <div key={i} className="df-prop-row" style={{ borderBottom: '1px solid var(--df-panel-border)', padding: '6px 0' }}>
               <span className="df-prop-label" style={{ textTransform: 'none', fontSize: '11px' }}>
                 {token.name}
               </span>
-              <span className="df-prop-value" style={{ fontSize: '11px', color: '#0066CC', fontWeight: 500 }}>
+              <span className="df-prop-value" style={{ fontSize: '11px', color: 'var(--df-blue-text)', fontWeight: 500 }}>
                 {token.value}
               </span>
             </div>

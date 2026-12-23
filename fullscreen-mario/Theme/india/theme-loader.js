@@ -30,10 +30,10 @@
         two: decodeIndiaSprite(window.IndiaSprites.chaiGlass.f2)
       };
     }
-    if(window.IndiaSprites.chilli) {
+    if(window.IndiaSprites.chappal) {
       chars.FireFlower = {
-        normal: decodeIndiaSprite(window.IndiaSprites.chilli.f1),
-        two: decodeIndiaSprite(window.IndiaSprites.chilli.f2)
+        normal: decodeIndiaSprite(window.IndiaSprites.chappal.f1),
+        two: decodeIndiaSprite(window.IndiaSprites.chappal.f2)
       };
     }
     if(window.IndiaSprites.fireChilli) {

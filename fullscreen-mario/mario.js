@@ -255,9 +255,12 @@ function scrollWindow(x, y) {
   shiftAll(characters, xinv, yinv);
   shiftAll(solids, xinv, yinv);
   shiftAll(scenery, xinv, yinv);
-  shiftAll(QuadsKeeper.getQuadrants(), xinv, yinv);
   shiftElements(texts, xinv, yinv);
-  QuadsKeeper.updateQuadrants(xinv);
+  // Where Player may walk back, the collision grid stays on the screen instead of moving off with the level
+  if(!map_settings.canGoBack) {
+    shiftAll(QuadsKeeper.getQuadrants(), xinv, yinv);
+    QuadsKeeper.updateQuadrants(xinv);
+  }
   
   if(window.playediting) scrollEditor(x, y);
 }

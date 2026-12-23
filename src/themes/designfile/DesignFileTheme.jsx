@@ -96,6 +96,7 @@ export default function DesignFileTheme() {
   const [canvasBg, setCanvasBg] = useState('#F5F5F5');
   const [hasShownSandboxToast, setHasShownSandboxToast] = useState(false);
 
+  const clipRef = useRef(null);
   const undoStackRef = useRef([]);
   const redoStackRef = useRef([]);
 
@@ -127,9 +128,9 @@ export default function DesignFileTheme() {
     if (isDevMode) {
       setRightTab('inspect');
     } else if (isEditMode) {
-      setRightTab((prev) => (prev === 'properties' || prev === 'comments' ? 'design' : prev));
+      setRightTab((prev) => (prev === 'properties' || prev === 'comments' || prev === 'inspect' ? 'design' : prev));
     } else {
-      setRightTab((prev) => (prev === 'design' || prev === 'prototype' ? 'comments' : prev));
+      setRightTab((prev) => (prev === 'design' || prev === 'prototype' || prev === 'inspect' ? 'comments' : prev));
     }
   }, [isEditMode, isDevMode]);
 
@@ -143,7 +144,13 @@ export default function DesignFileTheme() {
   }, []);
 
   // Record an edit into in-memory undo stack (up to 100 steps)
-  const pushUndoState = useCallback((nextState) => {
+  // Changes that belong together (one drag, typing in one field) share a step
+  const lastStepRef = useRef({ step: null, at: 0 });
+  const pushUndoState = useCallback((step = null) => {
+    const last = lastStepRef.current;
+    const now = Date.now();
+    lastStepRef.current = { step, at: now };
+    if (step && step === last.step && (step.startsWith('drag') || now - last.at < 900)) return;
     if (!hasShownSandboxToast) {
       showToast('Sandbox: edits live in this tab only.');
       setHasShownSandboxToast(true);
@@ -160,8 +167,8 @@ export default function DesignFileTheme() {
   }, [hasShownSandboxToast, showToast, nodeStyles, createdElements, deletedNodeIds, customLayerNames, canvasBg]);
 
   // Update element style live
-  const handleUpdateStyle = useCallback((id, styles) => {
-    pushUndoState();
+  const handleUpdateStyle = useCallback((id, styles, step) => {
+    pushUndoState(step || `${id}:${Object.keys(styles)}`);
     setNodeStyles((prev) => ({
       ...prev,
       [id]: {
@@ -177,10 +184,16 @@ export default function DesignFileTheme() {
     setCreatedElements((prev) => [...prev, elem]);
   }, [pushUndoState]);
 
-  // Delete element
-  const handleDeleteElement = useCallback((id) => {
+  // New text of a text layer
+  const handleUpdateElement = useCallback((id, patch) => {
+    pushUndoState(`${id}:content`);
+    setCreatedElements((prev) => prev.map((it) => (it.id === id ? { ...it, ...patch } : it)));
+  }, [pushUndoState]);
+
+  // Delete element. An empty text that was never typed leaves without a trace
+  const handleDeleteElement = useCallback((id, silent = false) => {
     if (!id) return;
-    pushUndoState();
+    if (silent !== true) pushUndoState();
     setDeletedNodeIds((prev) => [...prev, id]);
     selectionHook.deselect();
     setSelectedMeasure(null);
@@ -189,20 +202,22 @@ export default function DesignFileTheme() {
   // Duplicate element
   const handleDuplicateElement = useCallback((id) => {
     if (!id) return;
-    pushUndoState();
     const existingCreated = createdElements.find((e) => e.id === id);
     if (existingCreated) {
-      const copyId = `copy-${Date.now()}`;
+      pushUndoState();
+      const copyId = `drawn-copy-${Date.now()}`;
       const copyElem = {
         ...existingCreated,
         id: copyId,
-        x: (existingCreated.x || 0) + 20,
-        y: (existingCreated.y || 0) + 20
+        x: existingCreated.x + 20,
+        y: existingCreated.y + 20
       };
+      setNodeStyles((prev) => (prev[id] ? { ...prev, [copyId]: prev[id] } : prev));
+      setSelectedMeasure({ w: copyElem.w, h: copyElem.h, x: copyElem.x, y: copyElem.y });
       setCreatedElements((prev) => [...prev, copyElem]);
       selectionHook.select(copyId);
     } else {
-      showToast('Duplicated layer (offset 20px)');
+      showToast('Only layers you draw yourself can be duplicated');
     }
   }, [pushUndoState, createdElements, selectionHook, showToast]);
 
@@ -228,6 +243,26 @@ export default function DesignFileTheme() {
       prev.includes(layerId) ? prev.filter((id) => id !== layerId) : [...prev, layerId]
     );
   }, []);
+
+  const handleCopyText = useCallback((text, done) => {
+    navigator.clipboard?.writeText(text).then(() => showToast(done), () => showToast('The browser did not allow copying'));
+  }, [showToast]);
+
+  const handleInspect = useCallback(() => {
+    setIsDevMode(true);
+    setIsMinimized(false);
+    recordEasterEgg(10);
+  }, []);
+
+  // Back to a file that can only be viewed. The edits stay until the tab closes
+  const handleStopEditing = useCallback(() => {
+    setIsEditMode(false);
+    setActiveTool('select');
+    try {
+      sessionStorage.removeItem('fig_edit');
+    } catch {}
+    showToast('Back to view only');
+  }, [showToast]);
 
   // Restore Original: clears all edits and history
   const handleRestoreOriginal = useCallback(() => {
@@ -413,6 +448,8 @@ export default function DesignFileTheme() {
           setDeletedNodeIds(prev.deletedNodeIds || []);
           setCustomLayerNames(prev.customLayerNames || {});
           if (prev.canvasBg) setCanvasBg(prev.canvasBg);
+        } else if (isEditMode) {
+          showToast('Nothing left to undo');
         } else {
           // Easter Egg 4: When undo history is empty, one more Cmd+Z switches back to default theme
           showToast('Undo: back to default', 1500);
@@ -505,6 +542,16 @@ export default function DesignFileTheme() {
         }
       }
 
+      // Cmd/Ctrl+C and V: copy a drawn layer
+      if ((e.metaKey || e.ctrlKey) && isEditMode && e.key === 'c' && selectedId) {
+        clipRef.current = selectedId;
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && isEditMode && e.key === 'v' && clipRef.current) {
+        handleDuplicateElement(clipRef.current);
+        return;
+      }
+
       // Delete / Backspace: Remove in edit mode
       if (e.key === 'Delete' || e.key === 'Backspace') {
         if (isEditMode && selectedId) {
@@ -534,6 +581,7 @@ export default function DesignFileTheme() {
       // Escape key: exit entered state or deselect
       if (e.key === 'Escape') {
         if (isCommandPaletteOpen) setIsCommandPaletteOpen(false);
+        else if (activeTool !== 'select') setActiveTool('select');
         else if (enteredId) setEnteredId(null);
         else {
           selectionHook.deselect();
@@ -543,6 +591,7 @@ export default function DesignFileTheme() {
       }
 
       // Single-key tool switches
+      if (e.metaKey || e.ctrlKey || e.altKey) return; // Cmd+R or Cmd+C is not a tool
       const k = e.key.toLowerCase();
       if (k === 'v') setActiveTool('select');
       else if (k === 'h') setActiveTool('hand');
@@ -556,6 +605,9 @@ export default function DesignFileTheme() {
       } else if (k === 't') {
         if (!isEditMode) handleBlockedAction();
         else setActiveTool('text');
+      } else if (k === 'p') {
+        if (!isEditMode) handleBlockedAction();
+        else setActiveTool('pen');
       }
     };
 
@@ -563,6 +615,7 @@ export default function DesignFileTheme() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
     isMobile,
+    activeTool,
     isEditMode,
     isCommandPaletteOpen,
     enteredId,
@@ -724,18 +777,19 @@ export default function DesignFileTheme() {
   // Layer selection from sidebar
   const handleSelectLayer = useCallback((layerId) => {
     selectionHook.select(layerId);
+    const drawn = createdElements.find((it) => it.id === layerId);
     setTimeout(() => {
       const el = document.getElementById(layerId);
       if (el) {
         setSelectedMeasure({
           w: Math.round(el.offsetWidth),
           h: Math.round(el.offsetHeight),
-          x: Math.round(el.offsetLeft),
-          y: Math.round(el.offsetTop)
+          x: drawn ? drawn.x : Math.round(el.offsetLeft),
+          y: drawn ? drawn.y : Math.round(el.offsetTop)
         });
       }
     }, 20);
-  }, [selectionHook]);
+  }, [selectionHook, createdElements]);
 
   // Scale Logo (Easter Egg 6)
   const handleScaleLogo = useCallback(() => {
@@ -774,7 +828,7 @@ export default function DesignFileTheme() {
   const mainMenu = [
     { label: 'Actions...', shortcut: '⌘K', action: openActions },
     { divider: true },
-    { label: 'File', items: [{ label: 'Restore original', action: handleRestoreOriginal }, downloadCv] },
+    { label: 'File', items: [{ label: 'Restore original', action: handleRestoreOriginal }, ...(isEditMode ? [{ label: 'Stop editing', action: handleStopEditing }] : []), downloadCv] },
     {
       label: 'View',
       items: [
@@ -832,6 +886,7 @@ export default function DesignFileTheme() {
             activeView={activeLeftView}
             onViewChange={setActiveLeftView}
             onRestoreOriginal={handleRestoreOriginal}
+            drawnElements={createdElements.filter((it) => it.page === shownPage && !deletedNodeIds.includes(it.id))}
             hiddenLayerIds={hiddenLayerIds}
             onToggleHideLayer={handleToggleHideLayer}
             lockedLayerIds={lockedLayerIds}
@@ -886,6 +941,12 @@ export default function DesignFileTheme() {
             onDeleteElement={handleDeleteElement}
             onDuplicateElement={handleDuplicateElement}
             deletedNodeIds={deletedNodeIds}
+            onUpdateElement={handleUpdateElement}
+            onToolChange={setActiveTool}
+            onInspect={handleInspect}
+            onCopyText={handleCopyText}
+            hiddenLayerIds={hiddenLayerIds}
+            lockedLayerIds={lockedLayerIds}
           />
 
           {/* Minimized UI: file bar on the left, Present and Share on the right */}
@@ -946,6 +1007,8 @@ export default function DesignFileTheme() {
             nodeStyles={nodeStyles}
             onUpdateStyle={handleUpdateStyle}
             onShowToast={showToast}
+            drawn={createdElements.find((it) => it.id === selectedId)}
+            layerName={customLayerNames[selectedId]}
           />
 
           {/* Floating Bottom Toolbar & Banner (UI3) */}
@@ -964,7 +1027,6 @@ export default function DesignFileTheme() {
             onOpenActions={openActions}
             onAskToEdit={handleStartAskToEdit}
             askToEditStatus={askToEditStatus}
-            onPenClick={() => showToast('The pen tool is resting today.')}
           />
         </>
       ) : (

@@ -1,6 +1,6 @@
 /**
  * Builds the figures out of simple solids and samples them into dots, away from the main thread.
- * Each dot: pos (xyz), tone (0–1), hot (0 plain, 1 accent, 2–5 print colours), act (how it moves: kind, phase, pivot).
+ * Each dot: pos (xyz), tone (0–1), hot (0 plain, 1 accent, 2–5 print colours, 6 red), act (how it moves: kind, phase, pivot).
  * Figures are about 2.4 units tall and stand on y = 0.
  */
 const mul = (m, v) => [
@@ -63,17 +63,23 @@ const hit = (p, own, parts) =>
     return !(q.cut !== undefined && y < q.cut);
   });
 
-const DENSITY = 30000; // tries per square unit
+const DENSITY = 95000; // tries per square unit
+const GAP = 0.0076; // one dot per cell of this size: an even, printed grain instead of clumps
+const spread = () => Math.random() + Math.random() + Math.random() - 1.5;
 const LIGHT = norm([-0.55, 0.75, 0.6]);
 
-function sample(list, count) {
+/* In a light room dots are ink, so they gather in the shade. In a dark room they are light, so they gather in the light. */
+function sample(list, count, night) {
+  const gap = GAP * Math.sqrt(160000 / count) ** 0.6;
+  const taken = new Set();
+  const share = 1 / (DENSITY * (count / 160000) * gap * gap);
   const parts = list.map((p) => ({ ...p, m: rotation(p.rot) }));
   const areas = parts.map(({ kind, r, dense }) => (r[0] * r[1] + r[1] * r[2] + r[0] * r[2]) * (kind === 'box' ? 8 : 4.2) * (dense || 1));
   const sum = areas.reduce((a, b) => a + b, 0);
   const out = { pos: new Float32Array(count * 3), tone: new Float32Array(count), hot: new Float32Array(count), act: new Float32Array(count * 3) };
   let i = 0;
   // Even density: darker means more dots, and what is left over hides behind other dots
-  const tries = sum * DENSITY * (count / 130000);
+  const tries = sum * DENSITY * (count / 160000);
   for (let n_ = 0; i < count && n_ < tries; n_ += 1) {
     let pick = Math.random() * sum;
     let k = 0;
@@ -122,17 +128,30 @@ function sample(list, count) {
     const w = mul(q.m, [p[0] * q.r[0], p[1] * q.r[1], p[2] * q.r[2]]).map((v, j) => v + q.c[j]);
     const wn = norm(mul(q.m, [n[0] / q.r[0], n[1] / q.r[1], n[2] / q.r[2]]));
     if (wn[2] < 0.015) continue;
-    const dark = 1 - Math.max(0, wn[0] * LIGHT[0] + wn[1] * LIGHT[1] + wn[2] * LIGHT[2]);
-    let ink = (q.ink ?? 0.06) + dark ** 1.7 * (q.shade ?? 0.75);
-    if (q.kind !== 'box' && wn[2] < 0.26) edge = 1;
-    if (q.stripes && Math.sin(local[1] * q.stripes) > 0.35) ink += 0.45;
-    if (q.lines && Math.sin(local[1] * q.lines) > 0.5 && Math.abs(local[0]) < 0.78) ink += 0.7;
-    ink = Math.max(ink, edge * 0.9);
-    if (Math.random() > ink || (!q.ghost && hit(w, q, parts))) continue;
+    const lit = Math.max(0, wn[0] * LIGHT[0] + wn[1] * LIGHT[1] + wn[2] * LIGHT[2]);
+    const shade = q.shade ?? 0.75;
+    let ink = (q.ink ?? 0.06) + (night ? lit ** 1.6 : (1 - lit) ** 1.9) * shade;
+    // Round things get a soft dark rim, flat things a thin line
+    if (q.kind !== 'box' && !q.soft) ink += (1 - wn[2]) ** (night ? 4 : 2.6) * (night ? 0.75 : 1.15);
+    if (q.soft || (q.kind === 'cyl' && edge && Math.abs(n[1]) < 0.5)) edge = 0;
+    if (q.stripes) ink = Math.sin(local[1] * q.stripes) > 0 ? ink + (night ? 0.5 : 0.62) : ink * 0.55;
+    if (edge) ink = 1;
+    // Several tries land in one cell, so each of them gets its share of the wanted density
+    if (Math.random() > 1 - (1 - Math.min(ink, 0.998)) ** share) continue;
+    const cell = Math.round(w[0] / gap) * 8192 + Math.round(w[1] / gap);
+    if (taken.has(cell) || (!q.ghost && hit(w, q, parts))) continue;
+    if (!q.act || q.act[0] === NOD) taken.add(cell);
     out.pos.set(w, i * 3);
-    out.tone[i] = 0.7 + Math.random() * 0.3;
+    out.tone[i] = 1;
     out.hot[i] = q.hot || 0;
     if (q.act) out.act.set(q.act, i * 3);
+    i += 1;
+  }
+  // A little dust on the tray grounds the figure
+  for (let d = 0; d < 1500 * (count / 160000) && i < count; d += 1) {
+    const z = Math.abs(spread()) * 0.6 + 0.1;
+    out.pos.set([spread() * 0.95, 0.006 - z * 0.12, z], i * 3);
+    out.tone[i] = night ? 0.55 : 1;
     i += 1;
   }
   for (let j = i; j < count && i; j += 1) {
@@ -153,6 +172,7 @@ const WIND = 4;
 const TAIL = 5;
 const RUN = 7;
 const PRINT = 8;
+const RED = 6;
 
 const FIGURES = {
   bridge: () => {
@@ -175,68 +195,159 @@ const FIGURES = {
     return parts;
   },
 
-  pigeon: () => {
-    const head = { act: [NOD, 0, 1.3] };
+  /* An online class: the teacher on the screen, two students with headsets in front of it */
+  classroom: () => {
+    const skin = { ink: 0.42, shade: 0.75 };
+    const hair = { ink: 0.02, shade: 0.12 };
+    const hole = { ink: 0, shade: 0, soft: true };
+    const spark = { ink: 1, soft: true, dense: 4 };
+    const student = (x, side, girl) => {
+      const act = [NOD, side * 1.4 + 2, 1.2];
+      const top = 1.26;
+      return [
+        // desk and open book
+        box([x, 0.56, 0.5], [0.52, 0.026, 0.2], null, { ink: 0.35 }),
+        box([x, 0.3, 0.5], [0.46, 0.23, 0.02], null, { ink: 0.1, shade: 0.12 }),
+        box([x - 0.15, 0.62, 0.6], [0.16, 0.01, 0.08], [0.6, 0, 0.1], { ink: 0.75 }),
+        box([x + 0.15, 0.62, 0.6], [0.16, 0.01, 0.08], [0.6, 0, -0.1], { ink: 0.75 }),
+        // jumper, arms and hands
+        ball([x, 0.7, 0.14], [0.31, 0.38, 0.23], null, { hot: girl ? 0 : 1, ink: 0.1, shade: 0.7, stripes: 17 }),
+        ball([x - 0.3, 0.72, 0.28], [0.1, 0.21, 0.11], [-0.5, 0, -0.35], { hot: girl ? 0 : 1, ink: 0.15, shade: 0.8 }),
+        ball([x + 0.3, 0.72, 0.28], [0.1, 0.21, 0.11], [-0.5, 0, 0.35], { hot: girl ? 0 : 1, ink: 0.15, shade: 0.8 }),
+        ball([x - 0.3, 0.65, 0.52], [0.075, 0.07, 0.07], null, skin),
+        ball([x + 0.3, 0.65, 0.52], [0.075, 0.07, 0.07], null, skin),
+        // head and hair
+        ball([x, top, 0.18], [0.33, 0.32, 0.3], null, { ...skin, act }),
+        ball([x, top + 0.09, 0.12], [0.355, 0.3, 0.32], [-0.45, 0, 0], { ...hair, cut: 0.16, act }),
+        ...(girl
+          ? [-1, 1].flatMap((s) => [
+              ball([x + s * 0.44, top - 0.02, 0.02], [0.12, 0.22, 0.12], [0, 0, s * 0.4], { ink: 0.05, shade: 0.3, act }),
+              ball([x + s * 0.36, top + 0.17, 0.08], [0.06, 0.06, 0.06], null, { hot: RED, ink: 0.8, act })
+            ])
+          : [-2, -1, 0, 1, 2].map((d) => bar(x + d * 0.035, top + 0.38, x + d * 0.085, top + 0.52 - Math.abs(d) * 0.02, 0.009, 0.12, { ink: 1, dense: 4, act }))),
+        // face: eyes with a spark, brows, a big smile
+        ...[-0.12, 0.12].flatMap((d) => [
+          ball([x + d, top - 0.01, 0.46], [0.042, 0.058, 0.02], null, { ...hole, act }),
+          ball([x + d + 0.014, top + 0.018, 0.49], [0.014, 0.016, 0.01], null, { ...spark, act }),
+          ...arc(x + d, top + 0.075, 0.055, 0.032, 0.5, Math.PI - 0.5, 4, 0.009, 0.46, { ...hole, act })
+        ]),
+        ball([x, top - 0.135, 0.445], [0.1, 0.055, 0.03], [Math.PI, 0, 0], { ...hole, cut: 0, act }),
+        box([x, top - 0.143, 0.48], [0.035, 0.012, 0.006], null, { ...spark, act }),
+        ball([x, top - 0.055, 0.48], [0.022, 0.017, 0.02], null, { ...hole, act }),
+        // headset
+        ...arc(x, top + 0.01, 0.385, 0.42, 0.08, Math.PI - 0.08, 20, 0.024, 0.17, { hot: 1, ink: 1, act }),
+        ...[-1, 1].map((s) => ball([x + s * 0.37, top - 0.01, 0.18], [0.07, 0.12, 0.1], null, { hot: 1, ink: 0.65, act })),
+        ...arc(x + side * 0.08, top - 0.05, 0.3, 0.17, side > 0 ? 0 : Math.PI, side > 0 ? -1.15 : Math.PI + 1.15, 9, 0.011, 0.4, { hot: 1, ink: 1, dense: 2, act })
+      ];
+    };
+    const W = 0.98;
+    const y = 1.62;
+    const chalk = { ink: 1, dense: 2, soft: true };
     return [
-      box([0.02, 0.1, 0], [0.92, 0.1, 0.42], [0, 0.12, 0], { ink: 0.05 }),
-      box([-0.06, 0.29, 0], [0.8, 0.085, 0.38], [0, -0.16, 0], { ink: 0.6 }),
-      box([0.05, 0.455, 0], [0.7, 0.075, 0.36], [0, 0.2, 0], { hot: 1, ink: 0.55 }),
-      cyl([-0.14, 0.62, 0.1], [0.026, 0.12, 0.026], null, { hot: 1, ink: 0.9 }),
-      cyl([0.16, 0.62, 0.1], [0.026, 0.12, 0.026], null, { hot: 1, ink: 0.9 }),
-      ball([-0.02, 1.08, 0], [0.64, 0.42, 0.42], [0, 0, 0.38], { shade: 0.8 }),
-      ball([-0.72, 0.84, -0.04], [0.38, 0.09, 0.2], [0, 0, 0.5], { ink: 0.5 }),
-      ball([-0.14, 1.08, 0.33], [0.46, 0.24, 0.16], [0, 0, 0.42], { ink: 0.12, stripes: 9 }),
-      ball([0.36, 1.42, 0.02], [0.23, 0.34, 0.24], [0, 0, -0.3], { ink: 0.4, shade: 0.5, ...head }),
-      ball([0.45, 1.74, 0.04], [0.27, 0.26, 0.26], null, { ...head }),
-      ball([0.77, 1.69, 0.08], [0.16, 0.06, 0.07], [0, 0, -0.18], { hot: 1, ink: 0.9, ...head }),
-      ball([0.55, 1.79, 0.26], [0.08, 0.08, 0.05], null, { ink: 0, shade: 0.05, ...head }),
-      ball([0.58, 1.79, 0.31], [0.036, 0.04, 0.03], null, { ink: 1, ...head }),
-      box([0.43, 1.97, 0.02], [0.2, 0.07, 0.18], [0.12, 0, 0.06], { ink: 0.85, ...head }),
-      box([0.43, 2.07, 0.02], [0.4, 0.022, 0.32], [0.5, 0.6, 0.05], { ink: 0.7, ...head }),
-      cyl([0.02, 1.92, 0.24], [0.012, 0.14, 0.012], null, { hot: 1, ink: 1, dense: 2, ...head }),
-      ball([0.02, 1.75, 0.24], [0.04, 0.075, 0.04], null, { hot: 1, ink: 1, ...head })
+      // the screen
+      box([0, y, -0.42], [W, 0.72, 0.04], null, { ink: 0.012, shade: 0.01 }),
+      ...[-1, 1].map((s) => box([0, y + s * 0.72, -0.39], [W + 0.03, 0.03, 0.05], null, { ink: 0.95 })),
+      ...[-1, 1].map((s) => box([s * W, y, -0.39], [0.03, 0.72, 0.05], null, { ink: 0.95 })),
+      box([0, 0.66, -0.46], [0.09, 0.28, 0.04], null, { ink: 0.5 }),
+      box([0, 0.36, -0.4], [0.42, 0.03, 0.2], null, { ink: 0.7 }),
+      // LIVE
+      ball([-0.82, 2.2, -0.35], [0.042, 0.042, 0.02], null, { hot: RED, ink: 1, dense: 3 }),
+      box([-0.63, 2.2, -0.35], [0.11, 0.02, 0.01], null, { ink: 1, dense: 2 }),
+      // the teacher
+      ball([-0.36, 1.26, -0.3], [0.33, 0.36, 0.1], null, { hot: 1, ink: 0.25, shade: 0.6, cut: -0.6 }),
+      cyl([-0.36, 1.62, -0.28], [0.07, 0.07, 0.05], null, skin),
+      ball([-0.36, 1.83, -0.26], [0.19, 0.22, 0.12], null, { ...skin, act: [NOD, 0, 1.7] }),
+      ball([-0.36, 1.91, -0.29], [0.215, 0.2, 0.13], [-0.35, 0, 0], { ...hair, cut: 0.1, act: [NOD, 0, 1.7] }),
+      ball([-0.36, 2.13, -0.29], [0.08, 0.08, 0.08], null, { ...hair, act: [NOD, 0, 1.7] }),
+      ...[-0.08, 0.08].flatMap((d) => arc(-0.36 + d, 1.83, 0.055, 0.055, 0, 5.7, 10, 0.008, -0.13, { ...hole, act: [NOD, 0, 1.7] })),
+      ...arc(-0.36, 1.76, 0.07, 0.05, Math.PI + 0.4, 2 * Math.PI - 0.4, 5, 0.01, -0.14, { ...hole, act: [NOD, 0, 1.7] }),
+      bar(-0.12, 1.36, 0.14, 1.66, 0.045, -0.27, { hot: 1, ink: 0.5 }),
+      ball([0.16, 1.69, -0.25], [0.05, 0.05, 0.05], null, skin),
+      bar(0.18, 1.71, 0.3, 1.86, 0.01, -0.24, chalk),
+      // what is on the board: a triangle, A + B
+      bar(0.36, 1.46, 0.7, 1.46, 0.012, -0.35, { ...chalk, hot: 1 }),
+      bar(0.36, 1.46, 0.53, 1.76, 0.012, -0.35, { ...chalk, hot: 1 }),
+      bar(0.7, 1.46, 0.53, 1.76, 0.012, -0.35, { ...chalk, hot: 1 }),
+      bar(0.36, 1.95, 0.44, 2.17, 0.012, -0.35, chalk),
+      bar(0.52, 1.95, 0.44, 2.17, 0.012, -0.35, chalk),
+      bar(0.4, 2.03, 0.48, 2.03, 0.01, -0.35, chalk),
+      bar(0.58, 2.06, 0.7, 2.06, 0.011, -0.35, chalk),
+      bar(0.64, 2.0, 0.64, 2.12, 0.011, -0.35, chalk),
+      bar(0.78, 1.95, 0.78, 2.17, 0.012, -0.35, chalk),
+      ...arc(0.78, 2.115, 0.08, 0.055, Math.PI / 2, -Math.PI / 2, 6, 0.011, -0.35, chalk),
+      ...arc(0.78, 2.005, 0.1, 0.055, Math.PI / 2, -Math.PI / 2, 6, 0.011, -0.35, chalk),
+      ...student(-1.13, -1, false),
+      ...student(1.13, 1, true)
     ];
   },
 
-  kites: () => {
-    const cloud = [
-      [0, 0.42, 0, 0.62, 0.36],
-      [-0.62, 0.32, 0, 0.42, 0.26],
-      [0.64, 0.32, 0, 0.44, 0.27],
-      [-0.3, 0.6, -0.05, 0.36, 0.28],
-      [0.34, 0.58, 0.02, 0.36, 0.27],
-      [-1.02, 0.24, 0, 0.26, 0.16],
-      [1.04, 0.24, 0, 0.26, 0.16]
-    ].map(([x, y, z, rx, ry]) => ball([x, y, z], [rx, ry, 0.36], null, { shade: 0.7 }));
-    const kites = [
-      [-1.25, 1.62, 0.28, 0.2, 1],
-      [-0.62, 2.12, 0.3, -0.15, 0],
-      [0.05, 1.66, 0.26, 0.12, 1],
-      [0.62, 2.2, 0.3, 0.1, 0],
-      [1.25, 1.7, 0.3, -0.25, 1]
-    ].flatMap(([x, y, s, lean, hot], i) => {
-      const act = [WIND, i * 1.7, 0.7];
-      const z = 0.1 + (i % 2) * 0.1;
-      const look = { hot, act, shade: 0.4 };
-      return [
-        box([x, y, z], [s * 0.72, s * 0.72, 0.012], [0, 0, Math.PI / 4 + lean], { ink: hot ? 0.55 : 0.28, ...look }),
-        bar(x + Math.sin(lean) * s, y - Math.cos(lean) * s, x - Math.sin(lean) * s, y + Math.cos(lean) * s, 0.012, z + 0.03, { act, ink: 1, dense: 1.6 }),
-        ...arc(x + Math.sin(lean) * s * 0.35, y - s * 0.32, s * 0.88, s * 0.62, 0.15, Math.PI - 0.15, 7, 0.01, z + 0.03, { act, ink: 1, dense: 1.6 }),
-        box([x + Math.sin(lean) * s * 1.12, y - s * 1.14, z], [0.07, 0.07, 0.01], [0, 0, 0.1 + lean], { ink: 0.9, act }),
-        bar(x + Math.sin(lean) * s, y - s * 1.1, x * 0.28, 0.78, 0.007, z - 0.02, { act, ink: 1, dense: 2.2 })
-      ];
+  /* A digital marketing agency: one megaphone, and everything that flies out of it */
+  megaphone: () => {
+    const [lean, open] = [-1.2, -0.5];
+    const way = [-Math.cos(open) * Math.sin(lean), Math.cos(lean), Math.sin(open) * Math.sin(lean)];
+    const on = (t) => [-0.95 + way[0] * t, 0.98 + way[1] * t, -0.1 + way[2] * t];
+    const rot = [0, open, lean];
+    const cone = Array.from({ length: 22 }, (_, i) => {
+      const r = 0.17 + 0.42 * (i / 21) ** 1.35;
+      return cyl(on(0.32 + i * 0.046), [r, 0.026, r], rot, { ink: 0.12, shade: 0.85, soft: true });
     });
-    return [...cloud, ...kites];
+    const card = (x, y, w, h, turn, i) => {
+      const act = [NOD, i * 1.9, y];
+      return { act, base: box([x, y, 0.1], [w, h, 0.02], [0, 0, turn], { ink: 0.03, shade: 0.12, act }) };
+    };
+    const post = card(1.12, 2.12, 0.3, 0.33, -0.12, 0);
+    const chart = card(-0.62, 2.12, 0.36, 0.27, 0.1, 1);
+    const like = card(0.2, 2.32, 0.25, 0.14, 0.06, 2);
+    const heart = (x, y, z, k, look) => [
+      ball([x - 0.052 * k, y + 0.04 * k, z], [0.066 * k, 0.066 * k, 0.03], null, look),
+      ball([x + 0.052 * k, y + 0.04 * k, z], [0.066 * k, 0.066 * k, 0.03], null, look),
+      box([x, y - 0.012 * k, z], [0.068 * k, 0.068 * k, 0.022], [0, 0, Math.PI / 4], look)
+    ];
+    const red = { hot: RED, ink: 0.95, shade: 0.1, soft: true, dense: 1.6 };
+    const mouth = on(1.31);
+    return [
+      // megaphone: grip, body, cone, rim
+      cyl(on(0.1), [0.2, 0.2, 0.2], rot, { hot: 1, ink: 0.6, shade: 0.5 }),
+      ball(on(-0.12), [0.13, 0.07, 0.13], rot, { ink: 0.85 }),
+      ...cone,
+      cyl(on(1.3), [0.62, 0.035, 0.62], rot, { hot: 1, ink: 0.85, shade: 0.2 }),
+      cyl(on(1.335), [0.52, 0.012, 0.52], rot, { ink: 0.88, shade: 0, soft: true }),
+      ball(on(1.34), [0.15, 0.1, 0.15], rot, { hot: 1, ink: 0.7, shade: 0.5 }),
+      box([-0.72, 0.68, 0.02], [0.075, 0.27, 0.075], [0, open, -0.2], { ink: 0.65 }),
+      box([-0.52, 0.72, 0.1], [0.05, 0.12, 0.05], [0, open, -0.2], { hot: 1, ink: 0.9 }),
+      // the sound
+      ...[0, 1, 2].flatMap((i) => arc(mouth[0] + 0.02, mouth[1] + 0.02, 0.72 + i * 0.15, 0.7 + i * 0.13, -0.5, 0.3, 9, 0.024 - i * 0.004, 0.5, { hot: 1, ink: 1, dense: 1.5, act: [NOD, 5 - i * 0.7, 1.2] })),
+      // a post with a picture
+      post.base,
+      box([1.13, 2.2, 0.13], [0.24, 0.17, 0.01], [0, 0, -0.12], { hot: 1, ink: 0.5, act: post.act }),
+      box([1.14, 1.96, 0.13], [0.12, 0.02, 0.01], [0, 0, -0.12], { ink: 1, dense: 1.5, act: post.act }),
+      ...heart(0.93, 1.97, 0.14, 0.85, { ...red, act: post.act }),
+      // a chart that goes up
+      chart.base,
+      ...[0.1, 0.16, 0.24, 0.36].map((h, i) => box([-0.87 + i * 0.155, 1.9 + h / 2 + i * 0.016, 0.13], [0.045, h / 2, 0.01], [0, 0, 0.1], { ink: 0.95, hot: i === 3 ? 1 : 0, dense: 1.5, act: chart.act })),
+      // likes
+      like.base,
+      ...heart(0.08, 2.31, 0.14, 1.1, { ...red, act: like.act }),
+      box([0.3, 2.33, 0.13], [0.09, 0.026, 0.01], [0, 0, 0.06], { ink: 1, dense: 1.5, act: like.act }),
+      ...heart(1.55, 1.62, 0.2, 1.5, { ...red, act: [NOD, 4, 1.7] }),
+      ...heart(-1.28, 1.86, 0.1, 1.15, { ...red, act: [NOD, 2.6, 1.8] }),
+      // play button
+      ball([1.4, 0.8, 0.2], [0.2, 0.2, 0.04], null, { ink: 0.9, act: [NOD, 1.1, 1] }),
+      ...[0, 1, 2, 3, 4, 5].map((i) => box([1.34 + i * 0.024, 0.8, 0.26], [0.013, 0.095 - i * 0.0165, 0.01], null, { ink: 0, shade: 0, soft: true, act: [NOD, 1.1, 1] }))
+    ];
   },
 
   printer: () => {
     const page = { act: [PRINT, 0, 1.0] };
     return [
-      box([0, 0.5, 0], [1.05, 0.36, 0.5], null, { shade: 0.6 }),
-      box([0, 0.93, -0.02], [0.92, 0.08, 0.42], null, { ink: 0.55 }),
-      box([0, 0.12, 0.1], [1.12, 0.06, 0.56], null, { ink: 0.8 }),
-      box([0.66, 0.62, 0.52], [0.24, 0.1, 0.02], null, { ink: 0.75 }),
-      ball([0.52, 0.62, 0.55], [0.032, 0.032, 0.02], null, { hot: 1, ink: 1, dense: 2 }),
+      box([0, 0.5, 0], [1.05, 0.36, 0.5], null, { ink: 0.02, shade: 0.3 }),
+      box([0, 0.93, -0.02], [0.92, 0.08, 0.42], null, { ink: 0.3, shade: 0.7 }),
+      box([0, 0.12, 0.1], [1.12, 0.06, 0.56], null, { ink: 0.6 }),
+      box([-0.12, 0.5, 0.52], [0.72, 0.035, 0.02], null, { ink: 0.9 }),
+      ...[0.36, 0.3].map((y) => box([-0.12, y, 0.52], [0.72, 0.006, 0.01], null, { ink: 1, dense: 3 })),
+      box([0.76, 0.66, 0.52], [0.2, 0.12, 0.02], null, { ink: 0.3 }),
+      ...[0, 1, 2].map((i) => ball([0.66 + i * 0.1, 0.46, 0.52], [0.026, 0.026, 0.02], null, { ink: 1, soft: true, dense: 3 })),
+      ball([0.76, 0.66, 0.55], [0.04, 0.04, 0.02], null, { hot: 1, ink: 1, soft: true, dense: 4 }),
       box([0, 1.58, -0.02], [0.62, 0.62, 0.012], [-0.08, 0, 0], { ink: 0.02, shade: 0.1, ...page }),
       ...[2.02, 1.9, 1.78].map((y, i) => box([-0.1 - i * 0.05, y, 0.02], [0.38 - i * 0.05, 0.028, 0.01], [-0.08, 0, 0], { ink: 0.95, dense: 1.5, ...page })),
       box([0, 1.4, 0.03], [0.48, 0.24, 0.01], [-0.08, 0, 0], { ink: 0.35, ...page }),
@@ -253,7 +364,7 @@ const FIGURES = {
       [0.45, 1.62, 0.26, 1],
       [0.9, 1.72, 0.2, 0],
       [1.5, 2.12, 0.3, 1]
-    ].flatMap(([x, y, h, hot]) => [box([x, y, -0.75], [0.12, h, 0.08], null, { hot, ink: hot ? 0.7 : 0.25 }), bar(x, y - h - 0.16, x, y + h + 0.16, 0.012, -0.75, { hot, ink: 1 })]);
+    ].flatMap(([x, y, h, hot]) => [box([x, y, -0.75], [0.12, h, 0.08], null, { hot: hot || RED, ink: 0.7 }), bar(x, y - h - 0.16, x, y + h + 0.16, 0.012, -0.75, { hot: hot || RED, ink: 1 })]);
     const head = { act: [NOD, 2.2, 0.95] };
     const dark = { ink: 0.3, shade: 0.75 };
     return [
@@ -309,7 +420,7 @@ const FIGURES = {
   phone: () => {
     const tilt = [0, 0.28, 0];
     const on = (x, y, z) => [-0.5 + x * Math.cos(0.28) + z * Math.sin(0.28), y, z * Math.cos(0.28) - x * Math.sin(0.28)];
-    const candles = [0.5, 0.62, 0.56, 0.74, 0.84, 0.78, 0.98].map((y, i) => box(on(-0.36 + i * 0.12, y + 0.42, 0.09), [0.034, 0.1, 0.01], tilt, { hot: i % 3 === 1 ? 0 : 1, ink: 0.9, dense: 1.5 }));
+    const candles = [0.5, 0.62, 0.56, 0.74, 0.84, 0.78, 0.98].map((y, i) => box(on(-0.36 + i * 0.12, y + 0.42, 0.09), [0.034, 0.1, 0.01], tilt, { hot: i % 3 === 1 ? RED : 1, ink: 0.9, dense: 1.5 }));
     const bars = [0.14, 0.3, 0.52, 0.34, 0.68, 0.46, 0.24, 0.4, 0.16].map((h, i) => box([0.36 + i * 0.13, 1.2, 0.1], [0.036, h, 0.036], null, { hot: 1, ink: 0.7, act: [WAVEFORM, i * 0.8, 1.2], dense: 1.4 }));
     return [
       box([-0.5, 1.2, 0], [0.56, 1.14, 0.07], tilt, { ink: 0.03, shade: 0.45 }),
@@ -319,14 +430,14 @@ const FIGURES = {
       box(on(-0.28, 1.87, 0.09), [0.14, 0.022, 0.01], tilt, { ink: 0.7, hot: 1 }),
       ...candles,
       box(on(-0.23, 0.62, 0.09), [0.2, 0.07, 0.01], tilt, { hot: 1, ink: 0.85 }),
-      box(on(0.23, 0.62, 0.09), [0.2, 0.07, 0.01], tilt, { ink: 0.85 }),
+      box(on(0.23, 0.62, 0.09), [0.2, 0.07, 0.01], tilt, { hot: RED, ink: 0.85 }),
       ball(on(0, 0.33, 0.09), [0.1, 0.1, 0.02], tilt, { ink: 0.95, dense: 1.5 }),
       ...bars
     ];
   }
 };
 
-self.onmessage = ({ data: { name, count } }) => {
-  const f = sample(FIGURES[name](), count);
+self.onmessage = ({ data: { name, count, night } }) => {
+  const f = sample(FIGURES[name](), count, night);
   self.postMessage({ name, ...f }, [f.pos.buffer, f.tone.buffer, f.hot.buffer, f.act.buffer]);
 };

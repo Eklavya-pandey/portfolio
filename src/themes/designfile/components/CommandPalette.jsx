@@ -202,7 +202,7 @@ export default function CommandPalette({
 
         <div className="df-cmd-list">
           {filteredCommands.length === 0 ? (
-            <div style={{ padding: '24px', textAlign: 'center', color: '#888' }}>
+            <div style={{ padding: '24px', textAlign: 'center', color: 'var(--df-text-secondary)' }}>
               No matching commands
             </div>
           ) : (
@@ -218,7 +218,7 @@ export default function CommandPalette({
                   >
                     <span className="df-cmd-item-icon">{cmd.icon}</span>
                     <span style={{ flex: 1 }}>{cmd.label}</span>
-                    <span style={{ fontSize: '10px', color: '#777' }}>
+                    <span style={{ fontSize: '10px', color: 'var(--df-text-secondary)' }}>
                       ↵
                     </span>
                   </div>
@@ -231,9 +231,9 @@ export default function CommandPalette({
         {/* Discovery Counter in Footer (Part 5) */}
         <div
           style={{
-            borderTop: '1px solid #E6E6E6',
+            borderTop: '1px solid var(--df-panel-border)',
             padding: '10px 14px',
-            background: '#FAFAFA',
+            background: 'var(--df-field)',
             borderBottomLeftRadius: '10px',
             borderBottomRightRadius: '10px',
             display: 'flex',
@@ -242,14 +242,14 @@ export default function CommandPalette({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '11px', fontWeight: 600, color: '#1E1E1E' }}>
+            <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--df-text-main)' }}>
               Easter eggs found: {discoveredEggs.length} / 10
             </span>
-            <span style={{ fontSize: '10px', color: '#0A78CC', fontWeight: 600 }}>
+            <span style={{ fontSize: '10px', color: 'var(--df-blue-text)', fontWeight: 600 }}>
               {Math.round((discoveredEggs.length / 10) * 100)}%
             </span>
           </div>
-          <div style={{ fontSize: '11px', color: '#6B6B6B', fontStyle: 'italic' }}>
+          <div style={{ fontSize: '11px', color: 'var(--df-text-secondary)', fontStyle: 'italic' }}>
             {unfoundEgg
               ? `Hint: ${unfoundEgg.hint}`
               : 'All 10 Easter eggs discovered! You are a Figma master.'}

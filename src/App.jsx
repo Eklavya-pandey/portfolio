@@ -36,7 +36,7 @@ export default function App() {
       const link = document.createElement('link');
       link.id = 'theme-fonts-scroll3d';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono&display=swap';
       document.head.appendChild(link);
     }
 

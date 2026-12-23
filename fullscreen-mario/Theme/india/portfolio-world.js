@@ -935,7 +935,13 @@
           window.FinalBoss.reset();
         }
         updateStageButtons();
+        window.map_settings.canGoBack = false;
         var moved = origSetLocation.call(window.MapsManager, l);
+        if (meta.kind === "themes") {
+          // Every pipe is there from the start, and none disappears when it is passed
+          window.MapsManager.spawnMap(9999);
+          window.map_settings.canGoBack = true;
+        }
         // The ledge before the boss bridge is 24 units above the palace floor
         if (idx === 11) window.setBottom(window.player, (window.map_settings.floor - 24) * window.unitsize);
         return moved;

@@ -91,7 +91,7 @@ function maintainSolids(update) {
     if(solid.alive) {
       if(solid.movement) solid.movement(solid);
     }
-    if(!solid.alive || solid.right < QuadsKeeper.getDelX())
+    if(!solid.alive || (solid.right < QuadsKeeper.getDelX() && !map_settings.canGoBack))
       deleteThing(solid, solids, i);
   }
 }
@@ -206,11 +206,15 @@ function maintainPlayer(update) {
   // It's multiplied by 0 or 1 for map.canscroll
   window.scrolloffset = (map_settings.canscroll/* || (map.random && !map.noscroll)*/) * (player.right - gamescreen.middlex);
   // Phones show more of the level at once, so stop before the view runs past the last ground
-  if(scrolloffset > 0 && isPhoneScreen()) {
+  if(scrolloffset > 0 && (isPhoneScreen() || map_settings.canGoBack)) {
     scrolloffset = min(scrolloffset, max(0, MapsManager.getGroundEnd() * unitsize - gamescreen.right));
   }
   if(scrolloffset > 0) {
     scrollWindow(lastscroll = round(min(player.scrollspeed, scrolloffset)));
+  }
+  // The theme room is the only place where the view also follows Player back to the left
+  else if(map_settings.canGoBack && gamescreen.left > 0 && player.left < gamescreen.middlex * .6) {
+    scrollWindow(lastscroll = -round(min(player.scrollspeed, gamescreen.middlex * .6 - player.left, gamescreen.left)));
   }
   else lastscroll = 0;
 }

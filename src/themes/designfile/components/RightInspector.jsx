@@ -5,6 +5,7 @@ import { ChevronIcon, CloseIcon, SearchIcon } from './figmaIcons';
 import {
   getProjectById,
   getFrameById,
+  getLayerName,
   portfolioData
 } from '../designfileData';
 
@@ -29,7 +30,9 @@ export default function RightInspector({
   onCanvasBgChange,
   nodeStyles = {},
   onUpdateStyle,
-  onShowToast
+  onShowToast,
+  drawn = null, // the selected element, if the visitor drew it
+  layerName = null
 }) {
   const [copiedCss, setCopiedCss] = useState(false);
   const [isZoomMenuOpen, setIsZoomMenuOpen] = useState(false);
@@ -37,13 +40,16 @@ export default function RightInspector({
   const project = selectedId ? getProjectById(selectedId) : null;
   const frame = selectedId && !project ? getFrameById(selectedId, activePage) : null;
 
+  const title = layerName || (project ? project.title : frame ? frame.name : drawn ? drawn.name : getLayerName(selectedId) || selectedId);
+  const kind = project ? 'COMPONENT' : drawn ? { rect: 'RECTANGLE', text: 'TEXT', path: 'VECTOR' }[drawn.type] || 'FRAME' : frame ? 'FRAME' : 'LAYER';
+  const fillNow = drawn ? { rect: '#D9D9D9', path: '#D9D9D9' }[drawn.type] || '#FFFFFF' : '#FFFFFF';
   const currentStyles = (selectedId && nodeStyles[selectedId]) || {};
 
   // Measured coordinates
   const measuredW = currentStyles.width || (selectedMeasure?.w ? `${selectedMeasure.w}` : project ? '360' : frame ? '1024' : 'Auto');
   const measuredH = currentStyles.height || (selectedMeasure?.h ? `${selectedMeasure.h}` : project ? '480' : frame ? 'Auto' : 'Auto');
-  const measuredX = currentStyles.x !== undefined ? currentStyles.x : (selectedMeasure?.x ?? 0);
-  const measuredY = currentStyles.y !== undefined ? currentStyles.y : (selectedMeasure?.y ?? 0);
+  const measuredX = (selectedMeasure?.x ?? 0) + (currentStyles.x || 0);
+  const measuredY = (selectedMeasure?.y ?? 0) + (currentStyles.y || 0);
 
   // Determine active tab based on mode if not specified
   const effectiveTab = isDevMode
@@ -66,7 +72,7 @@ font-family: 'Inter', sans-serif;`;
     }
 
     const lines = [
-      `/* Element: ${project ? project.title : frame ? frame.name : selectedId} */`,
+      `/* Element: ${title} */`,
       `width: ${measuredW}${typeof measuredW === 'number' || !isNaN(measuredW) ? 'px' : ''};`,
       `height: ${measuredH}${typeof measuredH === 'number' || !isNaN(measuredH) ? 'px' : ''};`,
       `position: relative;`,
@@ -212,7 +218,7 @@ font-family: 'Inter', sans-serif;`;
             <div className="df-prop-row">
               <span className="df-prop-label">TARGET</span>
               <span className="df-prop-value">
-                {selectedId ? (project ? project.title : frame ? frame.name : selectedId) : 'Canvas'}
+                {selectedId ? title : 'Canvas'}
               </span>
             </div>
             <div className="df-prop-row">
@@ -245,13 +251,13 @@ font-family: 'Inter', sans-serif;`;
             <pre
               className="df-dev-code font-mono"
               style={{
-                background: '#FAFAFA',
-                border: '1px solid #E6E6E6',
+                background: 'var(--df-field)',
+                border: '1px solid var(--df-panel-border)',
                 borderRadius: '6px',
                 padding: '10px',
                 fontSize: '11px',
                 lineHeight: 1.45,
-                color: '#1E1E1E',
+                color: 'var(--df-text-main)',
                 overflowX: 'auto',
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-all'
@@ -278,7 +284,7 @@ font-family: 'Inter', sans-serif;`;
               {commentFilter && (
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#888', padding: 0 }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--df-text-secondary)', padding: 0 }}
                   onClick={() => onCommentFilterChange && onCommentFilterChange('')}
                 >
                   <CloseIcon />
@@ -304,8 +310,8 @@ font-family: 'Inter', sans-serif;`;
                       <div className="df-thread-reply">
                         <div className="df-reply-avatar">N</div>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: '11px', fontWeight: 600, color: '#1E1E1E' }}>Naveen</div>
-                          <div style={{ fontSize: '12px', color: '#444' }}>{thread.reply}</div>
+                          <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--df-text-main)' }}>Naveen</div>
+                          <div style={{ fontSize: '12px', color: 'var(--df-text-main)' }}>{thread.reply}</div>
                         </div>
                       </div>
                     )}
@@ -318,7 +324,7 @@ font-family: 'Inter', sans-serif;`;
 
         {/* TAB: PROTOTYPE */}
         {effectiveTab === 'prototype' && (
-          <div style={{ textAlign: 'center', padding: '40px 16px', color: '#6B6B6B' }}>
+          <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--df-text-secondary)' }}>
             <div style={{ fontSize: '24px', marginBottom: '8px' }}>❖</div>
             <p style={{ fontSize: '13px', lineHeight: 1.4 }}>
               Prototype is not available in this file.
@@ -334,13 +340,13 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-section-title">PROPERTIES</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">NAME</span>
-                  <span className="df-prop-value" title={project ? project.title : frame ? frame.name : selectedId}>
-                    {project ? project.title : frame ? frame.name : selectedId}
+                  <span className="df-prop-value" title={title}>
+                    {title}
                   </span>
                 </div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">TYPE</span>
-                  <span className="df-prop-value">{project ? 'COMPONENT' : 'FRAME'}</span>
+                  <span className="df-prop-value">{kind}</span>
                 </div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">SIZE</span>
@@ -476,12 +482,14 @@ font-family: 'Inter', sans-serif;`;
                   <span className="df-prop-label">CANVAS</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <input
+                      aria-label="Canvas color picker"
                       type="color"
                       value={canvasBg}
                       onChange={(e) => onCanvasBgChange && onCanvasBgChange(e.target.value)}
                       style={{ width: '22px', height: '22px', padding: 0, border: 'none', cursor: 'pointer', borderRadius: '4px' }}
                     />
                     <input
+                      aria-label="Canvas color"
                       type="text"
                       className="df-prop-input"
                       value={canvasBg}
@@ -496,12 +504,12 @@ font-family: 'Inter', sans-serif;`;
               <div>
                 {/* Header */}
                 <div className="df-section-title">
-                  {project ? 'COMPONENT' : frame ? 'FRAME' : 'LAYER'}
+                  {kind}
                 </div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">NAME</span>
-                  <span className="df-prop-value font-bold" title={project ? project.title : frame ? frame.name : selectedId}>
-                    {project ? project.title : frame ? frame.name : selectedId}
+                  <span className="df-prop-value font-bold" title={title}>
+                    {title}
                   </span>
                 </div>
 
@@ -513,20 +521,22 @@ font-family: 'Inter', sans-serif;`;
                   <div className="df-prop-row" style={{ padding: 0 }}>
                     <span className="df-prop-label">X</span>
                     <input
+                      aria-label="X position"
                       type="number"
                       className="df-prop-input"
                       value={measuredX}
-                      onChange={(e) => updateProp('x', parseInt(e.target.value) || 0)}
+                      onChange={(e) => updateProp('x', (parseInt(e.target.value) || 0) - (selectedMeasure?.x ?? 0))}
                       style={{ width: '60px' }}
                     />
                   </div>
                   <div className="df-prop-row" style={{ padding: 0 }}>
                     <span className="df-prop-label">Y</span>
                     <input
+                      aria-label="Y position"
                       type="number"
                       className="df-prop-input"
                       value={measuredY}
-                      onChange={(e) => updateProp('y', parseInt(e.target.value) || 0)}
+                      onChange={(e) => updateProp('y', (parseInt(e.target.value) || 0) - (selectedMeasure?.y ?? 0))}
                       style={{ width: '60px' }}
                     />
                   </div>
@@ -536,6 +546,7 @@ font-family: 'Inter', sans-serif;`;
                   <div className="df-prop-row" style={{ padding: 0 }}>
                     <span className="df-prop-label">W</span>
                     <input
+                      aria-label="Width"
                       type="text"
                       className="df-prop-input"
                       value={measuredW}
@@ -546,6 +557,7 @@ font-family: 'Inter', sans-serif;`;
                   <div className="df-prop-row" style={{ padding: 0 }}>
                     <span className="df-prop-label">H</span>
                     <input
+                      aria-label="Height"
                       type="text"
                       className="df-prop-input"
                       value={measuredH}
@@ -558,6 +570,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-panel-divider" style={{ margin: '10px 0' }} />
 
                 {/* Auto Layout */}
+                {!drawn && (<>
                 <div className="df-section-title">AUTO LAYOUT</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">FLOW</span>
@@ -566,7 +579,7 @@ font-family: 'Inter', sans-serif;`;
                       type="button"
                       className={`df-tool-btn ${currentStyles.flexDirection === 'column' ? 'active' : ''}`}
                       style={{ width: '26px', height: '26px', fontSize: '11px' }}
-                      onClick={() => updateProp('flexDirection', 'column')}
+                      onClick={() => onUpdateStyle?.(selectedId, { display: 'flex', flexDirection: 'column' })}
                       title="Vertical flow"
                     >
                       ↓
@@ -575,7 +588,7 @@ font-family: 'Inter', sans-serif;`;
                       type="button"
                       className={`df-tool-btn ${currentStyles.flexDirection === 'row' ? 'active' : ''}`}
                       style={{ width: '26px', height: '26px', fontSize: '11px' }}
-                      onClick={() => updateProp('flexDirection', 'row')}
+                      onClick={() => onUpdateStyle?.(selectedId, { display: 'flex', flexDirection: 'row' })}
                       title="Horizontal flow"
                     >
                       →
@@ -594,6 +607,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-prop-row">
                   <span className="df-prop-label">GAP</span>
                   <input
+                    aria-label="Gap"
                     type="number"
                     className="df-prop-input"
                     value={currentStyles.gap !== undefined ? currentStyles.gap : 16}
@@ -604,6 +618,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-prop-row">
                   <span className="df-prop-label">PADDING</span>
                   <input
+                    aria-label="Padding"
                     type="number"
                     className="df-prop-input"
                     value={currentStyles.padding !== undefined ? currentStyles.padding : 0}
@@ -614,11 +629,14 @@ font-family: 'Inter', sans-serif;`;
 
                 <div className="df-panel-divider" style={{ margin: '10px 0' }} />
 
+                </>)}
+
                 {/* Appearance */}
                 <div className="df-section-title">APPEARANCE</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">OPACITY</span>
                   <input
+                    aria-label="Opacity"
                     type="number"
                     min="0"
                     max="100"
@@ -631,6 +649,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-prop-row">
                   <span className="df-prop-label">RADIUS</span>
                   <input
+                    aria-label="Radius"
                     type="number"
                     min="0"
                     className="df-prop-input"
@@ -648,15 +667,17 @@ font-family: 'Inter', sans-serif;`;
                   <span className="df-prop-label">COLOR</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <input
+                      aria-label="Fill color picker"
                       type="color"
-                      value={currentStyles.backgroundColor || '#FFFFFF'}
+                      value={currentStyles.backgroundColor || fillNow}
                       onChange={(e) => updateProp('backgroundColor', e.target.value)}
                       style={{ width: '22px', height: '22px', padding: 0, border: 'none', cursor: 'pointer', borderRadius: '4px' }}
                     />
                     <input
+                      aria-label="Fill color"
                       type="text"
                       className="df-prop-input"
-                      value={currentStyles.backgroundColor || '#FFFFFF'}
+                      value={currentStyles.backgroundColor || fillNow}
                       onChange={(e) => updateProp('backgroundColor', e.target.value)}
                       style={{ width: '75px' }}
                     />
@@ -671,22 +692,18 @@ font-family: 'Inter', sans-serif;`;
                   <span className="df-prop-label">BORDER</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <input
+                      aria-label="Border color picker"
                       type="color"
                       value={currentStyles.borderColor || '#E6E6E6'}
-                      onChange={(e) => {
-                        updateProp('borderColor', e.target.value);
-                        updateProp('border', `1px solid ${e.target.value}`);
-                      }}
+                      onChange={(e) => onUpdateStyle?.(selectedId, { borderColor: e.target.value, border: `1px solid ${e.target.value}` })}
                       style={{ width: '22px', height: '22px', padding: 0, border: 'none', cursor: 'pointer', borderRadius: '4px' }}
                     />
                     <input
+                      aria-label="Border color"
                       type="text"
                       className="df-prop-input"
                       value={currentStyles.borderColor || '#E6E6E6'}
-                      onChange={(e) => {
-                        updateProp('borderColor', e.target.value);
-                        updateProp('border', `1px solid ${e.target.value}`);
-                      }}
+                      onChange={(e) => onUpdateStyle?.(selectedId, { borderColor: e.target.value, border: `1px solid ${e.target.value}` })}
                       style={{ width: '75px' }}
                     />
                   </div>
@@ -695,13 +712,15 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-panel-divider" style={{ margin: '10px 0' }} />
 
                 {/* Typography (for text or general nodes) */}
+                {(!drawn || drawn.type === 'text') && (<>
                 <div className="df-section-title">TYPOGRAPHY</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">SIZE</span>
                   <input
+                    aria-label="Text size"
                     type="number"
                     className="df-prop-input"
-                    value={currentStyles.fontSize || 14}
+                    value={currentStyles.fontSize || (drawn ? 24 : 16)}
                     onChange={(e) => updateProp('fontSize', parseInt(e.target.value) || 14)}
                     style={{ width: '60px' }}
                   />
@@ -710,12 +729,14 @@ font-family: 'Inter', sans-serif;`;
                   <span className="df-prop-label">COLOR</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <input
+                      aria-label="Text color picker"
                       type="color"
                       value={currentStyles.color || '#1E1E1E'}
                       onChange={(e) => updateProp('color', e.target.value)}
                       style={{ width: '22px', height: '22px', padding: 0, border: 'none', cursor: 'pointer', borderRadius: '4px' }}
                     />
                     <input
+                      aria-label="Text color"
                       type="text"
                       className="df-prop-input"
                       value={currentStyles.color || '#1E1E1E'}
@@ -724,6 +745,7 @@ font-family: 'Inter', sans-serif;`;
                     />
                   </div>
                 </div>
+                </>)}
               </div>
             )}
           </div>

@@ -1,9 +1,10 @@
 /**
  * Solid 3D letters, traced from the web font, so no separate 3D font file is needed.
  */
-import { ExtrudeGeometry, Path, Shape, ShapeUtils, Vector2 } from 'three';
+import { EdgesGeometry, ExtrudeGeometry, Path, Shape, ShapeUtils, Vector2 } from 'three';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const SIZE = 150;
+const SIZE = 260;
 const cache = new Map();
 
 /* Drop points that sit on a straight line */
@@ -63,20 +64,20 @@ function trace(alpha, w, h) {
     if (loop.length > 8) {
       const half = loop.length >> 1;
       loops.push([
-        ...simplify(loop.slice(0, half + 1), 0.45).slice(0, -1),
-        ...simplify([...loop.slice(half), loop[0]], 0.45).slice(0, -1)
+        ...simplify(loop.slice(0, half + 1), 0.32).slice(0, -1),
+        ...simplify([...loop.slice(half), loop[0]], 0.32).slice(0, -1)
       ]);
     }
   }
   return loops;
 }
 
-/* Returns { geometry, width }; one unit is the height of a capital */
+/* Returns { geometry, edges, width }; one unit is the height of a capital */
 export function makeLetter(char, family) {
   if (cache.has(char)) return cache.get(char);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const font = `${SIZE}px ${family}`;
+  const font = `800 ${SIZE}px ${family}`;
   ctx.font = font;
   const width = Math.ceil(ctx.measureText(char).width);
   canvas.width = width + 20;
@@ -92,9 +93,11 @@ export function makeLetter(char, family) {
   const sign = Math.sign(ShapeUtils.area(sorted[0]));
   const shapes = sorted.filter((l) => Math.sign(ShapeUtils.area(l)) === sign).map((l) => new Shape(l));
   sorted.filter((l) => Math.sign(ShapeUtils.area(l)) !== sign).forEach((l) => shapes[0].holes.push(new Path(l)));
-  const geometry = new ExtrudeGeometry(shapes, { depth: 0.34, bevelEnabled: false });
-  geometry.translate(0, 0, -0.17);
-  const made = { geometry, width: width / cap };
+  const block = new ExtrudeGeometry(shapes, { depth: 0.5, bevelEnabled: false });
+  block.translate(0, 0, -0.25);
+  const edges = new EdgesGeometry(block, 38); // the thin line around every face
+  const geometry = toCreasedNormals(block, 0.7); // round letters stay round
+  const made = { geometry, edges, width: width / cap };
   cache.set(char, made);
   return made;
 }

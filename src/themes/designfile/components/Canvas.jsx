@@ -4,6 +4,11 @@ import { PAGES, PAGE_FRAMES, COMMENT_NOTES } from '../designfileData';
 import { getFitView } from '../hooks/useCanvasTransform';
 import { PACE, PAGE_GAP, animate, clickWithCursor, dealProjects, overview, quad, zoomCamera } from '../live/canvasFlight';
 import CanvasFrame from './CanvasFrame';
+import Drawn, { layerCss, penPath } from './Drawn';
+
+/* What can be picked on the canvas: drawn elements, layers of the page, or the frame itself */
+const PICKABLE = '[data-fig-node], .df-selectable-card[id]';
+const CLOSE_AT = 10; // px on the screen: this near to the first pen point closes the shape
 
 /* FigJam-style dots: they pan and zoom with the board, but keep their size.
    A finer grid fades in between them while zooming in, so they never crowd or thin out. */
@@ -63,6 +68,12 @@ export default function Canvas({
   onAddCreatedElement,
   onDeleteElement,
   onDuplicateElement,
+  onUpdateElement,
+  onToolChange,
+  onInspect,
+  onCopyText,
+  hiddenLayerIds = [],
+  lockedLayerIds = [],
   deletedNodeIds = []
 }) {
   const containerRef = useRef(null);
@@ -275,7 +286,10 @@ export default function Canvas({
   });
 
   // Interactive Node Dragging in Edit Mode
-  const [draggingNode, setDraggingNode] = useState(null); // { id, startX, startY, origX, origY }
+  const [draggingNode, setDraggingNode] = useState(null); // { id, startX, startY, origX, origY, moved, corner? }
+  const [typingId, setTypingId] = useState(null);
+  const [pen, setPen] = useState(null); // { points, tip, pulling }
+  const isMaking = isEditMode && ['frame', 'shape', 'text', 'pen'].includes(activeTool);
 
   // Interactive Shape Creation in Edit Mode (F, R)
   const [drawingShape, setDrawingShape] = useState(null); // { type, startX, startY, currentX, currentY }
@@ -304,19 +318,95 @@ export default function Canvas({
 
     // Detect target element under click
     const elem = document.elementFromPoint(e.clientX, e.clientY);
-    const nodeEl = elem ? elem.closest('[data-fig-node], .df-canvas-frame, .editorial-project-card') : null;
-    const targetId = nodeEl ? (nodeEl.id || selectedId) : selectedId;
+    const nodeEl = elem ? elem.closest(PICKABLE) : null;
+    const targetId = nodeEl?.id || null;
+    if (targetId) pickNode(nodeEl);
 
     setContextMenu({
       visible: true,
-      x: e.clientX,
-      y: e.clientY,
+      x: Math.min(e.clientX, window.innerWidth - 208),
+      y: Math.min(e.clientY, window.innerHeight - 250),
       targetId
     });
 
     if (onRecordEasterEgg) {
       onRecordEasterEgg(7); // Easter Egg 7: Context Menu
     }
+  };
+
+  const toCanvas = (e) => {
+    const rect = containerRef.current.getBoundingClientRect();
+    return {
+      x: Math.round((e.clientX - rect.left - transform.x) / transform.scale),
+      y: Math.round((e.clientY - rect.top - transform.y) / transform.scale)
+    };
+  };
+
+  const pickNode = (el) => {
+    onSelectId?.(el.id);
+    const drawn = createdElements.find((it) => it.id === el.id);
+    onMeasure?.(el.id, {
+      w: Math.round(el.offsetWidth),
+      h: Math.round(el.offsetHeight),
+      x: drawn ? drawn.x : Math.round(el.offsetLeft),
+      y: drawn ? drawn.y : Math.round(el.offsetTop)
+    });
+  };
+
+  const addElement = (elem) => {
+    const id = `drawn-${elem.type}-${Date.now()}`;
+    onAddCreatedElement?.({ ...elem, id, page: activePage });
+    onSelectId?.(id);
+    onMeasure?.(id, { w: elem.w, h: elem.h, x: elem.x, y: elem.y });
+    onToolChange?.('select'); // as in Figma: one drawing, then back to Move
+    return id;
+  };
+
+  /* ── Pen ── */
+  const finishPen = (closed = false) => {
+    if (!pen) return;
+    setPen(null);
+    if (pen.points.length < 2) return;
+    const reach = pen.points.flatMap((p) => [[p.x, p.y], [p.x + (p.hx || 0), p.y + (p.hy || 0)], [p.x - (p.hx || 0), p.y - (p.hy || 0)]]);
+    const xs = reach.map((r) => r[0]);
+    const ys = reach.map((r) => r[1]);
+    const x = Math.min(...xs);
+    const y = Math.min(...ys);
+    addElement({
+      type: 'path',
+      name: 'Vector',
+      closed,
+      x,
+      y,
+      w: Math.max(2, Math.max(...xs) - x),
+      h: Math.max(2, Math.max(...ys) - y),
+      points: pen.points.map((p) => ({ ...p, x: p.x - x, y: p.y - y }))
+    });
+  };
+  const finishPenRef = useRef(null);
+  finishPenRef.current = finishPen;
+  useEffect(() => {
+    if (activeTool !== 'pen') finishPenRef.current();
+    if (activeTool !== 'comment') setCommentDraft(null);
+  }, [activeTool]);
+  // Enter and Escape finish a pen drawing, Escape also drops a half-drawn shape
+  useEffect(() => {
+    if (!pen && !drawingShape) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Enter' && e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      setDrawingShape(null);
+      finishPenRef.current();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [pen, drawingShape]);
+
+  const hold = (e) => {
+    try {
+      containerRef.current.setPointerCapture(e.pointerId);
+    } catch {}
   };
 
   // Canvas Pointer Down: Pan, Comment drop, Create Tool, or Selection
@@ -332,9 +422,8 @@ export default function Canvas({
       return;
     }
 
-    const rect = containerRef.current.getBoundingClientRect();
-    const canvasX = Math.round((e.clientX - rect.left - transform.x) / transform.scale);
-    const canvasY = Math.round((e.clientY - rect.top - transform.y) / transform.scale);
+    if (e.button !== 0) return;
+    const { x: canvasX, y: canvasY } = toCanvas(e);
 
     // Comment Tool (C)
     if (activeTool === 'comment') {
@@ -348,7 +437,7 @@ export default function Canvas({
     }
 
     // Creation Tools in View-Only mode -> Blocked Action!
-    if (!isEditMode && (activeTool === 'frame' || activeTool === 'shape' || activeTool === 'text')) {
+    if (!isEditMode && (activeTool === 'frame' || activeTool === 'shape' || activeTool === 'text' || activeTool === 'pen')) {
       if (onBlockedAction) onBlockedAction();
       return;
     }
@@ -363,57 +452,51 @@ export default function Canvas({
           currentX: canvasX,
           currentY: canvasY
         });
+        hold(e);
+        return;
+      }
+
+      if (activeTool === 'pen') {
+        e.preventDefault();
+        const first = pen?.points[0];
+        if (pen && pen.points.length > 1 && Math.hypot(first.x - canvasX, first.y - canvasY) * transform.scale < CLOSE_AT) {
+          finishPen(true);
+          return;
+        }
+        const last = pen?.points[pen.points.length - 1];
+        // The second press of a double click ends the line
+        if (last && Math.hypot(last.x - canvasX, last.y - canvasY) * transform.scale < 4) {
+          finishPen();
+          return;
+        }
+        setPen({ points: [...(pen?.points || []), { x: canvasX, y: canvasY }], tip: null, pulling: true });
+        hold(e);
         return;
       }
 
       if (activeTool === 'text') {
-        if (onAddCreatedElement) {
-          const newId = `custom-text-${Date.now()}`;
-          onAddCreatedElement({
-            id: newId,
-            type: 'text',
-            x: canvasX,
-            y: canvasY,
-            w: 160,
-            h: 36,
-            text: 'Type text here'
-          });
-          if (onSelectId) onSelectId(newId);
-        }
+        e.preventDefault(); // the press would take the focus away from the new text
+        setTypingId(addElement({ type: 'text', name: 'Text', x: canvasX, y: canvasY - 16, w: 60, h: 32, text: '' }));
         return;
       }
     }
 
     // Check if clicked element is a selectable node (data-fig-node)
     const elem = document.elementFromPoint(e.clientX, e.clientY);
-    const nodeEl = elem ? elem.closest('[data-fig-node], .df-canvas-frame, .editorial-project-card') : null;
+    // Inside an entered frame the page works like a website, nothing is picked or moved
+    if (enteredId && elem?.closest(`[id="${enteredId}"]`)) return;
+    let nodeEl = elem ? elem.closest(PICKABLE) : null;
+    while (nodeEl && lockedLayerIds.includes(nodeEl.id)) nodeEl = nodeEl.parentElement?.closest(PICKABLE);
 
-    if (nodeEl) {
-      const id = nodeEl.id || nodeEl.getAttribute('data-id') || 'frame-selected';
-      if (onSelectId) onSelectId(id);
+    if (nodeEl?.id) {
+      const id = nodeEl.id;
+      pickNode(nodeEl);
 
-      // Measure immediately
-      if (onMeasure) {
-        onMeasure(id, {
-          w: Math.round(nodeEl.offsetWidth),
-          h: Math.round(nodeEl.offsetHeight),
-          x: Math.round(nodeEl.offsetLeft),
-          y: Math.round(nodeEl.offsetTop)
-        });
-      }
-
-      // Drag to Move in Edit Mode
-      if (isEditMode) {
+      // Drag to Move in Edit Mode. The page frame itself stays where it is, unless it was picked first
+      const isPageFrame = frames.some((f) => f.id === id);
+      if (isEditMode && (!isPageFrame || selectedId === id)) {
         const currentStyle = nodeStyles[id] || {};
-        setDraggingNode({
-          id,
-          startX: e.clientX,
-          startY: e.clientY,
-          origX: currentStyle.x || 0,
-          origY: currentStyle.y || 0
-        });
-      } else {
-        // In view-only mode, pointer move check will trigger blocked action if user drags
+        setDraggingNode({ id, startX: e.clientX, startY: e.clientY, origX: currentStyle.x || 0, origY: currentStyle.y || 0, moved: false });
       }
     } else {
       // Background click
@@ -421,28 +504,82 @@ export default function Canvas({
     }
   };
 
+  const handleDoubleClick = (e) => {
+    if (!isEditMode || activeTool !== 'select') return;
+    const text = document.elementFromPoint(e.clientX, e.clientY)?.closest('.df-drawn.is-text');
+    if (!text) return;
+    e.stopPropagation();
+    setTypingId(text.id);
+  };
+
+  const handleResizeStart = (e, id, corner, box) => {
+    e.stopPropagation();
+    e.preventDefault();
+    hold(e);
+    setDraggingNode({ id, corner, startX: e.clientX, startY: e.clientY, box, moved: true });
+  };
+
+  /* The corner of the shape under the pointer. Shift keeps it square */
+  const cornerAt = (e) => {
+    const { startX, startY } = drawingShape;
+    const at = toCanvas(e);
+    let dx = at.x - startX;
+    let dy = at.y - startY;
+    if (e.shiftKey) {
+      const side = Math.max(Math.abs(dx), Math.abs(dy));
+      dx = side * (dx < 0 ? -1 : 1);
+      dy = side * (dy < 0 ? -1 : 1);
+    }
+    return { currentX: startX + dx, currentY: startY + dy };
+  };
+
   const handlePointerMove = (e) => {
     onTransformPointerMove(e);
     handleMouseMove(e);
 
     // Update Drawing Shape
-    if (drawingShape && containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      const canvasX = Math.round((e.clientX - rect.left - transform.x) / transform.scale);
-      const canvasY = Math.round((e.clientY - rect.top - transform.y) / transform.scale);
-      setDrawingShape((prev) => ({ ...prev, currentX: canvasX, currentY: canvasY }));
+    if (drawingShape) {
+      const corner = cornerAt(e);
+      setDrawingShape((prev) => prev && { ...prev, ...corner });
     }
 
-    // Node Dragging in Edit Mode
+    // The line follows the pointer, a held press bends it
+    if (pen) {
+      const at = toCanvas(e);
+      setPen((prev) => {
+        if (!prev) return prev;
+        if (!prev.pulling) return { ...prev, tip: at };
+        const points = [...prev.points];
+        const last = points[points.length - 1];
+        const far = Math.hypot(at.x - last.x, at.y - last.y) * transform.scale > 4;
+        points[points.length - 1] = { x: last.x, y: last.y, hx: far ? at.x - last.x : 0, hy: far ? at.y - last.y : 0 };
+        return { ...prev, points, tip: null };
+      });
+    }
+
+    // Moving and resizing in Edit Mode
     if (draggingNode) {
-      const dx = (e.clientX - draggingNode.startX) / transform.scale;
-      const dy = (e.clientY - draggingNode.startY) / transform.scale;
-      if (onUpdateStyle) {
-        onUpdateStyle(draggingNode.id, {
-          x: Math.round(draggingNode.origX + dx),
-          y: Math.round(draggingNode.origY + dy)
-        });
+      const { id, startX, startY, corner, box } = draggingNode;
+      if (!draggingNode.moved && Math.hypot(e.clientX - startX, e.clientY - startY) < 4) return;
+      if (!draggingNode.moved) {
+        setDraggingNode((prev) => prev && { ...prev, moved: true });
+        hold(e); // keeps the move going outside the canvas, and keeps the release from clicking the page
       }
+      const dx = Math.round((e.clientX - startX) / transform.scale);
+      const dy = Math.round((e.clientY - startY) / transform.scale);
+      const step = `drag-${id}-${startX}-${startY}`; // one drag is one undo step
+      if (!corner) {
+        onUpdateStyle?.(id, { x: draggingNode.origX + dx, y: draggingNode.origY + dy }, step);
+        return;
+      }
+      const w = Math.max(8, box.w + (corner.includes('r') ? dx : -dx));
+      const h = Math.max(8, box.h + (corner.startsWith('b') ? dy : -dy));
+      onUpdateStyle?.(id, {
+        width: w,
+        height: h,
+        x: corner.includes('l') ? box.x + box.w - w : box.x,
+        y: corner.startsWith('t') ? box.y + box.h - h : box.y
+      }, step);
     }
   };
 
@@ -457,26 +594,24 @@ export default function Canvas({
 
     // Finalize drawing shape in Edit Mode
     if (drawingShape) {
-      const minX = Math.min(drawingShape.startX, drawingShape.currentX);
-      const minY = Math.min(drawingShape.startY, drawingShape.currentY);
-      const w = Math.max(20, Math.abs(drawingShape.currentX - drawingShape.startX));
-      const h = Math.max(20, Math.abs(drawingShape.currentY - drawingShape.startY));
-
-      if (onAddCreatedElement) {
-        const newId = `custom-${drawingShape.type}-${Date.now()}`;
-        onAddCreatedElement({
-          id: newId,
-          type: drawingShape.type,
-          x: minX,
-          y: minY,
-          w,
-          h,
-          name: drawingShape.type === 'frame' ? 'Custom Frame' : 'Rectangle'
-        });
-        if (onSelectId) onSelectId(newId);
-      }
+      const { startX, startY } = drawingShape;
+      const { currentX, currentY } = cornerAt(e); // where the press really ended
+      const minX = Math.min(startX, currentX);
+      const minY = Math.min(startY, currentY);
+      const w = Math.abs(currentX - startX);
+      const h = Math.abs(currentY - startY);
+      const isClick = Math.max(w, h) * transform.scale < 4; // a plain click makes a 100 × 100 shape
+      addElement({
+        type: drawingShape.type,
+        name: drawingShape.type === 'frame' ? 'Frame' : 'Rectangle',
+        x: minX,
+        y: minY,
+        w: isClick ? 100 : Math.max(2, w),
+        h: isClick ? 100 : Math.max(2, h)
+      });
       setDrawingShape(null);
     }
+    if (pen?.pulling) setPen((prev) => prev && { ...prev, pulling: false });
 
     if (draggingNode) {
       setDraggingNode(null);
@@ -493,6 +628,7 @@ export default function Canvas({
     const newCommentId = `comment-${Date.now()}`;
     const commentObj = {
       id: newCommentId,
+      page: activePage,
       x: commentDraft.x,
       y: commentDraft.y,
       text: commentDraft.text.trim(),
@@ -548,7 +684,7 @@ export default function Canvas({
                 left: '3px',
                 fontSize: '10px',
                 lineHeight: 1,
-                color: '#4A4A4A',
+                color: 'var(--df-text-secondary)',
                 userSelect: 'none'
               }}
             >
@@ -587,7 +723,7 @@ export default function Canvas({
                 top: '2px',
                 fontSize: '10px',
                 lineHeight: 1,
-                color: '#4A4A4A',
+                color: 'var(--df-text-secondary)',
                 transform: 'rotate(-90deg)',
                 transformOrigin: 'left top',
                 userSelect: 'none',
@@ -626,11 +762,15 @@ export default function Canvas({
       {/* Main Interactive Canvas Area */}
       <div
         ref={containerRef}
-        className={`df-canvas-viewport ${isSpaceHeld() ? 'panning' : ''}`}
+        className={`df-canvas-viewport ${isSpaceHeld() || activeTool === 'hand' ? 'panning' : ''}`}
+        data-tool={activeTool}
+        data-making={isMaking || undefined}
         style={{ background: canvasBg }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onDoubleClick={handleDoubleClick}
         tabIndex={0}
       >
         <div ref={dotsRef} className={`df-canvas-dots ${isDark(canvasBg) ? 'is-on-dark' : ''}`} aria-hidden="true">
@@ -645,6 +785,7 @@ export default function Canvas({
             transformOrigin: '0 0'
           }}
         >
+          <style>{layerCss(nodeStyles, shownFrames.map((f) => f.id), createdElements.map((it) => it.id), hiddenLayerIds, deletedNodeIds)}</style>
           {/* Vertical frames column */}
           <div
             className="df-frames-column"
@@ -702,56 +843,40 @@ export default function Canvas({
                     onNavigatePage={onNavigatePage}
                     onOpenCaseStudy={onOpenCaseStudy}
                     isEditMode={isEditMode}
+                    lockedLayerIds={lockedLayerIds}
                   />
                 </div>
               );
             })}
 
             {/* Custom Created Elements in Edit Mode */}
-            {createdElements.map((elem) => {
-              const isElemSelected = selectedId === elem.id;
-              const elemStyle = nodeStyles[elem.id] || {};
-              const curX = elemStyle.x !== undefined ? elemStyle.x : elem.x;
-              const curY = elemStyle.y !== undefined ? elemStyle.y : elem.y;
-              const curW = elemStyle.width !== undefined ? elemStyle.width : elem.w;
-              const curH = elemStyle.height !== undefined ? elemStyle.height : elem.h;
-
-              return (
-                <div
+            {createdElements
+              .filter((elem) => elem.page === activePage && !isStrip && !deletedNodeIds.includes(elem.id))
+              .map((elem) => (
+                <Drawn
                   key={elem.id}
-                  id={elem.id}
-                  data-fig-node={elem.type}
-                  className={`df-created-element ${isElemSelected ? 'df-selected' : ''}`}
-                  style={{
-                    position: 'absolute',
-                    left: `${curX}px`,
-                    top: `${curY}px`,
-                    width: `${curW}px`,
-                    height: `${curH}px`,
-                    background: elemStyle.backgroundColor || (elem.type === 'frame' ? '#FFFFFF' : elem.type === 'rect' ? '#E6E6E6' : 'transparent'),
-                    border: elemStyle.border || (elem.type === 'frame' ? '1px solid #E6E6E6' : 'none'),
-                    boxShadow: elem.type === 'frame' ? '0 4px 16px rgba(0,0,0,0.1)' : 'none',
-                    borderRadius: `${elemStyle.borderRadius || 0}px`,
-                    padding: elem.type === 'text' ? '4px' : '0',
-                    fontSize: elem.type === 'text' ? `${elemStyle.fontSize || 14}px` : undefined,
-                    color: elem.type === 'text' ? (elemStyle.color || '#1E1E1E') : undefined,
-                    cursor: 'default',
-                    outline: isElemSelected ? '1px solid #0D99FF' : 'none'
+                  elem={elem}
+                  style={nodeStyles[elem.id]}
+                  scale={transform.scale}
+                  isSelected={selectedId === elem.id}
+                  isTyping={typingId === elem.id}
+                  onType={(id, text) => {
+                    if (text.trim()) onUpdateElement?.(id, { text });
+                    else onDeleteElement?.(id, true);
                   }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onSelectId) onSelectId(elem.id);
-                  }}
-                >
-                  {elem.type === 'text' ? (elem.text || 'Text') : null}
-                  {isElemSelected && (
-                    <div className="df-dim-pill font-mono">
-                      {curW} × {curH}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                  onTypeEnd={() => setTypingId(null)}
+                  onResizeStart={handleResizeStart}
+                />
+              ))}
+
+            {pen && (
+              <svg className="df-pen-draft" style={{ '--one': `${1 / transform.scale}px` }} aria-hidden="true">
+                <path d={penPath(pen.tip ? [...pen.points, pen.tip] : pen.points)} />
+                {pen.points.map((p, i) => (
+                  <circle key={i} cx={p.x} cy={p.y} r={(i ? 3.5 : 5) / transform.scale} />
+                ))}
+              </svg>
+            )}
 
             {/* Drawing Preview in Edit Mode */}
             {drawingShape && (
@@ -770,7 +895,7 @@ export default function Canvas({
             )}
 
             {/* Dropped Comment Pins */}
-            {comments.map((comment) => (
+            {comments.filter((it) => it.page === activePage && !isStrip).map((comment) => (
               <div
                 key={comment.id}
                 className="df-comment-bubble-pin"
@@ -780,6 +905,7 @@ export default function Canvas({
                   top: `${comment.y}px`,
                   zIndex: 300
                 }}
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="df-comment-pin-head">
@@ -790,9 +916,9 @@ export default function Canvas({
                   {comment.text}
                 </div>
                 {comment.reply && (
-                  <div className="df-thread-reply" style={{ marginTop: '6px', paddingTop: '6px', borderTop: '1px solid #F0F0F0' }}>
+                  <div className="df-thread-reply" style={{ marginTop: '6px', paddingTop: '6px', borderTop: '1px solid var(--df-panel-border)' }}>
                     <div className="df-reply-avatar">N</div>
-                    <div style={{ flex: 1, fontSize: '11px', color: '#1E1E1E' }}>
+                    <div style={{ flex: 1, fontSize: '11px' }}>
                       <strong>Naveen:</strong> {comment.reply}
                     </div>
                   </div>
@@ -808,8 +934,8 @@ export default function Canvas({
                   position: 'absolute',
                   left: `${commentDraft.x}px`,
                   top: `${commentDraft.y}px`,
-                  background: '#FFFFFF',
-                  border: '1px solid #E6E6E6',
+                  background: 'var(--df-panel-bg)',
+                  border: '1px solid var(--df-panel-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 18px rgba(0,0,0,0.15)',
                   padding: '10px',
@@ -839,7 +965,7 @@ export default function Canvas({
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px' }}>
                   <button
                     type="button"
-                    style={{ background: 'transparent', border: 'none', color: '#666', fontSize: '11px', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--df-text-secondary)', fontSize: '11px', cursor: 'pointer' }}
                     onClick={() => setCommentDraft(null)}
                   >
                     Cancel
@@ -873,10 +999,12 @@ export default function Canvas({
             role="menuitem"
             onClick={() => {
               setContextMenu((prev) => ({ ...prev, visible: false }));
+              const el = contextMenu.targetId && document.getElementById(contextMenu.targetId);
+              onCopyText?.(el ? el.innerText.trim() : window.location.href, el ? 'Text copied' : 'Link copied');
             }}
           >
             <span>Copy</span>
-            <span className="font-mono" style={{ fontSize: '10px', color: '#888' }}>⌘C</span>
+            <span className="font-mono" style={{ fontSize: '10px', color: 'var(--df-text-secondary)' }}>⌘C</span>
           </button>
 
           <button
@@ -885,7 +1013,10 @@ export default function Canvas({
             role="menuitem"
             onClick={() => {
               setContextMenu((prev) => ({ ...prev, visible: false }));
-              // Copy computed CSS
+              const el = document.getElementById(contextMenu.targetId || frames[0].id);
+              const look = window.getComputedStyle(el);
+              const names = ['width', 'height', 'padding', 'display', 'gap', 'color', 'background-color', 'border-radius', 'font-family', 'font-size', 'font-weight', 'line-height'];
+              onCopyText?.(names.map((n) => `${n}: ${look.getPropertyValue(n)};`).join('\n'), 'CSS copied');
             }}
           >
             <span>Copy as CSS</span>
@@ -897,11 +1028,11 @@ export default function Canvas({
             role="menuitem"
             onClick={() => {
               setContextMenu((prev) => ({ ...prev, visible: false }));
-              if (onRecordEasterEgg) onRecordEasterEgg(10);
+              onInspect?.();
             }}
           >
             <span>Inspect</span>
-            <span className="font-mono" style={{ fontSize: '10px', color: '#888' }}>⇧D</span>
+            <span className="font-mono" style={{ fontSize: '10px', color: 'var(--df-text-secondary)' }}>⇧D</span>
           </button>
 
           {isEditMode && (
@@ -913,11 +1044,11 @@ export default function Canvas({
                 role="menuitem"
                 onClick={() => {
                   setContextMenu((prev) => ({ ...prev, visible: false }));
-                  if (onDuplicateElement && selectedId) onDuplicateElement(selectedId);
+                  if (contextMenu.targetId) onDuplicateElement?.(contextMenu.targetId);
                 }}
               >
                 <span>Duplicate</span>
-                <span className="font-mono" style={{ fontSize: '10px', color: '#888' }}>⌘D</span>
+                <span className="font-mono" style={{ fontSize: '10px', color: 'var(--df-text-secondary)' }}>⌘D</span>
               </button>
 
               <button
@@ -926,11 +1057,11 @@ export default function Canvas({
                 role="menuitem"
                 onClick={() => {
                   setContextMenu((prev) => ({ ...prev, visible: false }));
-                  if (onDeleteElement && selectedId) onDeleteElement(selectedId);
+                  if (contextMenu.targetId) onDeleteElement?.(contextMenu.targetId);
                 }}
               >
                 <span>Delete</span>
-                <span className="font-mono" style={{ fontSize: '10px', color: '#888' }}>Del</span>
+                <span className="font-mono" style={{ fontSize: '10px', color: 'var(--df-text-secondary)' }}>Del</span>
               </button>
             </>
           )}
@@ -942,12 +1073,12 @@ export default function Canvas({
             type="button"
             className="df-menu-item"
             role="menuitem"
-            style={{ color: '#0A78CC', fontWeight: 600 }}
+            style={{ color: 'var(--df-blue-text)', fontWeight: 600 }}
             onClick={() => {
               setContextMenu((prev) => ({ ...prev, visible: false }));
               if (onNavigatePage) {
                 onNavigatePage('contact');
-                if (onSelectId) onSelectId('frame-contact-hero');
+                if (onSelectId) onSelectId('frame-contact');
               }
             }}
           >

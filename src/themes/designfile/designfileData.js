@@ -298,3 +298,14 @@ export function recordEasterEgg(id) {
     return [];
   }
 }
+
+/* The name a layer has in the Layers panel */
+export const getLayerName = (id) => {
+  let name = null;
+  const walk = (nodes) => nodes.forEach((n) => {
+    if (n.id === id) name = n.label;
+    if (n.children) walk(n.children);
+  });
+  Object.values(PAGE_LAYERS).forEach(walk);
+  return name;
+};

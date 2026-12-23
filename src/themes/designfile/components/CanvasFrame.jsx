@@ -42,7 +42,8 @@ export default function CanvasFrame({
   onOpenCaseStudy,
   onNavigatePage,
   isMobileLayout = false,
-  isEditMode = false
+  isEditMode = false,
+  lockedLayerIds = []
 }) {
   const frameRef = useRef(null);
   const [frameDimensions, setFrameDimensions] = useState({ w: 1024, h: 480 });
@@ -95,6 +96,7 @@ export default function CanvasFrame({
   const handleFrameClick = (e) => {
     if (isEntered) return;
     e.stopPropagation();
+    if (lockedLayerIds.includes(frame.id)) return;
     onSelect(frame.id);
   };
 
@@ -114,6 +116,7 @@ export default function CanvasFrame({
       return;
     }
     e.preventDefault();
+    if (lockedLayerIds.includes(cardId)) return; // the layer behind it gets the click
     e.stopPropagation();
     onSelect(cardId);
 
@@ -135,7 +138,8 @@ export default function CanvasFrame({
   const directInteract = !isEditMode || isMobileLayout || isEntered;
 
   const handleAction = (layerId, e, navTarget) => {
-    if (directInteract) {
+    // Cmd/Ctrl+click follows a link in edit mode, as in Figma
+    if (directInteract || e.metaKey || e.ctrlKey) {
       if (navTarget) {
         e.preventDefault();
         e.stopPropagation();
@@ -278,9 +282,9 @@ export default function CanvasFrame({
         )}
 
         {/* Hint Pill: "Double-click to interact" on first selection */}
-        {isSelected && !isEntered && !hasSeenInteractionHint && (
+        {isEditMode && !isEntered && (isSelected || selectedChildId) && !hasSeenInteractionHint && (
           <div className="df-interact-hint-pill font-mono" aria-live="polite">
-            Double-click to interact
+            Double-click to use the page
           </div>
         )}
 

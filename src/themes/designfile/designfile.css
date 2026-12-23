@@ -1106,7 +1106,7 @@ body[data-theme="designfile"],
 .df-interact-hint-pill,
 .df-entered-badge {
   position: absolute;
-  top: 12px;
+  top: -36px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--df-solid-blue);

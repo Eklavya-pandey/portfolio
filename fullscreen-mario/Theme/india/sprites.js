@@ -929,32 +929,32 @@
   var chaiGlass1 = compileSprite(chaiPal, chaiRows1);
   var chaiGlass2 = compileSprite(chaiPal, chaiRows2);
 
-  // RED CHILLI (Fire Flower), based on the curved chilli reference: green stem top-left, highlight, tip curling bottom-left
-  var chilliPal = [0, 22, 27, 29, 31, 23];
-  var chilliPal2 = [0, 22, 27, 29, 31, 26];
-  // 0 transparent, 1 outline, 2 red, 3 dark red, 4 green stem, 5 highlight (index 23 / saffron spark 26)
-  var chilliRows = [
-    "...1441.........",
-    "..144411111.....",
-    "..14412222221...",
-    "...1122522221...",
-    "....12225222331.",
-    "....12222222331.",
-    ".....122222331..",
-    ".....122222331..",
-    "......12222331..",
-    "......12222331..",
-    ".....1222331....",
-    "....1222331.....",
-    "....122331......",
-    "...12231........",
-    "...1231.........",
-    "...111.........."
+  // HAWAI CHAPPAL (Fire Flower): the same slipper that gets thrown afterwards, white sole and blue strap
+  var chappalPal = [0, 22, 1, 33];
+  var chappalPal2 = [0, 22, 1, 26];
+  // 0 transparent, 1 outline, 2 white, 3 strap (indigo / saffron shimmer)
+  var chappalRows = [
+    "................",
+    "....111.........",
+    "...12221........",
+    "..1222221.......",
+    ".122222231......",
+    ".1222222331.....",
+    ".12222222331....",
+    "..1222222233....",
+    "...12222222331..",
+    "...133222222331.",
+    "....13332222321.",
+    ".....1333333321.",
+    "......122233221.",
+    ".......1222221..",
+    "........11111...",
+    "................"
   ];
-  var chilliF1Valid = validateSpriteGrid("chilli1", chilliPal, chilliRows, 16);
-  var chilliF2Valid = validateSpriteGrid("chilli2", chilliPal2, chilliRows, 16);
-  var chilli1 = compileSprite(chilliPal, chilliRows);
-  var chilli2 = compileSprite(chilliPal2, chilliRows);
+  var chappalF1Valid = validateSpriteGrid("chappal1", chappalPal, chappalRows, 16);
+  var chappalF2Valid = validateSpriteGrid("chappal2", chappalPal2, chappalRows, 16);
+  var chappal1 = compileSprite(chappalPal, chappalRows);
+  var chappal2 = compileSprite(chappalPal2, chappalRows);
 
   // TINY CHILLI FIREBALL (8x8, 4 frame spin)
   var fireChilliPal = [0, 22, 27, 29];
@@ -1174,9 +1174,9 @@
       f1: chaiGlass1,
       f2: chaiGlass2
     },
-    chilli: {
-      f1: chilli1,
-      f2: chilli2
+    chappal: {
+      f1: chappal1,
+      f2: chappal2
     },
     fireChilli: {
       f1: fireChilli1,
@@ -1197,7 +1197,7 @@
       f2Valid: chaiF2Valid
     },
     powerupValidation: {
-      chilliValid: chilliF1Valid && chilliF2Valid,
+      chilliValid: chappalF1Valid && chappalF2Valid,
       fireChilliValid: fireChilli1Valid && fireChilli2Valid && fireChilli3Valid && fireChilli4Valid,
       rickshawValid: rickshaw1Valid && rickshaw2Valid && rickshaw3Valid && rickshaw4Valid,
       ladooValid: ladooValid

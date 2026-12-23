@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTheme, THEMES } from '../../context/ThemeContext';
 import CasePanel from './CasePanel';
 import { createScene } from './scene';
-import { setSound, thud, whoosh } from './sound';
+import { fall, pick, pop, setEffects, setMusic, stopMusic, thud, tick, unlock, whoosh } from './sound';
 import { EMAIL, STATIONS, stationFromPath } from './stations';
 import './scroll3d.css';
 
@@ -24,7 +24,9 @@ export default function Scroll3DTheme() {
   const [index, setIndex] = useState(first);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'failed'
   const [caseSlug, setCaseSlug] = useState(() => (window.location.pathname.startsWith('/work/') && STATIONS[first].caseSlug) || null);
-  const [sound, setSoundOn] = useState(false);
+  const [opened, setOpened] = useState(false); // the opening is over: words and timeline may come in
+  const [music, setMusicOn] = useState(false);
+  const [effects, setEffectsOn] = useState(() => localStorage.getItem('s3-effects') !== 'off');
   const [copied, setCopied] = useState(false);
   const [broken, setBroken] = useState(false);
   const [picking, setPicking] = useState(false); // the Themes list
@@ -33,7 +35,7 @@ export default function Scroll3DTheme() {
   useEffect(() => {
     let gone = false;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    createScene(canvasRef.current, STATIONS, { still, first, onLand: thud, onLost: () => setBroken(true) })
+    createScene(canvasRef.current, STATIONS, { still, first, onLand: thud, onPick: pick, onFall: fall, onOpen: () => setOpened(true), onLost: () => { setBroken(true); pop(); } })
       .then((scene) => {
         if (gone) {
           scene.destroy();
@@ -50,9 +52,33 @@ export default function Scroll3DTheme() {
       gone = true;
       sceneRef.current?.destroy();
       sceneRef.current = null;
-      setSound(false);
+      stopMusic();
     };
   }, [first]);
+
+  useEffect(() => {
+    setEffects(effects);
+    localStorage.setItem('s3-effects', effects ? 'on' : 'off');
+  }, [effects]);
+  // The first click or key switches the effects on, every button ticks
+  useEffect(() => {
+    const onDown = (e) => {
+      unlock();
+      if (e.target.closest?.('button, a')) tick();
+    };
+    window.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+  // No music from a tab nobody looks at
+  useEffect(() => {
+    const onHide = () => music && setMusic(!document.hidden);
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [music]);
 
   const goTo = useCallback(async (to) => {
     const from = indexRef.current;
@@ -128,9 +154,10 @@ export default function Scroll3DTheme() {
     };
   }, [goTo]);
 
-  const toggleSound = () => {
-    setSound(!sound);
-    setSoundOn(!sound);
+  const toggleMusic = async () => {
+    const on = !music;
+    setMusicOn(on);
+    if ((await setMusic(on)) !== on) setMusicOn(false);
   };
   const copyEmail = async () => {
     try {
@@ -145,28 +172,35 @@ export default function Scroll3DTheme() {
   const s = STATIONS[index];
   const next = STATIONS[index + 1];
   return (
-    <div className={`s3 ${s.light ? 'is-light' : ''} is-${status}`}>
+    <div className={`s3 ${s.light ? 'is-light' : ''} is-${status} ${opened || status === 'failed' ? '' : 'is-opening'}`}>
       <canvas ref={canvasRef} className="s3-canvas" aria-hidden="true" />
       {status === 'failed' && <p className="s3-fallback" key={s.title} aria-hidden="true">{s.title}</p>}
       {status === 'loading' && <p className="s3-loading" role="status">Counting dots</p>}
       <header className="s3-top">
         <button type="button" onClick={() => goTo(0)}>Naveen Pandey</button>
         <nav aria-label="Main">
-          <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? 'on' : 'off'}</button>
+          <button type="button" aria-pressed={music} onClick={toggleMusic}>Music {music ? 'on' : 'off'}</button>
+          <button type="button" aria-label="Sound effects" aria-pressed={effects} onClick={() => setEffectsOn(!effects)}><span className="s3-long">Effects</span><span className="s3-short">FX</span>&nbsp;{effects ? 'on' : 'off'}</button>
           <button type="button" aria-expanded={picking} onClick={() => setPicking(!picking)}>Themes</button>
-          <a href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noreferrer">CV</a>
+          <a className="s3-long" href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noreferrer">CV</a>
           <button type="button" onClick={() => goTo(STATIONS.length - 1)}>Contact</button>
         </nav>
       </header>
 
       <main aria-live="polite">
-        <div className="s3-text" key={s.id}>
+        <div className={`s3-text ${s.start ? 'is-intro' : ''}`} key={s.id}>
         <div>
           {s.years ? <h1 className="s3-years">{s.years}</h1> : <h1 className="s3-hidden">Naveen Pandey, {s.label}</h1>}
           {s.years && <span className="s3-hidden">{s.label}</span>}
           {s.role && <p className="s3-role">{s.role}</p>}
           <p className="s3-lead">{s.heading}</p>
           {s.text && <p className="s3-body">{s.text}</p>}
+          {s.start && (
+            <p className="s3-start">
+              <button type="button" className="s3-button" onClick={() => goTo(index + 1)}>{s.start} ↓</button>
+              <span>or scroll down</span>
+            </p>
+          )}
         </div>
         {(s.did || s.contact) && (
           <div>
@@ -193,9 +227,9 @@ export default function Scroll3DTheme() {
         <button type="button" className="s3-next" onClick={() => goTo(next ? index + 1 : 0)}>
           {next ? `Next: ${next.label} ↓` : 'Back to start ↑'}
         </button>
-        <ol style={{ '--at': index / (STATIONS.length - 1) }}>
+        <ol style={{ '--at': (index + 0.5) / STATIONS.length }}>
           {STATIONS.map((st, i) => (
-            <li key={st.id}>
+            <li key={st.id} data-now={i === index ? '' : undefined}>
               <button type="button" aria-label={`${st.label}, ${st.years || st.tick}`} aria-current={i === index ? 'step' : undefined} onClick={() => goTo(i)}>
                 <span>{st.tick}</span>
                 <b>{st.label}</b>

@@ -7,13 +7,16 @@ async function loadPortrait(count) {
   const data = new DataView(await res.arrayBuffer());
   const total = Math.min(count, data.byteLength / 6);
   const out = { pos: new Float32Array(count * 3), tone: new Float32Array(count), hot: new Float32Array(count), act: new Float32Array(count * 3) };
+  // Grey becomes grain: a dim dot is simply there less often
+  const seen = [];
+  for (let i = 0; i < total; i += 1) if (Math.random() < (data.getUint8(i * 6 + 5) / 255) ** 1.7 * 1.08) seen.push(i);
   for (let i = 0; i < count; i += 1) {
-    const at = (i % total) * 6;
+    const at = seen[i % seen.length] * 6;
     const x = (data.getUint16(at, true) / 65535) * PHOTO.w;
     const y = (data.getUint16(at + 2, true) / 65535) * PHOTO.h;
     const z = (data.getUint8(at + 4) / 255) * 660 - 260;
     out.pos.set([(x - PHOTO.cx) * PHOTO.unit, (PHOTO.h - y) * PHOTO.unit + 0.22, (z - 40) * PHOTO.unit], i * 3);
-    out.tone[i] = data.getUint8(at + 5) / 255;
+    out.tone[i] = 1;
     const left = Math.hypot(x - 288, y - 435);
     const right = Math.hypot(x - 521, y - 428);
     if (z > 0 && Math.min(left, right) < 19) {
@@ -30,7 +33,7 @@ export function createFigures(count) {
   const waiting = new Map();
   worker.onmessage = ({ data }) => waiting.get(data.name)?.(data);
   return {
-    get(name) {
+    get(name, night) {
       if (!made.has(name)) {
         made.set(
           name,
@@ -38,7 +41,7 @@ export function createFigures(count) {
             ? loadPortrait(count)
             : new Promise((resolve) => {
                 waiting.set(name, resolve);
-                worker.postMessage({ name, count });
+                worker.postMessage({ name, count, night });
               })
         );
       }

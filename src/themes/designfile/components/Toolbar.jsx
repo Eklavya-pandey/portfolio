@@ -36,8 +36,7 @@ export default function Toolbar({
   onToggleDevMode,
   onOpenActions,
   onAskToEdit,
-  askToEditStatus = 'idle', // 'idle' | 'sending' | 'sent'
-  onPenClick
+  askToEditStatus = 'idle' // 'idle' | 'sending' | 'sent'
 }) {
   const [isMoveMenuOpen, setIsMoveMenuOpen] = useState(false);
   const pick = (tool) => () => onToolChange && onToolChange(tool);
@@ -81,7 +80,7 @@ export default function Toolbar({
           <>
             <Tool Icon={FrameIcon} label="Frame" shortcut="F" isActive={activeTool === 'frame'} onClick={pick('frame')} />
             <Tool Icon={RectIcon} label="Rectangle" shortcut="R" isActive={activeTool === 'shape'} onClick={pick('shape')} />
-            <Tool Icon={PenIcon} label="Pen" isActive={false} onClick={onPenClick} />
+            <Tool Icon={PenIcon} label="Pen" shortcut="P" isActive={activeTool === 'pen'} onClick={pick('pen')} />
             <Tool Icon={TextIcon} label="Text" shortcut="T" isActive={activeTool === 'text'} onClick={pick('text')} />
           </>
         )}

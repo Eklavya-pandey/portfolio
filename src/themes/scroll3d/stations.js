@@ -10,8 +10,9 @@ export const STATIONS = [
     label: 'Intro',
     title: 'NAVEEN',
     figure: 'portrait',
-    heading: 'Senior product designer for trading and wealth apps.',
-    text: 'I make complicated things look simple. Scroll to see how a civil engineer ended up here.'
+    heading: 'Senior product designer,\ncivil engineer by degree.',
+    text: 'I design trading and wealth apps at Neo in Goa. These are the places that got me here, in order, from 2015 to now.',
+    start: 'Start at 2015'
   },
   {
     id: 'abes',
@@ -30,10 +31,10 @@ export const STATIONS = [
     tick: '2021–23',
     label: 'Pigeon Edu',
     title: 'PIGEON EDU',
-    figure: 'pigeon',
+    figure: 'classroom',
     years: '2021 — 2023',
     role: 'UI & Graphic Designer, Bengaluru',
-    heading: 'Study material and dashboards. And yes, the company was really called Pigeon.',
+    heading: 'Online classes for real students. No pigeons were taught.',
     did: ['Dashboard design', 'Study material design for 2,000+ students']
   },
   {
@@ -41,10 +42,10 @@ export const STATIONS = [
     tick: '2023–24',
     label: 'Skydreams',
     title: 'SKYDREAMS',
-    figure: 'kites',
+    figure: 'megaphone',
     years: '2023 — 2024',
     role: 'UI/UX Designer, Mumbai',
-    heading: 'Five clients, five kites, one person holding the strings.',
+    heading: 'A digital marketing agency. Five clients, one megaphone, no shouting.',
     did: ['Web design for 5 clients', '100% approval at first launch', 'Responsive design, prototyping and developer handoff']
   },
   WORK_COMING_SOON ? {
