@@ -7,8 +7,7 @@ export const THEMES = {
   WINDOWS98: 'windows98',
   EDITORIAL: 'editorial',
   GAMING: 'gaming',
-  DESIGNFILE: 'designfile',
-  MERIDIAN: 'meridian'
+  DESIGNFILE: 'designfile'
 };
 
 export function ThemeProvider({ children }) {
@@ -39,7 +38,7 @@ export function ThemeProvider({ children }) {
 
   const switchTheme = (newTheme) => {
     if (Object.values(THEMES).includes(newTheme)) {
-      if (newTheme !== THEMES.MERIDIAN && newTheme !== THEMES.EDITORIAL) {
+      if (newTheme !== THEMES.EDITORIAL) {
         editorialMusic.pause();
       } else {
         editorialMusic.play();
