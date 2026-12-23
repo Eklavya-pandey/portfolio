@@ -33,7 +33,7 @@ export default function MyComputerWindow({
     { label: 'SYSTEM TYPE', val: 'Senior Product Designer (mostly human)' },
     { label: 'SPECIALIZATION', val: 'Fintech, Web, Mobile. Making numbers look friendly.' },
     { label: 'EXPERIENCE', val: experienceText },
-    { label: 'CURRENT ROLE', val: 'Senior Product Designer at Neo. Unofficially: the person who knows where the Figma file is.' },
+    { label: 'CURRENT ROLE', val: 'Product Designer at Neo. Unofficially: the person who knows where the Figma file is.' },
     { label: 'LOCATION', val: 'Goa, India. Working, not vacationing.' },
     { label: 'PRIMARY TOOLS', val: 'Figma, Photoshop, Illustrator, and Ctrl+Z' },
     { label: 'INTERESTS', val: 'Product design, UX strategy, AI, research. Also strong opinions about padding.' },

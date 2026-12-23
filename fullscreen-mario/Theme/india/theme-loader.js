@@ -282,7 +282,7 @@
           <div class="india-section-label">CAREER TIMELINE</div>
           <div class="india-timeline-card india-timeline-card--teal">
             <strong>Neo Wealth &amp; Asset Management</strong> (Dec 2025 - Present)<br>
-            Sr. Executive UI/UX Designer | AI voice-based trading app, mutual fund portal (in progress), internal AI chatbot, cross-platform design system.
+            Product Designer | AI voice-based trading app, mutual fund portal (in progress), internal AI chatbot, cross-platform design system.
           </div>
           <div class="india-timeline-card india-timeline-card--orange">
             <strong>BP Equities Pvt. Ltd.</strong> (Feb 2024 - Dec 2025)<br>

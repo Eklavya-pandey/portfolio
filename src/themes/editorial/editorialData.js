@@ -142,7 +142,7 @@ export const EXPERIENCES = [
   },
   {
     id: 'bp-equities',
-    role: 'Product Designer',
+    role: 'Sr. Executive UI/UX Designer',
     company: 'BP Equities Pvt. Ltd.',
     location: 'Mumbai',
     period: 'Feb 2024 – Dec 2025',

@@ -77,7 +77,7 @@ export const STATIONS = [
     title: 'BP EQUITIES',
     figure: 'bull',
     years: '2024 — 2025',
-    role: 'Product Designer, Mumbai',
+    role: 'Sr. Executive UI/UX Designer, Mumbai',
     heading: 'Conversion went from 1.2% to 4.4%. The bull was pleased.',
     did: ['Designed the Mutual Funds, Option Chain and WealthBasket modules', 'Designed landing pages alongside the product', '40K → 61K Instagram followers']
   },

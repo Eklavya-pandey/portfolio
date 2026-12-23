@@ -31,7 +31,7 @@ export const portfolioData = {
   experience: [
     {
       id: 'neo-wealth',
-      role: 'Sr. Executive UI/UX Designer',
+      role: 'Product Designer',
       company: 'Neo Wealth and Asset Management Pvt. Ltd.',
       period: 'Dec 2025 – Present',
       focus: 'Wealth & Asset Management',
