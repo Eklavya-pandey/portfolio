@@ -296,13 +296,11 @@
           <div class="india-section-label" style="margin-top:12px;">KEY METRICS &amp; SKILLS</div>
           <div class="india-grid-2">
             <div class="india-metric-box">
-              <span class="accent-teal">Conversion:</span> +266% (1.2% -&gt; 4.4%)<br>
-              <span class="accent-teal">Design Tokens:</span> 140+ synced<br>
-              <span class="accent-teal">Apps Shipped:</span> 6+ across mobile/web
+              <span class="accent-teal">Conversion:</span> +266%<br>(1.2% -&gt; 4.4%)<br>
+              <span class="accent-teal">Tools:</span> Figma, FigJam, Claude, Framer.
             </div>
             <div class="india-metric-box">
-              <span class="accent-amber">Core Skills:</span> Fintech UX, Design Systems, Prototyping, UX Research, Accessibility.<br>
-              <span class="accent-amber">Tools:</span> Figma, FigJam, Claude, Framer.
+              <span class="accent-amber">Core Skills:</span> Fintech UX, Design Systems, Prototyping, UX Research, Accessibility.
             </div>
           </div>
 
@@ -922,7 +920,7 @@
     },
     "design-system": {
       title: "Neo Design System",
-      metrics: "Design Systems | 140+ design tokens | 4 synced products",
+      metrics: "Design Systems | 4 synced products",
       desc: "Unified multi-platform financial data visualization architecture powering 4 distinct investor applications with strict accessibility and density controls.",
       link: "https://eklavyadesigns.vercel.app"
     },
