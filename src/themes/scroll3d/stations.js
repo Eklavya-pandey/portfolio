@@ -43,7 +43,7 @@ export const STATIONS = [
     title: 'SKYDREAMS',
     figure: 'kites',
     years: '2023 — 2024',
-    role: 'Product Designer, Mumbai',
+    role: 'UI/UX Designer, Mumbai',
     heading: 'Five clients, five kites, one person holding the strings.',
     did: ['Web design for 5 clients', '100% approval at first launch', 'Responsive design, prototyping and developer handoff']
   },

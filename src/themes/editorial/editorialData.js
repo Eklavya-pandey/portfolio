@@ -163,7 +163,7 @@ export const EXPERIENCES = [
   },
   {
     id: 'skydreams',
-    role: 'Product Designer',
+    role: 'UI/UX Designer',
     company: 'Skydreams',
     location: 'Mumbai',
     period: 'May 2023 – Jan 2024',
