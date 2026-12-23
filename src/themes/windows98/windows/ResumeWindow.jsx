@@ -225,7 +225,7 @@ export default function ResumeWindow({
               fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
-              letterSpacing: '0.80px',
+              letterSpacing: '1px',
             }}
           >
             EXPERIENCE
@@ -286,7 +286,7 @@ export default function ResumeWindow({
                   fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
-                  letterSpacing: '0.80px',
+                  letterSpacing: '1px',
                 }}
               >
                 SELECTED HIGHLIGHTS
@@ -351,7 +351,7 @@ export default function ResumeWindow({
               fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
-              letterSpacing: '0.80px',
+              letterSpacing: '1px',
             }}
           >
             EDUCATION
@@ -408,7 +408,7 @@ export default function ResumeWindow({
               fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
-              letterSpacing: '0.80px',
+              letterSpacing: '1px',
             }}
           >
             FREELANCE

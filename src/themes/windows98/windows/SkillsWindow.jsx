@@ -187,7 +187,7 @@ export default function SkillsWindow({
       zIndex={zIndex}
       position={position}
       defaultWidth={800}
-      defaultHeight={640}
+      defaultHeight={530}
       hasMenu={true}
       onFocus={onFocus}
       onMinimize={onMinimize}

@@ -164,10 +164,11 @@ export function HenEggGame() {
 }
 
 /* ── Fry, flip, serve ── */
+const TAP = window.matchMedia('(hover: none)').matches ? 'Tap' : 'Click';
 const STEPS = [
-  { text: 'Click to fry.', sound: 'crack', label: 'Crack the egg into the pan' },
-  { text: 'Click to flip.', sound: 'flip', label: 'Flip the omelette' },
-  { text: 'Click to serve.', sound: 'serve', label: 'Serve it on the plate' },
+  { text: `${TAP} to fry.`, sound: 'crack', label: 'Crack the egg into the pan' },
+  { text: `${TAP} to flip.`, sound: 'flip', label: 'Flip the omelette' },
+  { text: `${TAP} to serve.`, sound: 'serve', label: 'Serve it on the plate' },
   { text: 'Breakfast is served.', sound: 'fresh', label: 'Cook another egg' }
 ];
 
@@ -292,7 +293,7 @@ export function HatchEggs() {
   );
 }
 
-const TOOLS = [['Fi', 'Figma', '#A259FF'], ['Ps', 'Photoshop', '#0F6FC5'], ['Ai', 'Illustrator', '#C75B00'], ['Id', 'InDesign', '#C72B62'], ['</>', 'HTML & CSS', '#1D1D1F'], ['Po', 'Postman', '#D94F1E'], ['Cu', 'Cursor', '#4A4A50'], ['Lo', 'Lovable', '#D03A7B'], ['Fr', 'Framer', '#0B6BCB']];
+const TOOLS = [['Fi', 'Figma', '#8E44EC'], ['Ps', 'Photoshop', '#0F6FC5'], ['Ai', 'Illustrator', '#B45200'], ['Id', 'InDesign', '#C72B62'], ['</>', 'HTML & CSS', '#1D1D1F'], ['Po', 'Postman', '#C74314'], ['Cu', 'Cursor', '#4A4A50'], ['Lo', 'Lovable', '#D03A7B'], ['Fr', 'Framer', '#0B6BCB']];
 
 /** The toolbox bursts open under the pointer, or on a tap */
 export function Toolbox() {

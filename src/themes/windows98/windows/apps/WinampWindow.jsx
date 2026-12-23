@@ -420,7 +420,8 @@ export default function WinampWindow({
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'clip',
-                  height: '14px',
+                  height: '20px',
+                  boxSizing: 'border-box',
                   lineHeight: '14px',
                 }}
               >

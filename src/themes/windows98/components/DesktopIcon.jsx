@@ -134,6 +134,7 @@ export default function DesktopIcon({
       onTouchEnd={(e) => {
         if (isTouchOrMobile()) {
           e.stopPropagation();
+          if (e.cancelable) e.preventDefault(); // or the tap also lands inside the window it opens
           if (onClick) onClick();
           if (onDoubleClick) onDoubleClick();
         }
@@ -190,7 +191,7 @@ export default function DesktopIcon({
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
             fontWeight: 400,
             lineHeight: '13px',
-            maxHeight: '26px',
+            maxHeight: '30px',
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',

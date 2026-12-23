@@ -58,7 +58,7 @@ export default function HelloWindow({
       zIndex={zIndex}
       position={position}
       defaultWidth={720}
-      defaultHeight={640}
+      defaultHeight={470}
       hasMenu={true}
       onFocus={onFocus}
       onMinimize={onMinimize}
@@ -164,7 +164,7 @@ export default function HelloWindow({
                   fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
-                  letterSpacing: '0.80px',
+                  letterSpacing: '1px',
                 }}
               >
                 EMAIL
@@ -192,7 +192,7 @@ export default function HelloWindow({
                   fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
-                  letterSpacing: '0.80px',
+                  letterSpacing: '1px',
                 }}
               >
                 LINKEDIN
@@ -220,7 +220,7 @@ export default function HelloWindow({
                   fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
-                  letterSpacing: '0.80px',
+                  letterSpacing: '1px',
                 }}
               >
                 BEHANCE
@@ -248,7 +248,7 @@ export default function HelloWindow({
                   fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
-                  letterSpacing: '0.80px',
+                  letterSpacing: '1px',
                 }}
               >
                 LOCATION

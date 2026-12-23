@@ -109,6 +109,7 @@ export default function EditorialPlaygroundPage({
               <input
                 type="text"
                 className="editorial-font-tester-input"
+                aria-label="Specimen text"
                 value={testText}
                 onChange={(e) => setTestText(e.target.value)}
                 placeholder="Type numbers or text to evaluate tabular font alignment..."

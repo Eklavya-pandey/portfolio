@@ -41,8 +41,9 @@ export default function useCanvasTransform() {
     const minX = MIN_VISIBLE_PX - scaledW;
     const maxX = w - MIN_VISIBLE_PX;
     const clampedX = Math.max(minX, Math.min(maxX, x));
-    const maxY = h - 80;
-    const minY = Math.min(maxY, MIN_VISIBLE_PX - getBoardHeight() * scale);
+    // The page stops when its own end sits just above the toolbar, never in empty canvas
+    const maxY = Math.round(h * 0.35);
+    const minY = Math.min(32, h - TOOLBAR_SPACE_PX - getBoardHeight() * scale);
     const clampedY = Math.max(minY, Math.min(maxY, y));
     return { x: Math.round(clampedX), y: Math.round(clampedY) };
   }, []);

@@ -49,7 +49,7 @@ export const STATIONS = [
   },
   WORK_COMING_SOON ? {
     id: 'onestepprint',
-    tick: 'Work',
+    tick: 'Soon',
     label: 'Work',
     title: 'COMING SOON',
     figure: 'printer',

@@ -92,6 +92,7 @@ canvas {
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
   color: #FFFFFF;
+  line-height: 1.6;
   text-shadow: 2px 2px 0 #1A0F0A;
   z-index: 90;
   pointer-events: none;
@@ -1168,4 +1169,13 @@ dialog.india-dialog::backdrop {
   .dpad-btn {
     height: clamp(44px, 13vh, 58px);
   }
+}
+
+/* The picture ends well above the bottom here, so the title sits in its upper part, clear of the bricks */
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: landscape) {
+  #nes_title_screen { justify-content: flex-start; padding-top: 16dvh; }
+  .nes-title-panel { width: 380px; }
+  .nes-title-h1 { font-size: 46px; }
+  .nes-title-banner { padding: 20px 28px 14px; }
+  .nes-title-nav { margin-top: 10px; }
 }

@@ -1166,7 +1166,7 @@
       "<button type='button' class='ip-btn' data-keep data-loc='10'>OTHER THEMES</button>" +
       "<button type='button' class='ip-btn ip-btn-alt' data-keep data-loc='0'>BACK TO ROAD</button>" +
     "</div>" +
-    "<p style='margin:14px 0 8px'>OR LEAVE THE GAME AND SEE ME AS</p><div class='ip-grid'>" +
+    "<p style='margin:22px 0 12px;font:10px/1.6 \"Press Start 2P\",\"Press Start\",monospace;text-align:center'>OR LEAVE THE GAME AND SEE ME AS</p><div class='ip-grid'>" +
       [["editorial", "FUTURISTIC"], ["windows98", "WINDOWS 98"], ["designfile", "DESIGN FILE"], ["scroll3d", "3D SCROLL"]].map(function(t) {
         return "<button type='button' class='ip-btn' data-keep data-theme='" + t[0] + "'>" + t[1] + "</button>";
       }).join("") +

@@ -366,7 +366,7 @@ export default function CalculatorWindow({
           </div>
 
           {/* Row 1: Memory Box | Backspace | CE | C */}
-          <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr 1fr 1fr', gap: '5px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(3, 62px)', gap: '5px', alignItems: 'center' }}>
             {/* Memory Indicator Box */}
             <div
               style={{
@@ -412,7 +412,7 @@ export default function CalculatorWindow({
           {/* 4 Main Calculation Rows */}
           <div style={{ display: 'grid', gridTemplateRows: 'repeat(4, 24px)', gap: '5px' }}>
             {/* Row 1: MC | 7 | 8 | 9 | / | sqrt */}
-            <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr 1fr 1fr 1fr 1fr', gap: '5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(5, 35px)', gap: '5px' }}>
               <button onClick={handleMC} style={btnStyle('#800000')}>MC</button>
               <button onClick={() => inputDigit(7)} style={btnStyle('#000080')}>7</button>
               <button onClick={() => inputDigit(8)} style={btnStyle('#000080')}>8</button>
@@ -422,7 +422,7 @@ export default function CalculatorWindow({
             </div>
 
             {/* Row 2: MR | 4 | 5 | 6 | * | % */}
-            <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr 1fr 1fr 1fr 1fr', gap: '5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(5, 35px)', gap: '5px' }}>
               <button onClick={handleMR} style={btnStyle('#800000')}>MR</button>
               <button onClick={() => inputDigit(4)} style={btnStyle('#000080')}>4</button>
               <button onClick={() => inputDigit(5)} style={btnStyle('#000080')}>5</button>
@@ -432,7 +432,7 @@ export default function CalculatorWindow({
             </div>
 
             {/* Row 3: MS | 1 | 2 | 3 | - | 1/x */}
-            <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr 1fr 1fr 1fr 1fr', gap: '5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(5, 35px)', gap: '5px' }}>
               <button onClick={handleMS} style={btnStyle('#800000')}>MS</button>
               <button onClick={() => inputDigit(1)} style={btnStyle('#000080')}>1</button>
               <button onClick={() => inputDigit(2)} style={btnStyle('#000080')}>2</button>
@@ -442,7 +442,7 @@ export default function CalculatorWindow({
             </div>
 
             {/* Row 4: M+ | 0 | +/- | . | + | = */}
-            <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr 1fr 1fr 1fr 1fr', gap: '5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(5, 35px)', gap: '5px' }}>
               <button onClick={handleMPlus} style={btnStyle('#800000')}>M+</button>
               <button onClick={() => inputDigit(0)} style={btnStyle('#000080')}>0</button>
               <button onClick={toggleSign} style={btnStyle('#000080')}>+/-</button>

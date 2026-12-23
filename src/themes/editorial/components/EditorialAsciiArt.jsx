@@ -555,6 +555,7 @@ export default function EditorialAsciiArt({ isOpen = true, onClose, isInline = f
                 min="30"
                 max="180"
                 step="2"
+                aria-label="Columns and density"
                 value={columns}
                 onChange={(e) => setColumns(parseInt(e.target.value, 10))}
                 className="editorial-ascii-slider"
@@ -594,6 +595,7 @@ export default function EditorialAsciiArt({ isOpen = true, onClose, isInline = f
                 type="range"
                 min="-80"
                 max="80"
+                aria-label="Brightness"
                 value={brightness}
                 onChange={(e) => setBrightness(parseInt(e.target.value, 10))}
                 className="editorial-ascii-slider"
@@ -609,6 +611,7 @@ export default function EditorialAsciiArt({ isOpen = true, onClose, isInline = f
                 type="range"
                 min="-80"
                 max="80"
+                aria-label="Contrast"
                 value={contrast}
                 onChange={(e) => setContrast(parseInt(e.target.value, 10))}
                 className="editorial-ascii-slider"
@@ -713,7 +716,8 @@ export default function EditorialAsciiArt({ isOpen = true, onClose, isInline = f
                           lineHeight: 0.6,
                         }}
                       >
-                        {row.map((t, cIdx) => (
+                        {/* right after the switch the rows are still plain text */}
+                        {typeof row === 'string' ? row : row.map((t, cIdx) => (
                           <span key={cIdx} style={{ color: t.color }}>
                             {t.char}
                           </span>

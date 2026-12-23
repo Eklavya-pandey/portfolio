@@ -57,6 +57,8 @@ export default function PaintWindow({
   const { playSound } = useSound();
 
   const canvasRef = useRef(null);
+  // On a phone the paper fills the window instead of being shrunk to fit it
+  const [canvasSize] = useState(() => (window.innerWidth <= 768 ? { w: window.innerWidth - 72, h: Math.max(240, window.innerHeight - 260) } : { w: 600, h: 400 }));
   const fileInputRef = useRef(null);
 
   const [activeTool, setActiveTool] = useState('pencil');
@@ -682,8 +684,8 @@ export default function PaintWindow({
               >
                 <canvas
                   ref={canvasRef}
-                  width={600}
-                  height={400}
+                  width={canvasSize.w}
+                  height={canvasSize.h}
                   onMouseDown={handleMouseDown}
                   onMouseMove={handleMouseMove}
                   onMouseUp={handleMouseUp}
