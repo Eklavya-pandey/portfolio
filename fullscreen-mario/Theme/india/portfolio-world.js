@@ -870,7 +870,7 @@
     if (deathLineUntil > now && deathLineText) {
       drawIndiaLabel(context, deathLineText, cv.width / 2, cv.height / 2, { size: 24, bg: "#7A1F1F", border: "#FFB300" });
     } else if (stageBannerUntil > now && stageBannerText) {
-      drawIndiaLabel(context, stageBannerText, cv.width / 2, meta.kind === "themes" ? 98 : getCanvasScale() < 0.6 ? 250 : 130, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
+      drawIndiaLabel(context, stageBannerText, cv.width / 2, meta.kind === "themes" ? 98 : getCanvasScale() < 0.6 ? 250 : window.isPhoneScreen() ? 156 : 130, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
     } else if (introBannerUntil > now && meta.kind === "road") {
       drawIndiaLabel(context, "ENTER THE PIPES TO KNOW ME", cv.width / 2, 128, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
     }
@@ -1013,7 +1013,7 @@
       ".ip-list>div+div{border-top:2px solid #E5C894;padding-top:20px}",
       ".ip-list h2{font-size:12px;margin-bottom:8px}",
       ".ip-skip-btn{position:fixed;right:12px;top:calc(var(--hud-h,44px) + 64px);z-index:120;min-height:40px;padding:6px 10px;font-size:9px}",
-      "@media (max-width:767px) and (orientation:portrait){.ip-skip-btn{top:auto;bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 150px)}}",
+      "@media (max-width:767px) and (orientation:portrait){.ip-skip-btn{top:auto;bottom:calc(max(18px,var(--safe-bottom,0px)) + 150px)}}",
       "@media (max-height:500px){.ip-skip-btn{top:44px;right:auto;left:50%;transform:translateX(-50%)}}",
       "@media(max-width:600px){.ip-main.has-pic{grid-template-columns:1fr}.ip-main{padding:16px;gap:16px}.ip-row{padding:0 16px 16px}img.ip-pic.is-face{width:160px}.ip-dialog h2{font-size:14px}}",
       "@media(max-width:400px){.ip-main:not(.has-pic) .ip-grid{grid-template-columns:1fr}}"

@@ -165,7 +165,7 @@ function resetMapsManager() {
         {"thing":"Stone","x":1408,"y":24,"height":24},
         {"thing":"Stone","x":1416,"y":32,"height":32},
         {"thing":"Stone","x":1424,"y":32,"height":32},
-        {"macro":"Floor","x":1448,"width":552},
+        {"macro":"Floor","x":1448,"width":688},
         {"thing":"Stone","x":1448,"y":32,"height":32},
         {"thing":"Stone","x":1456,"y":24,"height":24},
         {"thing":"Stone","x":1464,"y":16,"height":16},
@@ -250,7 +250,7 @@ function resetMapsManager() {
         {"macro":"Fill","thing":"Brick","x":608,"y":32,"xnum":4},
         {"macro":"Fill","thing":"Goomba","x":608,"y":40,"xnum":2,"xwidth":12},
         {"macro":"Fill","thing":"Brick","x":608,"y":72,"xnum":4,"ynum":2},
-        {"macro":"Floor","x":664,"width":300},
+        {"macro":"Floor","x":664,"width":436},
         {"macro":"Fill","thing":"Brick","x":672,"y":40,"xnum":6,"ynum":2},
         {"macro":"Fill","thing":"Coin","x":674,"y":64,"xnum":6},
         {"thing":"Brick","x":712,"y":88,"contents":"Mushroom1Up"},
@@ -305,7 +305,7 @@ function resetMapsManager() {
         {"macro":"Fill","thing":"Coin","x":1002,"y":63,"xnum":4},
         {"thing":"Block","x":1080,"y":56,"infoKey":"exp-4"},
         {"macro":"Bridge","x":1096,"y":24,"width":128,"end":true},
-        {"macro":"Floor","x":1240,"width":160},
+        {"macro":"Floor","x":1240,"width":296},
         {"thing":"Koopa","x":1270,"y":12},
         {"macro":"Pipe","x":1312,"height":16,"entrance":4},
         {"thing":"Stone","x":1360,"y":88,"height":88}
@@ -359,7 +359,7 @@ function resetMapsManager() {
         {"macro":"Floor","x":768,"width":80},
         {"thing":"Goomba","x":820,"y":40},
         {"macro":"Pipe","x":824,"height":24,"pirhana":true},
-        {"macro":"Floor","x":872,"width":200},
+        {"macro":"Floor","x":872,"width":336},
         {"thing":"Block","x":904,"y":32,"infoKey":"design-system"},
         {"thing":"Goomba","x":916,"y":24},
         {"thing":"Goomba","x":962,"y":8},
@@ -393,7 +393,7 @@ function resetMapsManager() {
         {"thing":"Stone","x":528,"y":40,"height":40},
         {"macro":"Fill","x":546,"y":23,"xnum":3},
         {"thing":"Stone","x":576,"y":40,"height":40},
-        {"macro":"Floor","x":576,"width":420},
+        {"macro":"Floor","x":576,"width":556},
         {"thing":"Stone","x":584,"y":24,"height":24},
         {"thing":"CheepCheep","x":616,"y":24},
         {"thing":"Stone","x":632,"y":24,"width":16,"height":24},
@@ -444,19 +444,19 @@ function resetMapsManager() {
         {"thing":"Bowser","x":640,"y":42},
         {"thing":"CastleChain","x":664,"y":32},
         {"thing":"Axe","x":676,"y":40},
-        {"macro":"Floor","x":672,"y":0,"width":320},
+        {"macro":"Floor","x":672,"y":0,"width":456},
         {"thing":"Stone","x":672,"y":32,"width":24,"height":32}
       ] },
       // CHOOSE YOUR NEXT WORLD (pipes to the other themes)
       { "setting": "Underworld", "creation": [
         {"location":10},
-        {"macro":"Floor","x":0,"y":0,"width":320},
+        {"macro":"Floor","x":0,"y":0,"width":360},
         {"macro":"Fill","thing":"Brick","x":0,"y":8,"ynum":11,"yheight":8},
         {"macro":"Pipe","x":40,"height":16,"entrance":"theme:editorial"},
         {"macro":"Pipe","x":96,"height":16,"entrance":"theme:windows98"},
         {"macro":"Pipe","x":152,"height":16,"entrance":"theme:designfile"},
         {"macro":"Pipe","x":208,"height":16,"entrance":"theme:road"},
-        {"macro":"Fill","thing":"Brick","x":248,"y":8,"xnum":9,"ynum":11,"xwidth":8,"yheight":8}
+        {"macro":"Fill","thing":"Brick","x":248,"y":8,"xnum":14,"ynum":11,"xwidth":8,"yheight":8}
       ] }
     ]
   };

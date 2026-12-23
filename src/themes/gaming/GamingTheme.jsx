@@ -17,8 +17,9 @@ export default function GamingTheme() {
           className="gaming-stage__frame"
           src="/fullscreen-mario/mario.html"
           title="Naveen Portfolio: Goa 1-1"
-          allow="autoplay"
+          allow="autoplay; fullscreen"
         />
+        <span className="gaming-stage__safe" aria-hidden="true" />
         <p className="gaming-stage__turn">TURN SIDEWAYS TO PLAY</p>
       </div>
     </div>

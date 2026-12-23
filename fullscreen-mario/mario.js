@@ -129,13 +129,42 @@ function getGameScreen() {
   // The distance at which Things die from falling
   this.deathheight = this.bottom + 48;
 }
+// On a phone held sideways the level gets as wide as the screen. Everywhere else it is 16:9.
+var WIDEST_SCREEN = 342;
+function isPhoneScreen() {
+  return window.innerHeight > 0 && window.innerHeight <= 500;
+}
+function getGameScreenWidth() {
+  if(!isPhoneScreen()) return 214;
+  return Math.max(196, Math.min(WIDEST_SCREEN, Math.round(120 * window.innerWidth / window.innerHeight)));
+}
+// Follows the screen while playing: turning the phone, or the browser bars coming and going
+function fitGameScreen() {
+  if(!window.gamescreen || !window.canvas) return;
+  var width = getGameScreenWidth(), pixels = width * unitsize;
+  if(canvas.width !== pixels) {
+    gamescreen.width = width;
+    gamescreen.unitwidth = pixels;
+    gamescreen.right = gamescreen.left + pixels;
+    gamescreen.middlex = pixels / 2;
+    canvas.width = pixels;
+    try {
+      if(window.QuadsKeeper && window.map_settings) MapsManager.spawnMap((gamescreen.right + QuadsKeeper.getOutDifference()) / unitsize);
+      refillCanvas();
+    } catch(err) { /* no map on screen yet */ }
+  }
+  var exact = window.innerWidth / window.innerHeight, own = pixels / canvas.height;
+  document.documentElement.style.setProperty("--game-aspect", Math.abs(exact - own) < 0.03 ? exact : own);
+}
+window.addEventListener("resize", fitGameScreen);
+
 function resetGameScreenPosition(me) {
   me = me || window.gamescreen;
   // Authentic NES proportion: 15 blocks vertical (13 blocks sky + 2 blocks ground)
   // 15 blocks * 8 spaces = 120 spaces (120 * unitsize = 480px)
   // 16:9 aspect ratio: 214 spaces horizontal (214 * unitsize = 856px)
   var targetH = 120;
-  var targetW = 214;
+  var targetW = getGameScreenWidth();
   me.left = me.top = 0;
   me.bottom = targetH * unitsize;
   me.right = targetW * unitsize;
@@ -185,7 +214,8 @@ function resetQuadrants() {
   window.QuadsKeeper = new QuadsKeepr({
     num_rows: 5,
     num_cols: 6,
-    screen_width: (window.gamescreen && gamescreen.unitwidth) ? gamescreen.unitwidth : 856,
+    // Phones can change width while playing, so their grid is always made for the widest screen
+    screen_width: isPhoneScreen() ? WIDEST_SCREEN * unitsize : gamescreen.unitwidth,
     screen_height: (window.gamescreen && gamescreen.unitheight) ? gamescreen.unitheight : 480,
     tolerance: unitsized2,
     onUpdate: function() { MapsManager.spawnMap((gamescreen.right + QuadsKeeper.getOutDifference() ) / unitsize); },

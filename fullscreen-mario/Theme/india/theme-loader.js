@@ -100,7 +100,38 @@
     applyIndiaPowerupSprites();
   };
 
+  // The page around the game knows where the camera hole and the home bar are. When the
+  // phone is upright the game lies on its side, so the sides swap.
+  function readSafeAreas() {
+    var probe = null;
+    try { probe = window.parent !== window && window.parent.document.querySelector(".gaming-stage__safe"); } catch(err) {}
+    if(!probe) return;
+    var pad = window.parent.getComputedStyle(probe);
+    var turned = pad.getPropertyValue("--turned").trim() === "1";
+    var sides = turned
+      ? { left: pad.paddingTop, right: pad.paddingBottom, top: pad.paddingRight, bottom: pad.paddingLeft }
+      : { left: pad.paddingLeft, right: pad.paddingRight, top: pad.paddingTop, bottom: pad.paddingBottom };
+    Object.keys(sides).forEach(function(side) {
+      document.documentElement.style.setProperty("--safe-" + side, sides[side]);
+    });
+  }
+
+  // Phones only: hide the browser bars and keep the game sideways. iPhones do not allow it,
+  // there the game simply fills the space it gets.
+  function goFullscreen() {
+    var top = window;
+    try { if(window.parent.document) top = window.parent; } catch(err) {}
+    var page = top.document.documentElement;
+    if(!window.matchMedia("(hover: none) and (pointer: coarse)").matches || window.innerHeight > 500) return;
+    if(!page.requestFullscreen || top.document.fullscreenElement) return;
+    page.requestFullscreen({ navigationUI: "hide" }).then(function() {
+      if(top.screen.orientation && top.screen.orientation.lock) return top.screen.orientation.lock("landscape");
+    }).catch(function() {});
+  }
+
   function alignHudToCanvas() {
+    readSafeAreas();
+    if(window.fitGameScreen) window.fitGameScreen();
     var hudBar = document.getElementById("hud_buttons");
     if(hudBar) {
       // On a phone held sideways the bar is gone and its buttons float in the corners
@@ -611,6 +642,7 @@
     window.startIndiaGame = startGame;
     function startGame() {
       if(!window.onTitleScreen) return;
+      goFullscreen();
       window.onTitleScreen = false;
       document.body.classList.remove("india-on-title");
       var titleScreen = document.getElementById("nes_title_screen");

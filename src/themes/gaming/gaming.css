@@ -7,10 +7,9 @@
   z-index: 9999;
 }
 
-/* Keeps the game clear of the notch and the home bar */
 .gaming-stage__area {
   position: absolute;
-  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  inset: 0;
   container-type: size;
 }
 
@@ -19,6 +18,16 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* The level runs under the camera hole and the home bar. The game reads these sizes to keep
+   its buttons clear of them (readSafeAreas in theme-loader.js). */
+.gaming-stage__safe {
+  --turned: 0;
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 
 .gaming-stage__turn {
@@ -33,6 +42,10 @@
     width: 100cqh;
     height: 100cqw;
     transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .gaming-stage__safe {
+    --turned: 1;
   }
 
   /* Upright, short and out of the way: it only explains why the game lies on its side */

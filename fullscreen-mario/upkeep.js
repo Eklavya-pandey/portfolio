@@ -205,6 +205,10 @@ function maintainPlayer(update) {
   // Scrolloffset is how far over the middle player's right is
   // It's multiplied by 0 or 1 for map.canscroll
   window.scrolloffset = (map_settings.canscroll/* || (map.random && !map.noscroll)*/) * (player.right - gamescreen.middlex);
+  // Phones show more of the level at once, so stop before the view runs past the last ground
+  if(scrolloffset > 0 && isPhoneScreen()) {
+    scrolloffset = min(scrolloffset, max(0, MapsManager.getGroundEnd() * unitsize - gamescreen.right));
+  }
   if(scrolloffset > 0) {
     scrollWindow(lastscroll = round(min(player.scrollspeed, scrolloffset)));
   }

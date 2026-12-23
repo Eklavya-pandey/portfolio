@@ -535,6 +535,17 @@ function MapsManagr(settings) {
   /* Simple gets
   */
   this.getXloc = function() { return xloc; }
+  // Where the last piece of ground in the current area ends, in map units
+  this.getGroundEnd = function() {
+    if(!area_current || !prethings) return Infinity;
+    if(area_current.groundEndOf !== prethings) {
+      area_current.groundEndOf = prethings;
+      area_current.groundEnd = (prethings.solid || prethings.Solid || []).reduce(function(end, prething) {
+        return prething.title === "Floor" ? Math.max(end, prething.xloc + prething.thing.width) : end;
+      }, 0) || Infinity;
+    }
+    return area_current.groundEnd;
+  }
   this.getMapName = function() { return map_name; }
   this.getMaps = function() { return maps; }
   this.getMap = function(name) {
