@@ -25,7 +25,8 @@ export default defineConfig({
         work: resolve(__dirname, 'work.html'),
         about: resolve(__dirname, 'about.html'),
         playground: resolve(__dirname, 'playground.html'),
-        contact: resolve(__dirname, 'contact.html')
+        contact: resolve(__dirname, 'contact.html'),
+        notFound: resolve(__dirname, '404.html')
       }
     }
   },

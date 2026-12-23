@@ -76,6 +76,7 @@ export default function CanvasFrame({
   hasSeenInteractionHint,
   copiedEmail,
   onCopyEmail,
+  onOpenCaseStudy,
   onNavigatePage,
   isMobileLayout = false,
   isEditMode = false
@@ -1822,6 +1823,10 @@ export default function CanvasFrame({
             slug={activeCaseStudySlug}
             theme="designfile"
             onBack={() => {
+              if (onOpenCaseStudy) {
+                onOpenCaseStudy(null);
+                return;
+              }
               setActiveCaseStudySlug(null);
               try {
                 window.history.pushState(null, '', '/work.html');
@@ -1932,6 +1937,10 @@ export default function CanvasFrame({
                       if (hasCaseStudy) {
                         e.stopPropagation();
                         const slug = p.slug || p.id;
+                        if (onOpenCaseStudy) {
+                          onOpenCaseStudy(slug);
+                          return;
+                        }
                         setActiveCaseStudySlug(slug);
                         try {
                           window.history.pushState(null, '', `/work/${slug}`);

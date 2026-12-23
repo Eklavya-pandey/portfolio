@@ -43,6 +43,11 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
       setTimeout(() => {
         setTheme(THEMES.GAMING);
       }, 700);
+    } else if (selectedRadio === 'scroll3d') {
+      playSound('logoff');
+      setTimeout(() => {
+        setTheme(THEMES.SCROLL3D);
+      }, 700);
     } else if (selectedRadio === 'bios') {
       playSound('logoff');
       setTimeout(() => {
@@ -115,6 +120,7 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
             { id: 'editorial', label: 'Switch to Futuristic Theme' },
             { id: 'designfile', label: 'Switch to Design File Theme' },
             { id: 'gaming', label: 'Switch to Super Naveen Theme (Game)' },
+            { id: 'scroll3d', label: 'Switch to 3D Scroll Theme' },
             { id: 'bios', label: 'Restart system (Re-experience BIOS)' },
           ].map((opt) => (
             <label

@@ -1060,6 +1060,7 @@ export default function EditorialTheme() {
         onSwitchToWin98={() => setTheme(THEMES.WINDOWS98)}
         onSwitchToDesignFile={() => setTheme(THEMES.DESIGNFILE)}
         onSwitchToGaming={() => setTheme(THEMES.GAMING)}
+        onSwitchToScroll3D={() => setTheme(THEMES.SCROLL3D)}
         isDesignFileActive={theme === THEMES.DESIGNFILE}
         onScrollTo={scrollTo}
       />

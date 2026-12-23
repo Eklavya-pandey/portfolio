@@ -1,0 +1,220 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useTheme, THEMES } from '../../context/ThemeContext';
+import CasePanel from './CasePanel';
+import { createScene } from './scene';
+import { setSound, thud, whoosh } from './sound';
+import { EMAIL, STATIONS, stationFromPath } from './stations';
+import './scroll3d.css';
+
+const OTHER_THEMES = [
+  [THEMES.EDITORIAL, 'Futuristic'],
+  [THEMES.WINDOWS98, 'Windows 98'],
+  [THEMES.DESIGNFILE, 'Design File'],
+  [THEMES.GAMING, 'Super Naveen']
+];
+
+/** 3D Scroll: the career as a row of exhibits. One scroll, one stop. */
+export default function Scroll3DTheme() {
+  const { switchTheme } = useTheme();
+  const canvasRef = useRef(null);
+  const sceneRef = useRef(null);
+  const first = useRef(stationFromPath(window.location.pathname)).current;
+  const indexRef = useRef(first);
+  const caseRef = useRef(false);
+  const [index, setIndex] = useState(first);
+  const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'failed'
+  const [caseSlug, setCaseSlug] = useState(() => (window.location.pathname.startsWith('/work/') && STATIONS[first].caseSlug) || null);
+  const [sound, setSoundOn] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [broken, setBroken] = useState(false);
+  caseRef.current = Boolean(caseSlug);
+
+  useEffect(() => {
+    let gone = false;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    createScene(canvasRef.current, STATIONS, { still, first, onLand: thud, onLost: () => setBroken(true) })
+      .then((scene) => {
+        if (gone) {
+          scene.destroy();
+          return;
+        }
+        sceneRef.current = scene;
+        setStatus('ready');
+      })
+      .catch((err) => {
+        console.warn('3D Scroll could not start', err);
+        if (!gone) setStatus('failed');
+      });
+    return () => {
+      gone = true;
+      sceneRef.current?.destroy();
+      sceneRef.current = null;
+      setSound(false);
+    };
+  }, [first]);
+
+  const goTo = useCallback(async (to) => {
+    const from = indexRef.current;
+    if (to < 0 || to >= STATIONS.length || to === from) return;
+    if (sceneRef.current && !(await sceneRef.current.go(to))) return;
+    whoosh(to > from);
+    indexRef.current = to;
+    setIndex(to);
+    setBroken(false);
+  }, []);
+
+  const openCase = (slug) => {
+    setCaseSlug(slug);
+    window.history.pushState(null, '', `/work/${slug}${window.location.search}`);
+  };
+  const closeCase = useCallback(() => {
+    setCaseSlug(null);
+    if (window.location.pathname.startsWith('/work/')) window.history.pushState(null, '', `/${window.location.search}`);
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      const at = stationFromPath(window.location.pathname);
+      setCaseSlug((window.location.pathname.startsWith('/work/') && STATIONS[at].caseSlug) || null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // One wheel gesture, swipe or key press moves one stop
+  useEffect(() => {
+    let quiet = 0;
+    let armed = true;
+    let touch = null;
+    const step = (dir) => goTo(indexRef.current + dir);
+    const onWheel = (e) => {
+      if (caseRef.current || e.ctrlKey) return;
+      e.preventDefault();
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(() => (armed = true), 140);
+      if (!armed || Math.abs(e.deltaY) < 6) return;
+      armed = false;
+      step(Math.sign(e.deltaY));
+    };
+    const onKey = (e) => {
+      if (caseRef.current || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) step(1);
+      else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) step(-1);
+      else if (e.key === 'Home') goTo(0);
+      else if (e.key === 'End') goTo(STATIONS.length - 1);
+      else return;
+      e.preventDefault();
+    };
+    const onStart = (e) => {
+      touch = caseRef.current || e.touches.length > 1 ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    };
+    const onEnd = (e) => {
+      if (!touch || caseRef.current || sceneRef.current?.wasHolding()) return;
+      const dy = touch.y - e.changedTouches[0].clientY;
+      const dx = touch.x - e.changedTouches[0].clientX;
+      touch = null;
+      if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx)) step(Math.sign(dy));
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchend', onEnd);
+    return () => {
+      window.clearTimeout(quiet);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchend', onEnd);
+    };
+  }, [goTo]);
+
+  const toggleSound = () => {
+    setSound(!sound);
+    setSoundOn(!sound);
+  };
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  const s = STATIONS[index];
+  const next = STATIONS[index + 1];
+  return (
+    <div className={`s3 ${s.light ? 'is-light' : ''} is-${status}`}>
+      <canvas ref={canvasRef} className="s3-canvas" aria-hidden="true" />
+      {status === 'failed' && <p className="s3-fallback" key={s.title} aria-hidden="true">{s.title}</p>}
+      {status === 'loading' && <p className="s3-loading" role="status">Counting dots</p>}
+      <header className="s3-top">
+        <button type="button" onClick={() => goTo(0)}>Naveen Pandey</button>
+        <nav aria-label="Main">
+          <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? 'on' : 'off'}</button>
+          <a href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noreferrer">CV</a>
+          <button type="button" onClick={() => goTo(STATIONS.length - 1)}>Contact</button>
+        </nav>
+      </header>
+
+      <main aria-live="polite">
+        <div className="s3-text" key={s.id}>
+        <div>
+          {s.years ? <h1 className="s3-years">{s.years}</h1> : <h1 className="s3-hidden">Naveen Pandey, {s.label}</h1>}
+          {s.years && <span className="s3-hidden">{s.label}</span>}
+          {s.role && <p className="s3-role">{s.role}</p>}
+          <p className="s3-lead">{s.heading}</p>
+          {s.text && <p className="s3-body">{s.text}</p>}
+        </div>
+        {(s.did || s.contact) && (
+          <div>
+            {s.did && (
+              <>
+                <h2 className="s3-role">{s.didTitle || 'What I did'}</h2>
+                <ul>{s.did.map((d) => <li key={d}>{d}</li>)}</ul>
+              </>
+            )}
+            {s.caseSlug && <button type="button" className="s3-button" onClick={() => openCase(s.caseSlug)}>Read the case study</button>}
+            {s.contact && (
+              <div className="s3-contact">
+                <button type="button" className="s3-button" onClick={copyEmail}>{copied ? 'Copied' : EMAIL}</button>
+                <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noreferrer">Download CV ↗</a>
+              </div>
+            )}
+          </div>
+        )}
+        </div>
+      </main>
+
+      <footer className="s3-line">
+        <button type="button" className="s3-next" onClick={() => goTo(next ? index + 1 : 0)}>
+          {next ? `Next: ${next.label} ↓` : 'Back to start ↑'}
+        </button>
+        <ol style={{ '--at': index / (STATIONS.length - 1) }}>
+          {STATIONS.map((st, i) => (
+            <li key={st.id}>
+              <button type="button" aria-label={`${st.label}, ${st.years || st.tick}`} aria-current={i === index ? 'step' : undefined} onClick={() => goTo(i)}>
+                <span>{st.tick}</span>
+                <b>{st.label}</b>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </footer>
+
+      {broken && (
+        <aside className="s3-broken" role="status">
+          <p>You threw away a letter. Fine, try another website of mine:</p>
+          <div>
+            {OTHER_THEMES.map(([id, name]) => (
+              <button key={id} type="button" onClick={() => switchTheme(id)}>{name}</button>
+            ))}
+          </div>
+          <button type="button" className="s3-broken-close" aria-label="Close" onClick={() => setBroken(false)}>×</button>
+        </aside>
+      )}
+      {caseSlug && <CasePanel slug={caseSlug} onClose={closeCase} />}
+    </div>
+  );
+}

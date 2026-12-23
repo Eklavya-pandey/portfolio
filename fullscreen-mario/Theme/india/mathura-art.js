@@ -1053,6 +1053,20 @@
     a.rows(62, 42, ["r", "rr", "rrr", "rrrr", "rrrrr", "rr", "..r"], { r: "#F0506C" }); a.box(67, 48, 10, 4, "#F0506C");
     return a;
   }
+  // 3D Scroll: a face made of dots on a turntable, half night and half day
+  function picScroll() {
+    var a = pic("#0B0B0C", "#0B0B0C");
+    a.box(0, 0, 96, 60, "#0B0B0C"); a.box(72, 0, 24, 60, "#F3F3EF");
+    for (var y = 0; y < 60; y += 4) { a.box(60, y, 1, 1, "#F3F3EF"); a.box(64, y, 2, 2, "#F3F3EF"); a.box(68, y, 3, 3, "#F3F3EF"); }
+    for (var fy = -17; fy <= 17; fy++) for (var fx = -13; fx <= 13; fx++) {
+      if (fx * fx / 169 + fy * fy / 289 > 1 || (fx * 7 + fy * 13 + 400) % 5 < (fx < 0 ? 1 : 3)) continue;
+      a.px(40 + fx, 25 + fy, "#F3F3EF");
+    }
+    a.box(32, 21, 6, 3, "#0B0B0C"); a.box(43, 21, 6, 3, "#0B0B0C"); a.box(34, 22, 2, 1, "#3DF073"); a.box(45, 22, 2, 1, "#3DF073");
+    a.box(35, 34, 11, 2, "#0B0B0C");
+    a.box(12, 46, 56, 3, "#5A5A5E"); a.box(12, 49, 56, 3, "#2C2C30");
+    return a;
+  }
   function picRoad() {
     var a = pic("#5CB4F0", "#2F7FD0");
     a.x.imageSmoothingEnabled = false;
@@ -1079,10 +1093,10 @@
   }
   function drawRoom(context, scrollX, w) {
     for (var y = 0; y < 480; y += 128) tile(context, "room", scrollX, y, w);
-    ["posterEditorial", "posterWindows", "posterDesign"].forEach(function(name, i) {
+    ["posterEditorial", "posterWindows", "posterDesign", "posterScroll"].forEach(function(name, i) {
       context.drawImage(get(name).canvas, Math.round((48 + i * 56) * 4 - 104 - scrollX), 104);
     });
-    context.drawImage(get("posterRoad").canvas, Math.round(216 * 4 - 104 - scrollX), 104);
+    context.drawImage(get("posterRoad").canvas, Math.round(272 * 4 - 104 - scrollX), 104);
   }
   function picBadge(text, pal) {
     var a = pic(CREAM[2], CREAM[3]);
@@ -1107,6 +1121,7 @@
     crow: function() { return buildCrow(false); }, crowFly: function() { return buildCrow(true); },
     picTrading: picTrading, picInvest: picInvest, picSystem: picSystem, picBridge: picBridge, picChai: picChai, picPhone: picPhone,
     trophy: buildTrophy, pedestal: buildPedestal, room: buildRoom, posterEditorial: function() { return buildPoster(picEditorial()); }, posterWindows: function() { return buildPoster(picWindows()); },
+    posterScroll: function() { return buildPoster(picScroll()); },
     posterDesign: function() { return buildPoster(picDesign()); }, posterRoad: function() { return buildPoster(picRoad()); },
     picSchool: picSchool, picWeb: picWeb, picTower: picTower, picMail: picMail,
     picLinkedin: function() { return picBadge("IN", BLUE); }, picBehance: function() { return picBadge("BE", ["#8FA8FF", "#2F5BE0", "#2040A8", "#162C78"]); },

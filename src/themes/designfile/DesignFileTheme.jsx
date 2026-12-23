@@ -2,6 +2,9 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './designfile.css';
 import '../editorial/editorial.css';
 import './styles/figmaShell.css';
+import './styles/liveCursors.css';
+import LiveCursors from './live/LiveCursors';
+import { dealProjects, prefersStill } from './live/canvasFlight';
 
 import LeftIconRail from './components/LeftIconRail';
 import LeftSidebar, { FILE_NAME } from './components/LeftSidebar';
@@ -18,7 +21,7 @@ import { ChevronIcon, CloseIcon, DownloadIcon, FigmaMark, SidebarIcon } from './
 import useCanvasTransform from './hooks/useCanvasTransform';
 import useSelection from './hooks/useSelection';
 import { useTheme, THEMES } from '../../context/ThemeContext';
-import { getCurrentPage } from '../editorial/editorialRouter';
+import { getCurrentPage, getActiveCaseStudySlug } from '../editorial/editorialRouter';
 import {
   PAGE_FRAMES,
   recordEasterEgg,
@@ -580,8 +583,7 @@ export default function DesignFileTheme() {
   ]);
 
   // Page navigation (uses pushState & preserves ?theme= query param)
-  const handlePageChange = useCallback((pageId) => {
-    const safePage = pageId === 'playground' ? 'home' : pageId;
+  const commitPage = useCallback((safePage) => {
     setActivePage(safePage);
     try {
       const basePath = safePage === 'home' ? '/index.html' : `/${safePage}.html`;
@@ -596,10 +598,114 @@ export default function DesignFileTheme() {
     setEnteredId(null);
   }, [selectionHook]);
 
+  const commitCaseStudy = useCallback((slug) => {
+    setActivePage('work');
+    try {
+      window.history.pushState(null, '', slug ? `/work/${slug}` : '/work.html');
+      window.dispatchEvent(new Event('editorial_navigate'));
+    } catch {}
+    selectionHook.deselect();
+    setSelectedMeasure(null);
+    setEnteredId(null);
+  }, [selectionHook]);
+
+  /* Case study in view, kept in step with the address bar */
+  const [caseSlug, setCaseSlug] = useState(getActiveCaseStudySlug);
+  useEffect(() => {
+    const sync = () => setCaseSlug(getActiveCaseStudySlug());
+    window.addEventListener('popstate', sync);
+    window.addEventListener('editorial_navigate', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('editorial_navigate', sync);
+    };
+  }, []);
+
+  /* ── Moving between pages: a flight over the canvas, or a short fade on touch layouts ── */
+  const [flight, setFlight] = useState(null); // { kind: 'page' | 'case', to, slug, short }
+  const flightCount = useRef(0);
+
+  const travel = useCallback((plan, commit) => {
+    if (flight) return;
+    if (prefersStill()) {
+      commit();
+      return;
+    }
+    if (!isMobile) {
+      flightCount.current += 1;
+      setIsTopMenuOpen(false);
+      setFlight({ ...plan, short: flightCount.current > 3 });
+      return;
+    }
+    const board = document.querySelector('.df-mobile-viewport');
+    const arrive = () => {
+      commit();
+      requestAnimationFrame(() => {
+        if (!board) return;
+        board.scrollTop = 0;
+        board.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+        if (plan.to === 'work' && !plan.slug) dealProjects(board);
+      });
+    };
+    if (!board?.animate) {
+      arrive();
+      return;
+    }
+    board.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' }).finished.then(arrive, arrive);
+  }, [flight, isMobile]);
+
+  const handlePageChange = useCallback((pageId) => {
+    const known = ['home', 'work', 'about', 'contact'].includes(pageId);
+    const safePage = known ? pageId : pageId === 'experience' ? 'about' : 'home';
+    if (safePage === activePage) {
+      if (safePage === 'work' && getActiveCaseStudySlug()) {
+        travel({ kind: 'case', to: 'work', slug: null }, () => commitCaseStudy(null));
+      }
+      return;
+    }
+    travel({ kind: 'page', to: safePage }, () => commitPage(safePage));
+  }, [activePage, travel, commitPage, commitCaseStudy]);
+
+  const handleOpenCaseStudy = useCallback((slug) => {
+    travel({ kind: 'case', to: 'work', slug }, () => commitCaseStudy(slug));
+  }, [travel, commitCaseStudy]);
+
+  const handleFlightSwap = useCallback((f) => commitCaseStudy(f.slug), [commitCaseStudy]);
+  const handleFlightEnd = useCallback((f, fit) => {
+    if (f.kind === 'page') commitPage(f.to);
+    transformHook.setTransform(fit);
+    setFlight(null);
+  }, [commitPage, transformHook]);
+
+  /* ── Live cursors ── */
+  const [showCursors, setShowCursors] = useState(() => {
+    try {
+      return localStorage.getItem('fig_live_cursors') !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  const toggleCursors = useCallback(() => {
+    setShowCursors((on) => {
+      try {
+        localStorage.setItem('fig_live_cursors', on ? 'off' : 'on');
+      } catch {}
+      return !on;
+    });
+  }, []);
+  const [chaosKey, setChaosKey] = useState(0);
+  const handleUnsupervised = useCallback(() => {
+    handleFitCanvas();
+    document.querySelector('.df-mobile-viewport')?.scrollTo({ top: 0 });
+    // The menu or palette that started this has to close first
+    setTimeout(() => setChaosKey((k) => k + 1), 80);
+  }, [handleFitCanvas]);
+
   // Handle browser Back / Forward
   useEffect(() => {
     const handlePop = () => {
       const p = getCurrentPage();
+      setFlight(null);
       setActivePage(p === 'playground' ? 'home' : p);
       selectionHook.deselect();
       setSelectedMeasure(null);
@@ -637,7 +743,8 @@ export default function DesignFileTheme() {
   const otherThemes = [
     { label: 'Futuristic', action: () => setTheme(THEMES.EDITORIAL) },
     { label: 'Windows 98', action: () => setTheme(THEMES.WINDOWS98) },
-    { label: 'Super Naveen', action: () => setTheme(THEMES.GAMING) }
+    { label: 'Super Naveen', action: () => setTheme(THEMES.GAMING) },
+    { label: '3D Scroll', action: () => setTheme(THEMES.SCROLL3D) }
   ];
   const presentMenu = otherThemes.map((t) => ({ ...t, label: `Present as ${t.label}` }));
   const themeMenu = {
@@ -650,6 +757,10 @@ export default function DesignFileTheme() {
     ]
   };
   const openActions = () => setIsCommandPaletteOpen(true);
+  const shownPage = flight ? flight.to : activePage; // the panels follow the click at once
+  const cursorItem = { label: showCursors ? 'Hide multiplayer cursors' : 'Show multiplayer cursors', action: toggleCursors };
+  const canRunWild = !isEditMode && !isDevMode && !prefersReducedMotion;
+  const unsupervisedItem = { label: 'Leave the client unsupervised', action: handleUnsupervised };
   const downloadCv = { label: 'Download CV', href: '/assets/Naveen_Pandey_CV.pdf' };
   const mainMenu = [
     { label: 'Actions...', shortcut: '⌘K', action: openActions },
@@ -661,9 +772,11 @@ export default function DesignFileTheme() {
         { label: 'Zoom to fit', shortcut: '⌘0', action: handleFitCanvas },
         { label: 'Zoom to 100%', action: transformHook.zoomTo100 },
         { label: showRulers ? 'Hide rulers' : 'Show rulers', shortcut: '⇧R', action: () => setShowRulers((v) => !v) },
-        { label: isMinimized ? 'Expand UI' : 'Minimize UI', shortcut: '⌘\\', action: () => setIsMinimized((v) => !v) }
+        { label: isMinimized ? 'Expand UI' : 'Minimize UI', shortcut: '⌘\\', action: () => setIsMinimized((v) => !v) },
+        cursorItem
       ]
     },
+    ...(canRunWild ? [unsupervisedItem] : []),
     { divider: true },
     themeMenu,
     { label: 'Contact Naveen', action: () => handlePageChange('contact') }
@@ -675,6 +788,8 @@ export default function DesignFileTheme() {
       action: () => handlePageChange(id)
     })),
     { divider: true },
+    cursorItem,
+    ...(canRunWild ? [unsupervisedItem] : []),
     themeMenu
   ];
 
@@ -695,7 +810,9 @@ export default function DesignFileTheme() {
 
           {/* Left Panel (240px, White) */}
           <LeftSidebar
-            activePage={activePage}
+            activePage={shownPage}
+            activeCaseSlug={shownPage === 'work' && !flight ? caseSlug : flight?.slug || null}
+            onOpenCaseStudy={handleOpenCaseStudy}
             onPageChange={handlePageChange}
             selectedId={selectedId}
             onSelectLayer={handleSelectLayer}
@@ -742,6 +859,10 @@ export default function DesignFileTheme() {
             copiedEmail={copiedEmail}
             onCopyEmail={handleCopyEmail}
             onNavigatePage={handlePageChange}
+            onOpenCaseStudy={handleOpenCaseStudy}
+            flight={flight}
+            onFlightSwap={handleFlightSwap}
+            onFlightEnd={handleFlightEnd}
             comments={comments}
             onAddComment={handleAddComment}
             onRecordEasterEgg={recordEasterEgg}
@@ -913,6 +1034,7 @@ export default function DesignFileTheme() {
                   copiedEmail={copiedEmail}
                   onCopyEmail={handleCopyEmail}
                   onNavigatePage={handlePageChange}
+                  onOpenCaseStudy={handleOpenCaseStudy}
                 />
               ))}
             </div>
@@ -932,6 +1054,16 @@ export default function DesignFileTheme() {
         </>
       )}
 
+      {/* Teammates who drop in on every page */}
+      {!prefersReducedMotion && (
+        <LiveCursors
+          page={activePage === 'work' && caseSlug ? 'case' : activePage}
+          paused={!showCursors || Boolean(flight) || isEditMode || isDevMode || isOutlineMode || activeTool !== 'select' || isCommandPaletteOpen || isReloadingOverlay || isMobileSheetOpen}
+          chaosKey={chaosKey}
+          onUndone={() => showToast('Restored. The invoice is on its way.')}
+        />
+      )}
+
       {/* 3. Command Palette (⌘K) */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
@@ -944,6 +1076,8 @@ export default function DesignFileTheme() {
         }}
         onShowToast={showToast}
         onScaleLogo={handleScaleLogo}
+        onOpenCaseStudy={handleOpenCaseStudy}
+        onUnsupervised={canRunWild ? handleUnsupervised : null}
       />
 
       {/* 4. Full-Screen Simulated Reload Overlay (Ask to Edit Step 3) */}

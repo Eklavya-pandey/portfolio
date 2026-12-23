@@ -1,0 +1,112 @@
+/* One stop on the scroll per entry. Dark and light rooms take turns. */
+export const EMAIL = 'naveen85pandey@gmail.com';
+
+export const STATIONS = [
+  {
+    id: 'intro',
+    tick: 'Hi',
+    label: 'Intro',
+    title: 'NAVEEN',
+    figure: 'portrait',
+    heading: 'Senior product designer for trading and wealth apps.',
+    text: 'I make complicated things look simple. Scroll to see how a civil engineer ended up here.'
+  },
+  {
+    id: 'abes',
+    tick: '2015–19',
+    label: 'ABES',
+    title: 'ENGINEER',
+    figure: 'bridge',
+    years: '2015 — 2019',
+    role: 'B.Tech in Civil Engineering, ABES Engineering College',
+    heading: 'I studied how to stop bridges from falling down. Then I found buttons.',
+    didTitle: 'What stayed with me',
+    did: ['Every load needs a path', 'Check that it holds before anyone walks on it']
+  },
+  {
+    id: 'pigeon',
+    tick: '2021–23',
+    label: 'Pigeon Edu',
+    title: 'PIGEON EDU',
+    figure: 'pigeon',
+    years: '2021 — 2023',
+    role: 'UI & Graphic Designer, Bengaluru',
+    heading: 'Study material and dashboards. And yes, the company was really called Pigeon.',
+    did: ['Dashboard design', 'Study material design for 2,000+ students']
+  },
+  {
+    id: 'skydreams',
+    tick: '2023–24',
+    label: 'Skydreams',
+    title: 'SKYDREAMS',
+    figure: 'kites',
+    years: '2023 — 2024',
+    role: 'Product Designer, Mumbai',
+    heading: 'Five clients, five kites, one person holding the strings.',
+    did: ['Web design for 5 clients', '100% approval at first launch', 'Responsive design, prototyping and developer handoff']
+  },
+  {
+    id: 'onestepprint',
+    tick: 'Case',
+    label: 'OneStepPrint',
+    title: 'ONESTEPPRINT',
+    figure: 'printer',
+    years: 'Case study',
+    role: 'UI design and prototyping, 2023',
+    heading: 'A printing website that scrolls like a print job.',
+    didTitle: 'What happened',
+    did: ['One page became a multi-page site', 'Four CMYK dots carry the story', 'Built together with the developer'],
+    caseSlug: 'onestepprint'
+  },
+  {
+    id: 'bp',
+    tick: '2024–25',
+    label: 'BP Equities',
+    title: 'BP EQUITIES',
+    figure: 'bull',
+    years: '2024 — 2025',
+    role: 'Product Designer, Mumbai',
+    heading: 'Conversion went from 1.2% to 4.4%. The bull was pleased.',
+    did: ['Designed the Mutual Funds, Option Chain and WealthBasket modules', 'Designed landing pages alongside the product', '40K → 61K Instagram followers']
+  },
+  {
+    id: 'freelance',
+    tick: 'Freelance',
+    label: 'On the side',
+    title: 'FREELANCE',
+    figure: 'desk',
+    years: 'On the side',
+    role: 'Product Designer, powered by chai',
+    heading: 'Three engagements, one laptop, too many cups.',
+    didTitle: 'For whom',
+    did: ['The Souled Store', 'Plus365 (Abu Dhabi)', 'Key Education Foundation']
+  },
+  {
+    id: 'neo',
+    tick: '2025–now',
+    label: 'Neo Wealth',
+    title: 'NEO WEALTH',
+    figure: 'phone',
+    years: '2025 — now',
+    role: 'Product Designer, Goa',
+    heading: 'A trading app you can talk to. It even listens.',
+    did: ['AI voice-based trading app for Android and iOS', 'Mutual fund portal for the web, in progress', 'Design system across web and mobile', 'Two internal tools: invoicing, and an AI chatbot now live in the company']
+  },
+  {
+    id: 'contact',
+    tick: 'Now',
+    label: 'Contact',
+    title: 'SAY HELLO',
+    figure: 'portrait',
+    heading: 'Open to full-time roles and select contracts.',
+    text: 'Your project could be the next stop on this line.',
+    contact: true
+  }
+].map((s, i) => ({ ...s, light: i % 2 === 1 }));
+
+/* The other themes link here with their own addresses */
+export function stationFromPath(path) {
+  const slug = path.match(/^\/work\/([\w-]+)/)?.[1];
+  const id = slug || (path.startsWith('/contact') ? 'contact' : path.startsWith('/work') ? 'onestepprint' : 'intro');
+  return Math.max(0, STATIONS.findIndex((s) => s.id === id));
+}

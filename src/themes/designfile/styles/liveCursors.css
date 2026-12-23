@@ -1,0 +1,118 @@
+/* Live cursors, canvas flights and the unsupervised client */
+.df-live-layer {
+  position: fixed;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.df-live-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--who);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: opacity .22s;
+  will-change: transform;
+}
+.df-live-cursor.is-in { opacity: 1; }
+.df-live-cursor.is-pilot { position: fixed; z-index: 900; }
+.df-live-cursor > svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)); }
+.df-live-tag {
+  position: absolute;
+  top: 15px;
+  left: 13px;
+  width: max-content;
+  max-width: 230px;
+  padding: 4px 9px;
+  border-radius: 4px 12px 12px 12px;
+  background: var(--who);
+  color: #FFFFFF;
+  font: 500 12px/1.4 Inter, system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+.df-live-cursor.is-left .df-live-tag { left: auto; right: 2px; border-radius: 12px 4px 12px 12px; }
+.df-live-name { display: block; font-size: 11px; font-weight: 600; }
+.df-live-note { display: none; font-size: 13px; }
+.df-live-cursor.is-talking .df-live-note { display: block; }
+.df-live-cursor.is-talking .df-live-name { opacity: .85; }
+
+.df-live-box { position: absolute; top: 0; left: 0; border: 1.5px solid var(--who); }
+.df-live-box > i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--who);
+}
+.df-live-box > i:nth-of-type(1) { top: -5px; left: -5px; }
+.df-live-box > i:nth-of-type(2) { top: -5px; right: -5px; }
+.df-live-box > i:nth-of-type(3) { bottom: -5px; left: -5px; }
+.df-live-box > i:nth-of-type(4) { bottom: -5px; right: -5px; }
+.df-live-label,
+.df-live-value {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--who);
+  color: #FFFFFF;
+  font: 500 11px/1.4 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.df-live-label { bottom: calc(100% + 5px); left: -1.5px; }
+.df-live-box.is-low .df-live-label { bottom: auto; top: 6px; left: 6px; }
+.df-live-value { top: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.df-live-value:empty { display: none; }
+
+/* Unsupervised client */
+.df-chaos-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  z-index: 700;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 12px;
+  background: #1E1E1E;
+  color: #FFFFFF;
+  font-size: 13px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+.df-chaos-bar button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #0B76D1;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Flights: frame names keep their size on screen while the camera is far away */
+.df-flying .df-frames-column { pointer-events: none; }
+.df-flying .df-frame-header-label { font-size: calc(12px * var(--far, 1)) !important; top: auto; bottom: 100%; margin: 0 0 calc(6px * var(--far, 1)); }
+.df-flying .df-frame-dims,
+.df-flying .df-interact-hint-pill,
+.df-flying .df-handles-layer { display: none; }
+.df-flight-target .df-canvas-frame { outline: calc(2px * var(--far, 1)) solid #0D99FF; }
+.df-flight-target .df-frame-title { color: #0B76D1; font-weight: 600; }
+.is-pressed-by-cursor { outline: 2px solid #C2410C; outline-offset: -2px; }
+
+.df-root .df-page-nav-item.is-case { padding-left: 40px; }
+
+@media (max-width: 1100px) {
+  .df-chaos-bar { bottom: 60px; }
+  .df-chaos-bar button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .df-live-layer { display: none; }
+}

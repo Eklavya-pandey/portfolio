@@ -7,7 +7,8 @@ export const THEMES = {
   WINDOWS98: 'windows98',
   EDITORIAL: 'editorial',
   GAMING: 'gaming',
-  DESIGNFILE: 'designfile'
+  DESIGNFILE: 'designfile',
+  SCROLL3D: 'scroll3d'
 };
 
 export function ThemeProvider({ children }) {

@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { useTheme, THEMES } from './context/ThemeContext';
 import { editorialMusic } from './themes/editorial/editorialMusic';
 import Windows98Theme from './themes/windows98/Windows98Theme';
 import EditorialTheme from './themes/editorial/EditorialTheme';
 import GamingTheme from './themes/gaming/GamingTheme';
 import DesignFileTheme from './themes/designfile/DesignFileTheme';
+
+// Carries the 3D library, so it only loads when someone opens it
+const Scroll3DTheme = lazy(() => import('./themes/scroll3d/Scroll3DTheme'));
 
 export default function App() {
   const { currentTheme, theme } = useTheme();
@@ -29,13 +32,21 @@ export default function App() {
       document.head.appendChild(link);
     }
 
+    if (activeTheme === THEMES.SCROLL3D && !document.getElementById('theme-fonts-scroll3d')) {
+      const link = document.createElement('link');
+      link.id = 'theme-fonts-scroll3d';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono&display=swap';
+      document.head.appendChild(link);
+    }
+
     // Audio theme sync: Stop bg music when switching to themes without bg music
     if (activeTheme !== THEMES.EDITORIAL) {
       editorialMusic.pause();
     }
 
     // Allow scrolling on editorial/gaming themes, lock on win98 and designfile
-    if (activeTheme === THEMES.WINDOWS98 || activeTheme === THEMES.DESIGNFILE) {
+    if ([THEMES.WINDOWS98, THEMES.DESIGNFILE, THEMES.SCROLL3D].includes(activeTheme)) {
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     } else {
@@ -54,6 +65,12 @@ export default function App() {
       return <GamingTheme />;
     case THEMES?.DESIGNFILE:
       return <DesignFileTheme />;
+    case THEMES?.SCROLL3D:
+      return (
+        <Suspense fallback={null}>
+          <Scroll3DTheme />
+        </Suspense>
+      );
     case THEMES?.WINDOWS98:
     default:
       return <Windows98Theme />;

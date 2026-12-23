@@ -34,7 +34,8 @@
     { x: 40, title: ["FUTURISTIC"] },
     { x: 96, title: ["WINDOWS", "98"] },
     { x: 152, title: ["DESIGN", "FILE"] },
-    { x: 208, title: ["PLAY", "AGAIN"] }
+    { x: 208, title: ["3D", "SCROLL"] },
+    { x: 264, title: ["PLAY", "AGAIN"] }
   ];
 
   var INFO_CONTENT = {

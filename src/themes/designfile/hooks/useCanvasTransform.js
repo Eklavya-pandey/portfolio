@@ -18,6 +18,13 @@ const getBoardHeight = () => {
   return column ? Math.max(0, column.offsetHeight - COLUMN_BOTTOM_SPACE) : 20000;
 };
 
+/* The resting view of a page: full board width, top edge in sight */
+export const getFitView = (viewportW) => {
+  const availableW = Math.max(240, viewportW - 48);
+  const scale = Math.min(1.0, Math.max(0.40, availableW / FRAME_WIDTH));
+  return { x: Math.round((viewportW - FRAME_WIDTH * scale) / 2), y: 32, scale };
+};
+
 export default function useCanvasTransform() {
   const [transform, setTransform] = useState({ x: 24, y: 32, scale: 0.8 });
   const spaceHeld = useRef(false);
@@ -184,12 +191,7 @@ export default function useCanvasTransform() {
   const fitToWidth = useCallback((viewportW, viewportH) => {
     if (!viewportW || viewportW <= 0) return;
     viewportRef.current = { w: viewportW, h: viewportH || viewportRef.current.h };
-    const availableW = Math.max(240, viewportW - 48);
-    const rawScale = availableW / FRAME_WIDTH;
-    const scale = Math.min(1.0, Math.max(0.40, rawScale));
-    const x = Math.round((viewportW - FRAME_WIDTH * scale) / 2);
-    const y = 32;
-    setTransform({ x, y, scale });
+    setTransform(getFitView(viewportW));
   }, []);
 
   /**

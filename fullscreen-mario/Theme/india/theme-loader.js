@@ -246,7 +246,7 @@
         <div id="hud_actions">
           <button type="button" id="btn_pause" class="hud-btn hud-btn-pause" title="Pause Game (P)" aria-pressed="false">PAUSE</button>
           <button type="button" id="btn_recruiter" class="hud-btn hud-btn-recruiter" title="Recruiter Dossier">RECRUITER DOSSIER</button>
-          <button type="button" id="btn_exit_portfolio" class="hud-btn hud-btn-themes" title="Exit to Portfolio Themes">THEMES</button>
+          <button type="button" id="btn_exit_portfolio" class="hud-btn hud-btn-themes" title="Choose another theme">THEMES</button>
         </div>
       </header>
 
@@ -416,13 +416,11 @@
       document.body.classList.add("india-touch-device");
     }
 
-    // Exit to Portfolio Themes
-    document.getElementById("btn_exit_portfolio").addEventListener("click", function() {
-      if(window.parent && window.parent !== window) {
-        window.parent.location.href = "/?theme=windows98";
-      } else {
-        window.location.href = "/?theme=windows98";
-      }
+    // THEMES opens the room behind the trophy, where every pipe leads to another theme
+    document.getElementById("btn_exit_portfolio").addEventListener("click", function(e) {
+      e.currentTarget.blur(); // so the jump key does not press it again
+      if(window.onTitleScreen) startGame();
+      if(window.MapsManager) window.MapsManager.setLocation(10);
     });
 
     var touchResetters = [];

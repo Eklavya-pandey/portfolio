@@ -1,6 +1,28 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { PAGE_FRAMES, COMMENT_NOTES } from '../designfileData';
+import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import { flushSync } from 'react-dom';
+import { PAGES, PAGE_FRAMES, COMMENT_NOTES } from '../designfileData';
+import { getFitView } from '../hooks/useCanvasTransform';
+import { PAGE_GAP, TIMING, flightLength, animate, clickWithCursor, dealProjects, overview, pageCamera, zoomCamera } from '../live/canvasFlight';
 import CanvasFrame from './CanvasFrame';
+
+/* FigJam-style dots: they pan and zoom with the board, but keep their size.
+   A finer grid fades in between them while zooming in, so they never crowd or thin out. */
+const DOT_GAP = 28;
+const placeDots = (layer, cam) => {
+  if (!layer) return;
+  const level = Math.log2(cam.scale) - Math.floor(Math.log2(cam.scale));
+  const gap = DOT_GAP * 2 ** level; // 28 to 56px on screen
+  [gap, gap / 2].forEach((g, i) => {
+    const { style } = layer.children[i];
+    style.backgroundSize = `${g}px ${g}px`;
+    style.backgroundPosition = `${(cam.x - g / 4) % g}px ${(cam.y - g / 4) % g}px`;
+  });
+  layer.children[1].style.opacity = Math.min(1, Math.max(0, (level - 0.3) / 0.25));
+};
+const isDark = (hex) => {
+  const n = parseInt(String(hex).replace('#', ''), 16) || 0;
+  return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 < 128;
+};
 
 export default function Canvas({
   activePage = 'home',
@@ -26,6 +48,10 @@ export default function Canvas({
   copiedEmail,
   onCopyEmail,
   onNavigatePage,
+  onOpenCaseStudy,
+  flight = null,
+  onFlightSwap,
+  onFlightEnd,
   comments = [],
   onAddComment,
   onRecordEasterEgg,
@@ -119,6 +145,105 @@ export default function Canvas({
     }
   }, [activePage, viewportSize.w, viewportSize.h]);
 
+  /* ── Flight between pages: the camera is moved directly, without a render per frame ── */
+  const boardRef = useRef(null);
+  const dotsRef = useRef(null);
+  const flightCamera = useRef(null);
+  const flightCallbacks = useRef({});
+  flightCallbacks.current = { onFlightSwap, onFlightEnd };
+  const [flightStage, setFlightStage] = useState('strip'); // 'strip' (all pages side by side) | 'single'
+  const cssTransform = (t) => `translate3d(${t.x}px, ${t.y}px, 0) scale(${t.scale})`;
+
+  useLayoutEffect(() => {
+    if (flight || !boardRef.current) return;
+    boardRef.current.style.transform = cssTransform(transform);
+    placeDots(dotsRef.current, transform);
+  });
+
+  useLayoutEffect(() => {
+    if (!flight) return undefined;
+    let cancelled = false;
+    let skipped = false;
+    const root = containerRef.current.closest('.df-root');
+    const view = { w: containerRef.current.clientWidth, h: containerRef.current.clientHeight, scale: flight.short ? 0.42 : 0.3 };
+    const fit = getFitView(view.w);
+    const isStopped = () => cancelled || skipped;
+    const put = (cam) => {
+      if (cancelled || !boardRef.current) return;
+      flightCamera.current = cam;
+      boardRef.current.style.transform = cssTransform(cam);
+      placeDots(dotsRef.current, cam);
+      boardRef.current.style.setProperty('--far', 1 / cam.scale);
+    };
+    // Any click, key or scroll jumps straight to the end
+    const skip = (e) => {
+      if (e.type === 'keydown' && ['Shift', 'Alt', 'Meta', 'Control'].includes(e.key)) return;
+      if (e.type !== 'wheel') e.preventDefault();
+      e.stopPropagation();
+      if (e.type === 'pointerdown' && !skipped) {
+        // The rest of this press must not land on the page that just arrived
+        const swallow = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        };
+        window.addEventListener('click', swallow, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', swallow, true), 700);
+      }
+      skipped = true;
+    };
+    const types = ['pointerdown', 'mousedown', 'click', 'keydown', 'wheel'];
+    types.forEach((t) => window.addEventListener(t, skip, true));
+    const start = { ...transform };
+    put(start);
+
+    const fly = async () => {
+      await animate(34, () => {}, isStopped); // let the other pages draw first
+      if (flight.kind === 'page') {
+        const timing = flight.short ? TIMING.short : TIMING.full;
+        const order = PAGES.map((p) => p.id);
+        const camera = pageCamera(start, fit, view, (order.indexOf(flight.to) - order.indexOf(activePage)) * PAGE_GAP, timing);
+        let dealt = false;
+        await animate(flightLength(timing), (t) => {
+          put(camera(t));
+          if (!dealt && t > 0.66 && t < 1 && flight.to === 'work') {
+            dealt = true;
+            dealProjects(boardRef.current);
+          }
+        }, isStopped);
+      } else {
+        const far = overview(view.w, view.h, view.scale);
+        const out = zoomCamera(start, far);
+        await animate(flight.short ? 350 : 550, (t) => put(out(t)), isStopped);
+        if (flight.slug && !flight.short) {
+          const row = document.getElementById(`df-page-case-${flight.slug}`);
+          const target = row?.offsetParent ? row : boardRef.current?.querySelector(`article[id="${flight.slug}"]`);
+          await clickWithCursor(root, target, 'Client', isStopped);
+        }
+        if (cancelled) return;
+        flushSync(() => {
+          setFlightStage('single');
+          flightCallbacks.current.onFlightSwap?.(flight);
+        });
+        const into = zoomCamera(far, fit);
+        await animate(flight.short ? 350 : 600, (t) => put(into(t)), isStopped);
+      }
+      if (cancelled) return;
+      flightCallbacks.current.onFlightEnd?.(flight, fit);
+    };
+    fly();
+    return () => {
+      cancelled = true;
+      setFlightStage('strip');
+      boardRef.current?.style.removeProperty('--far');
+      types.forEach((t) => window.removeEventListener(t, skip, true));
+    };
+  }, [flight]);
+
+  // Project cards also arrive as a deck when the visit starts on Work
+  useEffect(() => {
+    if (activePage === 'work' && !flight) dealProjects(containerRef.current);
+  }, []);
+
   // E1 Presence Cursor Label state (offset 14px right & below)
   const [presenceCursor, setPresenceCursor] = useState({
     visible: false,
@@ -148,6 +273,9 @@ export default function Canvas({
   const [drawingShape, setDrawingShape] = useState(null); // { type, startX, startY, currentX, currentY }
 
   const frames = PAGE_FRAMES[activePage] || PAGE_FRAMES.home;
+  const isStrip = Boolean(flight) && flightStage === 'strip';
+  const shownFrames = isStrip ? PAGES.flatMap((p) => PAGE_FRAMES[p.id]) : frames;
+  const activeIndex = PAGES.findIndex((p) => p.id === activePage);
 
   // Real cursor tracking with 14px offset and section detection
   const handleMouseMove = (e) => {
@@ -546,10 +674,15 @@ export default function Canvas({
         onMouseLeave={handleMouseLeave}
         tabIndex={0}
       >
+        <div ref={dotsRef} className={`df-canvas-dots ${isDark(canvasBg) ? 'is-on-dark' : ''}`} aria-hidden="true">
+          <i />
+          <i />
+        </div>
         <div
-          className="df-canvas-transform"
+          ref={boardRef}
+          className={`df-canvas-transform ${flight ? 'df-flying' : ''}`}
           style={{
-            transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
+            transform: cssTransform((flight && flightCamera.current) || transform),
             transformOrigin: '0 0'
           }}
         >
@@ -565,17 +698,29 @@ export default function Canvas({
               paddingBottom: 220
             }}
           >
-            {frames.map((frame) => {
+            {shownFrames.map((frame) => {
               if (deletedNodeIds.includes(frame.id)) return null;
 
               const isFrameSelected = selectedId === frame.id;
               const isFrameEntered = enteredId === frame.id;
               const frameStyle = nodeStyles[frame.id] || {};
+              const isNeighbour = frame.page !== activePage;
+              const isTarget = flight && frame.page === flight.to;
+              const place = isNeighbour
+                ? {
+                    position: 'absolute',
+                    top: 32,
+                    left: (PAGES.findIndex((p) => p.id === frame.page) - activeIndex) * PAGE_GAP
+                  }
+                : null;
 
               return (
                 <div
                   key={frame.id}
+                  className={isTarget ? 'df-flight-target' : undefined}
+                  aria-hidden={isNeighbour || undefined}
                   style={{
+                    ...place,
                     transform: frameStyle.x || frameStyle.y ? `translate(${frameStyle.x || 0}px, ${frameStyle.y || 0}px)` : undefined,
                     opacity: frameStyle.opacity !== undefined ? frameStyle.opacity : undefined
                   }}
@@ -597,6 +742,7 @@ export default function Canvas({
                     copiedEmail={copiedEmail}
                     onCopyEmail={onCopyEmail}
                     onNavigatePage={onNavigatePage}
+                    onOpenCaseStudy={onOpenCaseStudy}
                     isEditMode={isEditMode}
                   />
                 </div>
@@ -755,7 +901,7 @@ export default function Canvas({
         </div>
 
         {/* Presence Cursor (hidden while a comment box is open) */}
-        {presenceCursor.visible && !commentDraft && (
+        {presenceCursor.visible && !commentDraft && !flight && (
           <div
             className="df-presence-cursor"
             style={{

@@ -1008,6 +1008,27 @@ body[data-theme="designfile"],
   cursor: default;
 }
 
+.df-canvas-dots,
+.df-canvas-dots i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.df-canvas-dots {
+  --dot: rgba(0, 0, 0, 0.42);
+}
+
+.df-canvas-dots.is-on-dark {
+  --dot: rgba(255, 255, 255, 0.34);
+}
+
+.df-canvas-dots i {
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--dot) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 75% 75%, var(--dot) 0.9px, transparent 1.5px);
+}
+
 .df-canvas-viewport.panning {
   cursor: grab;
 }

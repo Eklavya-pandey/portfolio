@@ -14,7 +14,9 @@ export default function CommandPalette({
   onResetZoom,
   onFitCanvas,
   onShowToast,
-  onScaleLogo
+  onScaleLogo,
+  onOpenCaseStudy,
+  onUnsupervised
 }) {
   const { setTheme } = useTheme();
   const [query, setQuery] = useState('');
@@ -52,6 +54,10 @@ export default function CommandPalette({
       }
     },
 
+    ...(onUnsupervised
+      ? [{ id: 'act-unsupervised', label: 'Leave the client unsupervised', section: 'Actions', icon: '!', action: onUnsupervised }]
+      : []),
+
     // Navigation
     { id: 'page-home', label: 'Go to Home', section: 'Navigate', icon: '→', action: () => onNavigateTo('home') },
     { id: 'page-work', label: 'Go to Work (All Projects)', section: 'Navigate', icon: '→', action: () => onNavigateTo('work') },
@@ -63,6 +69,7 @@ export default function CommandPalette({
     { id: 'thm-default', label: 'Switch to Futuristic Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.EDITORIAL) },
     { id: 'thm-win98', label: 'Switch to Windows 98 Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.WINDOWS98) },
     { id: 'thm-gaming', label: 'Switch to Super Naveen Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.GAMING) },
+    { id: 'thm-scroll3d', label: 'Switch to 3D Scroll Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.SCROLL3D) },
     { id: 'thm-designfile', label: 'Design File Theme (Active)', section: 'Themes', icon: '✓', action: () => onShowToast && onShowToast('You are already in the Design File theme') },
 
     // Canvas View Controls
@@ -85,13 +92,8 @@ export default function CommandPalette({
       section: 'Projects',
       icon: '❖',
       action: () => {
-        onNavigateTo('work');
-        if (p.hasCaseStudy || p.slug === 'onestepprint') {
-          try {
-            window.history.pushState(null, '', `/work/${p.slug || p.id}`);
-            window.dispatchEvent(new Event('editorial_navigate'));
-          } catch {}
-        }
+        if (p.hasCaseStudy) onOpenCaseStudy(p.slug || p.id);
+        else onNavigateTo('work');
       }
     }))
   ];

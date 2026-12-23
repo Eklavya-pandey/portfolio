@@ -17,6 +17,7 @@ export default function EditorialCommandPalette({
   onSwitchToWin98,
   onSwitchToDesignFile,
   onSwitchToGaming,
+  onSwitchToScroll3D,
   isDesignFileActive,
   onScrollTo
 }) {
@@ -91,7 +92,8 @@ export default function EditorialCommandPalette({
       run: onSwitchToDesignFile,
       active: isDesignFileActive
     },
-    { id: 'act-gaming', category: 'THEME', label: 'Switch to Super Naveen Theme', shortcut: 'SN', run: onSwitchToGaming }
+    { id: 'act-gaming', category: 'THEME', label: 'Switch to Super Naveen Theme', shortcut: 'SN', run: onSwitchToGaming },
+    { id: 'act-scroll3d', category: 'THEME', label: 'Switch to 3D Scroll Theme', shortcut: '3D', run: onSwitchToScroll3D }
   ];
 
   const filtered = ACTIONS.filter(a =>

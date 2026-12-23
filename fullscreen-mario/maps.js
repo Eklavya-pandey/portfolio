@@ -455,8 +455,9 @@ function resetMapsManager() {
         {"macro":"Pipe","x":40,"height":16,"entrance":"theme:editorial"},
         {"macro":"Pipe","x":96,"height":16,"entrance":"theme:windows98"},
         {"macro":"Pipe","x":152,"height":16,"entrance":"theme:designfile"},
-        {"macro":"Pipe","x":208,"height":16,"entrance":"theme:road"},
-        {"macro":"Fill","thing":"Brick","x":248,"y":8,"xnum":14,"ynum":11,"xwidth":8,"yheight":8}
+        {"macro":"Pipe","x":208,"height":16,"entrance":"theme:scroll3d"},
+        {"macro":"Pipe","x":264,"height":16,"entrance":"theme:road"},
+        {"macro":"Fill","thing":"Brick","x":304,"y":8,"xnum":7,"ynum":11,"xwidth":8,"yheight":8}
       ] }
     ]
   };

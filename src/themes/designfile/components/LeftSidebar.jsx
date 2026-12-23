@@ -16,13 +16,16 @@ import {
   PAGE_LAYERS,
   VERSION_HISTORY,
   ASSETS_COMPONENTS,
-  VARIABLES_TOKENS
+  VARIABLES_TOKENS,
+  PROJECTS
 } from '../designfileData';
 
 export const FILE_NAME = 'Naveen Portfolio';
 
 export default function LeftSidebar({
   activePage = 'home',
+  activeCaseSlug = null,
+  onOpenCaseStudy,
   onPageChange,
   selectedId,
   onSelectLayer,
@@ -327,8 +330,8 @@ export default function LeftSidebar({
             </div>
             <ul className="df-page-nav-list" role="tablist" hidden={!isPagesOpen}>
               {PAGES.map((page) => {
-                const isActive = activePage === page.id;
-                return (
+                const isActive = activePage === page.id && !(page.id === 'work' && activeCaseSlug);
+                const row = (
                   <li
                     key={page.id}
                     className={`df-page-nav-item ${isActive ? 'active' : ''}`}
@@ -346,6 +349,34 @@ export default function LeftSidebar({
                     <span className="df-page-nav-label">{page.label}</span>
                   </li>
                 );
+                if (page.id !== 'work' || !onOpenCaseStudy) return row;
+                return [
+                  row,
+                  ...PROJECTS.filter((p) => p.hasCaseStudy).map((p) => {
+                    const slug = p.slug || p.id;
+                    const isOpen = activeCaseSlug === slug;
+                    const open = () => !isOpen && onOpenCaseStudy(slug);
+                    return (
+                      <li
+                        key={slug}
+                        id={`df-page-case-${slug}`}
+                        className={`df-page-nav-item is-case ${isOpen ? 'active' : ''}`}
+                        onClick={open}
+                        role="tab"
+                        aria-selected={isOpen}
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            open();
+                          }
+                        }}
+                      >
+                        <span className="df-page-nav-label">{p.title.split(' ')[0]}</span>
+                      </li>
+                    );
+                  })
+                ];
               })}
             </ul>
           </div>
