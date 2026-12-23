@@ -415,7 +415,8 @@ function drawThingOnCanvas(context, me) {
   }
   var leftc = me.left,
       topc = me.top;
-  if(leftc > innerWidth) return;
+  // Compare with the game canvas, not the window: phones are narrower than the canvas
+  if(leftc > context.canvas.width) return;
   if(window.THEME === "india" && me.title === "Goomba" && window.drawIndiaEnemy && window.drawIndiaEnemy(context, me)) return;
   
   if(window.THEME === "india" && me.player && window.drawIndiaPlayer && window.drawIndiaPlayer(context, me)) return;

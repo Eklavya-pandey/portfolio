@@ -103,7 +103,8 @@
   function alignHudToCanvas() {
     var hudBar = document.getElementById("hud_buttons");
     if(hudBar) {
-      var barH = Math.ceil(hudBar.getBoundingClientRect().height) || 44;
+      // On a phone held sideways the bar is gone and its buttons float in the corners
+      var barH = window.matchMedia("(max-height:500px)").matches ? 0 : Math.ceil(hudBar.getBoundingClientRect().height) || 44;
       document.documentElement.style.setProperty("--hud-h", barH + "px");
     }
     var cv = window.canvas || document.querySelector("#canvas_container canvas");
@@ -119,6 +120,10 @@
       hud.style.transform = "none";
       hud.style.width = Math.round(rect.width) + "px";
       hud.style.maxWidth = Math.round(rect.width) + "px";
+      // Keep the score line clear of the corner buttons when they sit over the canvas
+      var cornerBtn = document.getElementById("btn_pause");
+      var overlap = hudBar && !hudBar.getBoundingClientRect().height && cornerBtn ? Math.max(0, cornerBtn.getBoundingClientRect().right + 4 - rect.left) : 0;
+      hud.style.padding = overlap ? "0 " + Math.round(overlap) + "px" : "";
     }
   }
   window.addEventListener("resize", alignHudToCanvas);
@@ -349,10 +354,10 @@
       <div id="mobile_controls" aria-label="Touch Controls">
         <div id="dpad_cluster" class="touch-group dpad-cluster" role="group" aria-label="Directional Pad">
           <div class="dpad-lr-row">
-            <button type="button" id="btn_touch_left" class="arcade-pad-btn dpad-btn" aria-label="Move Left">&lt;</button>
-            <button type="button" id="btn_touch_right" class="arcade-pad-btn dpad-btn" aria-label="Move Right">&gt;</button>
+            <button type="button" id="btn_touch_left" class="arcade-pad-btn dpad-btn" aria-label="Move Left"><svg class="pad-arrow" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v8H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg></button>
+            <button type="button" id="btn_touch_right" class="arcade-pad-btn dpad-btn" aria-label="Move Right"><svg class="pad-arrow" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h1v1h1v1h1v1h1v2H5v1H4v1H3v1H2z"/></svg></button>
           </div>
-          <button type="button" id="btn_touch_down" class="arcade-pad-btn dpad-btn dpad-down" aria-label="Crouch">v</button>
+          <button type="button" id="btn_touch_down" class="arcade-pad-btn dpad-btn dpad-down" aria-label="Crouch or enter a pipe"><svg class="pad-arrow" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 2h8v1H7v1H6v1H5v1H3V5H2V4H1V3H0z"/></svg></button>
         </div>
         <div id="action_cluster" class="touch-group action-cluster" role="group" aria-label="Action Buttons">
           <button type="button" id="btn_touch_b" class="arcade-pad-btn action-btn action-btn-b" aria-label="Sprint or Fireball">
@@ -695,40 +700,16 @@
         }
       }
 
-      function hitTestDir(clientX, clientY) {
-        var cr = cluster.getBoundingClientRect();
-        if(cr.width === 0) return null;
-        if(clientX < cr.left - 18 || clientX > cr.right + 18 ||
-           clientY < cr.top - 18 || clientY > cr.bottom + 18) {
-          return null;
-        }
+      // A finger that starts on left/right keeps steering until it is lifted, however far it
+      // drifts, and never slides into "down" by accident. Down has to be pressed on its own.
+      function hitTestDir(clientX, clientY, previous) {
         var lr = btnLeft.getBoundingClientRect();
         var rr = btnRight.getBoundingClientRect();
         var dr = btnDown.getBoundingClientRect();
-        if(clientX >= lr.left && clientX <= lr.right && clientY >= lr.top && clientY <= lr.bottom) return "left";
-        if(clientX >= rr.left && clientX <= rr.right && clientY >= rr.top && clientY <= rr.bottom) return "right";
-        if(clientX >= dr.left && clientX <= dr.right && clientY >= dr.top && clientY <= dr.bottom) return "down";
-
-        // Bridge the tiny gap between buttons by picking nearest center inside the cluster
-        var candidates = [
-          { dir: "left", rect: lr },
-          { dir: "right", rect: rr },
-          { dir: "down", rect: dr }
-        ];
-        var best = null;
-        var bestD2 = Infinity;
-        for(var i = 0; i < candidates.length; i++) {
-          var rect = candidates[i].rect;
-          if(rect.width === 0) continue;
-          var dx = clientX - (rect.left + rect.width / 2);
-          var dy = clientY - (rect.top + rect.height / 2);
-          var d2 = dx * dx + dy * dy;
-          if(d2 < bestD2) {
-            bestD2 = d2;
-            best = candidates[i].dir;
-          }
-        }
-        return best;
+        if(lr.width === 0) return null;
+        if(previous === "down") return "down";
+        if(!previous && clientX > (rr.right + dr.left) / 2) return "down";
+        return clientX < (lr.right + rr.left) / 2 ? "left" : "right";
       }
 
       function clearAllDpad() {
@@ -751,7 +732,7 @@
           var key = "p_" + e.pointerId;
           if(!(key in pointerDirs)) return;
           e.preventDefault();
-          pointerDirs[key] = hitTestDir(e.clientX, e.clientY);
+          pointerDirs[key] = hitTestDir(e.clientX, e.clientY, pointerDirs[key]);
           syncDpadOutputs();
         });
         function endPointer(e) {
@@ -774,13 +755,13 @@
       }
 
       function syncTouchList(e) {
-        if(activePointerSeen) return;
         e.preventDefault();
+        if(activePointerSeen) return;
         var nextDirs = {};
         var touches = e.touches || [];
         for(var i = 0; i < touches.length; i++) {
           var t = touches[i];
-          var hit = hitTestDir(t.clientX, t.clientY);
+          var hit = hitTestDir(t.clientX, t.clientY, pointerDirs["t_" + t.identifier]);
           if(hit) nextDirs["t_" + t.identifier] = hit;
         }
         // Preserve active PointerEvent entries if any, replace touch entries
@@ -805,90 +786,84 @@
       }, { passive: false });
     }
 
-    // Multi-touch, pointer-capture, and cancellation-safe virtual action buttons
-    function wireTouch(btnId, downFn, upFn) {
-      var btn = document.getElementById(btnId);
-      if(!btn) return;
-      var activeIds = {};
-      var activeCount = 0;
-      var isDown = false;
-      var activePointerSeen = false;
+    // Run and jump. The whole corner is live, so a thumb that lands beside a button still counts.
+    // Rolling the thumb from B onto A keeps B held, so Mario can run and jump with one thumb.
+    function wireActionButtons() {
+      var cluster = document.getElementById("action_cluster");
+      var pads = {
+        a: { btn: document.getElementById("btn_touch_a"), code: 38, down: false },
+        b: { btn: document.getElementById("btn_touch_b"), code: 16, down: false }
+      };
+      if(!cluster || !pads.a.btn || !pads.b.btn) return;
+      var fingers = {}; // id -> { a: bool, b: bool }
 
-      function press(id) {
-        var key = String(id === undefined || id === null ? "default" : id);
-        if(!activeIds[key]) {
-          activeIds[key] = true;
-          activeCount++;
-        }
-        if(!isDown) {
-          isDown = true;
-          btn.classList.add("is-touch-active");
-          btn.classList.add("is-pressed");
-          downFn();
-        }
+      function sync() {
+        ["a", "b"].forEach(function(name) {
+          var pad = pads[name];
+          var wanted = Object.keys(fingers).some(function(id) { return fingers[id][name]; });
+          if(wanted === pad.down) return;
+          pad.down = wanted;
+          pad.btn.classList.toggle("is-pressed", wanted);
+          if(window.InputWriter) InputWriter.pipe(wanted ? "onkeydown" : "onkeyup", "keyCode")({ keyCode: pad.code });
+        });
       }
 
-      function release(id) {
-        if(id === null) {
-          activeIds = {};
-          activeCount = 0;
-        } else {
-          var key = String(id === undefined ? "default" : id);
-          if(activeIds[key]) {
-            delete activeIds[key];
-            activeCount = Math.max(0, activeCount - 1);
-          }
+      function nearest(x, y) {
+        function distance(btn) {
+          var r = btn.getBoundingClientRect();
+          return Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) - r.width / 2;
         }
-        if(isDown && activeCount === 0) {
-          isDown = false;
-          btn.classList.remove("is-touch-active");
-          btn.classList.remove("is-pressed");
-          upFn();
-        }
+        return distance(pads.a.btn) <= distance(pads.b.btn) ? "a" : "b";
       }
 
-      touchResetters.push(function() { release(null); });
-      btn.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+      function press(id, x, y) {
+        var first = nearest(x, y);
+        fingers[id] = { a: first === "a", b: first === "b", startedOnB: first === "b" };
+        sync();
+      }
+      function move(id, x, y) {
+        var finger = fingers[id];
+        if(!finger) return;
+        var over = nearest(x, y);
+        finger.a = over === "a";
+        finger.b = over === "b" || finger.startedOnB;
+        sync();
+      }
+      function lift(id) {
+        if(!fingers[id]) return;
+        delete fingers[id];
+        sync();
+      }
+
+      touchResetters.push(function() { fingers = {}; sync(); });
+      cluster.addEventListener("contextmenu", function(e) { e.preventDefault(); });
 
       if(window.PointerEvent) {
-        btn.addEventListener("pointerdown", function(e) {
+        cluster.addEventListener("pointerdown", function(e) {
           e.preventDefault();
-          activePointerSeen = true;
-          try { if(btn.setPointerCapture) btn.setPointerCapture(e.pointerId); } catch(err) {}
-          press("p_" + e.pointerId);
+          try { cluster.setPointerCapture(e.pointerId); } catch(err) {}
+          press(e.pointerId, e.clientX, e.clientY);
         });
-        btn.addEventListener("pointerup", function(e) {
-          e.preventDefault();
-          release("p_" + e.pointerId);
+        cluster.addEventListener("pointermove", function(e) { move(e.pointerId, e.clientX, e.clientY); });
+        ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(type) {
+          cluster.addEventListener(type, function(e) { lift(e.pointerId); });
         });
-        btn.addEventListener("pointercancel", function(e) {
-          e.preventDefault();
-          release("p_" + e.pointerId);
-        });
-        btn.addEventListener("lostpointercapture", function(e) {
-          release("p_" + e.pointerId);
-        });
-      }
-
-      btn.addEventListener("touchstart", function(e) {
-        if(activePointerSeen) return;
-        e.preventDefault();
-        press("touch");
-      }, { passive: false });
-      btn.addEventListener("touchend", function(e) {
-        if(activePointerSeen) return;
-        e.preventDefault();
-        release(null);
-      }, { passive: false });
-      btn.addEventListener("touchcancel", function(e) {
-        if(!activePointerSeen) e.preventDefault();
-        release(null);
-      }, { passive: false });
-
-      if(!window.PointerEvent) {
-        btn.addEventListener("mousedown", function(e) { e.preventDefault(); press("mouse"); });
-        btn.addEventListener("mouseup", function(e) { e.preventDefault(); release("mouse"); });
-        btn.addEventListener("mouseleave", function() { release("mouse"); });
+        // iOS still starts its magnifier and double-tap zoom from touchstart
+        cluster.addEventListener("touchstart", function(e) { e.preventDefault(); }, { passive: false });
+      } else {
+        var each = function(fn) {
+          return function(e) {
+            e.preventDefault();
+            for(var i = 0; i < e.changedTouches.length; i++) {
+              var touch = e.changedTouches[i];
+              fn(touch.identifier, touch.clientX, touch.clientY);
+            }
+          };
+        };
+        cluster.addEventListener("touchstart", each(press), { passive: false });
+        cluster.addEventListener("touchmove", each(move), { passive: false });
+        cluster.addEventListener("touchend", each(lift), { passive: false });
+        cluster.addEventListener("touchcancel", each(lift), { passive: false });
       }
     }
 
@@ -898,14 +873,7 @@
     });
 
     wireThumbSlideDpad();
-    wireTouch("btn_touch_a",
-      function() { if(window.InputWriter) InputWriter.pipe("onkeydown", "keyCode")({ keyCode: 38 }); },
-      function() { if(window.InputWriter) InputWriter.pipe("onkeyup", "keyCode")({ keyCode: 38 }); }
-    );
-    wireTouch("btn_touch_b",
-      function() { if(window.InputWriter) InputWriter.pipe("onkeydown", "keyCode")({ keyCode: 16 }); },
-      function() { if(window.InputWriter) InputWriter.pipe("onkeyup", "keyCode")({ keyCode: 16 }); }
-    );
+    wireActionButtons();
   }
 
   // Project Modal details catalog

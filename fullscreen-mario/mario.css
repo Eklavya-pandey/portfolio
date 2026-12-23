@@ -873,6 +873,7 @@ dialog.india-dialog::backdrop {
 
 /* Mobile Arcade Controls */
 #mobile_controls {
+  --pad: 64px;
   display: none;
   position: fixed;
   bottom: max(12px, env(safe-area-inset-bottom, 0px));
@@ -888,15 +889,17 @@ dialog.india-dialog::backdrop {
 #dpad_cluster {
   pointer-events: auto;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 14px;
+  /* Invisible reach around the buttons, so a thumb that lands beside one still counts */
+  padding: 44px 20px 14px 14px;
+  margin: 0 0 -14px -14px;
   touch-action: none;
 }
 
 .dpad-lr-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -905,6 +908,8 @@ dialog.india-dialog::backdrop {
   display: flex;
   gap: 12px;
   align-items: flex-end;
+  padding: 44px 14px 14px 20px;
+  margin: 0 -14px -14px 0;
   touch-action: none;
 }
 
@@ -915,7 +920,7 @@ dialog.india-dialog::backdrop {
   justify-content: center;
   border: 2px solid #FFF1D0;
   color: #FFB300;
-  background: rgba(26, 15, 10, 0.86);
+  background: rgba(26, 15, 10, 0.72);
   font-family: 'Press Start 2P', 'Press Start', monospace;
   user-select: none;
   -webkit-user-select: none;
@@ -928,35 +933,43 @@ dialog.india-dialog::backdrop {
 }
 
 .dpad-btn {
-  width: 54px;
-  height: 54px;
-  border-radius: 8px;
-  font-size: 16px;
+  width: var(--pad);
+  height: calc(var(--pad) * 0.92);
+  border-radius: 12px;
+}
+
+.dpad-down {
+  width: calc(var(--pad) * 0.8);
+}
+
+.pad-arrow {
+  width: 40%;
+  aspect-ratio: 1;
+  pointer-events: none;
 }
 
 .action-btn {
-  width: 60px;
-  height: 60px;
+  width: calc(var(--pad) * 1.05);
+  height: calc(var(--pad) * 1.05);
   border-radius: 50%;
   color: #FFF1D0;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .action-btn-b {
-  background: rgba(184, 74, 36, 0.92);
+  background: rgba(184, 74, 36, 0.8);
 }
 
 .action-btn-a {
-  background: rgba(183, 28, 28, 0.94);
-  margin-bottom: 10px;
+  width: calc(var(--pad) * 1.25);
+  height: calc(var(--pad) * 1.25);
+  background: rgba(183, 28, 28, 0.84);
 }
 
 .pad-sublabel {
-  font-size: 6px;
+  font-size: 8px;
   color: #FFF1D0;
-  margin-top: 4px;
-  opacity: 0.9;
-  letter-spacing: 0;
+  margin-top: 5px;
 }
 
 .arcade-pad-btn.is-pressed {
@@ -1008,59 +1021,6 @@ dialog.india-dialog::backdrop {
   }
 }
 
-/* Compact Landscape Mobile (keeps controls cleanly in side gutters!) */
-@media (max-height: 500px) {
-  body.india-on-title #data_display {
-    opacity: 0 !important;
-  }
-  #nes_title_screen {
-    padding: 6px 14px;
-    background: rgba(7, 8, 18, 0.45);
-  }
-  .nes-title-panel {
-    max-width: 400px;
-  }
-  .nes-title-banner {
-    padding: 14px 24px 10px;
-  }
-  .nes-title-h1 {
-    font-size: 40px;
-  }
-  .nes-title-nav {
-    margin-top: 6px;
-  }
-  .nes-title-option {
-    font-size: 13px;
-  }
-  #mobile_controls {
-    bottom: max(8px, env(safe-area-inset-bottom, 0px));
-    left: max(6px, env(safe-area-inset-left, 0px));
-    right: max(6px, env(safe-area-inset-right, 0px));
-  }
-  #dpad_cluster {
-    gap: 5px;
-  }
-  .dpad-lr-row {
-    gap: 6px;
-  }
-  .dpad-btn {
-    width: 44px;
-    height: 44px;
-    font-size: 14px;
-  }
-  #action_cluster {
-    gap: 6px;
-  }
-  .action-btn {
-    width: 46px;
-    height: 46px;
-    font-size: 13px;
-  }
-  .action-btn-a {
-    margin-bottom: 10px;
-  }
-}
-
 @media (max-width: 600px) {
   .india-grid-2 {
     grid-template-columns: 1fr;
@@ -1082,14 +1042,6 @@ dialog.india-dialog::backdrop {
     padding: 5px 7px;
     font-size: 8px;
   }
-  .dpad-btn {
-    width: 48px;
-    height: 48px;
-  }
-  .action-btn {
-    width: 54px;
-    height: 54px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1105,5 +1057,108 @@ dialog.india-dialog::backdrop {
   .arcade-pad-btn.is-pressed {
     scale: none;
     transform: none;
+  }
+}
+
+/* Touch screens: the canvas sits at the top, so thumbs rest below the action */
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    touch-action: manipulation;
+    overscroll-behavior: none;
+  }
+  body, body * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #canvas_container {
+    align-items: flex-start;
+  }
+  #btn_india_map {
+    min-width: 60px;
+    min-height: 44px !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (min-height: 501px) {
+  #mobile_controls {
+    --pad: 92px;
+  }
+}
+
+/* A phone held sideways: the game takes the full height, the menu moves to the corners */
+@media (max-height: 500px) {
+  #hud_buttons {
+    height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #hud_brand {
+    display: none;
+  }
+  #hud_actions {
+    display: contents;
+  }
+  #hud_buttons .hud-btn,
+  #hud_buttons #btn_india_map {
+    position: fixed;
+    top: max(6px, env(safe-area-inset-top, 0px));
+    width: 80px;
+    height: 40px;
+    min-height: 40px !important;
+    min-width: 0;
+    padding: 0 !important;
+    font-size: 8px !important;
+    line-height: 1.4;
+    white-space: normal;
+    opacity: 0.92;
+  }
+  /* A larger area to tap than the button shows */
+  #hud_buttons button::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+  #hud_buttons #btn_pause,
+  #hud_buttons #btn_india_map {
+    left: max(4px, env(safe-area-inset-left, 0px));
+  }
+  #hud_buttons #btn_recruiter,
+  #hud_buttons #btn_exit_portfolio {
+    right: max(4px, env(safe-area-inset-right, 0px));
+  }
+  #hud_buttons #btn_india_map,
+  #hud_buttons #btn_exit_portfolio {
+    top: calc(max(6px, env(safe-area-inset-top, 0px)) + 48px);
+  }
+  body.india-on-title #data_display {
+    opacity: 0 !important;
+  }
+  #nes_title_screen {
+    padding: 6px 92px;
+    background: rgba(7, 8, 18, 0.45);
+  }
+  .nes-title-panel {
+    max-width: 400px;
+  }
+  .nes-title-banner {
+    padding: 14px 24px 10px;
+  }
+  .nes-title-h1 {
+    font-size: 40px;
+  }
+  .nes-title-nav {
+    margin-top: 6px;
+  }
+  .nes-title-option {
+    font-size: 13px;
+  }
+  #mobile_controls {
+    bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+  /* As tall as the ground, so Mario never stands behind an arrow */
+  .dpad-btn {
+    height: clamp(44px, 13vh, 58px);
   }
 }

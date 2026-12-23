@@ -1420,11 +1420,13 @@ function removeCrouch() {
 function playerShroom(me, item) {
   if(me.shrooming) return;
   AudioPlayer.play(window.THEME === "india" && item && item.title === "Mushroom" ? "Chai Drink" : "Powerup");
-  StatsHolder.increase("power");
   score(me, 1000, true, getIndiaItemLabel(item));
   if(me.power == 3) return;
   me.shrooming = true;
-  (++me.power == 3 ? playerGetsFire : playerGetsBig)(me);
+  ++me.power;
+  // The next level reads this, so it always has to match the player
+  StatsHolder.set("power", me.power);
+  (me.power == 3 ? playerGetsFire : playerGetsBig)(me);
 }
 // These three modifiers don't change power levels.
 function playerGetsBig(me, noanim) {
@@ -1801,6 +1803,7 @@ function killPlayer(me, big) {
     if(!big && me.power > 1) {
       AudioPlayer.play("Power Down");
       me.power = 1;
+      StatsHolder.set("power", 1);
       return playerGetsSmall(me);
     }
     // Otherwise, if this isn't a big one, animate a death
@@ -1825,6 +1828,9 @@ function killPlayer(me, big) {
       }, 7, me);
     }
   }
+
+  // Every death costs all powers: the next try starts small
+  StatsHolder.set("power", 1);
 
   // Clear and reset
   AudioPlayer.pause();
@@ -2326,7 +2332,7 @@ function movePlatformNorm(me) {
   if(me == player.resting && me.alive) {
     setBottom(player, me.top);
     shiftHoriz(player, me.xvel);
-    if(player.right > innerWidth) setRight(player, innerWidth);
+    if(player.right > window.canvas.width) setRight(player, window.canvas.width);
   }
 }
 function detachPlayer(me) {

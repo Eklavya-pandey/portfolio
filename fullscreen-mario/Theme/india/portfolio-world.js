@@ -861,7 +861,9 @@
     // 6. Stage Progress in bottom-right corner
     if (meta.keys && meta.keys.length) {
       var opened = meta.keys.filter(function(k) { return !!openedInfoKeys[k]; }).length;
-      drawIndiaLabel(context, "STORY " + opened + "/" + meta.keys.length, cv.width - 120, cv.height - 16, { size: 16, bg: "#1A0F0A" });
+      // Thumbs cover the bottom right corner on touch screens, so the count moves to the middle
+      var storyX = window.matchMedia("(hover: none) and (pointer: coarse)").matches ? cv.width / 2 : cv.width - 120;
+      drawIndiaLabel(context, "STORY " + opened + "/" + meta.keys.length, storyX, cv.height - 16, { size: 16, bg: "#1A0F0A" });
     }
 
     // 7. Intro / Stage Banner / Death Line
@@ -947,8 +949,6 @@
     window.restoreIndiaCheckpoint = function() {
       if (window.MapsManager) {
         window.MapsManager.setLocation(respawnLocation);
-        // A second try at the boss starts with big Mario, so one touch is forgiven
-        if (respawnLocation === 11 && window.player.power < 2) window.playerShroom(window.player);
       }
     };
 
@@ -1014,6 +1014,7 @@
       ".ip-list h2{font-size:12px;margin-bottom:8px}",
       ".ip-skip-btn{position:fixed;right:12px;top:calc(var(--hud-h,44px) + 64px);z-index:120;min-height:40px;padding:6px 10px;font-size:9px}",
       "@media (max-width:767px) and (orientation:portrait){.ip-skip-btn{top:auto;bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 150px)}}",
+      "@media (max-height:500px){.ip-skip-btn{top:44px;right:auto;left:50%;transform:translateX(-50%)}}",
       "@media(max-width:600px){.ip-main.has-pic{grid-template-columns:1fr}.ip-main{padding:16px;gap:16px}.ip-row{padding:0 16px 16px}img.ip-pic.is-face{width:160px}.ip-dialog h2{font-size:14px}}",
       "@media(max-width:400px){.ip-main:not(.has-pic) .ip-grid{grid-template-columns:1fr}}"
     ].join("");
