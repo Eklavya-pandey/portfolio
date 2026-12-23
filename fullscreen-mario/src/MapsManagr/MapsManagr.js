@@ -514,8 +514,8 @@ function MapsManagr(settings) {
           else area_current.IDs[id].push(prething.thing);
         }
         
-        // If it's an exit point, let the map_settings know
-        if(prething.reference.exit != undefined) {
+        // If it's an exit point, let the map_settings know (only if not already set)
+        if(prething.reference.exit != undefined && !this.getLocation().entrance) {
           this.getLocation().entrance = prething.thing;
         }
       }

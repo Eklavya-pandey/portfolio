@@ -219,6 +219,7 @@ html.js-anim .editorial-section-indicator.is-revealed {
 
 /* Section Rule Line Travel Dot */
 .editorial-section-line-dot-wrap {
+  overflow-x: clip;
   position: absolute;
   top: 0;
   left: 0;

@@ -56,7 +56,18 @@ export default function TitleBar({
           flex: 1,
         }}
       >
-        <div style={{ position: 'relative', width: '16px', height: '16px', flexShrink: 0 }}>
+        <div
+          style={{
+            position: 'relative',
+            width: '16px',
+            height: '16px',
+            flexShrink: 0,
+            overflow: 'hidden',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           {IconComponent}
         </div>
         <div
@@ -64,10 +75,10 @@ export default function TitleBar({
           style={{
             color: 'white',
             fontSize: '12px',
-            fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
+            fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
             fontWeight: 700,
             lineHeight: '13px',
-            letterSpacing: '0.24px',
+            letterSpacing: 'normal',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',

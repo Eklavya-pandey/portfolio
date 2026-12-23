@@ -408,7 +408,7 @@ export default function NotepadWindow({
               padding: '3px',
               boxSizing: 'border-box',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -448,7 +448,7 @@ export default function NotepadWindow({
                   boxShadow: '1px 1px 0px black inset',
                   padding: '2px 4px',
                   fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-                  fontSize: '11px',
+                  fontSize: '12px',
                 }}
               />
               <button
@@ -460,7 +460,7 @@ export default function NotepadWindow({
                   boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
                   border: '1px solid black',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 }}
               >
@@ -493,7 +493,7 @@ export default function NotepadWindow({
               padding: '3px',
               boxSizing: 'border-box',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -517,7 +517,7 @@ export default function NotepadWindow({
               </button>
             </div>
             <div style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ color: '#000000', fontSize: '11px' }}>
+              <div style={{ color: '#000000', fontSize: '12px' }}>
                 The text in the {fileName} file has changed. Do you want to save the changes?
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
@@ -534,7 +534,7 @@ export default function NotepadWindow({
                     boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
                     border: '1px solid black',
                     cursor: 'pointer',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                   }}
                 >
@@ -552,7 +552,7 @@ export default function NotepadWindow({
                     boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
                     border: 'none',
                     cursor: 'pointer',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                   }}
                 >
@@ -567,7 +567,7 @@ export default function NotepadWindow({
                     boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
                     border: 'none',
                     cursor: 'pointer',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                   }}
                 >

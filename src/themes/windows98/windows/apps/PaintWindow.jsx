@@ -556,7 +556,7 @@ export default function PaintWindow({
             background: '#C0C0C0',
             overflow: 'hidden',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-            fontSize: '11px',
+            fontSize: '12px',
             userSelect: 'none',
           }}
         >
@@ -1124,7 +1124,7 @@ function renderToolOptions(
               height: '13px',
               background: zoomLevel === z ? '#000080' : 'transparent',
               color: zoomLevel === z ? '#FFF' : '#000',
-              fontSize: '10px',
+              fontSize: '12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1141,7 +1141,7 @@ function renderToolOptions(
 
   // Default empty placeholder
   return (
-    <div style={{ color: '#808080', fontSize: '9px', textAlign: 'center' }}>
+    <div style={{ color: '#808080', fontSize: '12px', textAlign: 'center' }}>
       Paint 98
     </div>
   );

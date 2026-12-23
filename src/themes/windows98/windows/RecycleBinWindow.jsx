@@ -50,6 +50,10 @@ export default function RecycleBinWindow({
     }
   };
 
+  const hasLocation = items.some((i) => i.originalLocation);
+  const hasDate = items.some((i) => i.dateDeleted);
+  const hasSize = items.some((i) => i.size);
+
   const statusText =
     !items || items.length === 0
       ? '0 object(s)  |  Clean slate achieved.'
@@ -58,7 +62,7 @@ export default function RecycleBinWindow({
   return (
     <Window
       id="recycle-bin-window"
-      title="Recycle Bin"
+      title="Oops - Recycle Bin"
       icon={<FolderIconSmall />}
       isOpen={isOpen}
       isActive={isActive}
@@ -114,8 +118,8 @@ export default function RecycleBinWindow({
         <div style={{ padding: '2px 6px' }}>
           <div
             style={{
-              color: '#808080',
-              fontSize: '10px',
+              color: '#404040',
+              fontSize: '12px',
               fontFamily: 'Inter, sans-serif',
               fontStyle: 'italic',
               fontWeight: 400,
@@ -138,7 +142,7 @@ export default function RecycleBinWindow({
           }}
         >
           {items.length === 0 ? (
-            <div style={{ padding: '16px', color: '#808080', fontSize: '11px', fontFamily: "'MS W98 UI', sans-serif" }}>
+            <div style={{ padding: '16px', color: '#808080', fontSize: '12px', fontFamily: "'MS W98 UI', sans-serif" }}>
               The Recycle Bin is empty.
             </div>
           ) : (
@@ -147,17 +151,17 @@ export default function RecycleBinWindow({
                 width: '100%',
                 borderCollapse: 'collapse',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                fontSize: '11px',
+                fontSize: '12px',
                 textAlign: 'left',
               }}
             >
               <thead>
                 <tr style={{ background: '#DFDFDF', borderBottom: '1px solid #808080' }}>
-                  <th style={{ padding: '3px 6px', fontWeight: 700 }}>Name</th>
-                  <th style={{ padding: '3px 6px', fontWeight: 700 }}>Original Location</th>
-                  <th style={{ padding: '3px 6px', fontWeight: 700 }}>Date Deleted</th>
-                  <th style={{ padding: '3px 6px', fontWeight: 700 }}>Type</th>
-                  <th style={{ padding: '3px 6px', fontWeight: 700 }}>Size</th>
+                  <th style={{ padding: '4px 6px', fontWeight: 700 }}>Name</th>
+                  {hasLocation && <th style={{ padding: '4px 6px', fontWeight: 700 }}>Original Location</th>}
+                  {hasDate && <th style={{ padding: '4px 6px', fontWeight: 700 }}>Date Deleted</th>}
+                  <th style={{ padding: '4px 6px', fontWeight: 700 }}>Type</th>
+                  {hasSize && <th style={{ padding: '4px 6px', fontWeight: 700 }}>Size</th>}
                 </tr>
               </thead>
               <tbody>
@@ -175,16 +179,16 @@ export default function RecycleBinWindow({
                       }}
                       onClick={() => handleRowClick(idx)}
                     >
-                      <td style={{ padding: '3px 6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <td style={{ padding: '4px 6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <div style={{ width: '16px', height: '16px', flexShrink: 0 }}>
                           <FileIconSmall />
                         </div>
                         <span>{item.name}</span>
                       </td>
-                      <td style={{ padding: '3px 6px' }}>{item.originalLocation}</td>
-                      <td style={{ padding: '3px 6px' }}>{item.dateDeleted}</td>
-                      <td style={{ padding: '3px 6px' }}>{item.type}</td>
-                      <td style={{ padding: '3px 6px' }}>{item.size}</td>
+                      {hasLocation && <td style={{ padding: '4px 6px' }}>{item.originalLocation}</td>}
+                      {hasDate && <td style={{ padding: '4px 6px' }}>{item.dateDeleted}</td>}
+                      <td style={{ padding: '4px 6px' }}>{item.type}</td>
+                      {hasSize && <td style={{ padding: '4px 6px' }}>{item.size}</td>}
                     </tr>
                   );
                 })}

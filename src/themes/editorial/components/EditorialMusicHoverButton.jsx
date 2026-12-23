@@ -9,7 +9,7 @@ import { IconMusic } from './EditorialIcons';
  * Provides on-hover controls: Pause / Play, Mute / Unmute, Stop.
  * Permanently accessible on the website without opening the Tools menu.
  */
-export default function EditorialMusicHoverButton({ mode = 'paper' }) {
+export default function EditorialMusicHoverButton({ mode = 'paper', isHidden = false }) {
   const [musicState, setMusicState] = useState(() => editorialMusic.getState());
   const [isHovered, setIsHovered] = useState(false);
 
@@ -55,8 +55,9 @@ export default function EditorialMusicHoverButton({ mode = 'paper' }) {
 
   return (
     <aside
-      className={`editorial-music-hover-widget ${isPlaying ? 'is-playing' : 'is-paused'} ${isMuted ? 'is-muted' : ''}`}
+      className={`editorial-music-hover-widget ${isPlaying ? 'is-playing' : 'is-paused'} ${isMuted ? 'is-muted' : ''} ${isHidden ? 'is-hidden-by-overlay' : ''}`}
       data-mode={mode}
+      aria-hidden={isHidden || undefined}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       aria-label="Background Soundtrack Controls"
@@ -65,8 +66,15 @@ export default function EditorialMusicHoverButton({ mode = 'paper' }) {
       <div
         className="editorial-music-pill"
         onClick={handlePausePlay}
-        role="region"
-        aria-label="Background Music"
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handlePausePlay(e);
+          }
+        }}
+        aria-label={isPlaying && !isMuted ? 'Pause background soundtrack' : 'Play background soundtrack'}
       >
         <div className="editorial-music-pill-left">
           <span className="editorial-music-pill-icon" aria-hidden="true">

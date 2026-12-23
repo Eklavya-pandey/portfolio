@@ -77,7 +77,7 @@ export default function MenuBar({ items = ['File', 'Edit', 'View', 'Help'] }) {
         boxSizing: 'border-box',
         zIndex: 50,
         fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-        fontSize: '11px',
+        fontSize: '12px',
       }}
     >
       {(items || []).map((item, idx) => {
@@ -105,7 +105,7 @@ export default function MenuBar({ items = ['File', 'Edit', 'View', 'Help'] }) {
                 cursor: 'pointer',
                 color: isOpen ? '#FFFFFF' : '#000000',
                 background: isOpen ? '#000080' : 'transparent',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 fontWeight: 400,
                 lineHeight: '12px',
@@ -179,7 +179,7 @@ export default function MenuBar({ items = ['File', 'Edit', 'View', 'Help'] }) {
                       }}
                       style={{
                         padding: '3px 12px 3px 6px',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                         color: isDisabled ? '#808080' : '#000000',
                         textShadow: isDisabled ? '1px 1px 0px #FFFFFF' : 'none',
@@ -210,7 +210,7 @@ export default function MenuBar({ items = ['File', 'Edit', 'View', 'Help'] }) {
                         <span>{sub.label}</span>
                       </div>
                       {sub.shortcut && (
-                        <span style={{ fontSize: '10px', opacity: isDisabled ? 0.6 : 0.8, marginLeft: '16px' }}>
+                        <span style={{ fontSize: '12px', opacity: isDisabled ? 0.6 : 0.8, marginLeft: '16px' }}>
                           {sub.shortcut}
                         </span>
                       )}

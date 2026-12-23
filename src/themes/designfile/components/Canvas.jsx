@@ -19,7 +19,7 @@ export default function Canvas({
   isEditMode = false,
   isDevMode = false,
   isOutlineMode = false,
-  canvasBg = '#2C2C2C',
+  canvasBg = '#F5F5F5',
   onBlockedAction,
   onAskToEdit,
   hasSeenInteractionHint,
@@ -49,9 +49,10 @@ export default function Canvas({
     isSpaceHeld
   } = transformHook;
 
-  // Track viewport size for accurate ruler ticks and initial fit
+  // Track viewport size for accurate ruler ticks and initial fit (ResizeObserver reacts to panel toggles too)
   useEffect(() => {
-    if (!containerRef.current) return;
+    const el = containerRef.current;
+    if (!el) return;
     const updateSize = () => {
       if (containerRef.current) {
         setViewportSize({
@@ -61,9 +62,55 @@ export default function Canvas({
       }
     };
     updateSize();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateSize) : null;
+    if (ro) ro.observe(el);
     window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
   }, []);
+
+  // Attach native non-passive wheel listener so preventDefault() never warns
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const wheelHandler = (e) => {
+      onWheel(e, el.getBoundingClientRect());
+    };
+    el.addEventListener('wheel', wheelHandler, { passive: false });
+    return () => el.removeEventListener('wheel', wheelHandler);
+  }, [onWheel]);
+
+  // Keyboard scrolling on the board when focus is not inside an input/control
+  useEffect(() => {
+    const handleBoardKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (isEditMode && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+      if (e.key === 'PageDown') {
+        e.preventDefault();
+        transformHook.panBy?.(0, -Math.max(240, (viewportSize.h || 600) * 0.8));
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        transformHook.panBy?.(0, Math.max(240, (viewportSize.h || 600) * 0.8));
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        transformHook.fitToWidth(viewportSize.w, viewportSize.h);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        transformHook.panToBottom?.();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        transformHook.panBy?.(0, -80);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        transformHook.panBy?.(0, 80);
+      }
+    };
+    window.addEventListener('keydown', handleBoardKey);
+    return () => window.removeEventListener('keydown', handleBoardKey);
+  }, [isEditMode, viewportSize.w, viewportSize.h, transformHook]);
 
   // Fit to width on mount once viewport size is known
   useEffect(() => {
@@ -82,6 +129,8 @@ export default function Canvas({
 
   // Comment pin placement draft card state
   const [commentDraft, setCommentDraft] = useState(null); // { x, y, text }
+  const commentInputRef = useRef(null);
+  const shouldFocusComment = useRef(false);
   const [commentRotationIndex, setCommentRotationIndex] = useState(0);
 
   // Context Menu state (Easter Egg 7)
@@ -189,9 +238,9 @@ export default function Canvas({
       setContextMenu((prev) => ({ ...prev, visible: false }));
     }
 
-    // Space held or middle click: Canvas Pan
+    // Space held, Hand tool, or middle click: Canvas Pan
     if (isSpaceHeld() || e.button === 1 || activeTool === 'hand') {
-      onTransformPointerDown(e);
+      onTransformPointerDown(e, activeTool === 'hand');
       return;
     }
 
@@ -206,6 +255,7 @@ export default function Canvas({
         y: canvasY,
         text: ''
       });
+      shouldFocusComment.current = true;
       return;
     }
 
@@ -311,6 +361,12 @@ export default function Canvas({
   const handlePointerUp = (e) => {
     onTransformPointerUp(e);
 
+    // Focus the new comment box once the press has ended, so the canvas does not take focus back
+    if (shouldFocusComment.current) {
+      shouldFocusComment.current = false;
+      commentInputRef.current?.focus({ preventScroll: true });
+    }
+
     // Finalize drawing shape in Edit Mode
     if (drawingShape) {
       const minX = Math.min(drawingShape.startX, drawingShape.currentX);
@@ -404,7 +460,7 @@ export default function Canvas({
                 left: '3px',
                 fontSize: '10px',
                 lineHeight: 1,
-                color: '#6B6B6B',
+                color: '#4A4A4A',
                 userSelect: 'none'
               }}
             >
@@ -443,7 +499,7 @@ export default function Canvas({
                 top: '2px',
                 fontSize: '10px',
                 lineHeight: 1,
-                color: '#6B6B6B',
+                color: '#4A4A4A',
                 transform: 'rotate(-90deg)',
                 transformOrigin: 'left top',
                 userSelect: 'none',
@@ -484,11 +540,6 @@ export default function Canvas({
         ref={containerRef}
         className={`df-canvas-viewport ${isSpaceHeld() ? 'panning' : ''}`}
         style={{ background: canvasBg }}
-        onWheel={(e) => {
-          if (containerRef.current) {
-            onWheel(e, containerRef.current.getBoundingClientRect());
-          }
-        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -506,12 +557,12 @@ export default function Canvas({
           <div
             className="df-frames-column"
             style={{
-              width: frames[0]?.w || 1024,
+              width: frames[0]?.w || 1120,
               display: 'flex',
               flexDirection: 'column',
               gap: 80,
               paddingTop: 32,
-              paddingBottom: 160
+              paddingBottom: 220
             }}
           >
             {frames.map((frame) => {
@@ -546,6 +597,7 @@ export default function Canvas({
                     copiedEmail={copiedEmail}
                     onCopyEmail={onCopyEmail}
                     onNavigatePage={onNavigatePage}
+                    isEditMode={isEditMode}
                   />
                 </div>
               );
@@ -660,9 +712,12 @@ export default function Canvas({
                   width: '240px',
                   zIndex: 350
                 }}
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
               >
                 <textarea
+                  ref={commentInputRef}
+                  aria-label="Add a comment"
                   className="df-prop-input"
                   style={{ width: '100%', height: '56px', textAlign: 'left', marginBottom: '8px', resize: 'none' }}
                   placeholder="Add a comment... (Enter to post)"
@@ -676,7 +731,6 @@ export default function Canvas({
                       setCommentDraft(null);
                     }
                   }}
-                  autoFocus
                 />
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px' }}>
                   <button
@@ -700,8 +754,8 @@ export default function Canvas({
           </div>
         </div>
 
-        {/* Presence Cursor with Figma multiplayer arrow & badge (Offset 14px) */}
-        {presenceCursor.visible && (
+        {/* Presence Cursor (hidden while a comment box is open) */}
+        {presenceCursor.visible && !commentDraft && (
           <div
             className="df-presence-cursor"
             style={{

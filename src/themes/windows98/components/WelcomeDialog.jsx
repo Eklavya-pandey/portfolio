@@ -52,7 +52,7 @@ export default function WelcomeDialog({
           flexDirection: 'column',
           gap: '2px',
           fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-          fontSize: '11px',
+          fontSize: '12px',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -79,7 +79,7 @@ export default function WelcomeDialog({
               alignItems: 'center',
               gap: '4px',
               color: 'white',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 700,
             }}
           >
@@ -149,7 +149,7 @@ export default function WelcomeDialog({
             <div
               style={{
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 lineHeight: '16px',
                 fontWeight: 400,
               }}
@@ -196,7 +196,7 @@ export default function WelcomeDialog({
             <span
               style={{
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
               }}
             >
               Show this Welcome Screen next time you start Windows
@@ -224,7 +224,7 @@ export default function WelcomeDialog({
                 border: '1px solid #000000',
                 outline: '1px dotted #000000',
                 outlineOffset: '-4px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 color: '#000000',
                 cursor: 'pointer',
@@ -247,7 +247,7 @@ export default function WelcomeDialog({
                 background: '#C0C0C0',
                 boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
                 border: 'none',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 color: '#000000',
                 cursor: 'pointer',

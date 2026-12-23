@@ -6,6 +6,7 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+  size-adjust: 104.1667%; /* the letters sit on an 80/1000 grid, so 12px text needs 12.5px to land on whole pixels */
 }
 
 :root {
@@ -26,10 +27,12 @@
 @font-face {
   font-family: 'MS Sans Serif';
   src: url('/fonts/w95fa.woff') format('woff'), local('MS Sans Serif'), local('Microsoft Sans Serif'), local('Tahoma');
+  size-adjust: 104.1667%; /* the letters sit on an 80/1000 grid, so 12px text needs 12.5px to land on whole pixels */
 }
 @font-face {
   font-family: 'MS W98 UI';
   src: url('/fonts/w95fa.woff') format('woff'), local('MS Sans Serif'), local('Microsoft Sans Serif'), local('Tahoma'), local('Segoe UI');
+  size-adjust: 104.1667%; /* the letters sit on an 80/1000 grid, so 12px text needs 12.5px to land on whole pixels */
 }
 
 /* Base Desktop container */
@@ -47,10 +50,21 @@ body[data-theme="windows98"] {
 .Windows98Experience,
 .Windows98Experience * {
   -webkit-font-smoothing: none !important;
-  -moz-osx-font-smoothing: grayscale !important;
+  -moz-osx-font-smoothing: unset !important;
   font-smooth: never !important;
-  text-rendering: pixelated;
+  text-rendering: optimizeSpeed !important;
+  letter-spacing: 0.75px; /* keeps each letter apart and on the pixel grid */
+  word-spacing: 0.5125px;
+  font-stretch: normal;
   font-family: var(--win-font);
+}
+
+.Windows98Experience img,
+.Windows98Experience image,
+.Windows98Experience canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
 }
 
 .Windows98Experience {
@@ -62,7 +76,7 @@ body[data-theme="windows98"] {
   background: var(--win-bg) !important;
   user-select: none;
   font-family: var(--win-font);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 #desktop-environment {
@@ -74,7 +88,7 @@ body[data-theme="windows98"] {
   background: var(--win-bg) !important;
   overflow: hidden !important;
   font-family: var(--win-font);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .Screen1Desktop, .Screen3Skills, .Screen4Proof, .Screen5Hello, .Screen6Oops, .Screen7Me, .Screen8Made, .Screen9NovaInvest {
@@ -144,7 +158,7 @@ body[data-theme="windows98"] {
   align-self: stretch;
   text-align: center;
   color: white;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--win-font);
   font-weight: 400;
   line-height: 12px;
@@ -340,11 +354,10 @@ body[data-theme="windows98"] {
 
 .Titlebar .Text {
   color: white;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--win-font);
   font-weight: 700;
   line-height: 13px;
-  letter-spacing: 0.24px;
   word-wrap: break-word;
   white-space: nowrap;
   overflow: hidden;
@@ -410,7 +423,7 @@ body[data-theme="windows98"] {
   cursor: pointer;
   white-space: nowrap;
   font-family: var(--win-font);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .MenuItem div {
@@ -518,7 +531,7 @@ body[data-theme="windows98"] {
   user-select: none;
   touch-action: manipulation;
   font-family: 'MS W98 UI', 'MS Sans Serif', Tahoma, sans-serif !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 400 !important;
   line-height: normal !important;
   color: #000000 !important;
@@ -772,7 +785,7 @@ body[data-theme="windows98"] {
   box-sizing: border-box;
   touch-action: manipulation;
   font-family: 'MS W98 UI', 'MS Sans Serif', Tahoma, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .NavbarTab.active {
@@ -784,7 +797,7 @@ body[data-theme="windows98"] {
   flex: 1 1 0;
   height: 10px;
   color: black;
-  font-size: 11px;
+  font-size: 12px;
   font-family: 'MS W98 UI', 'MS Sans Serif', Tahoma, sans-serif;
   font-weight: 400;
   line-height: 10px;
@@ -813,13 +826,13 @@ body[data-theme="windows98"] {
   display: inline-flex;
   margin-left: 4px;
   font-family: 'MS W98 UI', 'MS Sans Serif', Tahoma, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .TaskbarRight .Clock,
 .Navbar .Time .Clock {
   color: black;
-  font-size: 11px;
+  font-size: 12px;
   font-family: 'MS W98 UI', 'MS Sans Serif', Tahoma, sans-serif;
   font-weight: 400;
   line-height: 10px;
@@ -949,7 +962,7 @@ body[data-theme="windows98"] {
   flex-shrink: 0;
   user-select: none;
   font-family: var(--win-font);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .Statusbar .ObjectS {
@@ -1131,7 +1144,7 @@ body[data-theme="windows98"] {
   z-index: 10010;
   user-select: none;
   font-family: var(--win-font);
-  font-size: 11px;
+  font-size: 12px;
   min-width: 140px;
 }
 
@@ -1142,7 +1155,7 @@ body[data-theme="windows98"] {
   align-items: center;
   color: black;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .DesktopContextMenu .context-separator {
@@ -1299,7 +1312,7 @@ body[data-theme="windows98"] {
   }
 
   .Titlebar .Text {
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
@@ -1335,7 +1348,7 @@ body[data-theme="windows98"] {
   }
 
   .NavbarTab .Text {
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 
   .TaskbarRight {
@@ -1640,7 +1653,7 @@ textarea:focus-visible {
   border: 1px solid #000000;
   box-shadow: 2px 2px 0px rgba(0,0,0,0.4);
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--win-font);
   z-index: 20;
   display: none;
@@ -1651,6 +1664,232 @@ textarea:focus-visible {
 @media (max-width: 768px) {
   .win98-mobile-notice {
     display: flex;
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    font-size: 12px;
   }
 }
 
+/* ==========================================================================
+   Windows 98 Bug-Fix & Polish Layer (Phases 1-6)
+   ========================================================================== */
+
+/* Phase 1.1: Me.exe auto height, capped above taskbar, scrolls ONLY inside WindowContentArea */
+#my-computer-window {
+  height: auto !important;
+  max-height: calc(100vh - var(--win-taskbar-h, 28px) - 8px) !important;
+}
+
+#my-computer-window .WindowContentArea {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+#my-computer-window .WindowClientArea {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* Phase 1.2: Enforce 16x16px icons in titlebar & taskbar so "M" is never covered */
+.Titlebar .Label svg,
+.TaskbarTab svg,
+.TaskbarWindowButton svg {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Phase 2.5 & 2.6: Crisp 12px minimum pixel text across Windows 98 */
+.Windows98Experience,
+#desktop-environment,
+.DesktopIconsColumn .Label,
+.Item .Label,
+.Titlebar .Text,
+.TaskbarWindowButton,
+.StartButton,
+.StartMenu .MenuItems,
+.StartSubmenu .submenu-item span {
+  font-size: 12px;
+}
+
+/* Phase 3.9, 3.10 & 3.13: Fit windows to desktop bounds (<=1024px & 1280x720) */
+.win95-window {
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - var(--win-taskbar-h, 28px) - 6px);
+  box-sizing: border-box;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .SkillsWindow:not(.maximized),
+  #skills-window:not(.maximized),
+  #resume-window:not(.maximized),
+  #hello-window:not(.maximized),
+  #recycle-bin-window:not(.maximized) {
+    max-width: calc(100vw - 16px) !important;
+    width: min(720px, calc(100vw - 16px)) !important;
+  }
+}
+
+/* Phase 1.3, Final A3, A4, A7, A8 & 6.27: Full-width mobile windows (<768px) */
+@media (max-width: 768px) {
+  :root {
+    --win-taskbar-h: 44px;
+  }
+
+  .DesktopTaskbar {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .ButtonStart {
+    height: 36px !important;
+    min-width: 70px !important;
+  }
+
+  .win95-window:not(#calculator-window):not(#winamp-window):not(#minesweeper-window):not(#welcome-dialog) {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: calc(100vh - var(--win-taskbar-h, 44px)) !important;
+    max-width: 100vw !important;
+    max-height: calc(100vh - var(--win-taskbar-h, 44px)) !important;
+  }
+
+  /* A4: Keep Welcome dialog a small centred dialog */
+  #welcome-dialog {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(440px, calc(100vw - 24px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 68px) !important;
+  }
+
+  .win95-window .WindowContentArea {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  #my-computer-window .WindowContentArea {
+    flex: 1 1 auto !important;
+  }
+
+  .win-btn-close {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .Titlebar {
+    min-height: 44px;
+    padding-right: 0 !important;
+  }
+
+  .win95-window input,
+  .win95-window textarea,
+  .win95-window select {
+    font-size: 16px !important;
+  }
+
+  /* Stack multi-column layouts inside windows on phones */
+  #my-computer-window .WindowClientArea > div,
+  #hello-window .WindowContentArea > div > div,
+  #resume-window .WindowContentArea div[style*="grid-template-columns"] {
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* A7 & Phase 6.31/32: Fit FreeCell (all 8 cols + top row), Paint & Minesweeper (~36px cells) on phones */
+  #window-freecell .WindowContentArea > div {
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    transform-origin: top left !important;
+    overflow-x: auto !important;
+  }
+
+  #paint-window canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  #window-minesweeper {
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  /* A8 & Phase 6.33: OneStepPrint Win98 responsive grids on phones (Key Deliverables = 1 col) */
+  .win98-cs-root div[style*="repeat(4, 1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .win98-cs-root div[style*="repeat(3, 1fr)"],
+  .win98-cs-root div[style*="1fr 1fr"],
+  .win98-cs-root div[style*="repeat(2, 1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Phase 3.12 & A5: Mobile Start submenu stays inside screen above taskbar and scrolls */
+  .StartMenu {
+    bottom: var(--win-taskbar-h, 44px) !important;
+  }
+
+  .StartSubmenu {
+    position: fixed !important;
+    left: 2px !important;
+    right: 2px !important;
+    bottom: var(--win-taskbar-h, 44px) !important;
+    top: auto !important;
+    max-height: calc(100vh - var(--win-taskbar-h, 44px) - 16px) !important;
+    overflow-y: auto !important;
+    min-width: 0 !important;
+    width: calc(100vw - 4px) !important;
+  }
+}
+
+/* Phase 6.24: Authentic dotted Windows 98 keyboard focus outlines */
+.win98-desktop-icon:focus-visible,
+.StartButton:focus-visible,
+.MenuItem:focus-visible,
+.menu-item-hover:focus-visible,
+.submenu-item:focus-visible,
+.ButtonWindowButton:focus-visible {
+  outline: 1px dotted #000000 !important;
+  outline-offset: -2px !important;
+}
+
+.win98-desktop-icon:focus-visible {
+  outline: 1px dotted #FFFF00 !important;
+  outline-offset: 0 !important;
+}
+
+
+/* Phones: full project names matter more than the Type column, and the note stays readable */
+@media (max-width: 600px) {
+  .MadeContentArea .ColumnHeaders > :nth-child(2),
+  .MadeContentArea .ProjectRow > :nth-child(2) {
+    display: none !important;
+  }
+
+  .MadeContentArea .ColumnHeaders > :nth-child(1),
+  .MadeContentArea .ProjectRow > :nth-child(1) {
+    width: 230px !important;
+    max-width: none !important;
+    flex: 0 0 230px !important;
+  }
+
+  #made-details-pane {
+    height: auto !important;
+    max-height: none !important;
+  }
+}

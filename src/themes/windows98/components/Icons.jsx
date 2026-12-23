@@ -27,6 +27,13 @@ export const MeIcon = () => (
 );
 export const MyComputerIcon = MeIcon;
 
+// 16x16 TitleBar and TaskBar Icons
+export const MyComputerIconSmall = () => (
+  <svg width="16" height="16" viewBox="0 0 32 32" fill="none" style={{ display: 'block', width: '16px', height: '16px' }}>
+    <image width="32" height="32" href={IMG_MY_COMPUTER} />
+  </svg>
+);
+
 export const MadeIcon = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
     <image width="32" height="32" href={IMG_FOLDER} />
@@ -46,8 +53,16 @@ export const SkillsIcon = () => (
 );
 
 export const HelloIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-    <image width="32" height="32" href={IMG_IE} />
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style={{ shapeRendering: 'crispEdges', display: 'block' }} aria-hidden="true">
+    {/* Windows 98 Mail Envelope Icon */}
+    <rect x="2" y="7" width="28" height="19" fill="#000000" />
+    <rect x="3" y="8" width="26" height="17" fill="#FFFFFF" />
+    <rect x="4" y="9" width="24" height="15" fill="#DFDFDF" />
+    <polygon points="3,8 16,18 29,8" fill="#FFFFCC" stroke="#000000" strokeWidth="1" />
+    <line x1="3" y1="25" x2="12" y2="15" stroke="#808080" strokeWidth="1" />
+    <line x1="29" y1="25" x2="20" y2="15" stroke="#808080" strokeWidth="1" />
+    <rect x="22" y="10" width="4" height="5" fill="#CC0000" stroke="#000000" strokeWidth="1" />
+    <rect x="23" y="11" width="2" height="2" fill="#FFFFFF" />
   </svg>
 );
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { editorialAudio } from '../editorialAudio';
-import { EditorialCornerTicks, CadCrossBox, IconArrow } from '../components/EditorialIcons';
+import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/EditorialIcons';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 
@@ -85,13 +85,13 @@ export default function EditorialContactPage({ onCopyEmail }) {
       <section className="editorial-page-hero">
         <EditorialCornerTicks />
         <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-          <CadCrossBox size={24} className="editorial-hero-cad-box" />
+          <SectionIcon name="contact" size={24} className="editorial-hero-cad-box" />
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={true} triggerOnHover={true} speed={22}>
               04 / CONTACT
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -99,7 +99,7 @@ export default function EditorialContactPage({ onCopyEmail }) {
           LET'S DESIGN WHAT'S NEXT.
         </h1>
         <p className="editorial-page-lead editorial-contact-hero-subline">
-          Product designer for trading apps, design systems and internal tools. Open to full-time roles and select contracts.
+          Senior product designer for trading and wealth products, design systems and internal tools. Open to full-time roles and select contracts.
         </p>
 
         {/* Hero CTAs: Primary "Download CV" + Secondary "View work" */}
@@ -312,6 +312,7 @@ export default function EditorialContactPage({ onCopyEmail }) {
                     id="contact-name"
                     name="name"
                     type="text"
+                    autoComplete="name"
                     required
                     aria-required="true"
                     aria-invalid={errors.name ? 'true' : 'false'}
@@ -340,6 +341,7 @@ export default function EditorialContactPage({ onCopyEmail }) {
                     id="contact-email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     required
                     aria-required="true"
                     aria-invalid={errors.email ? 'true' : 'false'}

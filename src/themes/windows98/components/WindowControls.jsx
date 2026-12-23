@@ -21,7 +21,7 @@ export default function WindowControls({
   const getStyle = (type, disabled = false) => ({
     width: '16px',
     height: '16px',
-    padding: '4px',
+    padding: '0',
     background: '#C0C0C0',
     boxShadow: disabled ? defaultBtnShadow : (pressedBtn === type ? pressedBtnShadow : defaultBtnShadow),
     justifyContent: 'center',
@@ -31,6 +31,7 @@ export default function WindowControls({
     boxSizing: 'border-box',
     border: 'none',
     outline: 'none',
+    flexShrink: 0,
   });
 
   return (
@@ -39,10 +40,9 @@ export default function WindowControls({
       style={{ justifyContent: 'center', alignItems: 'center', gap: '2px', display: 'flex' }}
     >
       {showMinimize && (
-        <div
-          role="button"
-          tabIndex={0}
-          aria-label="Minimize"
+        <button
+          type="button"
+          aria-label="Minimize window"
           className="ButtonWindowButton win-btn-minimize"
           style={getStyle('min')}
           onMouseDown={() => setPressedBtn('min')}
@@ -54,26 +54,19 @@ export default function WindowControls({
             e.stopPropagation();
             if (onMinimize) onMinimize();
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              if (onMinimize) onMinimize();
-            }
-          }}
           title="Minimize"
         >
-          <div className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
             <MinimizeIcon />
-          </div>
-        </div>
+          </span>
+        </button>
       )}
 
       {showMaximize && (
-        <div
-          role="button"
-          tabIndex={allowMaximize ? 0 : -1}
-          aria-label={isMaximized ? 'Restore' : 'Maximize'}
-          aria-disabled={!allowMaximize}
+        <button
+          type="button"
+          disabled={!allowMaximize}
+          aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
           className={`ButtonWindowButton win-btn-maximize ${!allowMaximize ? 'disabled' : ''}`}
           style={getStyle('max', !allowMaximize)}
           onMouseDown={() => {
@@ -89,25 +82,18 @@ export default function WindowControls({
             e.stopPropagation();
             if (allowMaximize && onMaximize) onMaximize();
           }}
-          onKeyDown={(e) => {
-            if (allowMaximize && (e.key === 'Enter' || e.key === ' ')) {
-              e.preventDefault();
-              if (onMaximize) onMaximize();
-            }
-          }}
           title={allowMaximize ? (isMaximized ? 'Restore' : 'Maximize') : ''}
         >
-          <div className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
             {isMaximized ? <RestoreIcon /> : <MaximizeIcon fill={allowMaximize ? 'black' : '#808080'} />}
-          </div>
-        </div>
+          </span>
+        </button>
       )}
 
       {showClose && (
-        <div
-          role="button"
-          tabIndex={0}
-          aria-label="Close"
+        <button
+          type="button"
+          aria-label="Close window"
           className="ButtonWindowButton win-btn-close"
           style={getStyle('close')}
           onMouseDown={() => setPressedBtn('close')}
@@ -119,18 +105,12 @@ export default function WindowControls({
             e.stopPropagation();
             if (onClose) onClose();
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              if (onClose) onClose();
-            }
-          }}
           title="Close"
         >
-          <div className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span className="UtillityIcons" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
             <CloseIcon />
-          </div>
-        </div>
+          </span>
+        </button>
       )}
     </div>
   );

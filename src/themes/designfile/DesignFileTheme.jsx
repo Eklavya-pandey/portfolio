@@ -1,15 +1,19 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './designfile.css';
 import '../editorial/editorial.css';
+import './styles/figmaShell.css';
 
 import LeftIconRail from './components/LeftIconRail';
-import LeftSidebar from './components/LeftSidebar';
+import LeftSidebar, { FILE_NAME } from './components/LeftSidebar';
 import RightInspector from './components/RightInspector';
 import Toolbar from './components/Toolbar';
 import Canvas from './components/Canvas';
 import CanvasFrame from './components/CanvasFrame';
 import MobileBottomSheet from './components/MobileBottomSheet';
 import CommandPalette from './components/CommandPalette';
+import FigmaMenu from './components/FigmaMenu';
+import PresentShare from './components/PresentShare';
+import { ChevronIcon, CloseIcon, DownloadIcon, FigmaMark, SidebarIcon } from './components/figmaIcons';
 
 import useCanvasTransform from './hooks/useCanvasTransform';
 import useSelection from './hooks/useSelection';
@@ -34,14 +38,30 @@ export default function DesignFileTheme() {
   });
 
   const [activeTool, setActiveTool] = useState('select');
-  const [activePage, setActivePage] = useState(() => getCurrentPage());
+  const [activePage, setActivePage] = useState(() => {
+    const p = getCurrentPage();
+    return p === 'playground' ? 'home' : p;
+  });
   const [activeLeftView, setActiveLeftView] = useState('file'); // 'file' | 'assets' | 'variables'
   const [isDevMode, setIsDevMode] = useState(false);
   const [isOutlineMode, setIsOutlineMode] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isBannerDismissed, setIsBannerDismissed] = useState(false);
-  const [isPanelsHidden, setIsPanelsHidden] = useState(false);
-  const [isLeftCollapsed, setIsLeftCollapsed] = useState(false);
+  // Minimized UI: both panels hide and two small floating bars stay, as in Figma
+  const [isMinimized, setIsMinimized] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1360);
+  const [showRulers, setShowRulers] = useState(false);
+  const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
+  const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
+
+  // Redirect /playground.html to Home in Design File theme
+  useEffect(() => {
+    if (getCurrentPage() === 'playground') {
+      setActivePage('home');
+      try {
+        window.history.replaceState(null, '', '/index.html?theme=designfile');
+      } catch {}
+    }
+  }, []);
 
   // Easter Egg States
   const [isShiftAActive, setIsShiftAActive] = useState(false);
@@ -51,6 +71,7 @@ export default function DesignFileTheme() {
   // Toast notification state
   const [toastMessage, setToastMessage] = useState(null);
   const [toastWithLink, setToastWithLink] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Ask to edit multi-step animation state
   const [askToEditStatus, setAskToEditStatus] = useState('idle'); // 'idle' | 'sending' | 'sent'
@@ -68,15 +89,15 @@ export default function DesignFileTheme() {
   const [customLayerNames, setCustomLayerNames] = useState({});
   const [hiddenLayerIds, setHiddenLayerIds] = useState([]);
   const [lockedLayerIds, setLockedLayerIds] = useState([]);
-  const [canvasBg, setCanvasBg] = useState('#2C2C2C');
+  const [canvasBg, setCanvasBg] = useState('#F5F5F5');
   const [hasShownSandboxToast, setHasShownSandboxToast] = useState(false);
 
   const undoStackRef = useRef([]);
   const redoStackRef = useRef([]);
 
-  // Responsive / Mobile
+  // Responsive / Mobile (in sync with CSS @media (max-width: 1100px))
   const [windowWidth, setWindowWidth] = useState(() => window.innerWidth);
-  const isMobile = windowWidth <= 900;
+  const isMobile = windowWidth <= 1100;
 
   // Reduced motion preference
   const prefersReducedMotion = typeof window !== 'undefined' &&
@@ -212,7 +233,7 @@ export default function DesignFileTheme() {
     setCustomLayerNames({});
     setHiddenLayerIds([]);
     setLockedLayerIds([]);
-    setCanvasBg('#2C2C2C');
+    setCanvasBg('#F5F5F5');
     undoStackRef.current = [];
     redoStackRef.current = [];
     showToast('Restored original portfolio file');
@@ -237,6 +258,23 @@ export default function DesignFileTheme() {
       showToast(`Link: ${url}`);
     }
   }, [showToast]);
+
+  // Copy email to clipboard with toast and "COPIED!" button state
+  const handleCopyEmail = useCallback(() => {
+    try { navigator.clipboard?.writeText('naveen85pandey@gmail.com'); } catch {}
+    setCopiedEmail(true);
+    showToast('Email copied to clipboard');
+    setTimeout(() => setCopiedEmail(false), 2000);
+  }, [showToast]);
+
+  // Fit board to the real canvas viewport (panels already excluded)
+  const handleFitCanvas = useCallback(() => {
+    const vp = document.querySelector('.df-canvas-viewport');
+    transformHook.fitToWidth(
+      vp ? vp.clientWidth : window.innerWidth,
+      vp ? vp.clientHeight : window.innerHeight
+    );
+  }, [transformHook]);
 
   // Blocked Action toast in View-Only mode
   const handleBlockedAction = useCallback(() => {
@@ -427,8 +465,7 @@ export default function DesignFileTheme() {
       // Cmd+0: Fit canvas
       if ((e.metaKey || e.ctrlKey) && e.key === '0') {
         e.preventDefault();
-        const availW = isPanelsHidden ? window.innerWidth : window.innerWidth - 500;
-        transformHook.fitToWidth(availW, window.innerHeight);
+        handleFitCanvas();
         showToast('Canvas fitted to screen');
         return;
       }
@@ -436,14 +473,15 @@ export default function DesignFileTheme() {
       // Cmd+\: Toggle panels
       if ((e.metaKey || e.ctrlKey) && (e.key === '\\' || e.code === 'Backslash')) {
         e.preventDefault();
-        setIsPanelsHidden((prev) => {
-          const next = !prev;
-          setTimeout(() => {
-            const availW = next ? window.innerWidth : window.innerWidth - 500;
-            transformHook.fitToWidth(availW, window.innerHeight);
-          }, 80);
-          return next;
-        });
+        // Canvas refits by itself when its size changes
+        setIsMinimized((prev) => !prev);
+        return;
+      }
+
+      // Shift+R: Rulers
+      if (e.shiftKey && !e.metaKey && !e.ctrlKey && (e.key === 'R' || e.key === 'r')) {
+        e.preventDefault();
+        setShowRulers((prev) => !prev);
         return;
       }
 
@@ -522,7 +560,6 @@ export default function DesignFileTheme() {
   }, [
     isMobile,
     isEditMode,
-    isPanelsHidden,
     isCommandPaletteOpen,
     enteredId,
     selectedId,
@@ -537,21 +574,39 @@ export default function DesignFileTheme() {
     handleDeleteElement,
     handleDuplicateElement,
     handleBlockedAction,
+    handleFitCanvas,
     transformHook,
     selectionHook
   ]);
 
-  // Page navigation
+  // Page navigation (uses pushState & preserves ?theme= query param)
   const handlePageChange = useCallback((pageId) => {
-    setActivePage(pageId);
+    const safePage = pageId === 'playground' ? 'home' : pageId;
+    setActivePage(safePage);
     try {
-      const pagePath = pageId === 'home' ? '/index.html' : `/${pageId}.html`;
-      window.history.replaceState(null, '', pagePath);
+      const basePath = safePage === 'home' ? '/index.html' : `/${safePage}.html`;
+      const params = new URLSearchParams(window.location.search);
+      if (!params.get('theme')) params.set('theme', 'designfile');
+      const nextUrl = `${basePath}?${params.toString()}`;
+      window.history.pushState({ page: safePage }, '', nextUrl);
       window.dispatchEvent(new Event('editorial_navigate'));
     } catch {}
     selectionHook.deselect();
     setSelectedMeasure(null);
     setEnteredId(null);
+  }, [selectionHook]);
+
+  // Handle browser Back / Forward
+  useEffect(() => {
+    const handlePop = () => {
+      const p = getCurrentPage();
+      setActivePage(p === 'playground' ? 'home' : p);
+      selectionHook.deselect();
+      setSelectedMeasure(null);
+      setEnteredId(null);
+    };
+    window.addEventListener('popstate', handlePop);
+    return () => window.removeEventListener('popstate', handlePop);
   }, [selectionHook]);
 
   // Layer selection from sidebar
@@ -578,9 +633,54 @@ export default function DesignFileTheme() {
 
   const currentFrames = PAGE_FRAMES[activePage] || PAGE_FRAMES.home;
 
+  // Theme switching sits where Figma keeps its own: Preferences > Theme, and the Present menu
+  const otherThemes = [
+    { label: 'Futuristic', action: () => setTheme(THEMES.EDITORIAL) },
+    { label: 'Windows 98', action: () => setTheme(THEMES.WINDOWS98) },
+    { label: 'Super Naveen', action: () => setTheme(THEMES.GAMING) }
+  ];
+  const presentMenu = otherThemes.map((t) => ({ ...t, label: `Present as ${t.label}` }));
+  const themeMenu = {
+    label: 'Preferences',
+    items: [
+      {
+        label: 'Theme',
+        items: [{ label: 'Design File', checked: true }, ...otherThemes.map((t) => ({ ...t, checked: false }))]
+      }
+    ]
+  };
+  const openActions = () => setIsCommandPaletteOpen(true);
+  const downloadCv = { label: 'Download CV', href: '/assets/Naveen_Pandey_CV.pdf' };
+  const mainMenu = [
+    { label: 'Actions...', shortcut: '⌘K', action: openActions },
+    { divider: true },
+    { label: 'File', items: [{ label: 'Restore original', action: handleRestoreOriginal }, downloadCv] },
+    {
+      label: 'View',
+      items: [
+        { label: 'Zoom to fit', shortcut: '⌘0', action: handleFitCanvas },
+        { label: 'Zoom to 100%', action: transformHook.zoomTo100 },
+        { label: showRulers ? 'Hide rulers' : 'Show rulers', shortcut: '⇧R', action: () => setShowRulers((v) => !v) },
+        { label: isMinimized ? 'Expand UI' : 'Minimize UI', shortcut: '⌘\\', action: () => setIsMinimized((v) => !v) }
+      ]
+    },
+    { divider: true },
+    themeMenu,
+    { label: 'Contact Naveen', action: () => handlePageChange('contact') }
+  ];
+  const mobileMenu = [
+    ...['home', 'work', 'about', 'contact'].map((id) => ({
+      label: id[0].toUpperCase() + id.slice(1),
+      checked: activePage === id,
+      action: () => handlePageChange(id)
+    })),
+    { divider: true },
+    themeMenu
+  ];
+
   return (
-    <div className={`df-root ${isPanelsHidden ? 'df-panels-hidden' : ''}`}>
-      {/* 1. Desktop Mode (>= 901px): Left Rail, Left Panel, Canvas, Right Inspector, Floating Toolbar */}
+    <div className={`df-root ${isMinimized ? 'df-minimized' : ''} ${showRulers ? '' : 'df-no-rulers'}`}>
+      {/* 1. Desktop Mode (>= 1101px): Left Rail, Left Panel, Canvas, Right Inspector, Floating Toolbar */}
       {!isMobile ? (
         <>
           {/* Left Icon Rail (64px, White) */}
@@ -588,11 +688,9 @@ export default function DesignFileTheme() {
             activeView={activeLeftView}
             onViewChange={(v) => {
               setActiveLeftView(v);
-              if (isLeftCollapsed) setIsLeftCollapsed(false);
             }}
-            isEditMode={isEditMode}
             isLogoScaled={isLogoScaled}
-            onLogoClick={handleScaleLogo}
+            mainMenu={mainMenu}
           />
 
           {/* Left Panel (240px, White) */}
@@ -606,7 +704,6 @@ export default function DesignFileTheme() {
             activeView={activeLeftView}
             onViewChange={setActiveLeftView}
             onRestoreOriginal={handleRestoreOriginal}
-            onSwitchDefaultTheme={handleSwitchToDefault}
             hiddenLayerIds={hiddenLayerIds}
             onToggleHideLayer={handleToggleHideLayer}
             lockedLayerIds={lockedLayerIds}
@@ -614,8 +711,7 @@ export default function DesignFileTheme() {
             customLayerNames={customLayerNames}
             onRenameLayer={handleRenameLayer}
             onRecordEasterEgg={recordEasterEgg}
-            isCollapsed={isLeftCollapsed}
-            onToggleCollapse={() => setIsLeftCollapsed((prev) => !prev)}
+            onToggleCollapse={() => setIsMinimized(true)}
           />
 
           {/* Canvas Area: Dark #2C2C2C, Rulers, Frames & Created Elements */}
@@ -643,6 +739,8 @@ export default function DesignFileTheme() {
             canvasBg={canvasBg}
             onBlockedAction={handleBlockedAction}
             onAskToEdit={handleStartAskToEdit}
+            copiedEmail={copiedEmail}
+            onCopyEmail={handleCopyEmail}
             onNavigatePage={handlePageChange}
             comments={comments}
             onAddComment={handleAddComment}
@@ -656,6 +754,42 @@ export default function DesignFileTheme() {
             deletedNodeIds={deletedNodeIds}
           />
 
+          {/* Minimized UI: file bar on the left, Present and Share on the right */}
+          {isMinimized && (
+            <>
+              <div className="df-mini-bar left">
+                <button
+                  type="button"
+                  className="df-mini-title"
+                  onClick={() => setIsTopMenuOpen((v) => !v)}
+                  aria-label="Main menu"
+                  aria-haspopup="menu"
+                  aria-expanded={isTopMenuOpen}
+                >
+                  <FigmaMark />
+                  <span>{FILE_NAME}</span>
+                  <ChevronIcon />
+                </button>
+                <button
+                  type="button"
+                  className="df-icon-btn"
+                  onClick={() => setIsMinimized(false)}
+                  title="Expand UI (⌘\\)"
+                  aria-label="Expand UI"
+                >
+                  <SidebarIcon />
+                </button>
+                {isTopMenuOpen && (
+                  <FigmaMenu items={mainMenu} onClose={() => setIsTopMenuOpen(false)} label="Main menu" />
+                )}
+              </div>
+              <div className="df-mini-bar right">
+                <div className="df-avatar-n" aria-label="Naveen, owner">N</div>
+                <PresentShare presentMenu={presentMenu} onShareFile={handleShare} />
+              </div>
+            </>
+          )}
+
           {/* Right Inspector Panel (260px, White) */}
           <RightInspector
             selectedId={selectedId}
@@ -664,12 +798,9 @@ export default function DesignFileTheme() {
             isEditMode={isEditMode}
             isDevMode={isDevMode}
             zoom={transformHook.transform.scale}
-            onZoomChange={(newScale) => transformHook.setTransform((prev) => ({ ...prev, scale: newScale }))}
-            onFitCanvas={() => {
-              const availW = isPanelsHidden ? window.innerWidth : window.innerWidth - 500;
-              transformHook.fitToWidth(availW, window.innerHeight);
-            }}
-            onSwitchDefaultTheme={handleSwitchToDefault}
+            onZoomChange={transformHook.zoomTo}
+            onFitCanvas={handleFitCanvas}
+            presentMenu={presentMenu}
             onShareFile={handleShare}
             activeTab={rightTab}
             onTabChange={setRightTab}
@@ -696,97 +827,62 @@ export default function DesignFileTheme() {
                 return next;
               });
             }}
-            onOpenResources={() => {
-              setActiveLeftView('assets');
-              if (isLeftCollapsed) setIsLeftCollapsed(false);
-            }}
-            isBannerDismissed={isBannerDismissed}
-            onDismissBanner={() => setIsBannerDismissed(true)}
+            onOpenActions={openActions}
             onAskToEdit={handleStartAskToEdit}
             askToEditStatus={askToEditStatus}
-            onBlockedAction={handleBlockedAction}
-            onPenClick={() => showToast('Prototype is not available in this file.')}
-            isMobile={false}
+            onPenClick={() => showToast('The pen tool is resting today.')}
           />
         </>
       ) : (
-        /* 2. Mobile Mode (<= 900px, tested at 375px) */
+        /* 2. Mobile Mode (<= 1100px, tested at 375px) */
         <>
           {/* Mobile Top Bar (48px) */}
           <header className="df-mobile-top-bar" role="banner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-              <div className="df-logo-square" style={{ width: '20px', height: '20px', flexShrink: 0 }}>
-                <svg viewBox="0 0 38 57" width="16" height="24" fill="none">
-                  <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE" />
-                  <path d="M0 47.5a9.5 9.5 0 0 1 9.5-9.5H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83" />
-                  <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262" />
-                  <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E" />
-                  <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF" />
-                </svg>
-              </div>
-              <span className="df-file-title" style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                NAVEEN_PORTFOLIO.fig
-              </span>
+            <div className="df-mobile-title-wrap">
+              <button
+                type="button"
+                className="df-mini-title"
+                onClick={() => setIsTopMenuOpen((v) => !v)}
+                aria-label="Main menu"
+                aria-haspopup="menu"
+                aria-expanded={isTopMenuOpen}
+              >
+                <FigmaMark />
+                <span>{FILE_NAME}</span>
+                <ChevronIcon />
+              </button>
+              {isTopMenuOpen && (
+                <FigmaMenu inline items={mobileMenu} onClose={() => setIsTopMenuOpen(false)} label="Main menu" />
+              )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="df-mobile-actions">
               <a
                 href="/assets/Naveen_Pandey_CV.pdf"
                 download="Naveen_Pandey_CV.pdf"
-                className="df-download-icon-btn df-mobile-only"
+                className="df-icon-btn"
                 aria-label="Download CV"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
+                <DownloadIcon />
               </a>
-
-              <button
-                type="button"
-                className="df-default-theme-btn df-mobile-only"
-                onClick={handleSwitchToDefault}
-                aria-label="Switch to futuristic theme"
-              >
-                Futuristic
-              </button>
+              <PresentShare presentMenu={presentMenu} touch />
             </div>
           </header>
 
-          {/* View-Only Banner on Mobile */}
+          {/* In the page flow, so it never covers the header of the board */}
           {!isBannerDismissed && (
-            <div
-              className="df-floating-banner"
-              style={{
-                position: 'fixed',
-                top: '56px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 200,
-                width: 'calc(100% - 24px)',
-                justifyContent: 'space-between'
-              }}
-              role="status"
-            >
-              <div className="df-banner-text" style={{ fontSize: '11px' }}>
-                <span>Editing is available on desktop.</span>
-              </div>
-              <button
-                type="button"
-                className="df-banner-close-btn"
-                onClick={() => setIsBannerDismissed(true)}
-                aria-label="Close banner"
-              >
-                ✕
+            <div className="df-mobile-notice" role="status">
+              <span>Editing is available on desktop.</span>
+              <button type="button" className="df-icon-btn" onClick={() => setIsBannerDismissed(true)} aria-label="Dismiss">
+                <CloseIcon />
               </button>
             </div>
           )}
 
-          {/* Single Column Mobile Flow */}
-          <main className="df-mobile-viewport" style={{ paddingBottom: 'calc(50vh + 48px)' }}>
+          {/* Single Column Mobile Flow (compact bottom padding when sheet closed) */}
+          <main className="df-mobile-viewport" style={{ paddingBottom: isMobileSheetOpen ? 'calc(50vh + 48px)' : '72px' }}>
             <div className="editorial-theme df-mobile-flow">
               {currentFrames.map((frame) => (
                 <CanvasFrame
@@ -813,6 +909,9 @@ export default function DesignFileTheme() {
                   onEnter={() => {}}
                   onMeasure={(id, m) => setSelectedMeasure(m)}
                   isMobileLayout={true}
+                  isEditMode={false}
+                  copiedEmail={copiedEmail}
+                  onCopyEmail={handleCopyEmail}
                   onNavigatePage={handlePageChange}
                 />
               ))}
@@ -826,8 +925,9 @@ export default function DesignFileTheme() {
             selectedId={selectedId}
             selectedMeasure={selectedMeasure}
             onSelectLayer={handleSelectLayer}
+            isOpen={isMobileSheetOpen}
+            onToggleOpen={() => setIsMobileSheetOpen((prev) => !prev)}
             comments={comments}
-            onSwitchDefaultTheme={handleSwitchToDefault}
           />
         </>
       )}
@@ -839,8 +939,7 @@ export default function DesignFileTheme() {
         onNavigateTo={handlePageChange}
         onResetZoom={transformHook.zoomTo100}
         onFitCanvas={() => {
-          const availW = isPanelsHidden ? window.innerWidth : window.innerWidth - 500;
-          transformHook.fitToWidth(availW, window.innerHeight);
+          handleFitCanvas();
           showToast('Canvas fitted to screen');
         }}
         onShowToast={showToast}

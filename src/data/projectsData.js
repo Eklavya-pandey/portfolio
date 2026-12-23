@@ -73,11 +73,7 @@ export const CASE_STUDIES = {
         }
       ]
     },
-    video: {
-      src: '/assets/projects/onestepprint/demo.mp4',
-      caption: 'Scroll walkthrough of the final website.',
-      poster: '/assets/projects/onestepprint/hero.jpg'
-    },
+    video: null,
     process: {
       label: 'PROCESS',
       items: [
@@ -109,15 +105,15 @@ export const CASE_STUDIES = {
     },
     pages: [
       {
-        src: '/assets/projects/onestepprint/pages/section-2.jpg',
+        src: '/assets/projects/onestepprint/pages/section-2.webp',
         caption: 'section-2'
       },
       {
-        src: '/assets/projects/onestepprint/pages/section-3.jpg',
+        src: '/assets/projects/onestepprint/pages/section-3.webp',
         caption: 'section-3'
       },
       {
-        src: '/assets/projects/onestepprint/pages/last.jpg',
+        src: '/assets/projects/onestepprint/pages/last.webp',
         caption: 'last'
       }
     ],
@@ -143,8 +139,8 @@ export const PROJECTS = [
     category: 'fintech',
     categories: ['Fintech', 'Mobile'],
     title: 'STOCK TRADING APP',
-    tagline: 'End-to-end mobile trading experience engineered for high-frequency precision and zero latency.',
-    description: 'Traders needed fast, precise order flow on mobile.',
+    tagline: 'AI voice-based stock trading on Android and iOS, with market data, portfolio and charts kept easy to read.',
+    description: 'An AI voice-based trading app for Android and iOS.',
     image: '/editorial/project1.png',
     imageAlt: 'Stock Trading App interface mockup showing candlestick charts and trade orders',
     stats: [
@@ -210,9 +206,9 @@ export const PROJECTS = [
     tag: 'AI',
     category: 'ai',
     categories: ['AI', 'Internal Tool'],
-    title: 'INTERNAL AI CHATBOT & COPILOT',
-    tagline: 'Conversational AI assistant for automated portfolio health checkups, intent mapping, and support escalation.',
-    description: 'Conversational AI assistant for automated portfolio health checkups, intent mapping, and support escalation.',
+    title: 'INTERNAL AI CHATBOT',
+    tagline: 'AI support chatbot, live inside the company, that answers what it can and hands over to a person when it should.',
+    description: 'AI support chatbot, live inside the company, that answers what it can and hands over to a person when it should.',
     image: '/editorial/project1.png',
     imageAlt: 'Internal AI Chatbot conversational UI mockup with streaming responses',
     stats: [

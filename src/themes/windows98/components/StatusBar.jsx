@@ -25,10 +25,11 @@ export default function StatusBar({ text = '', showResizeGripper = true }) {
         className="ObjectS"
         style={{
           color: 'black',
-          fontSize: '11px',
-          fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
+          fontSize: '12px',
+          fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
           fontWeight: 400,
           lineHeight: '10px',
+          letterSpacing: 'normal',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',

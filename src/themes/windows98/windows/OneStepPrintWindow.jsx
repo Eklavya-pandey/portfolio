@@ -130,7 +130,7 @@ export default function OneStepPrintWindow({
               borderBottom: '1px solid #000',
               background: '#C0C0C0',
               cursor: 'pointer',
-              fontSize: '8px',
+              fontSize: '12px',
               lineHeight: '1',
               padding: 0
             }}
@@ -172,7 +172,7 @@ export default function OneStepPrintWindow({
               borderBottom: '1px solid #000',
               background: '#C0C0C0',
               cursor: 'pointer',
-              fontSize: '8px',
+              fontSize: '12px',
               lineHeight: '1',
               padding: 0
             }}

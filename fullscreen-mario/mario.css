@@ -404,10 +404,19 @@ canvas {
   Press Start: http://www.zone38.net/font/ (see Fonts/LICENSE-PS.txt)
 */
 
-/* Press Start (2P) is used for the vast majority of in-game fonts *//*
+/* Press Start 2P using existing webfont files */
+@font-face {
+    font-family: 'Press Start 2P';
+    src: url('Fonts/pressstart2p-webfont.woff') format('woff'),
+         url('Fonts/pressstart2p-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 @font-face {
     font-family: 'Press Start';
-    src: url('Fonts/PressStart2P.ttf') format('truetype');
+    src: url('Fonts/pressstart2p-webfont.woff') format('woff'),
+         url('Fonts/pressstart2p-webfont.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -539,135 +548,109 @@ canvas {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(8px, 2cqi, 14px);
 }
 
+/* The brown signboard of the original title screen, with a rivet in each corner */
 .nes-title-banner {
-  background: #C65D2E;
-  border: 4px solid #FFF1D0;
-  box-shadow: 6px 6px 0 #1A0F0A, inset -4px -4px 0 rgba(0, 0, 0, 0.22);
-  padding: clamp(10px, 3cqi, 18px) clamp(14px, 4cqi, 28px);
-  text-align: center;
+  --rivet: linear-gradient(#FFD0A8, #FFD0A8);
+  background:
+    var(--rivet) 8px 8px / 6px 6px no-repeat,
+    var(--rivet) calc(100% - 8px) 8px / 6px 6px no-repeat,
+    var(--rivet) 8px calc(100% - 8px) / 6px 6px no-repeat,
+    var(--rivet) calc(100% - 8px) calc(100% - 8px) / 6px 6px no-repeat,
+    #C84C0C;
+  border: 4px solid #1C1430;
+  box-shadow: inset 4px 4px 0 #FFB38A, inset -4px -4px 0 #7A2A06;
+  padding: clamp(18px, 4.5cqi, 30px) clamp(22px, 6cqi, 40px) clamp(14px, 3.6cqi, 24px);
   width: 100%;
   box-sizing: border-box;
 }
 
 .nes-title-h1 {
   margin: 0;
-  font-size: clamp(18px, 6.2cqi, 32px);
-  line-height: 1.25;
-  color: #FFF1D0;
-  text-shadow: 3px 3px 0 #1A0F0A;
-  letter-spacing: 1.5px;
-  text-wrap: balance;
+  font-size: clamp(34px, 12.4cqi, 72px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #FFE0C4;
+  text-shadow: 0.07em 0.07em 0 #1C1430;
+  text-align: left;
 }
 
-.nes-title-brand {
-  font-size: clamp(11px, 3.8cqi, 19px);
-  color: #fcd8a8;
-  letter-spacing: clamp(1.5px, 0.6cqi, 3px);
-  margin-bottom: 4px;
-  text-shadow: 2px 2px 0 #1A0F0A;
+.nes-title-h1 span {
+  display: block;
+}
+
+.nes-title-sub,
+.nes-title-top,
+.nes-title-option {
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #1C1430, -1px 0 0 #1C1430, 0 -1px 0 #1C1430;
 }
 
 .nes-title-sub {
-  margin: 6px 0 0;
-  font-size: clamp(8px, 2.3cqi, 11px);
-  color: #FFF1D0;
-  text-shadow: 2px 2px 0 #1A0F0A;
+  align-self: flex-end;
+  margin-top: 10px;
+  font-size: clamp(8px, 2.6cqi, 13px);
 }
 
 .nes-title-nav {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  width: min(360px, 100%);
-  background: rgba(11, 12, 24, 0.88);
-  border: 2px solid #2B2D8E;
-  padding: 10px 12px;
-  box-sizing: border-box;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  margin-top: clamp(14px, 4cqi, 28px);
 }
 
 .nes-title-option {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
+  gap: 14px;
   min-block-size: var(--target-size);
-  padding: 8px 12px;
-  background: #1A0F0A;
-  color: #FFF1D0;
-  border: 2px solid #2B2D8E;
+  padding: 6px 12px;
+  background: none;
+  border: 0;
   font-family: 'Press Start 2P', 'Press Start', monospace;
-  font-size: clamp(10px, 2.8cqi, 13px);
-  line-height: 1.4;
+  font-size: clamp(13px, 3.6cqi, 18px);
   text-align: left;
   cursor: pointer;
-  text-shadow: 2px 2px 0 #000000;
-  transition: border-color 140ms ease-out, background-color 140ms ease-out, scale 120ms ease-out;
+}
+
+.nes-title-option:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -2px;
 }
 
 .nes-opt-cursor {
-  margin-right: 10px;
-  color: transparent;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  visibility: hidden;
 }
 
 .nes-title-option[data-selected="true"] .nes-opt-cursor {
-  color: #FFB300;
-}
-
-.nes-title-option[data-selected="true"],
-.nes-title-option:hover {
-  border-color: #FFB300;
-  background: #271811;
-}
-
-.nes-title-option:active {
-  scale: 0.98;
+  visibility: visible;
 }
 
 .nes-title-top {
-  font-size: clamp(9px, 2.4cqi, 11px);
-  color: #FFB300;
-  background: rgba(11, 12, 24, 0.86);
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 179, 0, 0.35);
-  text-shadow: 2px 2px 0 #000000;
+  margin-top: 8px;
+  font-size: clamp(9px, 2.8cqi, 13px);
 }
 
-.nes-title-footer {
-  background: rgba(11, 12, 24, 0.92);
-  border: 2px solid #2B2D8E;
-  padding: 8px 12px;
-  width: 100%;
-  box-sizing: border-box;
-  font-size: clamp(8px, 2.1cqi, 9.5px);
-  line-height: 1.65;
-  color: #FFF1D0;
-  text-wrap: pretty;
-  text-align: center;
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  .nes-title-panel { width: 420px; }
 }
 
-.nes-hint-mobile {
+.india-controls-touch {
   display: none;
 }
 
-.nes-credit {
-  margin-top: 6px;
+.india-credit {
+  margin: 0 0 12px;
+  font-size: 8px;
   color: #E6B87A;
-  font-size: clamp(7px, 1.8cqi, 8.5px);
 }
 
 @media (pointer: coarse), (max-width: 767px) {
-  .nes-hint-desktop { display: none; }
-  .nes-hint-mobile { display: inline; }
-}
-
-.nes-title-footer-hint {
-  color: #E6B87A;
-  margin-top: 4px;
+  .india-controls-desktop { display: none; }
+  .india-controls-touch { display: block; }
 }
 
 /* Native Modal Dialogs */
@@ -1035,28 +1018,19 @@ dialog.india-dialog::backdrop {
     background: rgba(7, 8, 18, 0.45);
   }
   .nes-title-panel {
-    gap: 6px;
-    max-width: 500px;
+    max-width: 400px;
   }
   .nes-title-banner {
-    padding: 7px 14px;
+    padding: 14px 24px 10px;
   }
   .nes-title-h1 {
-    font-size: clamp(15px, 4.2vw, 22px);
+    font-size: 40px;
   }
   .nes-title-nav {
-    padding: 6px 10px;
-    gap: 5px;
+    margin-top: 6px;
   }
   .nes-title-option {
-    min-block-size: 36px;
-    padding: 5px 10px;
-    font-size: 10px;
-  }
-  .nes-title-footer {
-    padding: 5px 10px;
-    font-size: 7.5px;
-    line-height: 1.45;
+    font-size: 13px;
   }
   #mobile_controls {
     bottom: max(8px, env(safe-area-inset-bottom, 0px));
@@ -1120,14 +1094,12 @@ dialog.india-dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .hud-btn,
-  .nes-title-option,
   .india-modal-close,
   .india-action-btn,
   .arcade-pad-btn {
     transition: none;
   }
   .hud-btn:active,
-  .nes-title-option:active,
   .india-modal-close:active,
   .india-action-btn:active,
   .arcade-pad-btn.is-pressed {

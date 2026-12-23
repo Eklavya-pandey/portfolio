@@ -554,7 +554,7 @@ export default function ChessWindow({
                   style={{
                     width: '42px',
                     textAlign: 'center',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontWeight: 'bold',
                     color: '#404040',
                   }}
@@ -576,7 +576,7 @@ export default function ChessWindow({
                 }}
               >
                 {ranks.map((r) => (
-                  <div key={`left-${r}`} style={{ fontSize: '10px', fontWeight: 'bold', color: '#404040' }}>
+                  <div key={`left-${r}`} style={{ fontSize: '12px', fontWeight: 'bold', color: '#404040' }}>
                     {r}
                   </div>
                 ))}
@@ -673,7 +673,7 @@ export default function ChessWindow({
                 }}
               >
                 {ranks.map((r) => (
-                  <div key={`right-${r}`} style={{ fontSize: '10px', fontWeight: 'bold', color: '#404040' }}>
+                  <div key={`right-${r}`} style={{ fontSize: '12px', fontWeight: 'bold', color: '#404040' }}>
                     {r}
                   </div>
                 ))}
@@ -688,7 +688,7 @@ export default function ChessWindow({
                   style={{
                     width: '42px',
                     textAlign: 'center',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontWeight: 'bold',
                     color: '#404040',
                   }}
@@ -716,7 +716,7 @@ export default function ChessWindow({
                 background: '#FFFFFF',
                 boxShadow:
                   '1px 1px 0px #808080 inset, -1px -1px 0px #DFDFDF inset, 2px 2px 0px #000000 inset, -2px -2px 0px #FFFFFF inset',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 'bold',
                 color: game.isCheck() ? '#CC0000' : '#000000',
               }}
@@ -725,12 +725,12 @@ export default function ChessWindow({
             </div>
 
             {/* Match Level Indicator */}
-            <div style={{ fontSize: '11px', color: '#333333' }}>
+            <div style={{ fontSize: '12px', color: '#333333' }}>
               Difficulty: <strong>{level}</strong> | Computer: <strong>Black</strong>
             </div>
 
             {/* Move History Numbered List */}
-            <div style={{ fontSize: '11px', fontWeight: 'bold' }}>Move History:</div>
+            <div style={{ fontSize: '12px', fontWeight: 'bold' }}>Move History:</div>
             <div
               style={{
                 flex: 1,
@@ -739,7 +739,7 @@ export default function ChessWindow({
                   '1px 1px 0px #808080 inset, -1px -1px 0px #DFDFDF inset, 2px 2px 0px #000000 inset, -2px -2px 0px #FFFFFF inset',
                 padding: '6px 8px',
                 overflowY: 'auto',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 maxHeight: '260px',
               }}
@@ -789,7 +789,7 @@ export default function ChessWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
           >
             <div
@@ -822,7 +822,7 @@ export default function ChessWindow({
                       boxShadow:
                         '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                       border: 'none',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       display: 'flex',
                       flexDirection: 'column',
@@ -862,7 +862,7 @@ export default function ChessWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -889,7 +889,7 @@ export default function ChessWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >
@@ -903,7 +903,7 @@ export default function ChessWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >

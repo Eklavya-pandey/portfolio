@@ -10,14 +10,19 @@ export default function MobileBottomSheet({
   onSelectLayer,
   isOpen,
   onToggleOpen,
-  comments = [],
-  onSwitchDefaultTheme
+  comments = []
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('layers'); // 'layers' | 'properties' | 'comments'
 
   const sheetOpen = isOpen !== undefined ? isOpen : internalOpen;
   const toggleSheet = onToggleOpen || (() => setInternalOpen((prev) => !prev));
+
+  const handlePageChangeMobile = (pageId) => {
+    if (onPageChange) onPageChange(pageId);
+    if (sheetOpen) toggleSheet();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   const handleSelectLayerMobile = (layerId) => {
     if (onSelectLayer) onSelectLayer(layerId);
@@ -93,9 +98,9 @@ export default function MobileBottomSheet({
           {activeTab === 'layers' ? (
             <LeftSidebar
               activePage={activePage}
-              onPageChange={onPageChange}
+              onPageChange={handlePageChangeMobile}
               selectedId={selectedId}
-              onSelectLayer={handleSelectLayerMobile}
+              onSelectLayer={onSelectLayer}
               isEditMode={false}
             />
           ) : activeTab === 'properties' ? (
@@ -105,7 +110,6 @@ export default function MobileBottomSheet({
               activePage={activePage}
               isEditMode={false}
               activeTab="properties"
-              onSwitchDefaultTheme={onSwitchDefaultTheme}
             />
           ) : (
             <RightInspector
@@ -115,7 +119,6 @@ export default function MobileBottomSheet({
               isEditMode={false}
               activeTab="comments"
               comments={comments}
-              onSwitchDefaultTheme={onSwitchDefaultTheme}
             />
           )}
         </div>

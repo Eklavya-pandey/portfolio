@@ -13,6 +13,22 @@ export default function App() {
   useEffect(() => {
     document.body.setAttribute('data-theme', activeTheme);
 
+    // Lazy-load theme-specific Google Fonts so Editorial stays lean
+    if (activeTheme === THEMES.DESIGNFILE && !document.getElementById('theme-fonts-designfile')) {
+      const link = document.createElement('link');
+      link.id = 'theme-fonts-designfile';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap';
+      document.head.appendChild(link);
+    }
+    if (activeTheme === THEMES.WINDOWS98 && !document.getElementById('theme-fonts-win98')) {
+      const link = document.createElement('link');
+      link.id = 'theme-fonts-win98';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap';
+      document.head.appendChild(link);
+    }
+
     // Audio theme sync: Stop bg music when switching to themes without bg music
     if (activeTheme !== THEMES.EDITORIAL) {
       editorialMusic.pause();

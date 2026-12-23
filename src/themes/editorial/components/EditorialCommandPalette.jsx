@@ -16,6 +16,7 @@ export default function EditorialCommandPalette({
   onCopyEmail,
   onSwitchToWin98,
   onSwitchToDesignFile,
+  onSwitchToGaming,
   isDesignFileActive,
   onScrollTo
 }) {
@@ -47,17 +48,17 @@ export default function EditorialCommandPalette({
       run: onOpenAscii
     },
 
-    // Navigation
-    { id: 'nav-home', category: 'NAVIGATION', label: 'Go to Homepage', shortcut: 'H', run: () => { window.history.pushState(null, '', 'index.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { id: 'nav-work', category: 'NAVIGATION', label: 'Go to 01 / WORK', shortcut: 'W', run: () => { window.history.pushState(null, '', 'work.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { id: 'nav-about', category: 'NAVIGATION', label: 'Go to 02 / ABOUT_ME', shortcut: 'A', run: () => { window.history.pushState(null, '', 'about.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { id: 'nav-playground', category: 'NAVIGATION', label: 'Go to 03 / PLAYGROUND', shortcut: 'P', run: () => { window.history.pushState(null, '', 'playground.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { id: 'nav-contact', category: 'NAVIGATION', label: 'Go to 04 / CONTACT', shortcut: 'C', run: () => { window.history.pushState(null, '', 'contact.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    // Navigation (no keyboard shortcuts wired in EditorialTheme.jsx)
+    { id: 'nav-home', category: 'NAVIGATION', label: 'Go to Homepage', run: () => { window.history.pushState(null, '', 'index.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    { id: 'nav-work', category: 'NAVIGATION', label: 'Go to 01 / WORK', run: () => { window.history.pushState(null, '', 'work.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    { id: 'nav-about', category: 'NAVIGATION', label: 'Go to 02 / ABOUT_ME', run: () => { window.history.pushState(null, '', 'about.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    { id: 'nav-playground', category: 'NAVIGATION', label: 'Go to 03 / PLAYGROUND', run: () => { window.history.pushState(null, '', 'playground.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+    { id: 'nav-contact', category: 'NAVIGATION', label: 'Go to 04 / CONTACT', run: () => { window.history.pushState(null, '', 'contact.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
 
-    // Projects
-    { id: 'proj-1', category: 'PROJECTS', label: 'Open: Stock Trading App (Fintech)', shortcut: 'P1', run: () => onSelectProject('stock-trading-app') },
-    { id: 'proj-2', category: 'PROJECTS', label: 'Open: IPO Application Flow (Dark UI)', shortcut: 'P2', run: () => onSelectProject('ipo-application-flow') },
-    { id: 'proj-3', category: 'PROJECTS', label: 'Open: Markets Overview (Design System)', shortcut: 'P3', run: () => onSelectProject('markets-overview') },
+    // Projects (no keyboard shortcuts wired)
+    { id: 'proj-1', category: 'PROJECTS', label: 'Open: Stock Trading App (Fintech)', run: () => onSelectProject('stock-trading-app') },
+    { id: 'proj-2', category: 'PROJECTS', label: 'Open: IPO Application Flow (Dark UI)', run: () => onSelectProject('ipo-application-flow') },
+    { id: 'proj-3', category: 'PROJECTS', label: 'Open: Markets Overview (Design System)', run: () => onSelectProject('markets-overview') },
 
     // Preferences & Modes
     {
@@ -79,18 +80,18 @@ export default function EditorialCommandPalette({
       id: 'act-resume',
       category: 'ACTIONS',
       label: 'Open Resume / CV (PDF)',
-      shortcut: 'R',
       run: () => window.open('mailto:naveen.pandey.design@gmail.com?subject=Resume%20Request', '_blank')
     },
     { id: 'act-win98', category: 'THEME', label: 'Switch to Windows 98 Theme', shortcut: '98', run: onSwitchToWin98 },
     {
       id: 'act-designfile',
       category: 'THEME',
-      label: isDesignFileActive ? 'Figma Theme (Active)' : 'Switch to Figma Theme (NAVEEN_PORTFOLIO.fig)',
+      label: isDesignFileActive ? 'Design File Theme (Active)' : 'Switch to Design File Theme',
       shortcut: 'FG',
       run: onSwitchToDesignFile,
       active: isDesignFileActive
-    }
+    },
+    { id: 'act-gaming', category: 'THEME', label: 'Switch to Super Naveen Theme', shortcut: 'SN', run: onSwitchToGaming }
   ];
 
   const filtered = ACTIONS.filter(a =>

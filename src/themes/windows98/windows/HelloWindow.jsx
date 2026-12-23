@@ -87,8 +87,8 @@ export default function HelloWindow({
         <div
           style={{
             alignSelf: 'stretch',
-            color: '#808080',
-            fontSize: '11px',
+            color: '#404040',
+            fontSize: '12px',
             fontFamily: 'Inter, sans-serif',
             fontStyle: 'italic',
             fontWeight: 400,
@@ -112,7 +112,7 @@ export default function HelloWindow({
           <div
             style={{
               color: 'black',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 400,
             }}
@@ -122,7 +122,7 @@ export default function HelloWindow({
           <div
             style={{
               color: '#000080',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
             }}
@@ -160,8 +160,8 @@ export default function HelloWindow({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <div
                 style={{
-                  color: '#808080',
-                  fontSize: '10px',
+                  color: '#404040',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '0.80px',
@@ -175,7 +175,7 @@ export default function HelloWindow({
                 rel="noreferrer"
                 style={{
                   color: '#000080',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   textDecoration: 'none',
@@ -188,8 +188,8 @@ export default function HelloWindow({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <div
                 style={{
-                  color: '#808080',
-                  fontSize: '10px',
+                  color: '#404040',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '0.80px',
@@ -203,7 +203,7 @@ export default function HelloWindow({
                 rel="noreferrer"
                 style={{
                   color: '#000080',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   textDecoration: 'none',
@@ -216,8 +216,8 @@ export default function HelloWindow({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <div
                 style={{
-                  color: '#808080',
-                  fontSize: '10px',
+                  color: '#404040',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '0.80px',
@@ -231,7 +231,7 @@ export default function HelloWindow({
                 rel="noreferrer"
                 style={{
                   color: '#000080',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   textDecoration: 'none',
@@ -244,8 +244,8 @@ export default function HelloWindow({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <div
                 style={{
-                  color: '#808080',
-                  fontSize: '10px',
+                  color: '#404040',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '0.80px',
@@ -256,7 +256,7 @@ export default function HelloWindow({
               <div
                 style={{
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                 }}
@@ -324,7 +324,7 @@ export default function HelloWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                   }}
@@ -339,7 +339,7 @@ export default function HelloWindow({
                   htmlFor="contact-name"
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
@@ -358,6 +358,9 @@ export default function HelloWindow({
                   <input
                     type="text"
                     id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     onFocus={handleInputFocus}
@@ -367,7 +370,7 @@ export default function HelloWindow({
                       outline: 'none',
                       background: 'transparent',
                       fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                      fontSize: '11px',
+                      fontSize: '12px',
                       color: 'black',
                     }}
                   />
@@ -380,7 +383,7 @@ export default function HelloWindow({
                   htmlFor="contact-email"
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
@@ -399,6 +402,9 @@ export default function HelloWindow({
                   <input
                     type="email"
                     id="contact-email"
+                    name="email"
+                    autoComplete="email"
+                    required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     onFocus={handleInputFocus}
@@ -408,7 +414,7 @@ export default function HelloWindow({
                       outline: 'none',
                       background: 'transparent',
                       fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                      fontSize: '11px',
+                      fontSize: '12px',
                       color: 'black',
                     }}
                   />
@@ -421,7 +427,7 @@ export default function HelloWindow({
                   htmlFor="contact-message"
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
@@ -440,6 +446,8 @@ export default function HelloWindow({
                 >
                   <textarea
                     id="contact-message"
+                    name="message"
+                    required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     onFocus={handleInputFocus}
@@ -450,7 +458,7 @@ export default function HelloWindow({
                       outline: 'none',
                       background: 'transparent',
                       fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                      fontSize: '11px',
+                      fontSize: '12px',
                       color: 'black',
                       resize: 'none',
                     }}

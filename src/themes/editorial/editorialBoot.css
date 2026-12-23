@@ -359,3 +359,71 @@ html.nd-boot-hidden #nd-boot-overlay {
     font-size: 10px;
   }
 }
+
+/* ENTER step, shown under the frame when loading is done */
+.nd-boot-enter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 150px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.12s;
+  animation: nd-boot-enter-in 0.25s ease-out;
+}
+
+@keyframes nd-boot-enter-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.is-ready .nd-boot-skip-caption {
+  visibility: hidden;
+}
+
+.shutter-open .nd-boot-enter {
+  opacity: 0;
+}
+
+.nd-boot-enter-btn,
+.nd-boot-silent-btn {
+  min-height: 44px;
+  border: 0;
+  cursor: pointer;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.nd-boot-enter-btn {
+  min-width: 200px;
+  background: #FF5A1F;
+  color: #1A1A18;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.nd-boot-enter-btn:hover,
+.nd-boot-enter-btn:focus-visible {
+  background: #FF7A47;
+  outline: none;
+}
+
+.nd-boot-silent-btn {
+  padding: 0 16px;
+  background: none;
+  color: #4A4A48;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-height: 560px) {
+  .nd-boot-enter {
+    top: auto;
+    bottom: 8px;
+    flex-direction: row;
+    justify-content: center;
+  }
+}

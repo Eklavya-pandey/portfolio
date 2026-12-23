@@ -61,7 +61,7 @@ export default function AboutAppDialog({
           flexDirection: 'column',
           gap: '2px',
           fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-          fontSize: '11px',
+          fontSize: '12px',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -88,7 +88,7 @@ export default function AboutAppDialog({
               alignItems: 'center',
               gap: '4px',
               color: 'white',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 700,
             }}
           >
@@ -158,10 +158,10 @@ export default function AboutAppDialog({
               <div style={{ color: '#000000', fontSize: '12px', fontWeight: 700 }}>
                 {appName}
               </div>
-              <div style={{ color: '#404040', fontSize: '11px' }}>
+              <div style={{ color: '#404040', fontSize: '12px' }}>
                 {version}
               </div>
-              <div style={{ color: '#404040', fontSize: '10px' }}>
+              <div style={{ color: '#404040', fontSize: '12px' }}>
                 Naveen Portfolio Edition
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function AboutAppDialog({
             <div
               style={{
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 lineHeight: '16px',
                 fontStyle: 'italic',
                 padding: '2px 4px',
@@ -217,7 +217,7 @@ export default function AboutAppDialog({
                 border: '1px solid #000000',
                 outline: '1px dotted #000000',
                 outlineOffset: '-4px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 color: '#000000',
                 cursor: 'pointer',

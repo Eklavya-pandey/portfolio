@@ -28,7 +28,7 @@ export const EDITORIAL_CONTENT = {
 
   // Hero Section
   hero: {
-    pill: '> PRODUCT DESIGNER',
+    pill: '> SENIOR PRODUCT DESIGNER',
     headline: 'NAVEEN PANDEY',
     subtext: '> designing interfaces for data-heavy products. from trading dashboards to AI assistants, turning complex systems into clear, usable experiences.',
     stats: [

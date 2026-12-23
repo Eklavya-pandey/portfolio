@@ -306,16 +306,32 @@ export function EditorialCornerTicks({ className = '', color = 'currentColor' })
 }
 
 /**
- * CadCrossBox
- * Square architectural CAD cell with 1px diagonal crossing lines (☒) matching ChainGPT Labs reference.
+ * SectionIcon
+ * Square technical cell with a thin line icon that matches its section.
  */
-export function CadCrossBox({ size = 26, className = '' }) {
+const SECTION_ICON_PATHS = {
+  designer: 'M7 7l3.2 8.2 1.7-3.3 3.3-1.7zM14 14l5 5',
+  work: 'M6.5 9.5h13v10h-13zM10.5 9.5v-3h5v3M6.5 14h13',
+  about: 'M16.2 10a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0zM6.8 20c.6-3.5 3-5 6.2-5s5.6 1.5 6.2 5',
+  playground: 'M13 5.5c.6 4.8 2.7 6.9 7.5 7.5-4.8.6-6.9 2.7-7.5 7.5-.6-4.8-2.7-6.9-7.5-7.5 4.8-.6 6.9-2.7 7.5-7.5z',
+  contact: 'M6 8.5h14V18H6zM6 8.5l7 5.5 7-5.5'
+};
+
+export function SectionIcon({ name, size = 26, className = '' }) {
   return (
-    <div className={`editorial-cad-crossbox ${className}`} style={{ width: size, height: size }} aria-hidden="true">
-      <svg width={size} height={size} viewBox="0 0 26 26" fill="none">
-        <rect x="0.5" y="0.5" width="25" height="25" stroke="currentColor" strokeWidth="1" />
-        <line x1="0.5" y1="0.5" x2="25.5" y2="25.5" stroke="currentColor" strokeWidth="1" />
-        <line x1="25.5" y1="0.5" x2="0.5" y2="25.5" stroke="currentColor" strokeWidth="1" />
+    <div className={`editorial-section-icon ${className}`} style={{ width: size, height: size }} aria-hidden="true">
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 26 26"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="0.5" y="0.5" width="25" height="25" />
+        <path d={SECTION_ICON_PATHS[name]} />
       </svg>
     </div>
   );

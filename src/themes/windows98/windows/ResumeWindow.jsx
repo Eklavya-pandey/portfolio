@@ -95,7 +95,7 @@ export default function ResumeWindow({
   return (
     <Window
       id="resume-window"
-      title="RESUME.EXE"
+      title="Proof - Resume"
       icon={<FolderIconSmall />}
       isOpen={isOpen}
       isActive={isActive}
@@ -151,8 +151,8 @@ export default function ResumeWindow({
           <div
             style={{
               alignSelf: 'stretch',
-              color: '#808080',
-              fontSize: '11px',
+              color: '#595959',
+              fontSize: '12px',
               fontFamily: 'Inter, sans-serif',
               fontStyle: 'italic',
               fontWeight: 400,
@@ -188,8 +188,8 @@ export default function ResumeWindow({
             <div
               style={{
                 alignSelf: 'stretch',
-                color: '#808080',
-                fontSize: '11px',
+                color: '#595959',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 400,
               }}
@@ -203,7 +203,7 @@ export default function ResumeWindow({
               style={{
                 alignSelf: 'stretch',
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 400,
               }}
@@ -221,8 +221,8 @@ export default function ResumeWindow({
           {/* Experience Section */}
           <div
             style={{
-              color: '#808080',
-              fontSize: '10px',
+              color: '#595959',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
               letterSpacing: '0.80px',
@@ -238,7 +238,7 @@ export default function ResumeWindow({
                   style={{
                     alignSelf: 'stretch',
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                   }}
@@ -249,7 +249,7 @@ export default function ResumeWindow({
                   style={{
                     alignSelf: 'stretch',
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
@@ -259,8 +259,8 @@ export default function ResumeWindow({
                 <div
                   style={{
                     alignSelf: 'stretch',
-                    color: '#808080',
-                    fontSize: '10px',
+                    color: '#595959',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
@@ -277,35 +277,37 @@ export default function ResumeWindow({
             <div style={{ height: '1px', borderBottom: '1px solid white' }} />
           </div>
 
-          {/* Selected Highlights */}
-          <div
-            style={{
-              color: '#808080',
-              fontSize: '10px',
-              fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-              fontWeight: 700,
-              letterSpacing: '0.80px',
-            }}
-          >
-            SELECTED HIGHLIGHTS
-          </div>
+          {/* Selected Highlights (only shown when populated) */}
+          {Array.isArray(highlights) && highlights.length > 0 && (
+            <>
+              <div
+                style={{
+                  color: '#595959',
+                  fontSize: '12px',
+                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
+                  fontWeight: 700,
+                  letterSpacing: '0.80px',
+                }}
+              >
+                SELECTED HIGHLIGHTS
+              </div>
 
-          <div
-            style={{
-              alignSelf: 'stretch',
-              display: 'flex',
-              gap: '16px',
-              flexWrap: 'wrap',
-            }}
-          >
-            {highlights.map((hl, idx) => (
+              <div
+                style={{
+                  alignSelf: 'stretch',
+                  display: 'flex',
+                  gap: '16px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                {highlights.map((hl, idx) => (
               <div
                 key={idx}
                 style={{
                   width: '150px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '1px',
+                  gap: '2px',
                 }}
               >
                 <div
@@ -317,22 +319,24 @@ export default function ResumeWindow({
                     fontWeight: 700,
                   }}
                 >
-                  {hl.metric}
+                  {hl.stat || hl.metric}
                 </div>
                 <div
                   style={{
                     alignSelf: 'stretch',
-                    color: '#808080',
-                    fontSize: '10px',
+                    color: '#595959',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                   }}
                 >
-                  {hl.description}
+                  {hl.label || hl.description}
                 </div>
               </div>
             ))}
-          </div>
+              </div>
+            </>
+          )}
 
           {/* Divider */}
           <div style={{ alignSelf: 'stretch', height: '2px', display: 'flex', flexDirection: 'column' }}>
@@ -343,8 +347,8 @@ export default function ResumeWindow({
           {/* Education */}
           <div
             style={{
-              color: '#808080',
-              fontSize: '10px',
+              color: '#595959',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
               letterSpacing: '0.80px',
@@ -359,7 +363,7 @@ export default function ResumeWindow({
                 style={{
                   alignSelf: 'stretch',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                 }}
@@ -370,7 +374,7 @@ export default function ResumeWindow({
                 style={{
                   alignSelf: 'stretch',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                 }}
@@ -380,8 +384,8 @@ export default function ResumeWindow({
               <div
                 style={{
                   alignSelf: 'stretch',
-                  color: '#808080',
-                  fontSize: '10px',
+                  color: '#595959',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                 }}
@@ -400,8 +404,8 @@ export default function ResumeWindow({
           {/* Freelance */}
           <div
             style={{
-              color: '#808080',
-              fontSize: '10px',
+              color: '#595959',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
               letterSpacing: '0.80px',
@@ -417,7 +421,7 @@ export default function ResumeWindow({
                 style={{
                   alignSelf: 'stretch',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                 }}
@@ -454,7 +458,7 @@ export default function ResumeWindow({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '8px',
+              fontSize: '12px',
               color: 'black',
             }}
             onClick={handleScrollUp}
@@ -503,7 +507,7 @@ export default function ResumeWindow({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '8px',
+              fontSize: '12px',
               color: 'black',
             }}
             onClick={handleScrollDown}

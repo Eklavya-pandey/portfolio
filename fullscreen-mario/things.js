@@ -58,6 +58,8 @@ function resetThings() {
           Goomba: {},
           Koopa: {},
           Pirhana: {},
+          Blooper: {},
+          CheepCheep: {},
           HammerBro: {
             Bowser: {}
           }
@@ -219,6 +221,24 @@ function resetThings() {
             movement: false,
             spriteCycleSynched: [["one", "two"]]
             // movement: movePirhanaInit
+          },
+          Blooper: {
+            height: 12,
+            counter: 0,
+            speed: unitsized2,
+            speedinv: -unitsized2,
+            nofall: true,
+            nocollidesolid: true,
+            nocollidechar: true,
+            movement: moveBlooper
+          },
+          CheepCheep: {
+            nofall: true,
+            nocollidesolid: true,
+            nocollidechar: true,
+            movement: moveCheepInit,
+            spriteCycleSynched: [["one", "two"]],
+            attributes: { "red": {} }
           },
             Bowser: {
               width: 16,
@@ -385,12 +405,14 @@ function resetThings() {
           // maxvel: unitsized4 * 1.5,
           attributes: {
             "floating": {
-              // movement: moveFloating,
-              // yvel: unitsized4 * 1.5
+              movement: moveFloating,
+              yvel: unitsized4,
+              maxvel: unitsized4
             },
             "sliding": {
-              // movement: moveSliding,
-              // xvel: unitsized4 * 1.5
+              movement: moveSliding,
+              xvel: unitsized4,
+              maxvel: unitsized4
             },
             "transport": {
               movement: false,
@@ -654,6 +676,9 @@ function fireEnemy(enemy, me) {
     AudioPlayer.playLocal("Kick", me.right);
     enemy.death(enemy, 2);
     scoreEnemyFire(enemy);
+    if(window.THEME === "india" && window.addIndiaScoreFloat) {
+      window.addIndiaScoreFloat("PHATT!", enemy.left, enemy.top - 30);
+    }
   }
   me.death(me);
 }
@@ -661,6 +686,11 @@ function fireDeleted() {
   --player.numballs;
 }
 function fireExplodes(me) {
+  // A chappal does not burn: it bounces off and tumbles away
+  if(window.THEME === "india" && window.addIndiaChappalHit) {
+    window.addIndiaChappalHit(me);
+    return killNormal(me);
+  }
   var fire = ObjectMaker.make("Firework");
   addThing(fire, me.left - fire.width / 2, me.top - fire.height / 2);
   fire.animate(fire);
@@ -848,6 +878,9 @@ function hitShellShell(one, two) {
 function collideFriendly(one, two) {
   if(!one.player) return;
   if(two.action) two.action(one, two);
+  // The ladoo gives no points, so it announces itself here (the auto honks PEEP PEEP on its own)
+  if(two.action == gainLife && getIndiaItemLabel(two) && window.addIndiaScoreFloat)
+    window.addIndiaScoreFloat(getIndiaItemLabel(two), one.left, one.top);
   two.death(two);
 }
 
@@ -1388,7 +1421,7 @@ function playerShroom(me, item) {
   if(me.shrooming) return;
   AudioPlayer.play(window.THEME === "india" && item && item.title === "Mushroom" ? "Chai Drink" : "Powerup");
   StatsHolder.increase("power");
-  score(me, 1000, true);
+  score(me, 1000, true, getIndiaItemLabel(item));
   if(me.power == 3) return;
   me.shrooming = true;
   (++me.power == 3 ? playerGetsFire : playerGetsBig)(me);
@@ -1705,19 +1738,29 @@ function playerFires() {
   if(player.numballs >= 2) return;
   ++player.numballs;
   addClass(player, "firing");
+  var india = window.THEME === "india";
   var ball = ObjectMaker.make("Fireball", {
     moveleft: player.moveleft,
-    speed: unitsize * 1.75,
-    gravity: map_settings.gravity * 1.56,
+    speed: unitsize * (india ? 2 : 1.75),
+    gravity: map_settings.gravity * (india ? 1 : 1.56),
     jumpheight: unitsize * 1.56,
-    yvel: unitsize,
-    movement: moveJumping
+    yvel: india ? 0 : unitsize,
+    nofall: india,
+    movement: india ? moveChappal : moveJumping
   });
   addThing(ball, player.right + unitsized4, player.top + unitsizet8);
   if(player.moveleft) setRight(ball, player.left - unitsized4, true);
+  ball.thrownLeft = !!player.moveleft; // walls flip moveleft, so keep the throw direction
   ball.animate(ball);
   ball.ondelete = fireDeleted;
   TimeHandler.addEvent(function(player) { removeClass(player, "firing"); }, 7, player);
+}
+// A thrown chappal flies straight, then drops. It never bounces.
+function moveChappal(me) {
+  moveSimple(me);
+  me.flown = (me.flown || 0) + 1;
+  if(me.flown === 32) me.nofall = false;
+  if(me.resting) me.death(me);
 }
 function emergeFire(me) {
   AudioPlayer.play("Fireball");
@@ -1729,12 +1772,15 @@ function playerStar(me) {
   AudioPlayer.play("Powerup");
   AudioPlayer.playTheme("Star", true);
   TimeHandler.addEvent(playerRemoveStar, 560, me);
+  // In the India theme the star is an auto that Mario drives, so he keeps his own colours
+  if(window.THEME === "india" && window.AutoRide) return window.AutoRide.start(me);
   switchClass(me, "normal", "star");
   TimeHandler.addSpriteCycle(me, ["star1", "star2", "star3", "star4"], "star", 5);
 }
 function playerRemoveStar(me) {
   if(!me.star) return;
   --me.star;
+  if(window.AutoRide) window.AutoRide.stop(me);
   removeClasses(me, "star star1 star2 star3 star4");
   TimeHandler.clearClassCycle(me, "star");
   addClass(me, "normal");
@@ -1784,6 +1830,15 @@ function killPlayer(me, big) {
   AudioPlayer.pause();
   if(!window.editing) AudioPlayer.play("Player Dies");
   me.nocollide = me.nomove = nokeys = 1;
+  if(window.THEME === "india") {
+    // No Game Over in India theme; fast checkpoint respawn (~1.5s)
+    if(typeof window.onIndiaPlayerDeath === "function") window.onIndiaPlayerDeath();
+    TimeHandler.addEvent(function() {
+      setMap();
+      if(typeof window.restoreIndiaCheckpoint === "function") window.restoreIndiaCheckpoint();
+    }, 90);
+    return;
+  }
   StatsHolder.decrease("lives");
   
   // If it's in editor, (almost) immediately set map
@@ -1900,8 +1955,19 @@ function Brick(me, content) {
   setSolid(me, "brick unused");
   me.tolx = 1;
 }
+// Joke boxes: the sign shows once the box is hit; an "empty" box only bounces and never pays out
+function funnyBump(me, character) {
+  if(!me.funnyLabel || me.up) return false;
+  me.funnyTicks = 90;
+  if(!me.empty) return false;
+  AudioPlayer.play("Bump");
+  me.up = character;
+  blockBumpMovement(me);
+  return true;
+}
 function brickBump(me, character) {
   if(me.up || !character.player) return;
+  if(funnyBump(me, character)) return;
   AudioPlayer.play("Bump");
   if(me.used) return;
   me.up = character;
@@ -1969,6 +2035,8 @@ function attachEmerge(me, solid) {
 
 function blockBump(me, character) {
   if(!character.player) return;
+  if(me.empty && me.up) return;
+  if(funnyBump(me, character)) return;
   if(me.used) {
     AudioPlayer.play("Bump");
     return;
@@ -2288,14 +2356,16 @@ function FlagCollisionTop(me, detector) {
   // Start moving the player down, as well as the end flag
   var endflag = MapsManager.getArea().getThingByID("endflag"),
       bottom_cap = (map_settings.floor - 9) * unitsize;
+  // In the India theme the national flag stays at the top of the pole
+  var stays = window.THEME === "india";
   me.movement = function(me) { 
     if(me.bottom < bottom_cap)
       shiftVert(me, unitsize);
-    if(endflag.bottom < bottom_cap)
+    if(!stays && endflag.bottom < bottom_cap)
       shiftVert(endflag, unitsize);
     
-    // If both are at the bottom, clear climbing and allow walking
-    if(me.bottom >= bottom_cap && endflag.bottom >= bottom_cap) {
+    // If both are done, clear climbing and allow walking
+    if(me.bottom >= bottom_cap && (stays || endflag.bottom >= bottom_cap)) {
       me.movement = false;
       TimeHandler.clearClassCycle(me, "climbing");
       

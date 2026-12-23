@@ -1,4 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
+import FigmaMenu from './FigmaMenu';
+import {
+  ChevronIcon,
+  CollapseLayersIcon,
+  ComponentIcon,
+  EyeIcon,
+  EyeOffIcon,
+  LayerIcon,
+  LockIcon,
+  SidebarIcon,
+  UnlockIcon
+} from './figmaIcons';
 import {
   PAGES,
   PAGE_LAYERS,
@@ -6,6 +18,8 @@ import {
   ASSETS_COMPONENTS,
   VARIABLES_TOKENS
 } from '../designfileData';
+
+export const FILE_NAME = 'Naveen Portfolio';
 
 export default function LeftSidebar({
   activePage = 'home',
@@ -17,7 +31,6 @@ export default function LeftSidebar({
   activeView = 'file',
   onViewChange,
   onRestoreOriginal,
-  onSwitchDefaultTheme,
   hiddenLayerIds = [],
   onToggleHideLayer,
   lockedLayerIds = [],
@@ -33,17 +46,13 @@ export default function LeftSidebar({
   const [isVersionDropdownOpen, setIsVersionDropdownOpen] = useState(false);
   const [editingLayerId, setEditingLayerId] = useState(null);
   const [editNameValue, setEditNameValue] = useState('');
-  const [pagesSearch, setPagesSearch] = useState('');
+  const [isPagesOpen, setIsPagesOpen] = useState(true);
 
-  const menuRef = useRef(null);
   const versionRef = useRef(null);
 
   // Close menus on click outside
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setIsFileMenuOpen(false);
-      }
       if (versionRef.current && !versionRef.current.contains(e.target)) {
         setIsVersionDropdownOpen(false);
       }
@@ -97,7 +106,7 @@ export default function LeftSidebar({
       const isSelected = selectedId === node.id || selectedId === node.projectId;
       const hasChildren = node.children && node.children.length > 0;
       const isGroupCollapsed = !!collapsedGroups[node.id];
-      const indentPx = 12 + depth * 16; // Exact 16px per level indent step
+      const indentPx = 4 + depth * 16; // Exact 16px per level indent step
       const isHidden = hiddenLayerIds.includes(node.id) || hiddenLayerIds.includes(node.projectId);
       const isLocked = lockedLayerIds.includes(node.id) || lockedLayerIds.includes(node.projectId);
       const displayName = customLayerNames[node.id] || node.label;
@@ -105,7 +114,7 @@ export default function LeftSidebar({
       return (
         <div key={node.id} className="df-layer-group">
           <div
-            className={`df-layer-row ${isSelected ? 'selected' : ''}`}
+            className={`df-layer-row ${node.type} ${isSelected ? 'selected' : ''}`}
             style={{ paddingLeft: `${indentPx}px` }}
             onClick={() => {
               if (isLocked) return;
@@ -124,14 +133,14 @@ export default function LeftSidebar({
                 onClick={(e) => toggleGroup(node.id, e)}
                 aria-label={isGroupCollapsed ? 'Expand group' : 'Collapse group'}
               >
-                ▼
+                <ChevronIcon />
               </button>
             ) : (
               <span className="df-layer-arrow-spacer" aria-hidden="true" />
             )}
 
             <span className={`df-layer-glyph ${node.type}`}>
-              {node.type === 'frame' ? '#' : node.type === 'component' ? '❖' : 'T'}
+              <LayerIcon type={node.type} />
             </span>
 
             {editingLayerId === node.id ? (
@@ -169,7 +178,7 @@ export default function LeftSidebar({
                     onToggleHideLayer && onToggleHideLayer(node.id);
                   }}
                 >
-                  {isHidden ? '🚫' : '👁'}
+                  {isHidden ? <EyeOffIcon /> : <EyeIcon />}
                 </button>
                 <button
                   type="button"
@@ -181,7 +190,7 @@ export default function LeftSidebar({
                     onToggleLockLayer && onToggleLockLayer(node.id);
                   }}
                 >
-                  {isLocked ? '🔒' : '🔓'}
+                  {isLocked ? <LockIcon /> : <UnlockIcon />}
                 </button>
               </div>
             )}
@@ -199,41 +208,62 @@ export default function LeftSidebar({
 
   const currentLayers = PAGE_LAYERS[activePage] || PAGE_LAYERS.home;
 
-  const filteredPages = pagesSearch
-    ? PAGES.filter((p) => p.label.toLowerCase().includes(pagesSearch.toLowerCase()))
-    : PAGES;
+  const collapseAllLayers = () => {
+    const groups = currentLayers.flatMap((n) => n.children || []).filter((n) => n.children?.length);
+    const allClosed = groups.every((g) => collapsedGroups[g.id]);
+    setCollapsedGroups(allClosed ? {} : Object.fromEntries(groups.map((g) => [g.id, true])));
+  };
 
   return (
     <aside className={`df-left-panel ${isCollapsed ? 'collapsed' : ''}`} aria-label="Left Sidebar">
-      {/* 1. Header with file name, chevron, v4.0 chip, and collapse icon */}
-      <header className="df-left-header" ref={menuRef}>
-        <div
-          className="df-file-title-wrap"
-          onClick={() => setIsFileMenuOpen((prev) => !prev)}
-          title="File Menu"
-          aria-haspopup="true"
-          aria-expanded={isFileMenuOpen}
-        >
-          <span className="df-file-title-text">NAVEEN_PORTFOLIO.fig</span>
-          <span className="df-file-chevron">▼</span>
+      {/* 1. Header: file name + chevron, project line and minimize button */}
+      <header className="df-left-header">
+        <div className="df-left-header-row">
+          <div className="df-file-title-wrap">
+            <button
+              type="button"
+              className="df-file-title-btn"
+              onClick={() => setIsFileMenuOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={isFileMenuOpen}
+            >
+              <span className="df-file-title-text">{FILE_NAME}</span>
+              <ChevronIcon />
+            </button>
+            {isFileMenuOpen && (
+              <FigmaMenu
+                label="File"
+                onClose={() => setIsFileMenuOpen(false)}
+                items={[
+                  { label: 'Show version history', action: handleOpenVersionHistory },
+                  { label: 'Restore original', action: onRestoreOriginal },
+                  { divider: true },
+                  { label: 'Download CV', href: '/assets/Naveen_Pandey_CV.pdf' }
+                ]}
+              />
+            )}
+          </div>
+          {onToggleCollapse && (
+            <button
+              type="button"
+              className="df-icon-btn"
+              onClick={onToggleCollapse}
+              title="Minimize UI (⌘\\)"
+              aria-label="Minimize UI"
+            >
+              <SidebarIcon />
+            </button>
+          )}
         </div>
-
-        {/* v4.0 version chip (Easter Egg 9) */}
-        <div ref={versionRef} style={{ position: 'relative' }}>
-          <span
-            className="df-version-chip-v4"
-            onClick={handleOpenVersionHistory}
-            title="Version History (v4.0)"
-            role="button"
-            tabIndex={0}
-          >
+        <div className="df-file-sub" ref={versionRef}>
+          <span>Drafts</span>
+          {/* Version chip (Easter Egg 9) */}
+          <button type="button" className="df-version-chip-v4" onClick={handleOpenVersionHistory} title="Version history">
             v4.0
-          </span>
-
-          {/* Version History Dropdown */}
+          </button>
           {isVersionDropdownOpen && (
-            <div className="df-version-history-dropdown" role="dialog" aria-label="Version History">
-              <div className="df-version-history-title">Version History</div>
+            <div className="df-version-history-dropdown" role="dialog" aria-label="Version history">
+              <div className="df-version-history-title">Version history</div>
               {VERSION_HISTORY.map((ver) => (
                 <div key={ver.version} className="df-version-entry">
                   <div>
@@ -247,96 +277,17 @@ export default function LeftSidebar({
             </div>
           )}
         </div>
-
-        {/* Collapse Sidebar Icon */}
-        <button
-          type="button"
-          className="df-collapse-btn"
-          onClick={onToggleCollapse}
-          title="Collapse Left Sidebar"
-          aria-label="Collapse Left Sidebar"
-        >
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor">
-            <rect x="2" y="2" width="12" height="12" rx="2" strokeWidth="1.5" />
-            <line x1="6" y1="2" x2="6" y2="14" strokeWidth="1.5" />
-          </svg>
-        </button>
-
-        {/* File Menu Dropdown */}
-        {isFileMenuOpen && (
-          <div className="df-file-menu-dropdown" role="menu">
-            <div
-              className="df-file-menu-header"
-              style={{
-                padding: '8px 12px 6px',
-                fontSize: '11px',
-                fontWeight: 600,
-                color: '#1E1E1E',
-                borderBottom: '1px solid #E6E6E6',
-                letterSpacing: '-0.01em'
-              }}
-            >
-              NAVEEN_PORTFOLIO.fig
-            </div>
-            <button
-              type="button"
-              className="df-menu-item"
-              role="menuitem"
-              onClick={() => {
-                setIsFileMenuOpen(false);
-                onRestoreOriginal && onRestoreOriginal();
-              }}
-            >
-              <span>Restore original</span>
-            </button>
-            <button
-              type="button"
-              className="df-menu-item"
-              role="menuitem"
-              onClick={() => {
-                setIsFileMenuOpen(false);
-                handleOpenVersionHistory();
-              }}
-            >
-              <span>Version history</span>
-            </button>
-            <div className="df-menu-divider" />
-            <button
-              type="button"
-              className="df-menu-item"
-              role="menuitem"
-              onClick={() => {
-                setIsFileMenuOpen(false);
-                onSwitchDefaultTheme && onSwitchDefaultTheme();
-              }}
-            >
-              <span>Futuristic theme</span>
-            </button>
-            <a
-              href="/assets/Naveen_Pandey_CV.pdf"
-              download="Naveen_Pandey_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="df-menu-item"
-              role="menuitem"
-              style={{ textDecoration: 'none' }}
-              onClick={() => setIsFileMenuOpen(false)}
-            >
-              <span>Download CV</span>
-            </a>
-          </div>
-        )}
       </header>
 
       {/* 2. BODY CONTENT: 'file' (Pages & Layers), 'assets' (Components), or 'variables' (Tokens) */}
       {activeView === 'assets' ? (
         <div className="df-assets-panel-view">
           <div className="df-section-heading" style={{ marginBottom: '12px' }}>
-            ASSETS & COMPONENTS
+            Assets
           </div>
           {ASSETS_COMPONENTS.map((item) => (
             <div key={item.id} className="df-assets-item-card">
-              <div className="df-assets-item-header">❖ {item.name}</div>
+              <div className="df-assets-item-header"><ComponentIcon /> {item.name}</div>
               <div className="df-assets-item-preview">{item.preview}</div>
               <div style={{ fontSize: '10px', color: '#888', marginTop: '4px' }}>{item.type}</div>
             </div>
@@ -345,7 +296,7 @@ export default function LeftSidebar({
       ) : activeView === 'variables' ? (
         <div className="df-variables-panel-view">
           <div className="df-section-heading" style={{ marginBottom: '12px' }}>
-            VARIABLES & TOKENS
+            Variables
           </div>
           {VARIABLES_TOKENS.map((token, i) => (
             <div key={i} className="df-prop-row" style={{ borderBottom: '1px solid #F0F0F0', padding: '6px 0' }}>
@@ -364,11 +315,18 @@ export default function LeftSidebar({
           {/* PAGES Section */}
           <div className="df-panel-section df-pages-section">
             <div className="df-section-heading-row">
-              <div className="df-section-heading">PAGES</div>
-              <span style={{ fontSize: '11px', color: '#888' }}>5</span>
+              <button
+                type="button"
+                className={`df-section-toggle ${isPagesOpen ? '' : 'closed'}`}
+                onClick={() => setIsPagesOpen((v) => !v)}
+                aria-expanded={isPagesOpen}
+              >
+                <ChevronIcon />
+                Pages
+              </button>
             </div>
-            <ul className="df-page-nav-list" role="tablist">
-              {filteredPages.map((page) => {
+            <ul className="df-page-nav-list" role="tablist" hidden={!isPagesOpen}>
+              {PAGES.map((page) => {
                 const isActive = activePage === page.id;
                 return (
                   <li
@@ -385,7 +343,6 @@ export default function LeftSidebar({
                       }
                     }}
                   >
-                    <span className="df-page-nav-icon">{page.icon}</span>
                     <span className="df-page-nav-label">{page.label}</span>
                   </li>
                 );
@@ -401,8 +358,16 @@ export default function LeftSidebar({
             style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
           >
             <div className="df-section-heading-row">
-              <div className="df-section-heading">LAYERS</div>
-              {isEditMode && <span style={{ fontSize: '10px', color: '#0A78CC' }}>EDITABLE</span>}
+              <div className="df-section-heading">Layers</div>
+              <button
+                type="button"
+                className="df-icon-btn"
+                onClick={collapseAllLayers}
+                title="Collapse layers"
+                aria-label="Collapse layers"
+              >
+                <CollapseLayersIcon />
+              </button>
             </div>
             <div className="df-layers-tree" role="tree">
               {renderLayerNodes(currentLayers, 0)}

@@ -5,14 +5,14 @@ import { CASE_STUDIES } from './projectsData';
 export const portfolioData = {
   profile: {
     name: 'NAVEEN KUMAR PANDEY',
-    role: 'SR. EXECUTIVE UI/UX DESIGNER • FINTECH • WEB & MOBILE',
-    title: 'SR. EXECUTIVE UI/UX DESIGNER • FINTECH • WEB & MOBILE',
+    role: 'SENIOR PRODUCT DESIGNER • FINTECH • WEB & MOBILE',
+    title: 'SENIOR PRODUCT DESIGNER • FINTECH • WEB & MOBILE',
     headline: 'Hello, I\'m Naveen Kumar Pandey',
     quote: '“I make complicated things look simple. Sometimes I even know why.”',
-    currently: 'Sr. Executive UI/UX Designer',
+    currently: 'Senior Product Designer',
     focus: 'Product Design • UX Strategy • Fintech',
     enjoy: 'Ideas that actually ship',
-    summary: '5 years of experience building fintech platforms, web experiences and mobile products.',
+    summary: '5 years designing fintech, from an AI voice-based trading app to mutual funds and wealth dashboards.',
     readmeNote: 'Things I know. Things I use. Things Google occasionally helps with.',
     location: 'Goa, India',
     email: 'naveen85pandey@gmail.com',
@@ -35,7 +35,7 @@ export const portfolioData = {
       company: 'Neo Wealth and Asset Management Pvt. Ltd.',
       period: 'Dec 2025 – Present',
       focus: 'Wealth & Asset Management',
-      description: 'Designing institutional and retail wealth management platforms, onboarding funnels, and distributor dashboards.'
+      description: 'AI voice-based trading app, a mutual fund portal in progress, a distributor invoicing dashboard and an internal AI chatbot.'
     },
     {
       id: 'bp-equities',
@@ -169,9 +169,18 @@ export const portfolioData = {
       location: 'Neo Wealth',
       role: 'Product Designer',
       platform: 'Android + iOS',
-      focus: 'Information Architecture, Interaction Design, Market Data, Portfolio, Charts',
+      focus: 'AI Voice, Information Architecture, Market Data, Portfolio, Charts',
       hasDeepDive: true,
       deepDiveKey: 'nova'
+    },
+    {
+      id: 'mutual-fund-portal',
+      name: 'Mutual Fund Portal',
+      type: 'In progress',
+      location: 'Neo Wealth',
+      role: 'Product Designer',
+      platform: 'Web',
+      focus: 'Fund Discovery, SIP, Invest Flow'
     },
     {
       id: 'mutual-funds',
@@ -216,7 +225,7 @@ export const portfolioData = {
       location: 'Neo Wealth',
       role: 'Interaction Designer',
       platform: 'Web & In-App',
-      focus: 'Conversational Flows, Intent Mapping, Escalation Triggers'
+      focus: 'Conversation Design, Support Workflows, Escalation Paths'
     },
     {
       id: 'client-web-projects',
@@ -279,7 +288,7 @@ export const portfolioData = {
 
   recycleBin: {
     tagline: '"Ideas that sounded better at 2 AM."',
-    status: '7 object(s) | Some ideas were deleted. Some deserved it.',
+    status: 'Some ideas were deleted. Some deserved it.',
     items: [
       { id: 'r1', name: 'portfolio_final_v2.fig', type: 'Figma Design', date: '10/15/1999 2:14 AM' },
       { id: 'r2', name: 'portfolio_final_FINAL.fig', type: 'Figma Design', date: '10/16/1999 3:47 AM' },
@@ -307,15 +316,15 @@ export const portfolioData = {
   systemProperties: {
     os: 'Naveen OS 98 Second Edition',
     registeredTo: 'Naveen Kumar Pandey',
-    title: 'Sr. Executive UI/UX Designer',
+    title: 'Senior Product Designer',
     roleTag: 'FINTECH • WEB & MOBILE',
     quote: '"Yes, unfortunately, this is mine."',
     hardware: 'Intel Pentium II processor, 128 MB RAM, 100% Coffee Powered',
     systemInfo: {
-      'SYSTEM TYPE': 'Product Designer',
+      'SYSTEM TYPE': 'Senior Product Designer',
       'SPECIALIZATION': 'Fintech • Web • Mobile',
       'EXPERIENCE': '5 Years',
-      'CURRENT ROLE': 'Sr. Executive UI/UX Designer',
+      'CURRENT ROLE': 'Senior Product Designer',
       'LOCATION': 'Goa, India',
       'PRIMARY TOOLS': 'Figma • Photoshop • Illustrator',
       'INTERESTS': 'Product Design • UX Strategy • AI • Research'

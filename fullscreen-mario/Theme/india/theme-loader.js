@@ -145,7 +145,7 @@
     originalSetMap(name);
     window.currentmap = name;
     if(window.THEME === "india" && window.StatsHolder) {
-      var worldLabel = "GOA " + (name[0] || 1) + "-" + (name[1] || 1);
+      var worldLabel = "MATHURA";
       StatsHolder.set("world", worldLabel);
       lastIndiaClock = "";
       syncIndiaClock();
@@ -195,6 +195,12 @@
       gameMain.appendChild(deckHint);
     }
 
+    // The menu cursor is a tiny mushroom, like the original title screen
+    var mushroomCursor = '<svg class="nes-opt-cursor" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<path fill="#D8282C" d="M2 0h4v1h1v1h1v2H0V2h1V1h1z"/>' +
+      '<path fill="#FFF1D0" d="M3 1h2v1H3zM1 2h1v1H1zM6 2h1v1H6zM1 4h6v3H6v1H2V7H1z"/>' +
+      '<path fill="#1C1430" d="M2 5h1v1H2zM5 5h1v1H5z"/></svg>';
+
     var container = document.createElement("div");
     container.id = "india_theme_ui";
     container.innerHTML = `
@@ -212,28 +218,19 @@
       <div id="nes_title_screen">
         <div class="nes-title-panel">
           <div class="nes-title-banner">
-            <div class="nes-title-brand">NAVEEN</div>
-            <h1 class="nes-title-h1">PORTFOLIO</h1>
-            <div class="nes-title-sub">(C)1996 PRODUCT DESIGNER</div>
+            <h1 class="nes-title-h1"><span>SUPER</span> <span>NAVEEN</span></h1>
           </div>
+          <div class="nes-title-sub">(C)1996 PRODUCT DESIGNER</div>
 
           <nav class="nes-title-nav" aria-label="Portfolio Menu">
             <button type="button" id="menu_opt_start" class="nes-title-option" data-selected="true">
-              <span id="cursor_start" class="nes-opt-cursor" aria-hidden="true">&gt;</span>
-              <span>START (PLAY LEVEL)</span>
+              ${mushroomCursor}<span>START GAME</span>
             </button>
             <button type="button" id="menu_opt_contact" class="nes-title-option" data-selected="false">
-              <span id="cursor_contact" class="nes-opt-cursor" aria-hidden="true">&gt;</span>
-              <span>HIRE ME / CONTACT</span>
+              ${mushroomCursor}<span>HIRE ME</span>
             </button>
-            <div class="nes-title-top">TOP: FINTECH UX</div>
           </nav>
-
-          <div class="nes-title-footer">
-            <span class="nes-hint-desktop">Press [ENTER] or [SPACE] or Click to Start | Arrow keys / WASD + Space</span>
-            <span class="nes-hint-mobile">Tap START or Screen to Play | Slide D-Pad, B Run, A Jump</span>
-            <div class="nes-credit">Engine by Josh Goldberg | Adapted for Naveen Portfolio</div>
-          </div>
+          <div class="nes-title-top">TOP- FINTECH UX</div>
         </div>
       </div>
 
@@ -244,12 +241,12 @@
             <h2 id="recruiter_dialog_title" class="india-modal-title">NAVEEN KUMAR PANDEY</h2>
             <button type="button" id="btn_close_recruiter" class="india-modal-close" aria-label="Close Recruiter Dossier">[X]</button>
           </div>
-          <div class="india-dialog-sub">Senior Product Designer (Fintech UX) | 5 Years Experience</div>
+          <div class="india-dialog-sub">Senior Product Designer (Trading &amp; Wealth) | 5 Years Experience</div>
 
           <div class="india-section-label">CAREER TIMELINE</div>
           <div class="india-timeline-card india-timeline-card--teal">
             <strong>Neo Wealth &amp; Asset Management</strong> (Dec 2025 - Present)<br>
-            Sr. Executive UI/UX Designer | Institutional &amp; retail wealth management platforms, high-density order terminals, tokenized design systems.
+            Sr. Executive UI/UX Designer | AI voice-based trading app, mutual fund portal (in progress), internal AI chatbot, cross-platform design system.
           </div>
           <div class="india-timeline-card india-timeline-card--orange">
             <strong>BP Equities Pvt. Ltd.</strong> (Feb 2024 - Dec 2025)<br>
@@ -303,7 +300,10 @@
             <h2 id="pause_dialog_title" class="india-modal-title">PAUSED</h2>
             <button type="button" id="btn_close_pause" class="india-modal-close" aria-label="Resume Game">[X]</button>
           </div>
-          <p class="india-dialog-body">Goa adventure paused. Catch a breath and grab a hot cup of chai.</p>
+          <p class="india-dialog-body">CHAI BREAK. TAKE YOUR TIME.</p>
+          <p class="india-dialog-body india-controls-desktop">ARROWS OR WASD: MOVE<br>UP OR SPACE: JUMP<br>DOWN: ENTER A PIPE</p>
+          <p class="india-dialog-body india-controls-touch">ARROWS: MOVE<br>A: JUMP, B: RUN<br>DOWN: ENTER A PIPE</p>
+          <p class="india-credit">ENGINE BY JOSH GOLDBERG</p>
           <div class="india-btn-row">
             <button type="button" id="btn_resume_pause" class="india-action-btn india-btn-teal">RESUME</button>
             <button type="button" id="btn_restart_pause" class="india-action-btn india-btn-brick">RESTART LEVEL</button>
@@ -315,7 +315,7 @@
       <dialog id="modal_celebration" class="india-dialog india-dialog--amber" closedby="none" aria-labelledby="celebration_dialog_title">
         <div class="india-modal-box is-centered">
           <h2 id="celebration_dialog_title" class="india-modal-title india-title-hero">SHABASH!</h2>
-          <div class="india-dialog-sub india-sub-orange">ALL GOA LEVELS COMPLETED</div>
+          <div class="india-dialog-sub india-sub-orange">PALACE REACHED</div>
           <p class="india-dialog-body">
             Thank you for exploring my interactive portfolio.<br>
             I am currently open to high-impact Senior Product Design roles in Fintech and Digital Products.
@@ -603,6 +603,7 @@
       startGame();
     });
 
+    window.startIndiaGame = startGame;
     function startGame() {
       if(!window.onTitleScreen) return;
       window.onTitleScreen = false;
@@ -912,7 +913,7 @@
     "stock-trading-app": {
       title: "Stock Trading App (MOR)",
       metrics: "Fintech Mobile | Zero-latency order execution | 6 core screens",
-      desc: "End-to-end mobile trading experience engineered for high-frequency precision and instant order routing. Clean candlestick views and one-tap order entry.",
+      desc: "AI voice-based stock trading on Android and iOS, with market data, portfolio and charts kept easy to read.",
       link: "https://eklavya-designs-eklavya12.vercel.app"
     },
     "investment-modules": {

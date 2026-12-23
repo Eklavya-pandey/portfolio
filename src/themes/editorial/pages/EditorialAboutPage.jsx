@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { EXPERIENCES, FREELANCE_ROLES, EDUCATION, CERTIFICATIONS, SKILL_GROUPS } from '../editorialData';
 import { editorialAudio } from '../editorialAudio';
-import { EditorialCornerTicks, CadCrossBox, IconArrow } from '../components/EditorialIcons';
+import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/EditorialIcons';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 
@@ -41,21 +41,21 @@ export default function EditorialAboutPage() {
       <section className="editorial-page-hero">
         <EditorialCornerTicks />
         <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-          <CadCrossBox size={24} className="editorial-hero-cad-box" />
+          <SectionIcon name="about" size={24} className="editorial-hero-cad-box" />
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={true} triggerOnHover={true} speed={22}>
               02 / ABOUT_ME
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
         <h1 className="editorial-page-headline">
-          PRODUCT DESIGNER.
+          SENIOR PRODUCT DESIGNER.
         </h1>
-        <p className="editorial-page-lead" style={{ fontSize: '18px', color: '#2B2B2A', lineHeight: 1.6, maxWidth: '780px' }}>
-          5 years designing web and mobile products, from stock trading apps to mutual fund modules and wealth dashboards.
+        <p className="editorial-page-lead">
+          5 years designing fintech for web and mobile, from an AI voice-based trading app to mutual funds and wealth dashboards.
         </p>
 
         {/* Hero CTAs: primary "Download CV" + secondary "View work" */}
@@ -94,11 +94,11 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               WHO I AM
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -110,10 +110,10 @@ export default function EditorialAboutPage() {
                 Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products.
               </p>
               <p className="editorial-whoiam-p">
-                At Neo I lead UX for a stock-trading app, own design QA across Android and iOS, and built a cross-platform design system.
+                At Neo I led UX for an AI voice-based trading app, built a cross-platform design system, and am now designing a mutual fund portal for the web.
               </p>
               <p className="editorial-whoiam-p">
-                I work close to engineering and increasingly scope features and run research for internal tools.
+                I work close to engineering, lead design QA on Android and iOS, and increasingly scope features and run research for internal tools.
               </p>
             </div>
 
@@ -124,7 +124,7 @@ export default function EditorialAboutPage() {
               </div>
               <div className="editorial-whoiam-spec-item">
                 <span className="editorial-whoiam-spec-lbl">DOMAIN</span>
-                <span className="editorial-whoiam-spec-val">Fintech, trading apps, internal tools</span>
+                <span className="editorial-whoiam-spec-val">Fintech, trading and wealth, internal tools</span>
               </div>
               <div className="editorial-whoiam-spec-item">
                 <span className="editorial-whoiam-spec-lbl">FOCUS</span>
@@ -166,11 +166,11 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               EXPERIENCE
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -342,11 +342,11 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               EDUCATION
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -373,11 +373,11 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               CERTIFICATIONS
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -407,11 +407,11 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               SKILLS
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -439,20 +439,20 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-cta-left">
           <div className="editorial-section-tag" style={{ marginBottom: 12 }}>
-            <CadCrossBox size={24} className="editorial-cta-cad-box" />
+            <SectionIcon name="contact" size={24} className="editorial-cta-cad-box" />
             <span className="editorial-section-indicator" />
-            <span className="editorial-section-title">
+            <h2 className="editorial-section-title">
               <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
                 04 / CONTACT
               </EditorialScrambleText>
-            </span>
+            </h2>
             <div className="editorial-section-line" aria-hidden="true" />
           </div>
           <h2 className="editorial-cta-headline">
             LET'S DESIGN WHAT'S NEXT.
           </h2>
           <p className="editorial-cta-sub">
-            Open to full-time Product Designer roles and select contracts.
+            Open to full-time Senior Product Designer roles and select contracts.
           </p>
         </div>
 

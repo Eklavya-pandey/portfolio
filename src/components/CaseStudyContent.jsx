@@ -71,9 +71,9 @@ export default function CaseStudyContent({
 
   // Page Labels for Production Pages Showcase
   const pageLabels = [
-    'PAGE 01 / HOMEPAGE',
-    'PAGE 02 / PRODUCTS',
-    'PAGE 03 / CAPABILITIES'
+    'Homepage',
+    'Products',
+    'Capabilities'
   ];
 
   const handleBackClick = (e) => {
@@ -101,35 +101,22 @@ export default function CaseStudyContent({
      ══════════════════════════════════════════════════════════════ */
   const renderEditorial = () => {
     let edSectionCount = 1;
+    const showDeliverablesSpec = specDeliverables && specDeliverables.trim().toLowerCase() !== specRole.trim().toLowerCase();
     return (
       <article className={`case-study-article-root ${themeClass}`}>
-        {/* Top Back to Work Link (Keyboard focusable plain text link with arrow) */}
-        <div className="editorial-cs-top-back-wrap">
-          <a
-            href={backHref}
-            onClick={handleBackClick}
-            className="editorial-cs-back-text-link"
-            tabIndex={0}
-            aria-label="Back to Work"
-          >
-            ← Back to Work
-          </a>
-        </div>
-
         {/* 1. CASE STUDY HERO HEADER */}
         <header className="editorial-cs-header">
           <div className="editorial-cs-meta-strip">
             <span className="editorial-card-tag">{tag}</span>
             <span className="editorial-cs-index">
-              SPEC NO. 0{validIndex + 1} // 0{projectList.length}
+              {String(validIndex + 1).padStart(2, '0')} / {String(projectList.length).padStart(2, '0')}
             </span>
-            <span className="editorial-cs-status-indicator">● PRODUCTION VERIFIED</span>
           </div>
 
           <h1 className="editorial-cs-title">{title}</h1>
           {tagline && <p className="editorial-cs-tagline">{tagline}</p>}
 
-          {/* 4-Column Quick Specification Table (Values formatted in sentence case) */}
+          {/* Quick Specification Table (hide Deliverables if identical to Role) */}
           <div className="editorial-cs-spec-table">
             <div className="editorial-cs-spec-item">
               <span className="editorial-cs-spec-lbl">ROLE</span>
@@ -143,18 +130,19 @@ export default function CaseStudyContent({
               <span className="editorial-cs-spec-lbl">CLIENT / PLATFORM</span>
               <span className="editorial-cs-spec-val">{specPlatform}</span>
             </div>
-            <div className="editorial-cs-spec-item">
-              <span className="editorial-cs-spec-lbl">DELIVERABLES</span>
-              <span className="editorial-cs-spec-val">{specDeliverables}</span>
-            </div>
+            {showDeliverablesSpec && (
+              <div className="editorial-cs-spec-item">
+                <span className="editorial-cs-spec-lbl">DELIVERABLES</span>
+                <span className="editorial-cs-spec-val">{specDeliverables}</span>
+              </div>
+            )}
           </div>
         </header>
 
         {/* 2. HERO VISUAL MOCKUP FRAME */}
         <div className="editorial-cs-image-frame">
           <div className="editorial-cs-image-banner">
-            <span>HD PRODUCTION SCREEN (DESKTOP UX TERMINAL 1920 X 1080 RES)</span>
-            <span>100% SCALE</span>
+            <span>Homepage</span>
           </div>
           {heroAvailable && (
             <picture>
@@ -237,7 +225,7 @@ export default function CaseStudyContent({
               )}
             </div>
 
-            {/* Architecture / Solution Box */}
+            {/* Architecture / Solution Box (intro only; steps listed once in Concept block below) */}
             <div className="editorial-cs-box solution-box">
               <div className="editorial-cs-box-header">
                 <span className="editorial-cs-box-dot solution-dot" />
@@ -248,17 +236,25 @@ export default function CaseStudyContent({
                   {data.concept?.intro || project.solution}
                 </p>
               )}
-              {data.audience?.items && data.audience.items.length > 0 && (
-                <ul className="editorial-cs-box-bullets solution-bullets">
-                  {data.audience.items.map((item, idx) => (
-                    <li key={idx} className="editorial-cs-bullet-item">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
           </div>
+
+          {/* Separate Who it's for block (styled like Challenge/Solution boxes) */}
+          {data.audience?.items && data.audience.items.length > 0 && (
+            <div className="editorial-cs-box editorial-cs-audience-box">
+              <div className="editorial-cs-box-header">
+                <span className="editorial-cs-box-dot solution-dot" />
+                <h3 className="editorial-cs-box-title">Who it&apos;s for</h3>
+              </div>
+              <ul className="editorial-cs-box-bullets solution-bullets">
+                {data.audience.items.map((item, idx) => (
+                  <li key={idx} className="editorial-cs-bullet-item">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Concept Architecture: Scroll as a print job */}
           {data.concept && (
@@ -290,10 +286,8 @@ export default function CaseStudyContent({
             <div className="editorial-cs-image-frame editorial-cs-video-frame">
               <div className="editorial-cs-image-banner">
                 <span>
-                  INTERACTIVE SCREEN DEMO //{' '}
-                  {data.video.caption?.toUpperCase() || 'SCROLL WALKTHROUGH & PROTOTYPE'}
+                  {data.video.caption || 'Scroll walkthrough'}
                 </span>
-                <span>100% SCALE</span>
               </div>
               <video
                 className="editorial-cs-video"
@@ -344,22 +338,20 @@ export default function CaseStudyContent({
 
             <div className="editorial-cs-pages-grid">
               {data.pages.map((page, idx) => {
-                const label = pageLabels[idx] || `PAGE 0${idx + 1} / ${page.caption?.toUpperCase()}`;
+                const label = pageLabels[idx] || page.caption || `Page ${idx + 1}`;
                 return (
                   <div key={idx} className="editorial-cs-page-card">
                     <div className="editorial-cs-page-banner">
                       <span className="editorial-cs-page-banner-label">{label}</span>
-                      <span>100% SCALE</span>
                     </div>
                     <img
                       src={page.src}
                       alt={label}
                       loading="lazy"
+                      width="1200"
+                      height="675"
                       className="editorial-cs-page-img"
                     />
-                    <div className="editorial-cs-page-footer">
-                      <span className="editorial-cs-page-caption">{label}</span>
-                    </div>
                   </div>
                 );
               })}
@@ -377,7 +369,7 @@ export default function CaseStudyContent({
 
             {data.outcome && (
               <div className="editorial-cs-outcome-card">
-                <span className="editorial-cs-outcome-badge">VERIFIED OUTCOME</span>
+                <span className="editorial-cs-outcome-badge">Outcome</span>
                 <p className="editorial-cs-outcome-text">{data.outcome.text}</p>
               </div>
             )}
@@ -492,7 +484,7 @@ export default function CaseStudyContent({
               borderRight: '2px solid #000',
               borderBottom: '2px solid #000',
               padding: '3px 12px',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 'bold',
               cursor: 'pointer',
               fontFamily: 'inherit',
@@ -501,7 +493,7 @@ export default function CaseStudyContent({
           >
             [ &lt; Back to Work ]
           </button>
-          <span style={{ fontSize: '10px', color: '#808080', fontFamily: 'monospace' }}>
+          <span style={{ fontSize: '12px', color: '#595959', fontFamily: 'monospace' }}>
             C:\PORTFOLIO\WORK\ONESTEPPRINT.DOC
           </span>
         </div>
@@ -514,7 +506,7 @@ export default function CaseStudyContent({
               background: '#C0C0C0',
               boxShadow: '-1px -1px 0px 1px white, 1px 1px 0px rgba(0, 0, 0, 0.40)',
               display: 'inline-block',
-              fontSize: '9px',
+              fontSize: '12px',
               fontWeight: 700,
               color: '#000080',
               letterSpacing: '1px',
@@ -562,7 +554,7 @@ export default function CaseStudyContent({
           >
             <legend
               style={{
-                fontSize: '10px',
+                fontSize: '12px',
                 fontWeight: 'bold',
                 color: '#000080',
                 padding: '0 4px'
@@ -578,20 +570,20 @@ export default function CaseStudyContent({
               }}
             >
               <div>
-                <div style={{ fontSize: '9px', fontWeight: 'bold', color: '#808080' }}>ROLE</div>
-                <div style={{ fontSize: '11px', color: 'black', marginTop: '2px' }}>{specRole}</div>
+                <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#595959' }}>ROLE</div>
+                <div style={{ fontSize: '12px', color: 'black', marginTop: '2px' }}>{specRole}</div>
               </div>
               <div>
-                <div style={{ fontSize: '9px', fontWeight: 'bold', color: '#808080' }}>DATE</div>
-                <div style={{ fontSize: '11px', color: 'black', marginTop: '2px' }}>{specDuration}</div>
+                <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#595959' }}>DATE</div>
+                <div style={{ fontSize: '12px', color: 'black', marginTop: '2px' }}>{specDuration}</div>
               </div>
               <div>
-                <div style={{ fontSize: '9px', fontWeight: 'bold', color: '#808080' }}>CLIENT</div>
-                <div style={{ fontSize: '11px', color: 'black', marginTop: '2px' }}>{specPlatform}</div>
+                <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#595959' }}>CLIENT</div>
+                <div style={{ fontSize: '12px', color: 'black', marginTop: '2px' }}>{specPlatform}</div>
               </div>
               <div>
-                <div style={{ fontSize: '9px', fontWeight: 'bold', color: '#808080' }}>DELIVERABLES</div>
-                <div style={{ fontSize: '11px', color: 'black', marginTop: '2px' }}>{specDeliverables}</div>
+                <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#595959' }}>DELIVERABLES</div>
+                <div style={{ fontSize: '12px', color: 'black', marginTop: '2px' }}>{specDeliverables}</div>
               </div>
             </div>
           </fieldset>
@@ -610,24 +602,23 @@ export default function CaseStudyContent({
               background: '#000080',
               color: '#FFFFFF',
               padding: '3px 8px',
-              fontSize: '10px',
+              fontSize: '12px',
               fontWeight: 'bold',
               display: 'flex',
               justifyContent: 'space-between',
               marginBottom: '3px'
             }}
           >
-            <span>HERO_BANNER.JPG (1600 × 900)</span>
-            <span>100% SCALE</span>
+            <span>Homepage</span>
           </div>
           <img
             src={heroImageSrc}
             alt={`${title} hero`}
             style={{
               width: '100%',
+              height: 'auto',
               display: 'block',
-              maxHeight: '440px',
-              objectFit: 'cover'
+              objectFit: 'contain'
             }}
           />
         </div>
@@ -642,7 +633,7 @@ export default function CaseStudyContent({
         >
           <legend
             style={{
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 'bold',
               color: '#000080',
               padding: '0 6px'
@@ -654,10 +645,10 @@ export default function CaseStudyContent({
           {/* Executive Overview */}
           {(data.brief?.text || project.overview) && (
             <div style={{ marginBottom: '14px' }}>
-              <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#808080', marginBottom: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#595959', marginBottom: '4px' }}>
                 BRIEF / EXECUTIVE OVERVIEW
               </div>
-              <p style={{ margin: 0, fontSize: '11px', lineHeight: '18px', color: 'black' }}>
+              <p style={{ margin: 0, fontSize: '12px', lineHeight: '18px', color: 'black' }}>
                 {data.brief?.text || project.overview}
               </p>
             </div>
@@ -680,16 +671,16 @@ export default function CaseStudyContent({
                 padding: '12px'
               }}
             >
-              <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#800000', marginBottom: '6px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#800000', marginBottom: '6px' }}>
                 CHALLENGE &amp; FRICTION POINTS
               </div>
               {(data.challenge?.text || project.challenge) && (
-                <p style={{ fontSize: '11px', lineHeight: '16px', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: '12px', lineHeight: '16px', margin: '0 0 8px 0' }}>
                   {data.challenge?.text || project.challenge}
                 </p>
               )}
               {data.problem?.items && data.problem.items.length > 0 && (
-                <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '11px', lineHeight: '18px' }}>
+                <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: '18px' }}>
                   {data.problem.items.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -705,16 +696,16 @@ export default function CaseStudyContent({
                 padding: '12px'
               }}
             >
-              <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#000080', marginBottom: '6px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#000080', marginBottom: '6px' }}>
                 THE ARCHITECTURE &amp; AUDIENCE
               </div>
               {(data.concept?.intro || project.solution) && (
-                <p style={{ fontSize: '11px', lineHeight: '16px', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: '12px', lineHeight: '16px', margin: '0 0 8px 0' }}>
                   {data.concept?.intro || project.solution}
                 </p>
               )}
               {data.audience?.items && data.audience.items.length > 0 && (
-                <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '11px', lineHeight: '18px' }}>
+                <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: '18px' }}>
                   {data.audience.items.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -733,10 +724,10 @@ export default function CaseStudyContent({
                 marginTop: '12px'
               }}
             >
-              <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#000080', marginBottom: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#000080', marginBottom: '4px' }}>
                 CONCEPT: SCROLL AS A PRINT JOB
               </div>
-              <p style={{ fontSize: '11px', color: '#444', margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '12px', color: '#444', margin: '0 0 12px 0' }}>
                 {data.concept.intro}
               </p>
 
@@ -759,7 +750,7 @@ export default function CaseStudyContent({
                     <span style={{ color: '#000080', fontWeight: 'bold', fontSize: '12px' }}>
                       [{step.num}]
                     </span>
-                    <span style={{ fontSize: '11px' }}>
+                    <span style={{ fontSize: '12px' }}>
                       <strong>{step.title}</strong> {step.desc}
                     </span>
                   </div>
@@ -783,7 +774,7 @@ export default function CaseStudyContent({
                   background: '#000080',
                   color: '#FFFFFF',
                   padding: '3px 8px',
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 'bold',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -819,7 +810,7 @@ export default function CaseStudyContent({
           >
             <legend
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 'bold',
                 color: '#000080',
                 padding: '0 6px'
@@ -850,10 +841,10 @@ export default function CaseStudyContent({
                   <div style={{ color: '#000080', fontWeight: 'bold', fontSize: '12px', marginBottom: '2px' }}>
                     0{idx + 1}
                   </div>
-                  <div style={{ fontWeight: 'bold', fontSize: '11px', marginBottom: '4px' }}>
+                  <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px' }}>
                     {item.phase}
                   </div>
-                  <div style={{ fontSize: '10px', lineHeight: '15px', color: '#333' }}>
+                  <div style={{ fontSize: '12px', lineHeight: '15px', color: '#333' }}>
                     {item.detail || item}
                   </div>
                 </div>
@@ -873,7 +864,7 @@ export default function CaseStudyContent({
           >
             <legend
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 'bold',
                 color: '#000080',
                 padding: '0 6px'
@@ -899,7 +890,7 @@ export default function CaseStudyContent({
                         background: '#000080',
                         color: '#FFFFFF',
                         padding: '3px 8px',
-                        fontSize: '10px',
+                        fontSize: '12px',
                         fontWeight: 'bold',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -907,7 +898,6 @@ export default function CaseStudyContent({
                       }}
                     >
                       <span>{label}</span>
-                      <span>100% SCALE</span>
                     </div>
                     <img
                       src={page.src}
@@ -932,7 +922,7 @@ export default function CaseStudyContent({
           >
             <legend
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 'bold',
                 color: '#000080',
                 padding: '0 6px'
@@ -950,8 +940,8 @@ export default function CaseStudyContent({
                   marginBottom: '12px'
                 }}
               >
-                <strong style={{ color: '#000080', fontSize: '10px' }}>VERIFIED OUTCOME: </strong>
-                <span style={{ fontSize: '11px' }}>{data.outcome.text}</span>
+                <strong style={{ color: '#000080', fontSize: '12px' }}>Outcome: </strong>
+                <span style={{ fontSize: '12px' }}>{data.outcome.text}</span>
               </div>
             )}
 
@@ -972,10 +962,10 @@ export default function CaseStudyContent({
                       padding: '10px'
                     }}
                   >
-                    <div style={{ color: '#000080', fontWeight: 'bold', fontSize: '11px', marginBottom: '4px' }}>
+                    <div style={{ color: '#000080', fontWeight: 'bold', fontSize: '12px', marginBottom: '4px' }}>
                       0{idx + 1}
                     </div>
-                    <div style={{ fontSize: '10px', lineHeight: '15px' }}>{item}</div>
+                    <div style={{ fontSize: '12px', lineHeight: '15px' }}>{item}</div>
                   </div>
                 ))}
               </div>
@@ -1004,7 +994,7 @@ export default function CaseStudyContent({
               borderRight: '2px solid #000',
               borderBottom: '2px solid #000',
               padding: '5px 16px',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 'bold',
               cursor: 'pointer',
               fontFamily: 'inherit',
@@ -1013,7 +1003,7 @@ export default function CaseStudyContent({
           >
             [ &lt; Back to all Projects ]
           </button>
-          <span style={{ fontSize: '10px', color: '#808080' }}>
+          <span style={{ fontSize: '12px', color: '#595959' }}>
             OneStepPrint website redesign · Case Study
           </span>
         </div>
@@ -1052,14 +1042,14 @@ export default function CaseStudyContent({
             borderBottom: '1px solid #E5E7EB'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
             <span
               onClick={handleBackClick}
-              style={{ color: '#0D99FF', cursor: 'pointer', fontWeight: 500 }}
+              style={{ color: '#0B6BCB', cursor: 'pointer', fontWeight: 500 }}
             >
               Work
             </span>
-            <span style={{ color: '#9CA3AF' }}>/</span>
+            <span style={{ color: '#6B7280' }}>/</span>
             <span style={{ color: '#111827', fontWeight: 600 }}>{title}</span>
           </div>
 
@@ -1074,6 +1064,7 @@ export default function CaseStudyContent({
               border: '1px solid #E5E7EB',
               borderRadius: '6px',
               padding: '6px 14px',
+              minHeight: '44px',
               fontSize: '12px',
               fontWeight: 500,
               color: '#374151',
@@ -1096,7 +1087,7 @@ export default function CaseStudyContent({
               background: '#EFF6FF',
               border: '1px solid #BFDBFE',
               borderRadius: '4px',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 600,
               color: '#1D4ED8',
               letterSpacing: '0.04em',
@@ -1148,7 +1139,7 @@ export default function CaseStudyContent({
             <div>
               <div
                 style={{
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: '#6B7280',
                   letterSpacing: '0.05em',
@@ -1157,14 +1148,14 @@ export default function CaseStudyContent({
               >
                 SERVICES
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
                 {specRole}
               </div>
             </div>
             <div>
               <div
                 style={{
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: '#6B7280',
                   letterSpacing: '0.05em',
@@ -1173,14 +1164,14 @@ export default function CaseStudyContent({
               >
                 DATE
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
                 {specDuration}
               </div>
             </div>
             <div>
               <div
                 style={{
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: '#6B7280',
                   letterSpacing: '0.05em',
@@ -1189,14 +1180,14 @@ export default function CaseStudyContent({
               >
                 CLIENT
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
                 {specPlatform}
               </div>
             </div>
             <div>
               <div
                 style={{
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: '#6B7280',
                   letterSpacing: '0.05em',
@@ -1205,7 +1196,7 @@ export default function CaseStudyContent({
               >
                 DELIVERABLES
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#111827', marginTop: '4px' }}>
                 {specDeliverables}
               </div>
             </div>
@@ -1217,7 +1208,7 @@ export default function CaseStudyContent({
           <div
             style={{
               fontFamily: 'monospace',
-              fontSize: '11px',
+              fontSize: '12px',
               color: '#6B7280',
               marginBottom: '6px'
             }}
@@ -1235,6 +1226,7 @@ export default function CaseStudyContent({
             <img
               src={heroImageSrc}
               alt={`${title} hero showcase`}
+              className="designfile-cs-hero-img"
               style={{
                 width: '100%',
                 display: 'block',
@@ -1248,7 +1240,7 @@ export default function CaseStudyContent({
         {/* 01 // CONTEXT & DESIGN STRATEGY */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-            <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0D99FF', fontWeight: 600 }}>
+            <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0B6BCB', fontWeight: 600, whiteSpace: 'nowrap' }}>
               01 //
             </span>
             <h2
@@ -1277,7 +1269,7 @@ export default function CaseStudyContent({
             >
               <div
                 style={{
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: '#6B7280',
                   textTransform: 'uppercase',
@@ -1316,7 +1308,7 @@ export default function CaseStudyContent({
                 The Challenge &amp; Friction Points
               </h3>
               {(data.challenge?.text || project.challenge) && (
-                <p style={{ fontSize: '13px', lineHeight: 1.5, color: '#4B5563', margin: '0 0 10px 0' }}>
+                <p style={{ fontSize: '12px', lineHeight: 1.5, color: '#4B5563', margin: '0 0 10px 0' }}>
                   {data.challenge?.text || project.challenge}
                 </p>
               )}
@@ -1325,7 +1317,7 @@ export default function CaseStudyContent({
                   style={{
                     margin: 0,
                     paddingLeft: '18px',
-                    fontSize: '13px',
+                    fontSize: '12px',
                     lineHeight: 1.6,
                     color: '#374151'
                   }}
@@ -1342,7 +1334,7 @@ export default function CaseStudyContent({
               style={{
                 background: '#FFFFFF',
                 border: '1px solid #E5E7EB',
-                borderLeft: '3px solid #0D99FF',
+                borderLeft: '3px solid #0B6BCB',
                 borderRadius: '8px',
                 padding: '18px'
               }}
@@ -1351,7 +1343,7 @@ export default function CaseStudyContent({
                 The Architecture &amp; Audience
               </h3>
               {(data.concept?.intro || project.solution) && (
-                <p style={{ fontSize: '13px', lineHeight: 1.5, color: '#4B5563', margin: '0 0 10px 0' }}>
+                <p style={{ fontSize: '12px', lineHeight: 1.5, color: '#4B5563', margin: '0 0 10px 0' }}>
                   {data.concept?.intro || project.solution}
                 </p>
               )}
@@ -1360,7 +1352,7 @@ export default function CaseStudyContent({
                   style={{
                     margin: 0,
                     paddingLeft: '18px',
-                    fontSize: '13px',
+                    fontSize: '12px',
                     lineHeight: 1.6,
                     color: '#374151'
                   }}
@@ -1388,10 +1380,10 @@ export default function CaseStudyContent({
                 <span
                   style={{
                     background: '#EFF6FF',
-                    color: '#0D99FF',
+                    color: '#0B6BCB',
                     padding: '2px 8px',
                     borderRadius: '4px',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 700
                   }}
                 >
@@ -1434,15 +1426,15 @@ export default function CaseStudyContent({
                         height: '22px',
                         borderRadius: '50%',
                         background: '#EFF6FF',
-                        color: '#0D99FF',
-                        fontSize: '11px',
+                        color: '#0B6BCB',
+                        fontSize: '12px',
                         fontWeight: 700,
                         flexShrink: 0
                       }}
                     >
                       {step.num}
                     </span>
-                    <div style={{ fontSize: '13px', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '12px', lineHeight: 1.5 }}>
                       <strong style={{ color: '#111827' }}>{step.title}</strong>{' '}
                       <span style={{ color: '#4B5563' }}>{step.desc}</span>
                     </div>
@@ -1458,7 +1450,7 @@ export default function CaseStudyContent({
               <div
                 style={{
                   fontFamily: 'monospace',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   color: '#6B7280',
                   marginBottom: '6px'
                 }}
@@ -1493,7 +1485,7 @@ export default function CaseStudyContent({
         {hasDeliverables && (
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0D99FF', fontWeight: 600 }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0B6BCB', fontWeight: 600, whiteSpace: 'nowrap' }}>
                 02 //
               </span>
               <h2
@@ -1530,10 +1522,10 @@ export default function CaseStudyContent({
                   <span
                     style={{
                       background: '#EFF6FF',
-                      color: '#0D99FF',
+                      color: '#0B6BCB',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       display: 'inline-block',
                       marginBottom: '8px'
@@ -1544,7 +1536,7 @@ export default function CaseStudyContent({
                   <h4 style={{ margin: '0 0 6px 0', fontSize: '14px', fontWeight: 600, color: '#111827' }}>
                     {item.phase}
                   </h4>
-                  <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: '#4B5563' }}>
+                  <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.5, color: '#4B5563' }}>
                     {item.detail || item}
                   </p>
                 </div>
@@ -1557,7 +1549,7 @@ export default function CaseStudyContent({
         {Array.isArray(data.pages) && data.pages.length > 0 && (
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0D99FF', fontWeight: 600 }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0B6BCB', fontWeight: 600, whiteSpace: 'nowrap' }}>
                 03 //
               </span>
               <h2
@@ -1581,7 +1573,7 @@ export default function CaseStudyContent({
                     <div
                       style={{
                         fontFamily: 'monospace',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         color: '#6B7280',
                         marginBottom: '6px'
                       }}
@@ -1614,7 +1606,7 @@ export default function CaseStudyContent({
         {(data.outcome || data.takeaways) && (
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0D99FF', fontWeight: 600 }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '12px', color: '#0B6BCB', fontWeight: 600, whiteSpace: 'nowrap' }}>
                 04 //
               </span>
               <h2
@@ -1649,7 +1641,7 @@ export default function CaseStudyContent({
                     color: '#15803D',
                     padding: '3px 8px',
                     borderRadius: '4px',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 700
                   }}
                 >
@@ -1683,10 +1675,10 @@ export default function CaseStudyContent({
                     <span
                       style={{
                         background: '#EFF6FF',
-                        color: '#0D99FF',
+                        color: '#0B6BCB',
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontWeight: 700,
                         display: 'inline-block',
                         marginBottom: '8px'
@@ -1694,7 +1686,7 @@ export default function CaseStudyContent({
                     >
                       0{idx + 1}
                     </span>
-                    <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: '#374151' }}>
+                    <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.5, color: '#374151' }}>
                       {item}
                     </p>
                   </div>
@@ -1718,12 +1710,12 @@ export default function CaseStudyContent({
             type="button"
             onClick={handleBackClick}
             style={{
-              background: '#0D99FF',
+              background: '#0B6BCB',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '6px',
               padding: '10px 20px',
-              fontSize: '13px',
+              fontSize: '12px',
               fontWeight: 500,
               cursor: 'pointer',
               fontFamily: 'inherit',
@@ -1732,7 +1724,7 @@ export default function CaseStudyContent({
           >
             ← Back to All Projects
           </button>
-          <span style={{ fontSize: '12px', color: '#9CA3AF' }}>
+          <span style={{ fontSize: '12px', color: '#6B7280' }}>
             OneStepPrint website redesign · Case Study
           </span>
         </div>

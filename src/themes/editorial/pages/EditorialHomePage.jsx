@@ -1,13 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import { EDITORIAL_CONTENT } from '../editorialContent';
 import { editorialAudio } from '../editorialAudio';
-import { EditorialCornerTicks, CadCrossBox, IconArrow } from '../components/EditorialIcons';
+import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/EditorialIcons';
 import EditorialTiltCard from '../components/EditorialTiltCard';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 import { PROJECTS as WORK_PROJECTS } from './EditorialWorkPage';
 
-const PORTRAIT_SRC = '/assets/me.webp';
+const PORTRAIT_SRC = '/assets/me.mp4';
+const PORTRAIT_POSTER = '/assets/me-poster.webp';
 
 export default function EditorialHomePage({
   projects = WORK_PROJECTS,
@@ -18,13 +19,22 @@ export default function EditorialHomePage({
 }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Teaser displays top 3 projects from WORK_PROJECTS with imagePosition support
+  // The finished case study leads, followed by the first two projects from the Work page
   const featuredProjects = useMemo(() => {
     // Strictly use the PROJECTS array from Work page per specification
-    const sourceList = WORK_PROJECTS;
-    return sourceList.slice(0, 3).map((p, idx) => ({
+    const withCaseStudy = WORK_PROJECTS.filter((p) => p.hasCaseStudy);
+    const upcoming = WORK_PROJECTS.filter((p) => !p.hasCaseStudy);
+    return [...withCaseStudy, ...upcoming].slice(0, 3).map((p) => ({
       ...p,
-      imagePosition: p.imagePosition || (idx === 1 || p.image === '/editorial/project2.png' ? 'left top' : 'center top')
+      caseUrl: p.caseStudyUrl,
+      // Projects without numbers show their plain facts in the four boxes
+      stats: p.stats || [
+        { val: 'Web', lbl: 'PLATFORM' },
+        { val: p.date, lbl: 'DATE' },
+        { val: p.client, lbl: 'CLIENT' },
+        { val: 'UI design', lbl: 'ROLE' }
+      ],
+      imagePosition: p.imagePosition || ( p.image === '/editorial/project2.png' ? 'left top' : 'center top')
     }));
   }, []);
 
@@ -55,7 +65,7 @@ export default function EditorialHomePage({
         <div className="editorial-hero-left">
           <div className="editorial-hero-left-top">
             <div className="editorial-hero-tagline-wrap">
-              <CadCrossBox size={24} className="editorial-hero-cad-box" />
+              <SectionIcon name="designer" size={24} className="editorial-hero-cad-box" />
               <span className="editorial-hero-status-pill">{EDITORIAL_CONTENT.hero.pill}</span>
             </div>
 
@@ -138,14 +148,16 @@ export default function EditorialHomePage({
             </div>
 
             <div className="editorial-hero-card-image-wrap">
-              <img
+              <video
                 src={PORTRAIT_SRC}
-                alt="Naveen Pandey - Product Designer"
+                poster={PORTRAIT_POSTER}
                 className="editorial-hero-card-img"
-                loading="eager"
-                onError={(e) => {
-                  e.currentTarget.src = '/assets/me.webp';
-                }}
+                role="img"
+                aria-label="Naveen Pandey - Senior Product Designer"
+                autoPlay
+                muted
+                loop
+                playsInline
               />
             </div>
 
@@ -162,11 +174,11 @@ export default function EditorialHomePage({
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               {EDITORIAL_CONTENT.sections.featuredWork}
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -223,7 +235,7 @@ export default function EditorialHomePage({
                         VIEW CASE STUDY <IconArrow size={9} />
                       </span>
                     ) : (
-                      <span className="editorial-card-coming-soon">Case study coming soon</span>
+                      <span className="editorial-card-coming-soon">Coming soon</span>
                     )}
                   </div>
                 </div>
@@ -320,11 +332,11 @@ export default function EditorialHomePage({
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               02 / ABOUT_ME
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -332,11 +344,11 @@ export default function EditorialHomePage({
           <EditorialCornerTicks />
           <div className="editorial-about-teaser-left">
             <div className="editorial-about-teaser-header">
-              <CadCrossBox size={22} className="editorial-about-teaser-icon" />
+              <SectionIcon name="about" size={22} className="editorial-about-teaser-icon" />
               <span className="editorial-about-teaser-tag">WHO I AM</span>
             </div>
             <p className="editorial-about-teaser-bio">
-              Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products. At Neo I lead UX for a stock-trading app, own design QA across Android and iOS, and built a cross-platform design system.
+              Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products. At Neo I led UX for an AI voice-based trading app, built a cross-platform design system, and am now designing a mutual fund portal for the web.
             </p>
             {/* Keyword skill chips */}
             <div className="editorial-about-teaser-chips">
@@ -368,11 +380,11 @@ export default function EditorialHomePage({
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               03 / PLAYGROUND
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -499,20 +511,20 @@ export default function EditorialHomePage({
         <EditorialCornerTicks />
         <div className="editorial-cta-left">
           <div className="editorial-section-tag" style={{ marginBottom: 12 }}>
-            <CadCrossBox size={24} className="editorial-cta-cad-box" />
+            <SectionIcon name="contact" size={24} className="editorial-cta-cad-box" />
             <span className="editorial-section-indicator" />
-            <span className="editorial-section-title">
+            <h2 className="editorial-section-title">
               <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
                 04 / CONTACT
               </EditorialScrambleText>
-            </span>
+            </h2>
             <div className="editorial-section-line" aria-hidden="true" />
           </div>
           <h2 className="editorial-cta-headline">
             LET'S DESIGN WHAT'S NEXT.
           </h2>
           <p className="editorial-cta-sub">
-            Open to full-time Product Designer roles and select contracts.
+            Open to full-time Senior Product Designer roles and select contracts.
           </p>
         </div>
 

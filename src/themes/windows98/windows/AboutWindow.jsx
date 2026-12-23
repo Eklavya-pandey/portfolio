@@ -76,7 +76,7 @@ export default function AboutWindow({
             className="HelloIM"
             style={{
               color: '#5A5A5A',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
               fontWeight: 400,
               lineHeight: '12px',
@@ -101,7 +101,7 @@ export default function AboutWindow({
             className="SrExecutiveUiUxDesignerFintechWebMobile"
             style={{
               color: '#000080',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
               fontWeight: 700,
               lineHeight: '14px',
@@ -182,7 +182,7 @@ export default function AboutWindow({
               style={{
                 width: '82px',
                 color: '#505050',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 700,
                 flexShrink: 0,
@@ -194,7 +194,7 @@ export default function AboutWindow({
               style={{
                 flex: 1,
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 400,
               }}
@@ -208,7 +208,7 @@ export default function AboutWindow({
               style={{
                 width: '82px',
                 color: '#505050',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 700,
                 flexShrink: 0,
@@ -220,7 +220,7 @@ export default function AboutWindow({
               style={{
                 flex: 1,
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 400,
               }}
@@ -234,7 +234,7 @@ export default function AboutWindow({
               style={{
                 width: '82px',
                 color: '#505050',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 700,
                 flexShrink: 0,
@@ -246,7 +246,7 @@ export default function AboutWindow({
               style={{
                 flex: 1,
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS Sans Serif', Tahoma, 'MS W98 UI', sans-serif",
                 fontWeight: 400,
               }}

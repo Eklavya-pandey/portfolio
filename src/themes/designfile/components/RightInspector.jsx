@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import FigmaMenu from './FigmaMenu';
+import PresentShare from './PresentShare';
+import { ChevronIcon, CloseIcon, SearchIcon } from './figmaIcons';
 import {
   getProjectById,
   getFrameById,
@@ -14,7 +17,7 @@ export default function RightInspector({
   zoom = 1,
   onZoomChange,
   onFitCanvas,
-  onSwitchDefaultTheme,
+  presentMenu,
   onShareFile,
   activeTab = 'comments', // 'comments' | 'properties' | 'design' | 'prototype' | 'inspect'
   onTabChange,
@@ -22,7 +25,7 @@ export default function RightInspector({
   commentFilter = '',
   onCommentFilterChange,
   // Design tab edit props
-  canvasBg = '#2C2C2C',
+  canvasBg = '#F5F5F5',
   onCanvasBgChange,
   nodeStyles = {},
   onUpdateStyle,
@@ -105,42 +108,13 @@ font-family: 'Inter', sans-serif;`;
 
   return (
     <aside className="df-right-panel" aria-label="Properties and Inspection Panel">
-      {/* 1. Top Row: Avatar "N" + small chevron, Play (triangle) button + chevron, blue "Share" button */}
-      <div className="df-right-top-bar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <div className="df-avatar-n" title="Naveen (Owner)" aria-label="User Avatar Naveen">
-            N
-          </div>
-          <span style={{ fontSize: '9px', color: '#6B6B6B' }}>▼</span>
+      {/* 1. Avatar, Present and Share */}
+      {presentMenu && (
+        <div className="df-right-top-bar">
+          <div className="df-avatar-n" title="Naveen (Owner)" aria-label="Naveen, owner">N</div>
+          <PresentShare presentMenu={presentMenu} onShareFile={onShareFile} />
         </div>
-
-        <div className="df-top-actions-cluster">
-          {/* Play (triangle) button with chevron -> Switches to futuristic theme */}
-          <button
-            type="button"
-            className="df-play-btn"
-            onClick={onSwitchDefaultTheme}
-            title="Present (Futuristic Theme)"
-            aria-label="Present in Futuristic Theme"
-          >
-            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
-              <polygon points="4,2 14,8 4,14" />
-            </svg>
-            <span style={{ fontSize: '8px', marginLeft: '2px', color: '#6B6B6B' }}>▼</span>
-          </button>
-
-          {/* Blue Share button (#0A78CC, white text) */}
-          <button
-            type="button"
-            className="df-share-btn"
-            onClick={onShareFile}
-            title="Share Figma File"
-            aria-label="Share"
-          >
-            Share
-          </button>
-        </div>
-      </div>
+      )}
 
       {/* 2. Tabs Bar + Zoom % Dropdown */}
       <div className="df-inspector-tabs-bar">
@@ -163,7 +137,7 @@ font-family: 'Inter', sans-serif;`;
                 role="tab"
                 aria-selected={effectiveTab === 'comments'}
               >
-                Comments
+                Comment
               </button>
               <button
                 type="button"
@@ -209,67 +183,22 @@ font-family: 'Inter', sans-serif;`;
             aria-haspopup="true"
           >
             <span>{Math.round(zoom * 100)}%</span>
-            <span style={{ fontSize: '8px' }}>▼</span>
+            <ChevronIcon />
           </button>
 
           {isZoomMenuOpen && (
-            <div
-              className="df-file-menu-dropdown"
-              style={{ right: 0, left: 'auto', width: '130px', top: '28px' }}
-              role="menu"
-            >
-              <button
-                type="button"
-                className="df-menu-item"
-                onClick={() => {
-                  setIsZoomMenuOpen(false);
-                  onZoomChange && onZoomChange(0.5);
-                }}
-              >
-                50%
-              </button>
-              <button
-                type="button"
-                className="df-menu-item"
-                onClick={() => {
-                  setIsZoomMenuOpen(false);
-                  onZoomChange && onZoomChange(1.0);
-                }}
-              >
-                100%
-              </button>
-              <button
-                type="button"
-                className="df-menu-item"
-                onClick={() => {
-                  setIsZoomMenuOpen(false);
-                  onZoomChange && onZoomChange(1.5);
-                }}
-              >
-                150%
-              </button>
-              <button
-                type="button"
-                className="df-menu-item"
-                onClick={() => {
-                  setIsZoomMenuOpen(false);
-                  onZoomChange && onZoomChange(2.0);
-                }}
-              >
-                200%
-              </button>
-              <div className="df-menu-divider" />
-              <button
-                type="button"
-                className="df-menu-item"
-                onClick={() => {
-                  setIsZoomMenuOpen(false);
-                  onFitCanvas && onFitCanvas();
-                }}
-              >
-                Fit to screen (Cmd+0)
-              </button>
-            </div>
+            <FigmaMenu
+              className="align-right"
+              label="Zoom"
+              onClose={() => setIsZoomMenuOpen(false)}
+              items={[
+                { label: 'Zoom to fit', shortcut: '⌘0', action: onFitCanvas },
+                ...[0.5, 1, 1.5, 2].map((z) => ({
+                  label: `Zoom to ${z * 100}%`,
+                  action: () => onZoomChange && onZoomChange(z)
+                }))
+              ]}
+            />
           )}
         </div>
       </div>
@@ -279,7 +208,7 @@ font-family: 'Inter', sans-serif;`;
         {/* TAB: DEV MODE INSPECT */}
         {effectiveTab === 'inspect' && (
           <div>
-            <div className="df-section-title">DEV MODE — INSPECT</div>
+            <div className="df-section-title">Inspect</div>
             <div className="df-prop-row">
               <span className="df-prop-label">TARGET</span>
               <span className="df-prop-value">
@@ -302,7 +231,7 @@ font-family: 'Inter', sans-serif;`;
             <div className="df-panel-divider" style={{ margin: '12px 0' }} />
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-              <span className="df-section-title" style={{ margin: 0 }}>CSS CODE</span>
+              <span className="df-section-title" style={{ margin: 0 }}>CSS</span>
               <button
                 type="button"
                 className="df-banner-ask-btn"
@@ -337,11 +266,12 @@ font-family: 'Inter', sans-serif;`;
         {effectiveTab === 'comments' && (
           <div className="df-comments-panel-view">
             <div className="df-comments-search-bar">
-              <span style={{ color: '#888', fontSize: '11px' }}>🔍</span>
+              <SearchIcon />
               <input
                 type="text"
                 className="df-comments-search-input"
-                placeholder="Search comments..."
+                placeholder="Search"
+                aria-label="Search comments"
                 value={commentFilter}
                 onChange={(e) => onCommentFilterChange && onCommentFilterChange(e.target.value)}
               />
@@ -351,7 +281,7 @@ font-family: 'Inter', sans-serif;`;
                   style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#888', padding: 0 }}
                   onClick={() => onCommentFilterChange && onCommentFilterChange('')}
                 >
-                  ✕
+                  <CloseIcon />
                 </button>
               )}
             </div>
@@ -462,7 +392,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-section-title">DOCUMENT</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">FILE</span>
-                  <span className="df-prop-value">NAVEEN_PORTFOLIO.fig</span>
+                  <span className="df-prop-value">Naveen Portfolio</span>
                 </div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">DESIGNER</span>
@@ -507,7 +437,7 @@ font-family: 'Inter', sans-serif;`;
                 <div className="df-section-title">DOCUMENT</div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">FILE</span>
-                  <span className="df-prop-value">NAVEEN_PORTFOLIO.fig</span>
+                  <span className="df-prop-value">Naveen Portfolio</span>
                 </div>
                 <div className="df-prop-row">
                   <span className="df-prop-label">DESIGNER</span>

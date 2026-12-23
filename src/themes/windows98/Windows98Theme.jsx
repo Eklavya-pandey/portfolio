@@ -6,6 +6,7 @@ import StartMenu from './components/StartMenu';
 import ShutDownDialog from './components/ShutDownDialog';
 import {
   MyComputerIcon,
+  MyComputerIconSmall,
   MadeIcon,
   ProofIcon,
   SkillsIcon,
@@ -268,7 +269,7 @@ const INITIAL_WINDOWS = {
   },
   resume: {
     id: 'resume',
-    title: 'RESUME.EXE',
+    title: 'Proof - Resume',
     icon: <FolderIconSmall />,
     isOpen: false,
     isMinimized: false,
@@ -288,7 +289,7 @@ const INITIAL_WINDOWS = {
   },
   recycle: {
     id: 'recycle',
-    title: 'Recycle Bin',
+    title: 'Oops - Recycle Bin',
     icon: <RecycleIconSmall />,
     isOpen: false,
     isMinimized: false,
@@ -299,11 +300,17 @@ const INITIAL_WINDOWS = {
   myComputer: {
     id: 'myComputer',
     title: 'Me.exe',
-    icon: <MyComputerIcon />,
+    icon: <MyComputerIconSmall />,
     isOpen: false,
     isMinimized: false,
     isMaximized: false,
-    position: { x: 380, y: 80 },
+    position:
+      typeof window !== 'undefined'
+        ? {
+            x: Math.max(8, Math.floor((window.innerWidth - 620) / 2)),
+            y: Math.max(8, Math.floor((window.innerHeight - 28 - 450) / 2) - 30),
+          }
+        : { x: 200, y: 70 },
     zIndex: 30,
   },
   made: {
@@ -447,6 +454,8 @@ export default function Windows98Theme() {
     try {
       const search = new URLSearchParams(window.location.search);
       if (search.get('skip_bios') === '1' || search.get('skip_bios') === 'true' || search.get('project')) return true;
+      // A shared case study link opens the case study, not the startup screen
+      if (window.location.pathname.startsWith('/work/')) return true;
       return sessionStorage.getItem('win98_bios_done') === 'true';
     } catch {
       return false;
@@ -460,6 +469,7 @@ export default function Windows98Theme() {
   const [desktopIcons, setDesktopIcons] = useState(INITIAL_DESKTOP_ICONS);
   const [renamingIconId, setRenamingIconId] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
+  const [showMobileNotice, setShowMobileNotice] = useState(true);
 
   const highestZRef = useRef(35);
   const lastWindowPosRef = useRef({ x: 180, y: 50 });
@@ -468,6 +478,8 @@ export default function Windows98Theme() {
   const [showWelcome, setShowWelcome] = useState(() => {
     try {
       if (typeof window === 'undefined') return false;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('project') || window.location.pathname.includes('/work/')) return false;
       const sessionSeen = sessionStorage.getItem('win98_welcome_shown');
       const localShow = localStorage.getItem('win98_show_welcome');
       if (sessionSeen === '1') return false;
@@ -477,6 +489,28 @@ export default function Windows98Theme() {
       return true;
     }
   });
+
+  // Reflow desktop icons into columns fitting available height (e.g. landscape phones 844x390)
+  useEffect(() => {
+    const reflowIcons = () => {
+      if (typeof window === 'undefined') return;
+      const availH = Math.max(160, window.innerHeight - 28 - 20);
+      const cellH = window.innerHeight < 500 ? 70 : 76;
+      const cellW = 90;
+      const maxRows = Math.max(1, Math.floor(availH / cellH));
+      if (window.innerHeight >= 520) return;
+      setDesktopIcons((prev) =>
+        prev.map((icon, idx) => ({
+          ...icon,
+          x: 12 + Math.floor(idx / maxRows) * cellW,
+          y: 12 + (idx % maxRows) * cellH,
+        }))
+      );
+    };
+    reflowIcons();
+    window.addEventListener('resize', reflowIcons);
+    return () => window.removeEventListener('resize', reflowIcons);
+  }, []);
 
   const handleCloseWelcome = (showNextTime) => {
     setShowWelcome(false);
@@ -902,10 +936,30 @@ export default function Windows98Theme() {
               background: '#008080',
             }}
           >
-            {/* Mobile Device Notice */}
-            <div className="win98-mobile-notice">
-              ℹ️ Best on desktop
-            </div>
+            {/* Mobile Device Notice (dismissible, positioned clear of top icons) */}
+            {showMobileNotice && (
+              <div className="win98-mobile-notice" role="status">
+                <span>Best on desktop</span>
+                <button
+                  type="button"
+                  onClick={() => setShowMobileNotice(false)}
+                  aria-label="Dismiss notice"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#000000',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    padding: '0 2px',
+                    lineHeight: 1,
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+            )}
           {/* Desktop Icons (Draggable, Selectable, Renamable, Deletable) */}
           {desktopIcons.map((icon) => (
             <DesktopIcon
@@ -1260,8 +1314,10 @@ export default function Windows98Theme() {
               setIsShutDownOpen(true);
             } else if (key === 'made') {
               openWindow('made');
-            } else if (key === 'programs' || key === 'about') {
+            } else if (key === 'about') {
               openWindow('about');
+            } else if (key === 'programs') {
+              return;
             } else if (key === 'documents' || key === 'resume') {
               openWindow('resume');
             } else if (key === 'find') {

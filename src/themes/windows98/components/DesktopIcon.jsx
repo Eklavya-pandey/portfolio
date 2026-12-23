@@ -101,7 +101,10 @@ export default function DesktopIcon({
       id={id}
       data-layer="Item"
       data-type="White text"
-      className={`Item ${isSelected ? 'selected' : ''}`}
+      role="button"
+      tabIndex={isRenaming ? -1 : 0}
+      aria-label={label}
+      className={`Item win98-desktop-icon ${isSelected ? 'selected' : ''}`}
       style={{
         position: 'absolute',
         left: `${position.x}px`,
@@ -120,6 +123,14 @@ export default function DesktopIcon({
       }}
       onMouseDown={handleMouseDown}
       onContextMenu={handleContextMenu}
+      onKeyDown={(e) => {
+        if (isRenaming) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (onClick) onClick();
+          if (onDoubleClick) onDoubleClick();
+        }
+      }}
       onTouchEnd={(e) => {
         if (isTouchOrMobile()) {
           e.stopPropagation();
@@ -158,7 +169,7 @@ export default function DesktopIcon({
             width: '80px',
             background: 'white',
             color: 'black',
-            fontSize: '11px',
+            fontSize: '12px',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
             border: '1px dotted black',
             textAlign: 'center',
@@ -175,7 +186,7 @@ export default function DesktopIcon({
             maxWidth: '84px',
             textAlign: 'center',
             color: 'white',
-            fontSize: '11px',
+            fontSize: '12px',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
             fontWeight: 400,
             lineHeight: '13px',

@@ -33,13 +33,13 @@ import {
   IconDesignFile,
   IconCommand,
   EditorialCornerTicks,
-  CadCrossBox,
   CadColumnGrid
 } from './components/EditorialIcons';
 
 import EditorialTypingTest from './components/EditorialTypingTest';
 import EditorialAsciiArt from './components/EditorialAsciiArt';
 import EditorialMusicHoverButton from './components/EditorialMusicHoverButton';
+import EditorialErrorBoundary from './components/EditorialErrorBoundary';
 
 import './editorial.css';
 
@@ -103,6 +103,20 @@ export default function EditorialTheme() {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const navToolsRef = React.useRef(null);
   const mobileNavRef = React.useRef(null);
+  const headerRef = React.useRef(null);
+
+  // Measure real header height so mobile drawer sits flush underneath at every width
+  useEffect(() => {
+    const updateHeaderHeight = () => {
+      if (headerRef.current) {
+        const h = Math.round(headerRef.current.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--editorial-header-h', `${h}px`);
+      }
+    };
+    updateHeaderHeight();
+    window.addEventListener('resize', updateHeaderHeight);
+    return () => window.removeEventListener('resize', updateHeaderHeight);
+  }, [isMobileNavOpen]);
 
   // Active typography preset state
   const [activeFont, setActiveFont] = useState(() => {
@@ -533,7 +547,7 @@ export default function EditorialTheme() {
             />
 
         {/* 1. Header / Navbar */}
-        <header className="editorial-navbar">
+        <header ref={headerRef} className="editorial-navbar">
           <EditorialLink href="/index.html" className="editorial-logo">
             <div className="editorial-logo-icon" />
             <span className="editorial-logo-text">naveen pandey</span>
@@ -720,7 +734,7 @@ export default function EditorialTheme() {
                     <span className="editorial-nav-tools-item-badge">SYS</span>
                   </button>
 
-                  {/* Figma Theme (NAVEEN_PORTFOLIO.fig) */}
+                  {/* Design File theme */}
                   <button
                     type="button"
                     role="menuitem"
@@ -734,7 +748,7 @@ export default function EditorialTheme() {
                   >
                     <span className="editorial-nav-tools-item-left">
                       <span className="editorial-nav-tools-item-icon"><IconDesignFile size={16} /></span>
-                      <span className="editorial-nav-tools-item-label">FIGMA THEME</span>
+                      <span className="editorial-nav-tools-item-label">DESIGN FILE</span>
                     </span>
                     <span className={`editorial-nav-tools-item-badge ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}>
                       {theme === THEMES.DESIGNFILE ? 'ON' : 'OFF'}
@@ -912,7 +926,7 @@ export default function EditorialTheme() {
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <IconDesignFile size={16} />
-                      <span>FIGMA THEME</span>
+                      <span>DESIGN FILE</span>
                     </span>
                     <span className={`editorial-nav-tools-item-badge ${theme === THEMES.DESIGNFILE ? 'active' : ''}`}>
                       {theme === THEMES.DESIGNFILE ? 'ON' : 'OFF'}
@@ -1020,13 +1034,15 @@ export default function EditorialTheme() {
       </footer>
 
       {/* Slide-over Case Study Drawer */}
-      <EditorialCaseStudyDrawer
-        project={activeCaseStudy}
-        allProjects={PROJECTS}
-        onClose={() => setActiveCaseStudy(null)}
-        onSelectProject={(proj) => setActiveCaseStudy(proj)}
-        onExpandToFullPage={openFullPageCaseStudy}
-      />
+      <EditorialErrorBoundary onReset={() => setActiveCaseStudy(null)}>
+        <EditorialCaseStudyDrawer
+          project={activeCaseStudy}
+          allProjects={PROJECTS}
+          onClose={() => setActiveCaseStudy(null)}
+          onSelectProject={(proj) => setActiveCaseStudy(proj)}
+          onExpandToFullPage={openFullPageCaseStudy}
+        />
+      </EditorialErrorBoundary>
 
       {/* Command Palette Modal */}
       <EditorialCommandPalette
@@ -1043,6 +1059,7 @@ export default function EditorialTheme() {
         onCopyEmail={handleCopyEmail}
         onSwitchToWin98={() => setTheme(THEMES.WINDOWS98)}
         onSwitchToDesignFile={() => setTheme(THEMES.DESIGNFILE)}
+        onSwitchToGaming={() => setTheme(THEMES.GAMING)}
         isDesignFileActive={theme === THEMES.DESIGNFILE}
         onScrollTo={scrollTo}
       />
@@ -1074,7 +1091,10 @@ export default function EditorialTheme() {
       )}
 
       {/* Floating Hover Music Controller */}
-      <EditorialMusicHoverButton mode={mode} />
+      <EditorialMusicHoverButton
+        mode={mode}
+        isHidden={Boolean(activeCaseStudy || isCmdOpen || activeTool || isMobileNavOpen)}
+      />
 
       {/* System Toast Notification */}
       <EditorialToast toast={toast} />

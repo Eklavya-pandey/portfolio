@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { editorialAudio } from '../editorialAudio';
 import { EDITORIAL_CONTENT } from '../editorialContent';
 import { EditorialCornerTicks, IconClose } from './EditorialIcons';
@@ -105,10 +105,20 @@ export default function EditorialFontSwapper({
   onSelectFont,
   onResetFont
 }) {
+  const closeBtnRef = useRef(null);
+  const triggerRef = useRef(null);
+
   useEffect(() => {
     if (isOpen) {
+      triggerRef.current = document.activeElement;
       ensureGoogleFontsLoaded();
       editorialAudio.playOpen();
+      setTimeout(() => {
+        closeBtnRef.current?.focus();
+      }, 0);
+    } else if (triggerRef.current && typeof triggerRef.current.focus === 'function') {
+      triggerRef.current.focus();
+      triggerRef.current = null;
     }
   }, [isOpen]);
 
@@ -130,6 +140,7 @@ export default function EditorialFontSwapper({
         <div className="editorial-font-header-actions">
           <span className="editorial-font-key-badge">F</span>
           <button
+            ref={closeBtnRef}
             type="button"
             className="editorial-font-close-btn"
             onClick={() => {

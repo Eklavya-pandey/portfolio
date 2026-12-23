@@ -13,6 +13,7 @@ export default function BiosScreen({ onComplete }) {
   const [isCompleted, setIsCompleted] = useState(false);
   const timerRef = useRef(null);
   const { playSound } = useSound();
+  const isTouch = useMemo(() => window.matchMedia('(pointer: coarse)').matches, []);
 
   // Detect real visitor browser/system parameters on client mount
   const groups = useMemo(() => {
@@ -179,7 +180,7 @@ export default function BiosScreen({ onComplete }) {
                   return null;
                 }
 
-                const fullText = line.text || formatBiosStatusLine(line.label, line.status, 34);
+                const fullText = (line.hasCursor && isTouch && 'Tap to continue') || line.text || formatBiosStatusLine(line.label, line.status, 34);
                 const displayText = isLineFinished
                   ? fullText
                   : fullText.slice(0, currentCharIndex);
@@ -193,7 +194,7 @@ export default function BiosScreen({ onComplete }) {
                     {line.hasCursor ? (
                       isLineFinished ? (
                         <>
-                          Press &lt;ENTER&gt; to continue<span className="cursor">_</span>
+                          {isTouch ? 'Tap to continue' : 'Press <ENTER> to continue'}<span className="cursor">_</span>
                         </>
                       ) : (
                         <>

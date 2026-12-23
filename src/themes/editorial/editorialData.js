@@ -8,7 +8,7 @@ export const TICKER_ITEMS = [
   { id: 'loc', label: 'LOCATION', text: 'MUMBAI / GOA · REMOTE & HYBRID' },
   { id: 'focus', label: 'SPECIALTY', text: 'FINTECH · TRADING SYSTEMS · AI FLOWS' },
   { id: 'record', label: 'TRACK RECORD', text: '100% FIRST-TIME LAUNCH APPROVAL' },
-  { id: 'impact', label: 'IMPACT', text: 'LIFTED AD CONVERSION FROM 1.2% TO 4.4%' },
+  { id: 'impact', label: 'IMPACT', text: 'LIFTED LANDING PAGE CONVERSION FROM 1.2% TO 4.4%' },
   { id: 'tz', label: 'TIMEZONE', text: 'IST (UTC +5:30)' }
 ];
 
@@ -124,20 +124,20 @@ export const EXPERIENCES = [
     company: 'Neo Wealth and Asset Management Pvt. Ltd.',
     location: 'Goa',
     period: 'Dec 2025 – Present',
-    summary: 'Leading UX for a new stock-trading app, an internal invoicing dashboard, an AI support chatbot, and a cross-platform design system.',
+    summary: 'AI voice-based trading app, a mutual fund portal in progress, two internal tools, and a cross-platform design system.',
     metricCards: [
-      { val: 'Android + iOS', lbl: 'TRADING APP UX' },
+      { val: 'Android + iOS', lbl: 'AI VOICE TRADING APP' },
       { val: 'Web + Mobile', lbl: 'DESIGN SYSTEM' },
       { val: '2 internal tools', lbl: 'INVOICING + AI CHATBOT' }
     ],
     bullets: [
-      'Lead end-to-end UX for a new stock-trading app, defining information architecture and interaction patterns for complex market data, portfolio, and charting workflows across Android and iOS.',
-      'Own design QA across Android and iOS releases, partnering with QA and engineering to validate interaction behaviour, visual fidelity, responsive states, and critical user workflows before launch.',
+      'Led UX from start to finish for an AI voice-based stock-trading app on Android and iOS, shaping how people move through market data, portfolio and charts.',
+      'In progress: a mutual fund portal for the web, where investors can discover funds, start a SIP and invest.',
       'Designed an internal distributor invoicing dashboard, automating manual billing workflows and role-based access for the finance team.',
-      'Lead UX research and feature definition for an internal AI support chatbot, mapping support workflows, defining conversation architecture and escalation paths, and translating agent pain points into prioritized product capabilities.',
+      'Led research and conversation design for an AI support chatbot: how support really works, when a person should step in, and what the first version needed. Now live inside the company.',
       'Built a cross-platform design system (web + mobile), adopted by the engineering team to cut new-screen handoff time.'
     ],
-    chips: ['Figma', 'Design Systems', 'Design QA', 'Interaction Design', 'UX Research', 'iOS/Android'],
+    chips: ['Figma', 'Design Systems', 'Conversation Design', 'Interaction Design', 'UX Research', 'iOS/Android'],
     hasRelatedWork: true
   },
   {
@@ -154,7 +154,7 @@ export const EXPERIENCES = [
     ],
     bullets: [
       'Designed and shipped Mutual Funds, Option Chain, WealthBasket modules from zero to launch, plus revamped Account and Refer & Earn flows.',
-      'Improved acquisition conversion from 1.2% to 4.4% through redesigned landing and acquisition experiences.',
+      'Improved acquisition conversion from 1.2% to 4.4% by redesigning the website landing page and the steps that follow it.',
       'Contributed to Instagram growth from 40K to 61K followers through a redesigned content system and ideas for short-form video formats.',
       'Produced marketing collateral (email, brochures, print) supporting acquisition campaigns.'
     ],

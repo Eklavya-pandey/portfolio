@@ -38,6 +38,48 @@ export default function Window({
   const dragRef = useRef(null);
   const resizeRef = useRef(null);
   const windowRef = useRef(null);
+  const openerRef = useRef(null);
+
+  // Move focus into window when it opens; return focus to opener when it closes
+  useEffect(() => {
+    if (isOpen) {
+      openerRef.current = document.activeElement;
+      const timer = setTimeout(() => {
+        if (windowRef.current && !windowRef.current.contains(document.activeElement)) {
+          windowRef.current.focus();
+        }
+      }, 0);
+      return () => clearTimeout(timer);
+    } else if (openerRef.current && typeof openerRef.current.focus === 'function') {
+      openerRef.current.focus();
+      openerRef.current = null;
+    }
+  }, [isOpen]);
+
+  // Refit window size & position within desktop bounds on viewport resize
+  useEffect(() => {
+    if (!isOpen || isMaximized) return;
+    const clampToViewport = () => {
+      if (window.innerWidth <= 768) return;
+      const maxW = Math.max(260, window.innerWidth - 8);
+      const maxH = Math.max(180, window.innerHeight - 36);
+      setSize((prev) => ({
+        width: typeof prev.width === 'number' ? Math.min(prev.width, maxW) : prev.width,
+        height: typeof prev.height === 'number' ? Math.min(prev.height, maxH) : prev.height,
+      }));
+      setPos((prev) => {
+        const curW = windowRef.current ? windowRef.current.offsetWidth : (typeof defaultWidth === 'number' ? Math.min(defaultWidth, maxW) : 600);
+        const curH = windowRef.current ? windowRef.current.offsetHeight : (typeof defaultHeight === 'number' ? Math.min(defaultHeight, maxH) : 440);
+        return {
+          x: Math.max(0, Math.min(prev.x, Math.max(0, window.innerWidth - curW))),
+          y: Math.max(0, Math.min(prev.y, Math.max(0, window.innerHeight - 28 - curH))),
+        };
+      });
+    };
+    clampToViewport();
+    window.addEventListener('resize', clampToViewport);
+    return () => window.removeEventListener('resize', clampToViewport);
+  }, [isOpen, isMaximized, defaultWidth, defaultHeight]);
 
   // Sync position changes from props (e.g. cascading updates)
   useEffect(() => {
@@ -261,7 +303,9 @@ export default function Window({
     top: isMaximized ? '0px' : `${pos.y}px`,
     width: currentW,
     height: currentH,
-    maxHeight: 'calc(100vh - 36px)',
+    minHeight: typeof minHeight === 'number' ? `${minHeight}px` : minHeight,
+    maxWidth: 'calc(100vw - 4px)',
+    maxHeight: 'calc(100vh - 34px)',
     padding: '3px',
     background: '#C0C0C0',
     boxShadow:
@@ -283,6 +327,9 @@ export default function Window({
     <div
       ref={windowRef}
       id={id}
+      tabIndex={-1}
+      role={isDialog ? 'dialog' : 'region'}
+      aria-label={title}
       className={`win95-window ${isMaximized ? 'maximized' : ''} ${isActive ? 'active-win' : ''} ${isDialog ? 'win-dialog' : ''} ${className}`}
       style={windowStyle}
       onMouseDown={() => {
@@ -314,12 +361,14 @@ export default function Window({
         className="WindowContentArea"
         style={{
           alignSelf: 'stretch',
-          flex: 1,
+          flex: currentH === 'auto' ? '0 1 auto' : 1,
           display: 'flex',
           flexDirection: 'column',
           minHeight: 0,
-          overflow: 'hidden',
+          overflowY: 'auto',
+          overflowX: 'hidden',
           position: 'relative',
+          WebkitOverflowScrolling: 'touch',
         }}
       >
         {children}
@@ -340,7 +389,7 @@ export default function Window({
             width: '16px',
             height: '16px',
             cursor: 'se-resize',
-            zIndex: 50,
+            zIndex: 100,
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'flex-end',

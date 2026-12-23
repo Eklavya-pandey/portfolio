@@ -1,6 +1,6 @@
 import React from 'react';
 import Window from '../components/Window';
-import { MyComputerIcon } from '../components/Icons';
+import { MyComputerIconSmall } from '../components/Icons';
 import { portfolioData } from '../../../data/portfolioData';
 import { useSound } from '../../../context/SoundContext';
 
@@ -30,10 +30,10 @@ export default function MyComputerWindow({
   };
 
   const sysInfoItems = [
-    { label: 'SYSTEM TYPE', val: 'Product Designer (mostly human)' },
+    { label: 'SYSTEM TYPE', val: 'Senior Product Designer (mostly human)' },
     { label: 'SPECIALIZATION', val: 'Fintech, Web, Mobile. Making numbers look friendly.' },
     { label: 'EXPERIENCE', val: experienceText },
-    { label: 'CURRENT ROLE', val: 'Product Designer at Neo. Unofficially: the person who knows where the Figma file is.' },
+    { label: 'CURRENT ROLE', val: 'Senior Product Designer at Neo. Unofficially: the person who knows where the Figma file is.' },
     { label: 'LOCATION', val: 'Goa, India. Working, not vacationing.' },
     { label: 'PRIMARY TOOLS', val: 'Figma, Photoshop, Illustrator, and Ctrl+Z' },
     { label: 'INTERESTS', val: 'Product design, UX strategy, AI, research. Also strong opinions about padding.' },
@@ -50,7 +50,7 @@ export default function MyComputerWindow({
     <Window
       id="my-computer-window"
       title="Me.exe"
-      icon={<MyComputerIcon />}
+      icon={<MyComputerIconSmall />}
       isOpen={isOpen}
       isActive={isActive}
       isMaximized={false}
@@ -58,6 +58,7 @@ export default function MyComputerWindow({
       position={position}
       defaultWidth={620}
       defaultHeight="auto"
+      minHeight={400}
       hasMenu={false}
       showMinimize={false}
       showMaximize={false}
@@ -70,6 +71,10 @@ export default function MyComputerWindow({
         className="WindowClientArea win-dialog-client"
         style={{
           alignSelf: 'stretch',
+          width: '100%',
+          flex: '0 0 auto',
+          height: 'auto',
+          overflow: 'visible',
           paddingLeft: '16px',
           paddingRight: '16px',
           paddingTop: '12px',
@@ -82,7 +87,7 @@ export default function MyComputerWindow({
           display: 'flex',
           boxSizing: 'border-box',
           fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-          fontSize: '11px',
+          fontSize: '12px',
         }}
       >
         {/* Header section */}
@@ -91,7 +96,7 @@ export default function MyComputerWindow({
             style={{
               alignSelf: 'stretch',
               color: '#404040',
-              fontSize: '11px',
+              fontSize: '12px',
               fontStyle: 'italic',
               fontWeight: 400,
             }}
@@ -117,13 +122,13 @@ export default function MyComputerWindow({
               fontWeight: 700,
             }}
           >
-            PRODUCT DESIGNER
+            SENIOR PRODUCT DESIGNER
           </div>
           <div
             style={{
               alignSelf: 'stretch',
               color: '#404040',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 400,
               whiteSpace: 'nowrap',
             }}
@@ -182,7 +187,7 @@ export default function MyComputerWindow({
                 <span
                   style={{
                     color: '#000000',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 700,
                   }}
                 >
@@ -206,7 +211,7 @@ export default function MyComputerWindow({
                       width: '108px',
                       flexShrink: 0,
                       color: '#404040',
-                      fontSize: '10px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       letterSpacing: '0.3px',
                     }}
@@ -217,7 +222,7 @@ export default function MyComputerWindow({
                     style={{
                       flex: 1,
                       color: '#000000',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontWeight: 400,
                     }}
                   >
@@ -261,7 +266,7 @@ export default function MyComputerWindow({
                 <span
                   style={{
                     color: '#000000',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 700,
                   }}
                 >
@@ -271,12 +276,12 @@ export default function MyComputerWindow({
               <div
                 style={{
                   color: '#000000',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   lineHeight: '15px',
                   fontWeight: 400,
                 }}
               >
-                I&apos;m a product designer who builds fintech, web and mobile products people can actually use, even on a Monday. I work across product strategy, UX, interaction design, design systems, research and design QA, which is a fancy way of saying I notice the 2px misalignment you didn&apos;t.
+                I&apos;m a senior product designer who builds fintech people can actually use, even on a Monday. Lately that means a trading app that works by AI voice, so now even my software talks back. I work across product strategy, UX, interaction design, design systems, research and design QA, which is a fancy way of saying I notice the 2px misalignment you didn&apos;t.
               </div>
             </div>
 
@@ -312,7 +317,7 @@ export default function MyComputerWindow({
                 <span
                   style={{
                     color: '#000000',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 700,
                   }}
                 >
@@ -325,11 +330,11 @@ export default function MyComputerWindow({
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     lineHeight: '14px',
                   }}
                 >
-                  <span style={{ color: '#404040', fontWeight: 700, fontSize: '10px' }}>
+                  <span style={{ color: '#404040', fontWeight: 700, fontSize: '12px' }}>
                     {item.label}:
                   </span>
                   <span style={{ color: '#000000', fontWeight: 700 }}>
@@ -370,7 +375,7 @@ export default function MyComputerWindow({
               border: '1px solid #000000',
               outline: '1px dotted #000000',
               outlineOffset: '-4px',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               color: '#000000',
               cursor: 'pointer',
@@ -394,7 +399,7 @@ export default function MyComputerWindow({
               background: '#C0C0C0',
               boxShadow: '2px 2px 0px #DFDFDF inset, -2px -2px 0px #7F7F7F inset, 1px 1px 0px white inset, -1px -1px 0px black inset',
               border: 'none',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               color: '#000000',
               cursor: 'pointer',

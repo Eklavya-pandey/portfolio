@@ -66,18 +66,22 @@ export default function Taskbar({
         }}
       >
         {/* Button / Start */}
-        <div
+        <button
+          type="button"
           data-layer="Button / Start"
           id="start-button"
           className={`ButtonStart ${isStartMenuOpen ? 'pressed' : ''}`}
+          aria-expanded={isStartMenuOpen}
+          aria-haspopup="menu"
           style={{
-            width: '60px',
+            width: '64px',
             height: '22px',
             paddingLeft: '8px',
             paddingRight: '8px',
             paddingTop: '3px',
             paddingBottom: '3px',
             borderRadius: 0,
+            border: 'none',
             background: '#C0C0C0',
             boxShadow: isStartMenuOpen
               ? '1px 1px 0px black inset, -1px -1px 0px white inset, 2px 2px 0px #808080 inset, -2px -2px 0px #DFDFDF inset'
@@ -95,21 +99,21 @@ export default function Taskbar({
             if (onToggleStart) onToggleStart();
           }}
         >
-          <div data-svg-wrapper data-layer="Icon/Small/Start" className="IconSmallStart" style={{ position: 'relative', width: '16px', height: '16px' }}>
+          <span data-svg-wrapper data-layer="Icon/Small/Start" className="IconSmallStart" style={{ position: 'relative', width: '16px', height: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <WinLogoIcon />
-          </div>
+          </span>
           <span
             style={{
               color: 'black',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               fontWeight: 700,
-              lineHeight: '10px',
+              lineHeight: '12px',
             }}
           >
             Start
           </span>
-        </div>
+        </button>
 
         {/* Tabs Container */}
         <div
@@ -164,7 +168,18 @@ export default function Taskbar({
                 }}
                 title={win.title}
               >
-                <div style={{ width: '16px', height: '16px', position: 'relative', flexShrink: 0 }}>
+                <div
+                  style={{
+                    width: '16px',
+                    height: '16px',
+                    position: 'relative',
+                    flexShrink: 0,
+                    overflow: 'hidden',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   {win.icon}
                 </div>
                 <div
@@ -174,10 +189,11 @@ export default function Taskbar({
                     flex: '1 1 0',
                     height: '10px',
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                     fontWeight: isActive ? 700 : 400,
                     lineHeight: '10px',
+                    letterSpacing: 'normal',
                     wordWrap: 'break-word',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -219,7 +235,7 @@ export default function Taskbar({
           className="Clock"
           style={{
             color: 'black',
-            fontSize: '11px',
+            fontSize: '12px',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
             fontWeight: 400,
             lineHeight: '10px',

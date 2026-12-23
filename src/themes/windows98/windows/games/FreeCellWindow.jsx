@@ -24,12 +24,18 @@ export const FreeCellIconSmall = () => (
 );
 
 // King face icon between free cells and foundations
+// Card and gap sizes follow the window width, so all 8 columns fit on phones (54x76 on desktop)
+const CARD_W = 'min(54px, calc((100cqw - 48px) / 8))';
+const CARD_H = 'clamp(54px, calc((100cqw - 48px) / 8 * 1.4), 76px)';
+const CARD_GAP = 'clamp(2px, 1cqw, 6px)';
+
 function KingFaceIcon() {
   return (
     <div
       style={{
-        width: '38px',
-        height: '76px',
+        width: 'clamp(20px, 7cqw, 38px)',
+        height: CARD_H,
+        overflow: 'hidden',
         border: '1px inset #DFDFDF',
         background: '#C0C0C0',
         display: 'flex',
@@ -42,7 +48,7 @@ function KingFaceIcon() {
       }}
       title="FreeCell"
     >
-      <svg width="32" height="42" viewBox="0 0 32 42">
+      <svg width="100%" viewBox="0 0 32 42" style={{ maxWidth: '32px', maxHeight: '42px' }}>
         {/* Crown */}
         <path d="M4 14 L8 6 L16 11 L24 6 L28 14 Z" fill="#FFD700" stroke="#000000" strokeWidth="1" />
         <circle cx="8" cy="6" r="1.5" fill="#FF0000" />
@@ -63,7 +69,7 @@ function KingFaceIcon() {
       </svg>
       <span
         style={{
-          fontSize: '9px',
+          fontSize: 'clamp(7px, 2.2cqw, 12px)',
           fontWeight: 'bold',
           color: '#000080',
           marginTop: '2px',
@@ -119,8 +125,8 @@ function FreeCellCard({ card, isSelected, onClick, onDoubleClick, style }) {
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       style={{
-        width: '54px',
-        height: '76px',
+        width: CARD_W,
+        height: CARD_H,
         borderRadius: '3px',
         background: isSelected ? '#FFFFCC' : '#FFFFFF',
         border: isSelected ? '2px solid #0000FF' : '1px solid #000000',
@@ -146,8 +152,8 @@ function FreeCellCard({ card, isSelected, onClick, onDoubleClick, style }) {
           lineHeight: '10px',
         }}
       >
-        <span style={{ fontSize: '10px', fontWeight: 'bold' }}>{card.label}</span>
-        <span style={{ fontSize: '10px' }}>{card.symbol}</span>
+        <span style={{ fontSize: '12px', fontWeight: 'bold' }}>{card.label}</span>
+        <span style={{ fontSize: '12px' }}>{card.symbol}</span>
       </div>
 
       {/* Center Symbol */}
@@ -178,8 +184,8 @@ function FreeCellCard({ card, isSelected, onClick, onDoubleClick, style }) {
           lineHeight: '10px',
         }}
       >
-        <span style={{ fontSize: '10px', fontWeight: 'bold' }}>{card.label}</span>
-        <span style={{ fontSize: '10px' }}>{card.symbol}</span>
+        <span style={{ fontSize: '12px', fontWeight: 'bold' }}>{card.label}</span>
+        <span style={{ fontSize: '12px' }}>{card.symbol}</span>
       </div>
     </div>
   );
@@ -620,6 +626,7 @@ export default function FreeCellWindow({
             width: '100%',
             height: '100%',
             background: '#008000',
+            containerType: 'inline-size',
             padding: '10px',
             boxSizing: 'border-box',
             overflow: 'auto',
@@ -641,14 +648,14 @@ export default function FreeCellWindow({
             }}
           >
             {/* 4 Free Cells */}
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: CARD_GAP }}>
               {freeCells.map((cell, idx) => (
                 <div
                   key={`free-${idx}`}
                   onClick={() => handleFreeCellClick(idx)}
                   style={{
-                    width: '54px',
-                    height: '76px',
+                    width: CARD_W,
+                    height: CARD_H,
                     borderRadius: '3px',
                     border: '1px solid #005000',
                     background: 'rgba(0,0,0,0.15)',
@@ -670,7 +677,7 @@ export default function FreeCellWindow({
                       }
                     />
                   ) : (
-                    <span style={{ color: '#005000', fontSize: '10px', fontWeight: 'bold' }}>
+                    <span style={{ color: '#005000', fontSize: '12px', fontWeight: 'bold' }}>
                       FREE
                     </span>
                   )}
@@ -682,14 +689,14 @@ export default function FreeCellWindow({
             <KingFaceIcon />
 
             {/* 4 Foundations */}
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: CARD_GAP }}>
               {foundations.map((pile, idx) => (
                 <div
                   key={`found-${idx}`}
                   onClick={() => handleFoundationClick(idx)}
                   style={{
-                    width: '54px',
-                    height: '76px',
+                    width: CARD_W,
+                    height: CARD_H,
                     borderRadius: '3px',
                     border: '1px solid #005000',
                     background: 'rgba(0,0,0,0.15)',
@@ -713,13 +720,13 @@ export default function FreeCellWindow({
           </div>
 
           {/* 8 Tableau Columns (Fresh deal: 7, 7, 7, 7, 6, 6, 6, 6 cards) */}
-          <div style={{ display: 'flex', gap: '6px', flex: 1, minHeight: '280px' }}>
+          <div style={{ display: 'flex', gap: CARD_GAP, flex: 1, minHeight: '280px' }}>
             {tableau.map((col, colIdx) => (
               <div
                 key={`tab-${colIdx}`}
                 onClick={() => handleTableauClick(colIdx)}
                 style={{
-                  width: '54px',
+                  width: CARD_W,
                   minHeight: '260px',
                   position: 'relative',
                   border: col.length === 0 ? '1px dashed #005000' : 'none',
@@ -780,7 +787,7 @@ export default function FreeCellWindow({
                 textAlign: 'center',
                 minWidth: '240px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-                fontSize: '11px',
+                fontSize: '12px',
               }}
             >
               <div
@@ -809,7 +816,7 @@ export default function FreeCellWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >
@@ -844,7 +851,7 @@ export default function FreeCellWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -871,7 +878,7 @@ export default function FreeCellWindow({
                     width: '80px',
                     padding: '1px 3px',
                     border: '2px inset #DFDFDF',
-                    fontSize: '11px',
+                    fontSize: '12px',
                   }}
                 />
               </div>
@@ -891,7 +898,7 @@ export default function FreeCellWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >
@@ -905,7 +912,7 @@ export default function FreeCellWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >
@@ -940,7 +947,7 @@ export default function FreeCellWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -955,7 +962,7 @@ export default function FreeCellWindow({
               FreeCell Statistics
             </div>
             <div style={{ padding: '12px 14px' }}>
-              <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse', marginBottom: '12px' }}>
+              <table style={{ width: '100%', fontSize: '12px', borderCollapse: 'collapse', marginBottom: '12px' }}>
                 <tbody>
                   <tr>
                     <td>Total Played:</td>
@@ -982,7 +989,7 @@ export default function FreeCellWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >

@@ -19,7 +19,7 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
   const handleHelp = () => {
     playSound('notify');
     alert(
-      "Why would you want to leave? There's so much more to explore!\n\nTip: You can switch to the Futuristic or Figma themes right from this Shut Down dialog!"
+      "Why would you want to leave? There's so much more to explore!\n\nTip: You can switch to the Futuristic, Design File or Super Naveen themes right from this Shut Down dialog!"
     );
   };
 
@@ -100,7 +100,7 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
       >
         <div
           style={{
-            fontSize: '11px',
+            fontSize: '12px',
             fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
             color: 'black',
           }}
@@ -113,8 +113,8 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
           {[
             { id: 'stay', label: 'Stay here a little longer (Recommended)' },
             { id: 'editorial', label: 'Switch to Futuristic Theme' },
-            { id: 'designfile', label: 'Open NAVEEN_PORTFOLIO.fig (Figma Theme)' },
-            { id: 'gaming', label: 'Switch to Gaming Theme (Retro Arcade)' },
+            { id: 'designfile', label: 'Switch to Design File Theme' },
+            { id: 'gaming', label: 'Switch to Super Naveen Theme (Game)' },
             { id: 'bios', label: 'Restart system (Re-experience BIOS)' },
           ].map((opt) => (
             <label
@@ -124,7 +124,7 @@ export default function ShutDownDialog({ isOpen, onClose, onRestartBios }) {
                 alignItems: 'center',
                 gap: '8px',
                 cursor: 'pointer',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 color: 'black',
               }}

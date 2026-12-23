@@ -197,7 +197,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
     flex: '1 1 0',
     marginLeft: '6px',
     color: 'black',
-    fontSize: '11px',
+    fontSize: '12px',
     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
     fontWeight: 400,
     wordWrap: 'break-word',
@@ -332,8 +332,32 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
                 isHighlighted ? 'is-selected' : ''
               }`}
               style={itemStyle}
-              onClick={() => handleItemClick(item.key)}
+              role="menuitem"
+              tabIndex={0}
+              aria-haspopup={item.hasSubmenu ? 'menu' : undefined}
+              aria-expanded={item.hasSubmenu ? activeSubmenu === item.key : undefined}
+              onClick={(e) => {
+                if (item.hasSubmenu) {
+                  e.stopPropagation();
+                  setActiveSubmenu(item.key);
+                  setHighlightedSubIndex(null);
+                  return;
+                }
+                handleItemClick(item.key);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  if (item.hasSubmenu) {
+                    setActiveSubmenu(item.key);
+                    setHighlightedSubIndex(0);
+                  } else {
+                    handleItemClick(item.key);
+                  }
+                }
+              }}
               onMouseEnter={() => {
+                if (typeof window !== 'undefined' && window.innerWidth <= 768) return;
                 setHighlightedIndex(idx);
                 if (item.hasSubmenu) {
                   setActiveSubmenu(item.key);
@@ -362,7 +386,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '7px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', Tahoma, sans-serif",
                     lineHeight: '1',
                   }}
@@ -402,6 +426,36 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
             }}
             onClick={(e) => e.stopPropagation()}
           >
+            {typeof window !== 'undefined' && window.innerWidth <= 768 && (
+              <button
+                type="button"
+                className="submenu-item submenu-back-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveSubmenu(null);
+                  setHighlightedSubIndex(null);
+                }}
+                style={{
+                  padding: '6px 12px 6px 6px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  cursor: 'pointer',
+                  minHeight: '32px',
+                  boxSizing: 'border-box',
+                  gap: '6px',
+                  border: 'none',
+                  borderBottom: '1px solid #808080',
+                  background: '#DFDFDF',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#000000',
+                  textAlign: 'left',
+                  width: '100%',
+                }}
+              >
+                ← Back
+              </button>
+            )}
             {SUBMENUS[activeSubmenu].map((subItem, sIdx) => {
               const isSubHighlighted = highlightedSubIndex === sIdx;
               return (
@@ -435,7 +489,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
                   </div>
                   <span
                     style={{
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                       color: 'black',
                       whiteSpace: 'nowrap',

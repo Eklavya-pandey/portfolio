@@ -207,7 +207,7 @@ export default function InternetExplorerWindow({
     background: '#C0C0C0',
     boxShadow: '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
     border: 'none',
-    fontSize: '11px',
+    fontSize: '12px',
     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
     cursor: disabled ? 'default' : 'pointer',
     color: disabled ? '#808080' : '#000000',
@@ -352,7 +352,7 @@ export default function InternetExplorerWindow({
           >
             <span
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 color: '#000000',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 userSelect: 'none',
@@ -371,7 +371,7 @@ export default function InternetExplorerWindow({
                 boxShadow: '1px 1px 0px #808080 inset, -1px -1px 0px #DFDFDF inset, 2px 2px 0px #000000 inset, -2px -2px 0px #FFFFFF inset',
                 border: 'none',
                 padding: '0 5px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 color: '#000000',
                 outline: 'none',
@@ -386,7 +386,7 @@ export default function InternetExplorerWindow({
                 background: '#C0C0C0',
                 boxShadow: '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                 border: 'none',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                 cursor: 'pointer',
                 color: '#000000',
@@ -443,8 +443,8 @@ export default function InternetExplorerWindow({
                     >
                       Welcome to Naveen Pandey Portfolio
                     </h1>
-                    <div style={{ fontSize: '11px', marginTop: '2px', color: '#E0E0FF' }}>
-                      Senior Product Designer: Fintech, Trading Terminals and AI Systems
+                    <div style={{ fontSize: '12px', marginTop: '2px', color: '#E0E0FF' }}>
+                      Senior Product Designer: Fintech Trading, Wealth and AI
                     </div>
                   </div>
                   <div
@@ -453,7 +453,7 @@ export default function InternetExplorerWindow({
                       color: '#00FF00',
                       border: '1px inset #808080',
                       padding: '2px 8px',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontWeight: 'bold',
                     }}
                   >
@@ -505,7 +505,7 @@ export default function InternetExplorerWindow({
                         Me.exe
                       </a>
                     </div>
-                    <div style={{ fontSize: '11px', color: '#555555' }}>
+                    <div style={{ fontSize: '12px', color: '#555555' }}>
                       Profile, career highlights, design philosophy and contact.
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export default function InternetExplorerWindow({
                         Made
                       </a>
                     </div>
-                    <div style={{ fontSize: '11px', color: '#555555' }}>
+                    <div style={{ fontSize: '12px', color: '#555555' }}>
                       Case studies, client projects and product design catalog.
                     </div>
                   </div>
@@ -577,7 +577,7 @@ export default function InternetExplorerWindow({
                         Hello
                       </a>
                     </div>
-                    <div style={{ fontSize: '11px', color: '#555555' }}>
+                    <div style={{ fontSize: '12px', color: '#555555' }}>
                       Send an inquiry, schedule a call, or connect on LinkedIn.
                     </div>
                   </div>
@@ -591,7 +591,7 @@ export default function InternetExplorerWindow({
                   }}
                 />
 
-                <div style={{ fontSize: '11px', color: '#555555', textAlign: 'center' }}>
+                <div style={{ fontSize: '12px', color: '#555555', textAlign: 'center' }}>
                   Microsoft Internet Explorer 5.0 | Best viewed in 800x600 resolution
                 </div>
               </div>
@@ -618,7 +618,7 @@ export default function InternetExplorerWindow({
                   The page cannot be displayed
                 </h1>
 
-                <p style={{ fontSize: '11px', margin: '0 0 14px 0' }}>
+                <p style={{ fontSize: '12px', margin: '0 0 14px 0' }}>
                   The page you are looking for is currently unavailable. The Web site might be experiencing technical difficulties, or you may need to adjust your browser settings.
                 </p>
 
@@ -630,11 +630,11 @@ export default function InternetExplorerWindow({
                   }}
                 />
 
-                <p style={{ fontSize: '11px', fontWeight: 'bold', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: '12px', fontWeight: 'bold', margin: '0 0 8px 0' }}>
                   Please try the following:
                 </p>
 
-                <ul style={{ fontSize: '11px', paddingLeft: '20px', margin: '0 0 16px 0' }}>
+                <ul style={{ fontSize: '12px', paddingLeft: '20px', margin: '0 0 16px 0' }}>
                   <li style={{ marginBottom: '6px' }}>
                     Click the{' '}
                     <a
@@ -676,7 +676,7 @@ export default function InternetExplorerWindow({
                   }}
                 />
 
-                <div style={{ fontSize: '11px', color: '#333333', marginTop: '14px' }}>
+                <div style={{ fontSize: '12px', color: '#333333', marginTop: '14px' }}>
                   <strong>Cannot find server or DNS Error</strong>
                   <div style={{ color: '#666666', fontStyle: 'italic', marginTop: '4px' }}>
                     Probably because I'm still designing it.

@@ -418,7 +418,7 @@ export default function MediaPlayerWindow({
             background: '#C0C0C0',
             overflow: 'hidden',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-            fontSize: '11px',
+            fontSize: '12px',
           }}
         >
           {/* Main Player Area */}
@@ -454,7 +454,7 @@ export default function MediaPlayerWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     textAlign: 'center',
                     padding: '16px',
                   }}
@@ -487,7 +487,7 @@ export default function MediaPlayerWindow({
                   <div
                     style={{
                       color: '#00FF00',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       textAlign: 'center',
                       padding: '0 8px',
@@ -526,7 +526,7 @@ export default function MediaPlayerWindow({
                   cursor: 'pointer',
                 }}
               />
-              <span style={{ fontSize: '10px', color: '#000000', minWidth: '70px', textAlign: 'right' }}>
+              <span style={{ fontSize: '12px', color: '#000000', minWidth: '70px', textAlign: 'right' }}>
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
             </div>
@@ -590,7 +590,6 @@ export default function MediaPlayerWindow({
                     cursor: 'pointer',
                   }}
                 >
-                  <rect width="8" height="8" fill="black" />
                   <svg width="8" height="8" viewBox="0 0 8 8">
                     <rect width="8" height="8" fill="black" />
                   </svg>
@@ -766,7 +765,7 @@ export default function MediaPlayerWindow({
               </div>
               <div style={{ flex: 1, overflowY: 'auto' }}>
                 {allMediaList.length === 0 ? (
-                  <div style={{ padding: '8px', color: '#808080', fontStyle: 'italic', fontSize: '10px' }}>
+                  <div style={{ padding: '8px', color: '#808080', fontStyle: 'italic', fontSize: '12px' }}>
                     {emptyMessage}
                   </div>
                 ) : (
@@ -787,7 +786,7 @@ export default function MediaPlayerWindow({
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
-                          fontSize: '11px',
+                          fontSize: '12px',
                         }}
                       >
                         {idx + 1}. {item.name}

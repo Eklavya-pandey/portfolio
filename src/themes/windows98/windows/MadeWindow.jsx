@@ -6,6 +6,7 @@ import { useSound } from '../../../context/SoundContext';
 
 const PROJECT_NOTES = {
   'Stock Trading App': 'Buy high, sell low is not a feature. Everything else is.',
+  'Mutual Fund Portal': 'Still compounding. Please check back later.',
   'Mutual Funds': 'Making SIPs less scary than they sound.',
   'Option Chain': 'A wall of numbers, made readable. Yes, really.',
   'WealthBasket': 'A basket that holds wealth. Eggs not included.',
@@ -39,7 +40,13 @@ export default function MadeWindow({
       title: 'Stock Trading App',
       role: 'Product Designer',
       platform: 'Android + iOS',
-      focus: ['Information Architecture', 'Interaction Design', 'Market Data', 'Portfolio', 'Charts'],
+      focus: ['AI Voice', 'Information Architecture', 'Market Data', 'Portfolio', 'Charts'],
+    },
+    {
+      title: 'Mutual Fund Portal',
+      role: 'Product Designer',
+      platform: 'Web',
+      focus: ['Fund Discovery', 'SIP', 'Invest Flow'],
     },
     {
       title: 'Mutual Funds',
@@ -68,8 +75,8 @@ export default function MadeWindow({
     {
       title: 'AI Support Chatbot',
       role: 'Product & Conversational Designer',
-      platform: 'Mobile & Web SDK',
-      focus: ['Intent Mapping', 'Fallback Flow', 'Market FAQ', 'Prompt Engineering', 'Agent Handoff'],
+      platform: 'Internal, live',
+      focus: ['Conversation Design', 'Support Workflows', 'Escalation Paths', 'Agent Handoff'],
     },
     {
       title: 'Client Web Projects',
@@ -142,6 +149,8 @@ export default function MadeWindow({
       position={position}
       defaultWidth={640}
       defaultHeight={420}
+      resizable={true}
+      showMaximize={true}
       hasMenu={true}
       hasStatusBar={false}
       onFocus={onFocus}
@@ -160,7 +169,7 @@ export default function MadeWindow({
           background: '#C0C0C0',
           gap: '2px',
           fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-          fontSize: '11px',
+          fontSize: '12px',
         }}
       >
         {/* Explorer Toolbar: Back, Forward, Up, Separator, Views */}
@@ -188,7 +197,7 @@ export default function MadeWindow({
               background: '#C0C0C0',
               border: '1px solid transparent',
               color: '#808080',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               display: 'flex',
               alignItems: 'center',
@@ -211,7 +220,7 @@ export default function MadeWindow({
               background: '#C0C0C0',
               border: '1px solid transparent',
               color: '#808080',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               display: 'flex',
               alignItems: 'center',
@@ -235,7 +244,7 @@ export default function MadeWindow({
               boxShadow: '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset',
               border: '1px solid #808080',
               color: '#000000',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               display: 'flex',
               alignItems: 'center',
@@ -271,7 +280,7 @@ export default function MadeWindow({
               boxShadow: '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset',
               border: '1px solid #808080',
               color: '#000000',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
               display: 'flex',
               alignItems: 'center',
@@ -312,7 +321,7 @@ export default function MadeWindow({
             className="Address"
             style={{
               color: '#000000',
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 400,
             }}
           >
@@ -323,23 +332,27 @@ export default function MadeWindow({
             className="Frame"
             style={{
               flex: 1,
-              paddingTop: '2px',
-              paddingBottom: '2px',
+              height: '21px',
               paddingLeft: '4px',
+              paddingRight: '4px',
               background: '#FFFFFF',
-              border: '1px solid #808080',
-              borderRightColor: '#FFFFFF',
-              borderBottomColor: '#FFFFFF',
-              boxShadow: '1px 1px 0px black inset',
-              overflow: 'hidden',
+              borderTop: '1px solid #808080',
+              borderLeft: '1px solid #808080',
+              borderRight: '1px solid #FFFFFF',
+              borderBottom: '1px solid #FFFFFF',
+              boxShadow: 'inset 1px 1px 0px #000000, inset -1px -1px 0px #DFDFDF',
+              boxSizing: 'border-box',
               display: 'flex',
+              alignItems: 'center',
+              overflow: 'hidden',
             }}
           >
             <div
               style={{
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 400,
+                whiteSpace: 'nowrap',
               }}
             >
               C:\NAVEEN\Projects\Made
@@ -361,7 +374,7 @@ export default function MadeWindow({
           <div
             style={{
               color: '#404040',
-              fontSize: '10px',
+              fontSize: '12px',
               fontStyle: 'italic',
               fontWeight: 400,
             }}
@@ -433,7 +446,7 @@ export default function MadeWindow({
                   boxSizing: 'border-box',
                 }}
               >
-                <span style={{ color: '#000000', fontSize: '11px', fontWeight: 700 }}>
+                <span style={{ color: '#000000', fontSize: '12px', fontWeight: 700 }}>
                   Name
                 </span>
               </div>
@@ -455,7 +468,7 @@ export default function MadeWindow({
                   boxSizing: 'border-box',
                 }}
               >
-                <span style={{ color: '#000000', fontSize: '11px', fontWeight: 700 }}>
+                <span style={{ color: '#000000', fontSize: '12px', fontWeight: 700 }}>
                   Type
                 </span>
               </div>
@@ -478,7 +491,7 @@ export default function MadeWindow({
                   boxSizing: 'border-box',
                 }}
               >
-                <span style={{ color: '#000000', fontSize: '11px', fontWeight: 700 }}>
+                <span style={{ color: '#000000', fontSize: '12px', fontWeight: 700 }}>
                   Company / Client
                 </span>
               </div>
@@ -530,7 +543,7 @@ export default function MadeWindow({
                     <div
                       style={{
                         color: isSelected ? '#FFFFFF' : '#000000',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontWeight: 400,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -556,7 +569,7 @@ export default function MadeWindow({
                     <div
                       style={{
                         color: isSelected ? '#FFFFFF' : '#000000',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontWeight: 400,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -583,7 +596,7 @@ export default function MadeWindow({
                     <div
                       style={{
                         color: isSelected ? '#FFFFFF' : '#000000',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontWeight: 400,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -606,9 +619,9 @@ export default function MadeWindow({
           id="made-details-pane"
           style={{
             alignSelf: 'stretch',
-            height: '50px',
-            minHeight: '50px',
-            maxHeight: '50px',
+            height: '56px',
+            minHeight: '56px',
+            maxHeight: '56px',
             paddingLeft: '8px',
             paddingRight: '8px',
             paddingTop: '4px',
@@ -620,36 +633,72 @@ export default function MadeWindow({
             boxShadow: '1px 1px 0px white, inset 1px 1px 0px #808080',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center',
+            justifyContent: 'space-between',
             boxSizing: 'border-box',
             overflow: 'hidden',
+            fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
           }}
         >
-          {/* Line 1: ROLE, PLATFORM, FOCUS as one comma-separated line with ellipsis */}
+          {/* Row 1: Three labeled fields in a row, each as "LABEL" in bold above its value */}
           <div
-            id="made-details-summary"
+            id="made-details-fields"
             style={{
-              color: '#000000',
-              fontSize: '11px',
-              lineHeight: '18px',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '16px',
+              width: '100%',
+              minWidth: 0,
             }}
           >
-            <span style={{ color: '#404040', fontWeight: 700, fontSize: '10px' }}>ROLE: </span>
-            {currentMeta.role}, <span style={{ color: '#404040', fontWeight: 700, fontSize: '10px' }}>PLATFORM: </span>
-            {currentMeta.platform}, <span style={{ color: '#404040', fontWeight: 700, fontSize: '10px' }}>FOCUS: </span>
-            {Array.isArray(currentMeta.focus) ? currentMeta.focus.join(', ') : currentMeta.focus}
+            {/* Field 1: ROLE */}
+            <div style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', minWidth: '100px' }}>
+              <span style={{ color: '#404040', fontWeight: 700, fontSize: '12px', lineHeight: '12px' }}>
+                ROLE
+              </span>
+              <span style={{ color: '#000000', fontSize: '12px', lineHeight: '14px', whiteSpace: 'nowrap' }}>
+                {currentMeta.role}
+              </span>
+            </div>
+
+            {/* Field 2: PLATFORM */}
+            <div style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', minWidth: '110px' }}>
+              <span style={{ color: '#404040', fontWeight: 700, fontSize: '12px', lineHeight: '12px' }}>
+                PLATFORM
+              </span>
+              <span style={{ color: '#000000', fontSize: '12px', lineHeight: '14px', whiteSpace: 'nowrap' }}>
+                {currentMeta.platform}
+              </span>
+            </div>
+
+            {/* Field 3: FOCUS (truncates with ellipsis) */}
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+              <span style={{ color: '#404040', fontWeight: 700, fontSize: '12px', lineHeight: '12px' }}>
+                FOCUS
+              </span>
+              <span
+                style={{
+                  color: '#000000',
+                  fontSize: '12px',
+                  lineHeight: '14px',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {Array.isArray(currentMeta.focus) ? currentMeta.focus.join(', ') : currentMeta.focus}
+              </span>
+            </div>
           </div>
 
-          {/* Line 2: NOTE in italic */}
+          {/* Row 2: NOTE line below, italic, full width */}
           <div
             id="made-details-note"
             style={{
+              alignSelf: 'stretch',
+              width: '100%',
               color: '#404040',
-              fontSize: '11px',
-              lineHeight: '18px',
+              fontSize: '12px',
+              lineHeight: '14px',
               fontStyle: 'italic',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
@@ -670,7 +719,7 @@ export default function MadeWindow({
             display: 'flex',
             alignItems: 'center',
             gap: '4px',
-            padding: '2px 4px',
+            padding: '2px 18px 2px 4px',
             boxSizing: 'border-box',
           }}
         >
@@ -691,7 +740,7 @@ export default function MadeWindow({
               boxSizing: 'border-box',
             }}
           >
-            <span style={{ color: '#000000', fontSize: '11px' }}>
+            <span style={{ color: '#000000', fontSize: '12px' }}>
               {projects.length} object(s)
             </span>
           </div>
@@ -717,7 +766,7 @@ export default function MadeWindow({
             <span
               style={{
                 color: '#000000',
-                fontSize: '11px',
+                fontSize: '12px',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',

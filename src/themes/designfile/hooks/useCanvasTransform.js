@@ -1,25 +1,50 @@
 /**
  * useCanvasTransform — Pan/zoom state for the Figma-style infinite canvas.
- * Supports: wheel zoom, space+drag pan, trackpad pinch, Cmd+0 fit, Cmd+\ panel toggle.
+ * Supports: wheel zoom, space+drag / hand-tool pan, trackpad pinch, Cmd+0 fit, clamped pan.
  */
 import { useState, useCallback, useRef, useEffect } from 'react';
 
 const MIN_SCALE = 0.2;
 const MAX_SCALE = 3.0;
 const ZOOM_STEP = 0.08;
-const FRAME_WIDTH = 1024;
+export const FRAME_WIDTH = 1120;
+const MIN_VISIBLE_PX = 200;
+const TOOLBAR_SPACE_PX = 96;
+const COLUMN_BOTTOM_SPACE = 300; // 80px frame margin + 220px column padding under the last frame
+
+/* Real (unscaled) height of the board, measured from the rendered frames column */
+const getBoardHeight = () => {
+  const column = document.querySelector('.df-frames-column');
+  return column ? Math.max(0, column.offsetHeight - COLUMN_BOTTOM_SPACE) : 20000;
+};
 
 export default function useCanvasTransform() {
-  // Initial default state (will be fitted on mount)
-  const [transform, setTransform] = useState({ x: 48, y: 32, scale: 0.8 });
+  const [transform, setTransform] = useState({ x: 24, y: 32, scale: 0.8 });
   const spaceHeld = useRef(false);
   const isPanning = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
+  const viewportRef = useRef({ w: 1200, h: 800 });
 
   const clampScale = (s) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
 
+  const clampPan = useCallback((x, y, scale, vw, vh) => {
+    const w = vw || viewportRef.current.w || 1200;
+    const h = vh || viewportRef.current.h || 800;
+    const scaledW = FRAME_WIDTH * scale;
+    const minX = MIN_VISIBLE_PX - scaledW;
+    const maxX = w - MIN_VISIBLE_PX;
+    const clampedX = Math.max(minX, Math.min(maxX, x));
+    const maxY = h - 80;
+    const minY = Math.min(maxY, MIN_VISIBLE_PX - getBoardHeight() * scale);
+    const clampedY = Math.max(minY, Math.min(maxY, y));
+    return { x: Math.round(clampedX), y: Math.round(clampedY) };
+  }, []);
+
   /* ── Zoom toward a client point ── */
   const zoomAt = useCallback((clientX, clientY, delta, rect) => {
+    if (rect) {
+      viewportRef.current = { w: rect.width, h: rect.height };
+    }
     setTransform(prev => {
       const zoomFactor = delta > 0 ? (1 - ZOOM_STEP) : (1 + ZOOM_STEP);
       const newScale = clampScale(prev.scale * zoomFactor);
@@ -28,37 +53,38 @@ export default function useCanvasTransform() {
       const ratio = newScale / prev.scale;
       const cx = clientX - rect.left;
       const cy = clientY - rect.top;
-      return {
-        x: Math.round(cx - (cx - prev.x) * ratio),
-        y: Math.round(cy - (cy - prev.y) * ratio),
-        scale: newScale,
-      };
+      const rawX = cx - (cx - prev.x) * ratio;
+      const rawY = cy - (cy - prev.y) * ratio;
+      const clamped = clampPan(rawX, rawY, newScale, rect?.width, rect?.height);
+      return { ...clamped, scale: newScale };
     });
-  }, []);
+  }, [clampPan]);
 
   /* ── Wheel handler (zoom with Cmd/Ctrl, or pan) ── */
   const onWheel = useCallback((e, rect) => {
     e.preventDefault();
+    if (rect) {
+      viewportRef.current = { w: rect.width, h: rect.height };
+    }
     if (e.ctrlKey || e.metaKey) {
-      // Zoom centered on cursor
       zoomAt(e.clientX, e.clientY, e.deltaY > 0 ? 1 : -1, rect);
     } else {
-      // Pan
-      setTransform(prev => ({
-        ...prev,
-        x: Math.round(prev.x - e.deltaX),
-        y: Math.round(prev.y - e.deltaY),
-      }));
+      setTransform(prev => {
+        const clamped = clampPan(prev.x - e.deltaX, prev.y - e.deltaY, prev.scale, rect?.width, rect?.height);
+        return { ...prev, ...clamped };
+      });
     }
-  }, [zoomAt]);
+  }, [zoomAt, clampPan]);
 
-  /* ── Pointer pan (Space + drag, or middle mouse) ── */
-  const onPointerDown = useCallback((e) => {
-    if (spaceHeld.current || e.button === 1) {
+  /* ── Pointer pan (Space + drag, Hand tool, or middle mouse) ── */
+  const onPointerDown = useCallback((e, forcePan = false) => {
+    if (forcePan || spaceHeld.current || e.button === 1) {
       isPanning.current = true;
       lastPointer.current = { x: e.clientX, y: e.clientY };
       e.currentTarget.style.cursor = 'grabbing';
-      e.currentTarget.setPointerCapture(e.pointerId);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {}
     }
   }, []);
 
@@ -67,8 +93,11 @@ export default function useCanvasTransform() {
     const dx = e.clientX - lastPointer.current.x;
     const dy = e.clientY - lastPointer.current.y;
     lastPointer.current = { x: e.clientX, y: e.clientY };
-    setTransform(prev => ({ ...prev, x: prev.x + dx, y: prev.y + dy }));
-  }, []);
+    setTransform(prev => {
+      const clamped = clampPan(prev.x + dx, prev.y + dy, prev.scale);
+      return { ...prev, ...clamped };
+    });
+  }, [clampPan]);
 
   const onPointerUp = useCallback((e) => {
     if (isPanning.current) {
@@ -101,25 +130,61 @@ export default function useCanvasTransform() {
 
   /* ── Public API ── */
   const zoomIn = useCallback(() => {
-    setTransform(prev => ({ ...prev, scale: clampScale(prev.scale * 1.15) }));
-  }, []);
+    setTransform(prev => {
+      const scale = clampScale(prev.scale * 1.15);
+      const clamped = clampPan(prev.x, prev.y, scale);
+      return { ...clamped, scale };
+    });
+  }, [clampPan]);
 
   const zoomOut = useCallback(() => {
-    setTransform(prev => ({ ...prev, scale: clampScale(prev.scale / 1.15) }));
-  }, []);
+    setTransform(prev => {
+      const scale = clampScale(prev.scale / 1.15);
+      const clamped = clampPan(prev.x, prev.y, scale);
+      return { ...clamped, scale };
+    });
+  }, [clampPan]);
 
   const zoomTo100 = useCallback(() => {
-    setTransform(prev => ({ ...prev, scale: 1.0 }));
-  }, []);
+    setTransform(prev => {
+      const clamped = clampPan(prev.x, prev.y, 1.0);
+      return { ...clamped, scale: 1.0 };
+    });
+  }, [clampPan]);
+
+  /* Set an exact zoom level, keeping the board inside the viewport */
+  const zoomTo = useCallback((nextScale) => {
+    setTransform(prev => {
+      const scale = clampScale(nextScale);
+      const clamped = clampPan(prev.x, prev.y, scale);
+      return { ...clamped, scale };
+    });
+  }, [clampPan]);
+
+  /* Jump to the bottom of the board (End key) */
+  const panToBottom = useCallback(() => {
+    setTransform(prev => {
+      const h = viewportRef.current.h || 800;
+      const bottomY = h - TOOLBAR_SPACE_PX - getBoardHeight() * prev.scale;
+      const clamped = clampPan(prev.x, Math.min(32, bottomY), prev.scale);
+      return { ...prev, ...clamped };
+    });
+  }, [clampPan]);
+
+  const panBy = useCallback((dx, dy) => {
+    setTransform(prev => {
+      const clamped = clampPan(prev.x + dx, prev.y + dy, prev.scale);
+      return { ...prev, ...clamped };
+    });
+  }, [clampPan]);
 
   /**
-   * Fit to Width & Center
-   * Default zoom = (canvas width minus 96px) divided by frame width, clamped between 40% and 100%.
-   * Top frame (Hero) is fully visible on load with y = 32px, scrollTop 0.
+   * Fit to container width with 24px margin each side (total 48px), real FRAME_WIDTH = 1120.
    */
   const fitToWidth = useCallback((viewportW, viewportH) => {
     if (!viewportW || viewportW <= 0) return;
-    const availableW = viewportW - 96;
+    viewportRef.current = { w: viewportW, h: viewportH || viewportRef.current.h };
+    const availableW = Math.max(240, viewportW - 48);
     const rawScale = availableW / FRAME_WIDTH;
     const scale = Math.min(1.0, Math.max(0.40, rawScale));
     const x = Math.round((viewportW - FRAME_WIDTH * scale) / 2);
@@ -128,19 +193,23 @@ export default function useCanvasTransform() {
   }, []);
 
   /**
-   * Center on a specific frame (by top coordinate or element)
+   * Center on a specific frame (using real FRAME_WIDTH = 1120)
    */
   const centerFrame = useCallback((frameTop, viewportW, viewportH) => {
+    if (viewportW) {
+      viewportRef.current = { w: viewportW, h: viewportH || viewportRef.current.h };
+    }
     setTransform(prev => {
       const targetY = 60 - (frameTop || 0) * prev.scale;
-      const x = Math.round((viewportW - FRAME_WIDTH * prev.scale) / 2);
+      const vw = viewportW || viewportRef.current.w;
+      const x = Math.round((vw - FRAME_WIDTH * prev.scale) / 2);
+      const clamped = clampPan(x, targetY, prev.scale, vw, viewportH);
       return {
         ...prev,
-        x,
-        y: Math.round(targetY)
+        ...clamped
       };
     });
-  }, []);
+  }, [clampPan]);
 
   const isSpaceHeld = () => spaceHeld.current;
   const isPanningNow = () => isPanning.current;
@@ -155,6 +224,9 @@ export default function useCanvasTransform() {
     zoomIn,
     zoomOut,
     zoomTo100,
+    zoomTo,
+    panBy,
+    panToBottom,
     fitToWidth,
     centerFrame,
     isSpaceHeld,

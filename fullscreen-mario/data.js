@@ -43,8 +43,8 @@ function resetStatsHolder() {
         on_modular: gainLife
       },
       "world": {
-        display_key: "WORLD",
-        value_default: "GOA 1-1",
+        display_key: (typeof window !== "undefined" && window.THEME === "india") ? "CITY" : "WORLD",
+        value_default: (typeof window !== "undefined" && window.THEME === "india") ? "INDIA" : "1-1",
         has_element: true
       },
       "time": {
@@ -99,15 +99,26 @@ function updateDataTime() {
   }
 }
 
-function score(me, amount, appears) {
+function score(me, amount, appears, customLabel) {
   if(amount <= 0) return;
   if(arguments.length == 1) return score(player, me);
   
   if(appears) {
-    var label = "Bug killed (+" + amount + ")";
-    var text = addText(label, me.left, me.top);
-    text.yvel = -unitsized4;
-    TimeHandler.addEvent(killScore, 49, text);
+    var label = customLabel || ("Bug killed (+" + amount + ")");
+    if(typeof window !== "undefined" && window.THEME === "india") {
+      if(!customLabel) {
+        // Mario himself is never a bug: points he earns directly (the flag) get a cheer
+        // and enemies knocked away by the auto get out of its way
+        label = (me && me.player ? "SHABASH! (+" : player.star ? "SIDE PLEASE! (+" : "BUG FIXED! (+") + amount + ")";
+      }
+      if(typeof window.addIndiaScoreFloat === "function") {
+        window.addIndiaScoreFloat(label, me ? me.left : player.left, me ? me.top : player.top);
+      }
+    } else {
+      var text = addText(label, me.left, me.top);
+      text.yvel = -unitsized4;
+      TimeHandler.addEvent(killScore, 49, text);
+    }
   }
   
   amount += StatsHolder.get("score");
@@ -117,6 +128,17 @@ function score(me, amount, appears) {
   }
   
   StatsHolder.set("score", amount);
+}
+
+// Each power-up says what it gives, floating above Mario
+var INDIA_ITEM_LABELS = {
+  Mushroom: "KADAK CHAI! (+1000)",
+  FireFlower: "CHAPPAL POWER! (+1000)",
+  Mushroom1Up: "LADOO! EXTRA LIFE"
+};
+function getIndiaItemLabel(item) {
+  if(typeof window === "undefined" || window.THEME !== "india" || !item) return;
+  return INDIA_ITEM_LABELS[String(item.title).split(" ")[0]];
 }
 
 function killScore(text) {

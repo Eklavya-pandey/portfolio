@@ -58,12 +58,12 @@ export default function CommandPalette({
     { id: 'page-about', label: 'Go to About (Narrative & Skills)', section: 'Navigate', icon: '→', action: () => onNavigateTo('about') },
     { id: 'page-experience', label: 'Go to Experience (Career & Roles)', section: 'Navigate', icon: '→', action: () => onNavigateTo('experience') },
     { id: 'page-contact', label: 'Go to Contact', section: 'Navigate', icon: '→', action: () => onNavigateTo('contact') },
-    { id: 'page-playground', label: 'Go to Playground (Lab)', section: 'Navigate', icon: '→', action: () => onNavigateTo('playground') },
 
     // Themes
     { id: 'thm-default', label: 'Switch to Futuristic Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.EDITORIAL) },
     { id: 'thm-win98', label: 'Switch to Windows 98 Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.WINDOWS98) },
-    { id: 'thm-designfile', label: 'Figma Theme (Active)', section: 'Themes', icon: '✓', action: () => onShowToast && onShowToast('Already viewing Figma theme workspace') },
+    { id: 'thm-gaming', label: 'Switch to Super Naveen Theme', section: 'Themes', icon: '◆', action: () => setTheme(THEMES.GAMING) },
+    { id: 'thm-designfile', label: 'Design File Theme (Active)', section: 'Themes', icon: '✓', action: () => onShowToast && onShowToast('You are already in the Design File theme') },
 
     // Canvas View Controls
     { id: 'view-fit', label: 'Fit Canvas to Screen (Cmd+0)', section: 'View', icon: '⊞', action: onFitCanvas },
@@ -109,11 +109,18 @@ export default function CommandPalette({
     );
   });
 
+  const paletteRef = useRef(null);
+  const openerRef = useRef(null);
+
   useEffect(() => {
     if (isOpen) {
+      openerRef.current = document.activeElement;
       setQuery('');
       setSelectedIndex(0);
       setTimeout(() => inputRef.current?.focus(), 50);
+    } else if (openerRef.current && typeof openerRef.current.focus === 'function') {
+      openerRef.current.focus();
+      openerRef.current = null;
     }
   }, [isOpen]);
 
@@ -129,6 +136,20 @@ export default function CommandPalette({
   const handleKeyDown = (e) => {
     if (e.key === 'Escape') {
       onClose();
+    } else if (e.key === 'Tab' && paletteRef.current) {
+      const focusable = Array.from(
+        paletteRef.current.querySelectorAll('input, button, [tabindex]:not([tabindex="-1"])')
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredCommands.length));
@@ -164,7 +185,7 @@ export default function CommandPalette({
 
   return (
     <div className="df-cmd-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label="Command Menu">
-      <div className="df-cmd-palette" onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
+      <div ref={paletteRef} className="df-cmd-palette" onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
         <div className="df-cmd-input-wrap">
           <input
             ref={inputRef}

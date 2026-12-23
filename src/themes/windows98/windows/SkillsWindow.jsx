@@ -109,7 +109,7 @@ export default function SkillsWindow({
           <div
             style={{
               color: 'black',
-              fontSize: '11px',
+              fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,
             }}
@@ -162,7 +162,7 @@ export default function SkillsWindow({
               <div
                 style={{
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                 }}
@@ -235,8 +235,8 @@ export default function SkillsWindow({
           </div>
           <div
             style={{
-              color: '#808080',
-              fontSize: '11px',
+              color: '#404040',
+              fontSize: '12px',
               fontFamily: 'Inter, sans-serif',
               fontStyle: 'italic',
               fontWeight: 400,

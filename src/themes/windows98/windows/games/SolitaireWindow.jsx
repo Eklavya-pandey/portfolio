@@ -119,8 +119,8 @@ function CardView({
           lineHeight: '10px',
         }}
       >
-        <span style={{ fontSize: '11px', fontWeight: 'bold' }}>{card.label}</span>
-        <span style={{ fontSize: '11px' }}>{card.symbol}</span>
+        <span style={{ fontSize: '12px', fontWeight: 'bold' }}>{card.label}</span>
+        <span style={{ fontSize: '12px' }}>{card.symbol}</span>
       </div>
 
       {/* Center Symbol */}
@@ -151,8 +151,8 @@ function CardView({
           lineHeight: '10px',
         }}
       >
-        <span style={{ fontSize: '11px', fontWeight: 'bold' }}>{card.label}</span>
-        <span style={{ fontSize: '11px' }}>{card.symbol}</span>
+        <span style={{ fontSize: '12px', fontWeight: 'bold' }}>{card.label}</span>
+        <span style={{ fontSize: '12px' }}>{card.symbol}</span>
       </div>
     </div>
   );
@@ -845,7 +845,7 @@ export default function SolitaireWindow({
                 minWidth: '220px',
                 textAlign: 'center',
                 fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-                fontSize: '11px',
+                fontSize: '12px',
               }}
             >
               <div
@@ -874,7 +874,7 @@ export default function SolitaireWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                     cursor: 'pointer',
                   }}
@@ -910,7 +910,7 @@ export default function SolitaireWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -999,7 +999,7 @@ export default function SolitaireWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >

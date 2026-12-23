@@ -7,7 +7,7 @@ import {
   SKILL_GROUPS,
   EDITORIAL_CONTENT
 } from '../designfileData';
-import { CadCrossBox, IconArrow } from '../../editorial/components/EditorialIcons';
+import { SectionIcon, IconArrow } from '../../editorial/components/EditorialIcons';
 import { FONT_PRESETS } from '../../editorial/components/EditorialFontSwapper';
 import EditorialTypingTest from '../../editorial/components/EditorialTypingTest';
 import EditorialAsciiArt from '../../editorial/components/EditorialAsciiArt';
@@ -77,7 +77,8 @@ export default function CanvasFrame({
   copiedEmail,
   onCopyEmail,
   onNavigatePage,
-  isMobileLayout = false
+  isMobileLayout = false,
+  isEditMode = false
 }) {
   const frameRef = useRef(null);
   const [frameDimensions, setFrameDimensions] = useState({ w: 1024, h: 480 });
@@ -145,8 +146,9 @@ export default function CanvasFrame({
       // Cmd/Ctrl+click on a link opens it
       return;
     }
-    if (isEntered) {
-      // Content is interactive
+    if (isEntered || ((!isEditMode || isMobileLayout) && e.target?.closest('a, button, input, textarea, select'))) {
+      // Content is interactive on first click in view mode & on mobile
+      e.stopPropagation();
       return;
     }
     e.preventDefault();
@@ -208,7 +210,7 @@ export default function CanvasFrame({
             <div className="editorial-hero-left">
               <div className="editorial-hero-left-top">
                 <div className="editorial-hero-tagline-wrap">
-                  <CadCrossBox size={24} className="editorial-hero-cad-box" />
+                  <SectionIcon name="designer" size={24} className="editorial-hero-cad-box" />
                   <span className="editorial-hero-status-pill">{EDITORIAL_CONTENT.hero.pill}</span>
                 </div>
 
@@ -457,11 +459,11 @@ export default function CanvasFrame({
             <div className="editorial-about-teaser-card">
               <div className="editorial-about-teaser-left">
                 <div className="editorial-about-teaser-header">
-                  <CadCrossBox size={22} className="editorial-about-teaser-icon" />
+                  <SectionIcon name="about" size={22} className="editorial-about-teaser-icon" />
                   <span className="editorial-about-teaser-tag">WHO I AM</span>
                 </div>
                 <p className="editorial-about-teaser-bio">
-                  Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products. At Neo I lead UX for a stock-trading app, own design QA across Android and iOS, and built a cross-platform design system.
+                  Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products. At Neo I led UX for an AI voice-based trading app, built a cross-platform design system, and am now designing a mutual fund portal for the web.
                 </p>
                 <div className="editorial-about-teaser-chips">
                   {['FIGMA', 'INTERACTION DESIGN', 'DESIGN QA', 'UX RESEARCH', 'PRODUCT STRATEGY'].map((keyword) => (
@@ -601,7 +603,7 @@ export default function CanvasFrame({
           <section className="editorial-bottom-cta">
             <div className="editorial-cta-left">
               <div className="editorial-section-tag" style={{ marginBottom: 12 }}>
-                <CadCrossBox size={24} className="editorial-cta-cad-box" />
+                <SectionIcon name="contact" size={24} className="editorial-cta-cad-box" />
                 <span className="editorial-section-indicator" />
                 <span className="editorial-section-title">
                   {EDITORIAL_CONTENT.sections.contact}
@@ -612,7 +614,7 @@ export default function CanvasFrame({
                 LET'S DESIGN WHAT'S NEXT.
               </h2>
               <p className="editorial-cta-sub">
-                Open to full-time Product Designer roles and select contracts.
+                Open to full-time Senior Product Designer roles and select contracts.
               </p>
             </div>
 
@@ -652,7 +654,7 @@ export default function CanvasFrame({
         return (
           <section className="editorial-page-hero">
             <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-              <CadCrossBox size={24} className="editorial-hero-cad-box" />
+              <SectionIcon name="work" size={24} className="editorial-hero-cad-box" />
               <span className="editorial-section-indicator" />
               <span className="editorial-section-title">
                 {EDITORIAL_CONTENT.sections.allWork}
@@ -817,7 +819,7 @@ export default function CanvasFrame({
         return (
           <section className="editorial-page-hero">
             <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-              <CadCrossBox size={24} className="editorial-hero-cad-box" />
+              <SectionIcon name="about" size={24} className="editorial-hero-cad-box" />
               <span className="editorial-section-indicator" />
               <span className="editorial-section-title">
                 {EDITORIAL_CONTENT.sections.aboutMe}
@@ -826,10 +828,10 @@ export default function CanvasFrame({
             </div>
 
             <h1 className="editorial-page-headline">
-              PRODUCT DESIGNER.
+              SENIOR PRODUCT DESIGNER.
             </h1>
             <p className="editorial-page-lead" style={{ fontSize: '18px', color: '#2B2B2A', lineHeight: 1.6, maxWidth: '780px' }}>
-              5 years designing web and mobile products, from stock trading apps to mutual fund modules and wealth dashboards.
+              5 years designing fintech for web and mobile, from an AI voice-based trading app to mutual funds and wealth dashboards.
             </p>
 
             <div className="editorial-about-hero-actions">
@@ -878,10 +880,10 @@ export default function CanvasFrame({
                     Engineer-turned-designer. B.Tech in Civil Engineering, now 5 years designing digital products.
                   </p>
                   <p className="editorial-whoiam-p">
-                    At Neo I lead UX for a stock-trading app, own design QA across Android and iOS, and built a cross-platform design system.
+                    At Neo I led UX for an AI voice-based trading app, built a cross-platform design system, and am now designing a mutual fund portal for the web.
                   </p>
                   <p className="editorial-whoiam-p">
-                    I work close to engineering and increasingly scope features and run research for internal tools.
+                    I work close to engineering, lead design QA on Android and iOS, and increasingly scope features and run research for internal tools.
                   </p>
                 </div>
 
@@ -1066,7 +1068,7 @@ export default function CanvasFrame({
         return (
           <section className="editorial-page-hero">
             <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-              <CadCrossBox size={24} className="editorial-hero-cad-box" />
+              <SectionIcon name="playground" size={24} className="editorial-hero-cad-box" />
               <span className="editorial-section-indicator" />
               <span className="editorial-section-title">
                 {EDITORIAL_CONTENT.sections.playground}
@@ -1170,7 +1172,7 @@ export default function CanvasFrame({
         return (
           <section className="editorial-page-hero">
             <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-              <CadCrossBox size={24} className="editorial-hero-cad-box" />
+              <SectionIcon name="contact" size={24} className="editorial-hero-cad-box" />
               <span className="editorial-section-indicator" />
               <span className="editorial-section-title">
                 {EDITORIAL_CONTENT.sections.contact}
@@ -1182,7 +1184,7 @@ export default function CanvasFrame({
               LET'S DESIGN WHAT'S NEXT.
             </h1>
             <p className="editorial-page-lead" style={{ fontSize: '18px', color: '#2B2B2A', lineHeight: 1.6, maxWidth: '780px' }}>
-              Open to full-time Product Designer roles and select contracts.
+              Open to full-time Senior Product Designer roles and select contracts.
             </p>
           </section>
         );
@@ -1219,7 +1221,7 @@ export default function CanvasFrame({
                 <div>
                   <div style={{ fontSize: 11, color: '#888', marginBottom: 6 }}>SOCIALS & RESUME:</div>
                   <div style={{ display: 'flex', gap: 10 }}>
-                    <a href="https://linkedin.com/in/naveen-pandey" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--df-canvas-blue)', fontSize: 12 }}>LinkedIn</a>
+                    <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--df-canvas-blue)', fontSize: 12 }}>LinkedIn</a>
                     <a href="https://github.com/naveen85pandey" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--df-canvas-blue)', fontSize: 12 }}>GitHub</a>
                     <a href="/assets/Naveen_Pandey_CV.pdf" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--df-canvas-blue)', fontSize: 12 }}>Download CV</a>
                   </div>
@@ -1273,13 +1275,21 @@ export default function CanvasFrame({
   const getElemClass = (id, baseClass = '') =>
     `${baseClass} df-selectable-card ${isElemSelected(id) ? 'df-selected' : ''}`.trim();
 
+  const directInteract = !isEditMode || isMobileLayout || isEntered;
+
   const handleAction = (layerId, e, navTarget) => {
-    if (isEntered) {
+    if (directInteract) {
       if (navTarget) {
         e.preventDefault();
+        e.stopPropagation();
         onNavigatePage && onNavigatePage(navTarget);
+        return;
       }
-      return;
+      const interactive = e.target?.closest('a, button, input, textarea, select, label');
+      if (interactive) {
+        e.stopPropagation();
+        return;
+      }
     }
     handleCardClick(layerId, e.currentTarget, e);
   };
@@ -1305,7 +1315,7 @@ export default function CanvasFrame({
         id="hdr-loc"
         onClick={(e) => handleAction('hdr-loc', e)}
       >
-        PRODUCT DESIGNER<br />GOA, INDIA
+        SENIOR PRODUCT DESIGNER<br />GOA, INDIA
       </div>
       <nav
         className={getElemClass('hdr-nav', 'dc')}
@@ -1343,12 +1353,7 @@ export default function CanvasFrame({
         id="hdr-cv"
         href="/assets/Naveen_Pandey_CV.pdf"
         download="Naveen_Pandey_CV.pdf"
-        onClick={(e) => {
-          if (!isEntered) {
-            e.preventDefault();
-            handleCardClick('hdr-cv', e.currentTarget, e);
-          }
-        }}
+        onClick={(e) => handleAction('hdr-cv', e)}
       >
         DOWNLOAD CV <span aria-hidden="true">↓</span>
       </a>
@@ -1390,8 +1395,9 @@ export default function CanvasFrame({
             type="button"
             className="btn"
             onClick={(e) => {
-              if (isEntered) {
+              if (directInteract) {
                 e.preventDefault();
+                e.stopPropagation();
                 onCopyEmail && onCopyEmail();
               } else {
                 handleCardClick('cta-email', e.currentTarget, e);
@@ -1410,30 +1416,20 @@ export default function CanvasFrame({
         <span className="lbl">FIND ME</span>
         <div className="soc">
           <a
-            href="https://linkedin.com/in/naveen-pandey"
+            href="https://linkedin.com/in/naveen-pandey85/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            onClick={(e) => {
-              if (!isEntered) {
-                e.preventDefault();
-                handleCardClick('cta-socials', e.currentTarget, e);
-              }
-            }}
+            onClick={(e) => handleAction('cta-socials', e)}
           >
             <span>LINKEDIN</span> <span aria-hidden="true">↗</span>
           </a>
           <a
-            href="https://behance.net"
+            href="https://behance.net/naveen_pandey"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Behance"
-            onClick={(e) => {
-              if (!isEntered) {
-                e.preventDefault();
-                handleCardClick('cta-socials', e.currentTarget, e);
-              }
-            }}
+            onClick={(e) => handleAction('cta-socials', e)}
           >
             <span>BEHANCE</span> <span aria-hidden="true">↗</span>
           </a>
@@ -1442,12 +1438,7 @@ export default function CanvasFrame({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            onClick={(e) => {
-              if (!isEntered) {
-                e.preventDefault();
-                handleCardClick('cta-socials', e.currentTarget, e);
-              }
-            }}
+            onClick={(e) => handleAction('cta-socials', e)}
           >
             <span>WHATSAPP</span> <span aria-hidden="true">↗</span>
           </a>
@@ -1488,7 +1479,7 @@ export default function CanvasFrame({
                     id="hero-tag"
                     onClick={(e) => handleAction('hero-tag', e)}
                   >
-                    <i className="sq" />Product designer for trading and wealth apps.
+                    <i className="sq" />Senior product designer for trading and wealth apps.
                   </p>
                   <div
                     className={getElemClass('hero-ctas', 'btns')}
@@ -1507,12 +1498,7 @@ export default function CanvasFrame({
                       className="btn"
                       href="/assets/Naveen_Pandey_CV.pdf"
                       download="Naveen_Pandey_CV.pdf"
-                      onClick={(e) => {
-                        if (!isEntered) {
-                          e.preventDefault();
-                          handleCardClick('hero-ctas', e.currentTarget, e);
-                        }
-                      }}
+                      onClick={(e) => handleAction('hero-ctas', e)}
                     >
                       DOWNLOAD CV <span aria-hidden="true">↓</span>
                     </a>
@@ -1529,7 +1515,7 @@ export default function CanvasFrame({
                     <span className="fact-no">01</span>
                     <div className="fact-text">
                       <b>TRADING AND WEALTH APPS</b>
-                      <span>Stock trading app and mutual fund modules</span>
+                      <span>AI voice-based trading app and mutual funds</span>
                     </div>
                   </div>
                   <div className="fact-item">
@@ -1672,7 +1658,7 @@ export default function CanvasFrame({
                       <b>STOCK TRADING APP</b>
                       <small>FINTECH / MOBILE</small>
                       <p className="prob-line">
-                        Traders needed fast, precise order flow on mobile.
+                        An AI voice-based trading app for Android and iOS.
                       </p>
                       <span className="metric-pill">2 platforms / ANDROID + iOS</span>
                     </div>
@@ -1864,7 +1850,7 @@ export default function CanvasFrame({
     const getWorkProjectDesc = (p, idx) => {
       if (p.problemLine) return p.problemLine;
       if (p.id === 'stock-trading-app' || idx === 0) {
-        return 'Traders needed fast, precise order flow on mobile.';
+        return 'An AI voice-based trading app for Android and iOS.';
       }
       if (p.id === 'investment-modules' || idx === 1) {
         return 'Investors had no single place to discover funds, options and baskets.';
@@ -1906,7 +1892,7 @@ export default function CanvasFrame({
               </div>
               <div className="cell" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '24px' }}>
                 <div>
-                  <span className="lbl" style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.06em', color: 'var(--grey)', textTransform: 'uppercase' }}>
+                  <span className="lbl" style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.06em', color: 'var(--grey)', textTransform: 'uppercase' }}>
                     SHOWING {filteredProjects.length} OF {PROJECTS.length} PROJECTS
                   </span>
                 </div>
@@ -2023,9 +2009,9 @@ export default function CanvasFrame({
             {/* 1. ABOUT HERO */}
             <section className="row about-hero" style={{ gridTemplateColumns: '1.08fr 1fr' }}>
               <div className="cell hl about-hero-hl" style={{ justifyContent: 'flex-start', gap: 18 }}>
-                <h1 className="disp xl2" style={{ margin: 0 }}>PRODUCT<br />DESIGNER.</h1>
+                <h1 className="disp xl2" style={{ margin: 0 }}>SENIOR<br />PRODUCT<br />DESIGNER.</h1>
                 <p className="intro" style={{ fontSize: 17, lineHeight: 1.5, textTransform: 'none', fontWeight: 500, margin: 0 }}>
-                  5 years designing web and mobile products, from stock trading apps to mutual fund modules and wealth dashboards.
+                  5 years designing fintech for web and mobile, from an AI voice-based trading app to mutual funds and wealth dashboards.
                 </p>
                 <div className="btns" style={{ marginTop: 6 }}>
                   <a
@@ -2064,7 +2050,7 @@ export default function CanvasFrame({
                   </div>
                   <div className="spec-item">
                     <span className="k">FOCUS</span>
-                    <span className="v">Trading apps, design systems and internal tools</span>
+                    <span className="v">Trading and wealth, design systems, internal tools</span>
                   </div>
                   <div className="spec-item">
                     <span className="k">AVAILABILITY</span>
@@ -2134,7 +2120,11 @@ export default function CanvasFrame({
                   <ul className="exp-bullets">
                     <li className="exp-bullet">
                       <span className="exp-marker" aria-hidden="true" />
-                      <span>Trading app UX for Android and iOS.</span>
+                      <span>AI voice-based trading app for Android and iOS.</span>
+                    </li>
+                    <li className="exp-bullet">
+                      <span className="exp-marker" aria-hidden="true" />
+                      <span>Mutual fund portal for the web, in progress.</span>
                     </li>
                     <li className="exp-bullet">
                       <span className="exp-marker" aria-hidden="true" />
@@ -2142,13 +2132,13 @@ export default function CanvasFrame({
                     </li>
                     <li className="exp-bullet">
                       <span className="exp-marker" aria-hidden="true" />
-                      <span>Two internal tools: invoicing and an AI chatbot.</span>
+                      <span>Two internal tools: invoicing, and an AI chatbot now live in the company.</span>
                     </li>
                   </ul>
                   <div className="exp-chips">
                     <span className="exp-chip">Figma</span>
                     <span className="exp-chip">Design Systems</span>
-                    <span className="exp-chip">Design QA</span>
+                    <span className="exp-chip">Conversation Design</span>
                     <span className="exp-chip">Interaction Design</span>
                     <span className="exp-chip">UX Research</span>
                     <span className="exp-chip">iOS / Android</span>
@@ -2379,7 +2369,7 @@ export default function CanvasFrame({
                 </div>
                 <p className="cert-verify">
                   Need verification? Reach me on{' '}
-                  <a href="https://linkedin.com/in/naveen-pandey" target="_blank" rel="noopener noreferrer">
+                  <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noopener noreferrer">
                     LinkedIn
                   </a>.
                 </p>
@@ -2515,7 +2505,7 @@ export default function CanvasFrame({
               >
                 <h1 className="disp xl2">HIRING A FINTECH<br />DESIGNER?<br />TALK TO ME.</h1>
                 <p className="intro" style={{ fontSize: 17, lineHeight: 1.5, textTransform: 'none', fontWeight: 500 }}>
-                  Product designer for trading apps, design systems and internal tools. Open to full-time roles and select contracts.
+                  Senior product designer for trading and wealth products, design systems and internal tools. Open to full-time roles and select contracts.
                 </p>
               </div>
               <div
@@ -2564,7 +2554,7 @@ export default function CanvasFrame({
                   <span className="lbl">CONTACT DETAILS</span>
                   <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 18 }}>
                     <div>
-                      <small style={{ fontSize: 11, fontWeight: 800, color: 'var(--grey)', letterSpacing: '.08em', display: 'block' }}>EMAIL ADDRESS</small>
+                      <small style={{ fontSize: 13, fontWeight: 800, color: 'var(--grey)', letterSpacing: '.08em', display: 'block' }}>EMAIL ADDRESS</small>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 4 }}>
                         <a
                           href="mailto:naveen85pandey@gmail.com"
@@ -2587,7 +2577,7 @@ export default function CanvasFrame({
                       </div>
                     </div>
                     <div>
-                      <small style={{ fontSize: 11, fontWeight: 800, color: 'var(--grey)', letterSpacing: '.08em', display: 'block' }}>BASE</small>
+                      <small style={{ fontSize: 13, fontWeight: 800, color: 'var(--grey)', letterSpacing: '.08em', display: 'block' }}>BASE</small>
                       <p style={{ fontSize: 13, fontWeight: 700, marginTop: 4, textTransform: 'none' }}>
                         Goa, India (UTC +5:30)
                       </p>
@@ -2599,7 +2589,7 @@ export default function CanvasFrame({
                   <span className="lbl">FIND ME</span>
                   <div className="soc" style={{ marginTop: 10 }}>
                     <a
-                      href="https://linkedin.com/in/naveen-pandey"
+                      href="https://linkedin.com/in/naveen-pandey85/"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
@@ -2607,7 +2597,7 @@ export default function CanvasFrame({
                       <span>LINKEDIN</span> <span aria-hidden="true">↗</span>
                     </a>
                     <a
-                      href="https://behance.net"
+                      href="https://behance.net/naveen_pandey"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Behance"
@@ -2636,7 +2626,21 @@ export default function CanvasFrame({
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (onCopyEmail) onCopyEmail();
+                    const form = e.currentTarget;
+                    const nameVal = form.elements.name?.value?.trim() || '';
+                    const emailVal = form.elements.email?.value?.trim() || '';
+                    const engVal = form.elements.engagement?.value || '';
+                    const msgVal = form.elements.message?.value?.trim() || '';
+                    const subject = encodeURIComponent(`Portfolio Inquiry from ${nameVal || 'Visitor'}`);
+                    const body = encodeURIComponent(
+                      `From: ${nameVal} (${emailVal})\n${engVal ? `Type: ${engVal}\n` : ''}\n${msgVal}`
+                    );
+                    window.location.href = `mailto:naveen85pandey@gmail.com?subject=${subject}&body=${body}`;
+                    const statusEl = form.querySelector('.df-form-status');
+                    if (statusEl) {
+                      statusEl.textContent = 'Opening your email app with your message pre-filled. Please press Send there.';
+                      statusEl.style.display = 'block';
+                    }
                   }}
                   style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
                 >
@@ -2644,6 +2648,8 @@ export default function CanvasFrame({
                     <label htmlFor="ed-name">NAME OR COMPANY *</label>
                     <input
                       id="ed-name"
+                      name="name"
+                      autoComplete="name"
                       type="text"
                       className="form-field"
                       placeholder="Your name or company"
@@ -2655,6 +2661,8 @@ export default function CanvasFrame({
                     <label htmlFor="ed-email">EMAIL *</label>
                     <input
                       id="ed-email"
+                      name="email"
+                      autoComplete="email"
                       type="email"
                       className="form-field"
                       placeholder="you@company.com"
@@ -2666,6 +2674,7 @@ export default function CanvasFrame({
                     <label htmlFor="ed-engagement">ENGAGEMENT TYPE (OPTIONAL)</label>
                     <select
                       id="ed-engagement"
+                      name="engagement"
                       className="form-field"
                       defaultValue=""
                     >
@@ -2681,6 +2690,7 @@ export default function CanvasFrame({
                     <label htmlFor="ed-msg">MESSAGE *</label>
                     <textarea
                       id="ed-msg"
+                      name="message"
                       rows={4}
                       className="form-field"
                       placeholder="Tell me about your project"
@@ -2695,8 +2705,9 @@ export default function CanvasFrame({
                   >
                     SEND MESSAGE <span aria-hidden="true">↗</span>
                   </button>
+                  <div className="df-form-status" role="status" aria-live="polite" style={{ display: 'none', fontSize: '13px', fontWeight: 600, color: '#1E1E1E', padding: '10px', border: '1px solid #1E1E1E', background: '#FFEB3B' }} />
                   <div className="form-subnote">
-                    <p>Sent directly to my inbox</p>
+                    <p>Opens your email app to send.</p>
                     <p>
                       Form not working?{' '}
                       <a href="mailto:naveen85pandey@gmail.com" className="form-fallback-link">

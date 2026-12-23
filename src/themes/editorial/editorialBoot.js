@@ -109,18 +109,41 @@
     // Unlock body scroll
     document.body.style.overflow = prevOverflow;
 
-    try {
-      if (window.__editorialMusic) {
-        window.__editorialMusic.play({ fallbackMuted: false });
-      }
-    } catch (err) {}
-
     // Clean up DOM after shutter animation (380ms)
     setTimeout(() => {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       document.documentElement.classList.add('nd-boot-hidden');
       window.dispatchEvent(new CustomEvent('boot:done'));
     }, 380);
+  }
+
+  // 5b. ENTER: browsers only allow sound after a click, tap or key press, so the intro ends on one
+  // Shared case study links open straight away
+  const waitForEnter = !window.location.pathname.startsWith('/work/');
+
+  function showEnter() {
+    if (finished) return;
+    window.removeEventListener('keydown', handleSkip, { capture: true });
+    overlay.removeEventListener('click', handleSkip);
+    overlay.removeEventListener('touchstart', handleSkip);
+
+    const music = window.__editorialMusic;
+    if (music && music.audio) music.audio.preload = 'auto';
+
+    const box = document.createElement('div');
+    box.className = 'nd-boot-enter';
+    box.innerHTML =
+      '<button type="button" class="nd-boot-enter-btn">ENTER</button>' +
+      '<button type="button" class="nd-boot-silent-btn" data-no-sound>Enter without sound</button>';
+    const [enterBtn, silentBtn] = box.querySelectorAll('button');
+    enterBtn.addEventListener('click', handleSkip);
+    silentBtn.addEventListener('click', () => {
+      if (window.__editorialMusic) window.__editorialMusic.mute();
+      finishShutter(true);
+    });
+    overlay.classList.add('is-ready');
+    overlay.appendChild(box);
+    enterBtn.focus({ preventScroll: true });
   }
 
   // 6. Skip Handler (Click, Tap, Any Key)
@@ -203,7 +226,8 @@
 
     if (progress >= 100 && (elapsed >= MIN_TIME && (isPageReady || elapsed >= MAX_TIME))) {
       setTimeout(() => {
-        finishShutter(false);
+        if (waitForEnter) showEnter();
+        else finishShutter(false);
       }, 120);
       return;
     }

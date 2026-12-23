@@ -48,6 +48,12 @@ export function ThemeProvider({ children }) {
         if (typeof window !== 'undefined') {
           sessionStorage.setItem('naveen_portfolio_theme', newTheme);
           localStorage.setItem('naveen_portfolio_theme', newTheme);
+          // Keep ?theme= in step, otherwise a reload brings the previous theme back
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('theme')) {
+            url.searchParams.set('theme', newTheme);
+            window.history.replaceState(window.history.state, '', url);
+          }
         }
       } catch {
         // Fallback

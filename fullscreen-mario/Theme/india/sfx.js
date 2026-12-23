@@ -262,6 +262,11 @@
           playTone(240, "triangle", 0.22, 0.35, 0.01, 80);
           break;
 
+        case "Fireball":
+          // Short quiet flying chappal whoosh (< 0.16s)
+          playTone(620, "triangle", 0.12, 0.14, 0.001, 180);
+          break;
+
         case "Gain Life":
           [392, 523, 659, 783].forEach(function(f, i) {
             setTimeout(function() {

@@ -180,6 +180,21 @@ export default function MinesweeperWindow({
   const [showCustomDialog, setShowCustomDialog] = useState(false);
   const [showAboutDialog, setShowAboutDialog] = useState(false);
 
+  // Phones get bigger cells (up to 36px), desktop keeps the classic 16px
+  const [viewportW, setViewportW] = useState(() => window.innerWidth);
+  useEffect(() => {
+    const handleResize = () => setViewportW(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+  const availW = viewportW - 32;
+  const cellSize = viewportW <= 768
+    ? Math.max(28, Math.min(36, Math.floor((availW - 6) / config.cols)))
+    : 16;
+  const gridW = config.cols * cellSize + 6;
+  const isGridWide = viewportW <= 768 && gridW > availW;
+  const cellFont = cellSize > 16 ? '18px' : '12px';
+
   const [customRows, setCustomRows] = useState(9);
   const [customCols, setCustomCols] = useState(9);
   const [customMines, setCustomMines] = useState(10);
@@ -615,7 +630,8 @@ export default function MinesweeperWindow({
             background: '#C0C0C0',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'center',
+            alignItems: isGridWide ? 'flex-start' : 'center',
+            overflowX: isGridWide ? 'auto' : undefined,
             boxSizing: 'border-box',
             userSelect: 'none',
             fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
@@ -627,7 +643,7 @@ export default function MinesweeperWindow({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              width: `${config.cols * 16 + 6}px`,
+              width: `${isGridWide ? availW : gridW}px`,
               padding: '4px 6px',
               background: '#C0C0C0',
               border: '2px solid',
@@ -678,8 +694,8 @@ export default function MinesweeperWindow({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: `repeat(${config.cols}, 16px)`,
-                gridTemplateRows: `repeat(${config.rows}, 16px)`,
+                gridTemplateColumns: `repeat(${config.cols}, ${cellSize}px)`,
+                gridTemplateRows: `repeat(${config.rows}, ${cellSize}px)`,
               }}
             >
               {grid.map((row, r) =>
@@ -710,8 +726,8 @@ export default function MinesweeperWindow({
                       }}
                       onContextMenu={(e) => handleRightClick(e, r, c)}
                       style={{
-                        width: '16px',
-                        height: '16px',
+                        width: `${cellSize}px`,
+                        height: `${cellSize}px`,
                         boxSizing: 'border-box',
                         // Raised 2px bevel for unrevealed, flat 1px grey border for revealed
                         border: isRevealed ? '1px solid #7B7B7B' : '2px solid',
@@ -725,7 +741,7 @@ export default function MinesweeperWindow({
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontFamily: "'Courier New', Courier, monospace",
-                        fontSize: '11px',
+                        fontSize: cellFont,
                         fontWeight: 'bold',
                         color: getNumberColor(cell.neighborMines),
                         cursor: 'default',
@@ -733,13 +749,13 @@ export default function MinesweeperWindow({
                       }}
                     >
                       {cell.isFlagged && !cell.isRevealed ? (
-                        <span style={{ color: '#FF0000', fontSize: '10px' }}>🚩</span>
+                        <span style={{ color: '#FF0000', fontSize: cellFont }}>🚩</span>
                       ) : cell.isQuestion && !cell.isRevealed ? (
-                        <span style={{ color: '#000000', fontSize: '11px', fontWeight: 'bold' }}>?</span>
+                        <span style={{ color: '#000000', fontSize: cellFont, fontWeight: 'bold' }}>?</span>
                       ) : cell.isFalseFlag ? (
-                        <span style={{ color: '#CC0000', fontSize: '11px' }}>❌</span>
+                        <span style={{ color: '#CC0000', fontSize: cellFont }}>❌</span>
                       ) : cell.isRevealed && cell.isMine ? (
-                        <span style={{ fontSize: '10px' }}>💣</span>
+                        <span style={{ fontSize: cellFont }}>💣</span>
                       ) : cell.isRevealed && cell.neighborMines > 0 ? (
                         cell.neighborMines
                       ) : null}
@@ -775,7 +791,7 @@ export default function MinesweeperWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -793,7 +809,7 @@ export default function MinesweeperWindow({
               <span>Fastest Mine Sweepers</span>
             </div>
             <div style={{ padding: '12px 14px' }}>
-              <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse' }}>
+              <table style={{ width: '100%', fontSize: '12px', borderCollapse: 'collapse' }}>
                 <tbody>
                   <tr>
                     <td>Beginner:</td>
@@ -823,7 +839,7 @@ export default function MinesweeperWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
                     cursor: 'pointer',
                   }}
@@ -859,7 +875,7 @@ export default function MinesweeperWindow({
                 '1px 1px 0px #FFFFFF inset, -1px -1px 0px #000000 inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',
               padding: '3px',
               fontFamily: "var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif)",
-              fontSize: '11px',
+              fontSize: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -916,7 +932,7 @@ export default function MinesweeperWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >
@@ -931,7 +947,7 @@ export default function MinesweeperWindow({
                     boxShadow:
                       '1px 1px 0px #DFDFDF inset, -1px -1px 0px #7F7F7F inset, 1px 1px 0px white, -1px -1px 0px black',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     cursor: 'pointer',
                   }}
                 >

@@ -416,7 +416,7 @@ export default function WinampWindow({
                   border: '1px solid #1E3A28',
                   padding: '2px 4px',
                   color: '#00FF41',
-                  fontSize: '10px',
+                  fontSize: '12px',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'clip',
@@ -428,7 +428,7 @@ export default function WinampWindow({
               </div>
 
               {/* KBPS / KHZ Indicator */}
-              <div style={{ color: '#00FF41', fontSize: '9px', fontWeight: 700 }}>
+              <div style={{ color: '#00FF41', fontSize: '12px', fontWeight: 700 }}>
                 128k
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function WinampWindow({
                   border: '1px solid #1E3A28',
                 }}
               />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '9px', color: '#00FF41' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '12px', color: '#00FF41' }}>
                 <span>{isPlaying ? 'PLAY' : 'STOP'}</span>
                 <span>STEREO</span>
               </div>
@@ -472,7 +472,7 @@ export default function WinampWindow({
           </div>
 
           {/* Volume and Balance Sliders */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px', fontSize: '9px', color: '#B0B0B0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px', fontSize: '12px', color: '#B0B0B0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <span>VOL</span>
               <input
@@ -506,7 +506,7 @@ export default function WinampWindow({
               <button
                 onClick={handlePrev}
                 title="Previous"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 |◀
               </button>
@@ -514,7 +514,7 @@ export default function WinampWindow({
               <button
                 onClick={handlePlay}
                 title="Play"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 ▶
               </button>
@@ -522,7 +522,7 @@ export default function WinampWindow({
               <button
                 onClick={handlePause}
                 title="Pause"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 ❚❚
               </button>
@@ -530,7 +530,7 @@ export default function WinampWindow({
               <button
                 onClick={handleStop}
                 title="Stop"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 ■
               </button>
@@ -538,7 +538,7 @@ export default function WinampWindow({
               <button
                 onClick={handleNext}
                 title="Next"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 ▶|
               </button>
@@ -548,7 +548,7 @@ export default function WinampWindow({
                   if (fileInputRef.current) fileInputRef.current.click();
                 }}
                 title="Eject (Open File)"
-                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '10px', cursor: 'pointer' }}
+                style={{ width: '23px', height: '18px', background: '#3A3F45', border: '1px solid #1C1E22', color: '#FFF', fontSize: '12px', cursor: 'pointer' }}
               >
                 ⏏
               </button>
@@ -564,7 +564,7 @@ export default function WinampWindow({
                   background: showEq ? '#00FF41' : '#3A3F45',
                   color: showEq ? '#000' : '#FFF',
                   border: '1px solid #1C1E22',
-                  fontSize: '9px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -580,7 +580,7 @@ export default function WinampWindow({
                   background: showPlaylist ? '#00FF41' : '#3A3F45',
                   color: showPlaylist ? '#000' : '#FFF',
                   border: '1px solid #1C1E22',
-                  fontSize: '9px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -596,7 +596,7 @@ export default function WinampWindow({
                   background: '#3A3F45',
                   color: '#FFFF00',
                   border: '1px solid #1C1E22',
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -630,7 +630,7 @@ export default function WinampWindow({
                       background: eqOn ? '#00FF41' : '#3A3F45',
                       color: eqOn ? '#000' : '#FFF',
                       border: '1px solid #111',
-                      fontSize: '9px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -644,14 +644,14 @@ export default function WinampWindow({
                       background: eqAuto ? '#00FF41' : '#3A3F45',
                       color: eqAuto ? '#000' : '#FFF',
                       border: '1px solid #111',
-                      fontSize: '9px',
+                      fontSize: '12px',
                       cursor: 'pointer',
                     }}
                   >
                     AUTO
                   </button>
                 </div>
-                <span style={{ fontSize: '9px', color: '#00FF41', fontWeight: 700 }}>
+                <span style={{ fontSize: '12px', color: '#00FF41', fontWeight: 700 }}>
                   WINAMP EQUALIZER
                 </span>
               </div>
@@ -674,7 +674,7 @@ export default function WinampWindow({
                       accentColor: '#00FF41',
                     }}
                   />
-                  <span style={{ fontSize: '7px', color: '#AAA' }}>PRE</span>
+                  <span style={{ fontSize: '12px', color: '#AAA' }}>PRE</span>
                 </div>
 
                 {/* 10 Bands */}
@@ -701,7 +701,7 @@ export default function WinampWindow({
                         accentColor: '#00FF41',
                       }}
                     />
-                    <span style={{ fontSize: '7px', color: '#AAA' }}>{lbl}</span>
+                    <span style={{ fontSize: '12px', color: '#AAA' }}>{lbl}</span>
                   </div>
                 ))}
               </div>
@@ -724,11 +724,11 @@ export default function WinampWindow({
                 overflowY: 'auto',
               }}
             >
-              <div style={{ color: '#00FF41', fontSize: '9px', fontWeight: 700, borderBottom: '1px solid #1E3A28', paddingBottom: '2px' }}>
+              <div style={{ color: '#00FF41', fontSize: '12px', fontWeight: 700, borderBottom: '1px solid #1E3A28', paddingBottom: '2px' }}>
                 WINAMP PLAYLIST ({musicList.length} TRACKS)
               </div>
               {musicList.length === 0 ? (
-                <div style={{ padding: '6px 2px', color: '#808080', fontSize: '10px', fontStyle: 'italic' }}>
+                <div style={{ padding: '6px 2px', color: '#808080', fontSize: '12px', fontStyle: 'italic' }}>
                   {emptyMessage}
                 </div>
               ) : (
@@ -746,7 +746,7 @@ export default function WinampWindow({
                         background: isSelected ? '#003300' : 'transparent',
                         color: isSelected ? '#00FF41' : '#88AA88',
                         cursor: 'pointer',
-                        fontSize: '10px',
+                        fontSize: '12px',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',

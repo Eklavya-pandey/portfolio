@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { editorialAudio } from '../editorialAudio';
-import { EditorialCornerTicks, CadCrossBox, IconArrow } from '../components/EditorialIcons';
+import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/EditorialIcons';
 import EditorialTiltCard from '../components/EditorialTiltCard';
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
@@ -51,13 +51,13 @@ export default function EditorialWorkPage({
       <section className="editorial-page-hero">
         <EditorialCornerTicks />
         <div className="editorial-section-tag" style={{ marginBottom: 16 }}>
-          <CadCrossBox size={24} className="editorial-hero-cad-box" />
+          <SectionIcon name="work" size={24} className="editorial-hero-cad-box" />
           <span className="editorial-section-indicator" />
-          <span className="editorial-section-title">
+          <h2 className="editorial-section-title">
             <EditorialScrambleText triggerOnMount={true} triggerOnHover={true} speed={22}>
               01 / WORK
             </EditorialScrambleText>
-          </span>
+          </h2>
           <div className="editorial-section-line" aria-hidden="true" />
         </div>
 
@@ -87,7 +87,7 @@ export default function EditorialWorkPage({
             ))}
           </div>
           <span className="editorial-results-count">
-            Showing {filteredProjects.length} of {PROJECTS.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+            Showing {filteredProjects.length} of {PROJECTS.length} projects
           </span>
         </div>
       </section>
@@ -150,7 +150,7 @@ export default function EditorialWorkPage({
                         VIEW CASE STUDY <IconArrow size={9} />
                       </span>
                     ) : (
-                      <span className="editorial-card-coming-soon">Case study coming soon</span>
+                      <span className="editorial-card-coming-soon">Coming soon</span>
                     )}
                   </div>
                 </div>
@@ -243,20 +243,20 @@ export default function EditorialWorkPage({
         <EditorialCornerTicks />
         <div className="editorial-cta-left">
           <div className="editorial-section-tag" style={{ marginBottom: 12 }}>
-            <CadCrossBox size={24} className="editorial-cta-cad-box" />
+            <SectionIcon name="contact" size={24} className="editorial-cta-cad-box" />
             <span className="editorial-section-indicator" />
-            <span className="editorial-section-title">
+            <h2 className="editorial-section-title">
               <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
                 04 / CONTACT
               </EditorialScrambleText>
-            </span>
+            </h2>
             <div className="editorial-section-line" aria-hidden="true" />
           </div>
           <h2 className="editorial-cta-headline">
             LET'S DESIGN WHAT'S NEXT.
           </h2>
           <p className="editorial-cta-sub">
-            Open to full-time Product Designer roles and select contracts.
+            Open to full-time Senior Product Designer roles and select contracts.
           </p>
         </div>
 

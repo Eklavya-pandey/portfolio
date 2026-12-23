@@ -23,7 +23,7 @@ body[data-theme="windows98"] {
   -moz-osx-font-smoothing: unset;
 }
 
-body.desktop-mode {
+body[data-theme="windows98"].desktop-mode {
   background: #008080 !important;
 }
 

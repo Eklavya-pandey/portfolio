@@ -40,7 +40,7 @@ class EditorialMusicManager {
 
         audio.src = BG_MUSIC_SRC;
         audio.loop = true;
-        audio.preload = 'auto';
+        audio.preload = 'none';
         audio.volume = 0.4;
 
         audio.addEventListener('play', () => {
@@ -259,7 +259,9 @@ class EditorialMusicManager {
     this.detachActivationListeners();
 
     // Setup global one-time gesture unlock
-    this._unlockHandler = () => {
+    this._unlockHandler = (event) => {
+      // "Enter without sound" must not start the music
+      if (event?.target?.closest?.('[data-no-sound]')) return;
       if (this.userExplicitMuted) {
         this.detachActivationListeners();
         return;

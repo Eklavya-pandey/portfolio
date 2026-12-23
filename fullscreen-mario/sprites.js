@@ -382,10 +382,14 @@ function refillCanvas() {
   // context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = window.fillStyle;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  for(i = scenery.length - 1; i >= 0; --i) {
-    thing = scenery[i];
-    if(thing.title && (thing.title.indexOf("Cloud") === 0 || thing.title.indexOf("Hill") === 0 || thing.title.indexOf("Bush") === 0)) {
-      drawThingOnCanvas(context, thing);
+  if(window.THEME === "india" && window.drawIndiaBackground) {
+    window.drawIndiaBackground(context);
+  } else {
+    for(i = scenery.length - 1; i >= 0; --i) {
+      thing = scenery[i];
+      if(thing.title && (thing.title.indexOf("Cloud") === 0 || thing.title.indexOf("Hill") === 0 || thing.title.indexOf("Bush") === 0)) {
+        drawThingOnCanvas(context, thing);
+      }
     }
   }
   for(i = scenery.length - 1; i >= 0; --i) {
@@ -396,21 +400,32 @@ function refillCanvas() {
   }
   for(i = solids.length - 1; i >= 0; --i) drawThingOnCanvas(context, solids[i]);
   for(i = characters.length - 1; i >= 0; --i) drawThingOnCanvas(context, characters[i]);
+  if(window.THEME === "india" && window.drawIndiaOverlays) {
+    window.drawIndiaOverlays(context);
+  }
 }
 
 // General function to draw a thing to a context
 // Calls drawThingOnCanvas[Single/Multiple] with more arguments
 function drawThingOnCanvas(context, me) {
   if(me.hidden) return;
+  if(window.THEME === "india" && me.title === "Fireball" && window.drawIndiaChappal) {
+    window.drawIndiaChappal(context, me);
+    return;
+  }
   var leftc = me.left,
       topc = me.top;
   if(leftc > innerWidth) return;
+  if(window.THEME === "india" && me.title === "Goomba" && window.drawIndiaEnemy && window.drawIndiaEnemy(context, me)) return;
+  
+  if(window.THEME === "india" && me.player && window.drawIndiaPlayer && window.drawIndiaPlayer(context, me)) return;
   
   // If there's just one sprite, it's pretty simple
   // drawThingOnCanvasSingle(context, me.canvas, me, leftc, topc);
   if(me.num_sprites == 1) drawThingOnCanvasSingle(context, me.canvas, me, leftc, topc);
   // Otherwise some calculations will be needed
   else drawThingOnCanvasMultiple(context, me.canvases, me.canvas, me, leftc, topc);
+  if(window.THEME === "india" && me.title === "Goomba" && window.drawIndiaCostume) window.drawIndiaCostume(context, me);
 }
 // Used for the vast majority of sprites, where only one sprite is drawn
 function drawThingOnCanvasSingle(context, canvas, me, leftc, topc) {

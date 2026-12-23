@@ -36,16 +36,16 @@ export const PAGES = [
 /* ─── Dedicated Artboard Frame per Page ─── */
 export const PAGE_FRAMES = {
   home: [
-    { id: 'frame-home', page: 'home', name: '# Home', tag: '00 // HOME', w: 1120 }
+    { id: 'frame-home', page: 'home', name: 'Home', tag: '00 // HOME', w: 1120 }
   ],
   work: [
-    { id: 'frame-work', page: 'work', name: '# Work', tag: '01 // WORK', w: 1120 }
+    { id: 'frame-work', page: 'work', name: 'Work', tag: '01 // WORK', w: 1120 }
   ],
   about: [
-    { id: 'frame-about', page: 'about', name: '# About', tag: '02 // ABOUT', w: 1120 }
+    { id: 'frame-about', page: 'about', name: 'About', tag: '02 // ABOUT', w: 1120 }
   ],
   contact: [
-    { id: 'frame-contact', page: 'contact', name: '# Contact', tag: '03 // CONTACT', w: 1120 }
+    { id: 'frame-contact', page: 'contact', name: 'Contact', tag: '03 // CONTACT', w: 1120 }
   ]
 };
 
@@ -54,7 +54,7 @@ export const PAGE_LAYERS = {
   home: [
     {
       id: 'frame-home',
-      label: '# Home',
+      label: 'Home',
       fullName: 'Home Portfolio Artboard (1120px)',
       type: 'frame',
       children: [
@@ -150,7 +150,7 @@ export const PAGE_LAYERS = {
   work: [
     {
       id: 'frame-work',
-      label: '# Work',
+      label: 'Work',
       fullName: 'Work Portfolio Artboard',
       type: 'frame',
       children: [
@@ -210,7 +210,7 @@ export const PAGE_LAYERS = {
   about: [
     {
       id: 'frame-about',
-      label: '# About',
+      label: 'About',
       fullName: 'About Portfolio Artboard',
       type: 'frame',
       children: [
@@ -220,7 +220,7 @@ export const PAGE_LAYERS = {
           fullName: 'About Header',
           type: 'frame',
           children: [
-            { id: 'about-hero-title', label: 'Headline', fullName: 'Headline: PRODUCT DESIGNER.', type: 'text' },
+            { id: 'about-hero-title', label: 'Headline', fullName: 'Headline: SENIOR PRODUCT DESIGNER.', type: 'text' },
             { id: 'about-hero-ctas', label: 'CTAs', fullName: 'CTAs: Download CV + View Work', type: 'component' }
           ]
         },
@@ -276,7 +276,7 @@ export const PAGE_LAYERS = {
   contact: [
     {
       id: 'frame-contact',
-      label: '# Contact',
+      label: 'Contact',
       fullName: 'Contact Portfolio Artboard',
       type: 'frame',
       children: [
@@ -357,7 +357,7 @@ export const VERSION_HISTORY = [
     version: 'v4.0',
     period: 'Dec 2025 to present',
     company: 'Neo Wealth and Asset Management',
-    desc: 'Stock-trading app UX, design QA, cross-platform design system.'
+    desc: 'AI voice-based trading app, mutual fund portal (in progress), cross-platform design system.'
   },
   {
     version: 'v3.0',
@@ -395,7 +395,7 @@ export const VARIABLES_TOKENS = [
   { name: 'Color / Text Dark', value: '#1E1E1E', group: 'Color' },
   { name: 'Color / Secondary Muted', value: '#6B6B6B', group: 'Color' },
   { name: 'Color / Border Subtle', value: '#E6E6E6', group: 'Color' },
-  { name: 'Color / Canvas Dark', value: '#2C2C2C', group: 'Color' },
+  { name: 'Color / Canvas', value: '#F5F5F5', group: 'Color' },
   { name: 'Typography / Display H1', value: '48px / 1.1', group: 'Typography' },
   { name: 'Typography / Section H2', value: '24px / 1.25', group: 'Typography' },
   { name: 'Typography / Body Regular', value: '16px / 1.5', group: 'Typography' },

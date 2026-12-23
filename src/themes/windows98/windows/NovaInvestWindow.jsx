@@ -149,7 +149,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: '#808080',
-                fontSize: '9px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -196,7 +196,7 @@ export default function NovaInvestWindow({
               <div
                 style={{
                   color: '#808080',
-                  fontSize: '9px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '1px',
@@ -208,7 +208,7 @@ export default function NovaInvestWindow({
                 style={{
                   width: '91px',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   lineHeight: '17px',
@@ -222,7 +222,7 @@ export default function NovaInvestWindow({
               <div
                 style={{
                   color: '#808080',
-                  fontSize: '9px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '1px',
@@ -234,7 +234,7 @@ export default function NovaInvestWindow({
                 style={{
                   width: '108px',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   lineHeight: '17px',
@@ -248,7 +248,7 @@ export default function NovaInvestWindow({
               <div
                 style={{
                   color: '#808080',
-                  fontSize: '9px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 700,
                   letterSpacing: '1px',
@@ -260,7 +260,7 @@ export default function NovaInvestWindow({
                 style={{
                   width: '202px',
                   color: 'black',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                   fontWeight: 400,
                   lineHeight: '17px',
@@ -281,7 +281,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -294,7 +294,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -305,7 +305,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '18px',
@@ -319,7 +319,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -330,7 +330,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '18px',
@@ -351,7 +351,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -374,7 +374,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -385,7 +385,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '16px',
@@ -409,7 +409,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -420,7 +420,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '16px',
@@ -444,7 +444,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -455,7 +455,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '16px',
@@ -479,7 +479,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: 'black',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 700,
                     letterSpacing: '1px',
@@ -490,7 +490,7 @@ export default function NovaInvestWindow({
                 <div
                   style={{
                     color: '#808080',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                     fontWeight: 400,
                     lineHeight: '16px',
@@ -510,7 +510,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -544,7 +544,7 @@ export default function NovaInvestWindow({
                     justifyContent: 'space-between',
                   }}
                 >
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>9:41</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>9:41</div>
                   <div style={{ color: '#F0F2F8', fontSize: '6px' }}>●●●</div>
                 </div>
 
@@ -560,9 +560,9 @@ export default function NovaInvestWindow({
                     gap: '2px',
                   }}
                 >
-                  <div style={{ color: '#788296', fontSize: '8px' }}>Good morning</div>
+                  <div style={{ color: '#788296', fontSize: '12px' }}>Good morning</div>
                   <div style={{ color: '#F0F2F8', fontSize: '18px', fontWeight: 700 }}>₹4,28,350.75</div>
-                  <div style={{ color: '#00C878', fontSize: '7px' }}>+₹12,480.50 (+3.01%)</div>
+                  <div style={{ color: '#00C878', fontSize: '12px' }}>+₹12,480.50 (+3.01%)</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', height: '50px', position: 'relative' }}>
@@ -573,7 +573,7 @@ export default function NovaInvestWindow({
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '8px 14px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <div style={{ color: '#F0F2F8', fontSize: '9px', fontWeight: 700 }}>Watchlist</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>Watchlist</div>
                   {[
                     { sym: 'RELIANCE', price: '₹2,487.30', chg: '+1.2%', up: true },
                     { sym: 'TCS', price: '₹3,542.15', chg: '-0.8%', up: false },
@@ -592,9 +592,9 @@ export default function NovaInvestWindow({
                         alignItems: 'center',
                       }}
                     >
-                      <div style={{ color: '#F0F2F8', fontSize: '7px', fontWeight: 700 }}>{stk.sym}</div>
+                      <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>{stk.sym}</div>
                       <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                        <div style={{ color: '#F0F2F8', fontSize: '7px' }}>{stk.price}</div>
+                        <div style={{ color: '#F0F2F8', fontSize: '12px' }}>{stk.price}</div>
                         <div style={{ color: stk.up ? '#00C878' : '#F04450', fontSize: '6px' }}>{stk.chg}</div>
                       </div>
                     </div>
@@ -642,14 +642,14 @@ export default function NovaInvestWindow({
                     justifyContent: 'space-between',
                   }}
                 >
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>9:41</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>9:41</div>
                   <div style={{ color: '#F0F2F8', fontSize: '6px' }}>●●●</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '8px 14px 6px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <div style={{ color: '#788296', fontSize: '8px' }}>← RELIANCE</div>
+                  <div style={{ color: '#788296', fontSize: '12px' }}>← RELIANCE</div>
                   <div style={{ color: '#F0F2F8', fontSize: '20px', fontWeight: 700 }}>₹2,487.30</div>
-                  <div style={{ color: '#00C878', fontSize: '7px' }}>+₹29.45 (+1.20%)</div>
+                  <div style={{ color: '#00C878', fontSize: '12px' }}>+₹29.45 (+1.20%)</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', height: '70px', position: 'relative' }}>
@@ -671,7 +671,7 @@ export default function NovaInvestWindow({
                 </div>
 
                 <div style={{ alignSelf: 'stretch', margin: '0 12px', padding: '6px 12px', background: '#161A26', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>Key Statistics</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>Key Statistics</div>
                   <div style={{ alignSelf: 'stretch', display: 'inline-flex', justifyContent: 'space-between' }}>
                     <div style={{ color: '#788296', fontSize: '6px' }}>Market Cap</div>
                     <div style={{ color: '#F0F2F8', fontSize: '6px', fontWeight: 700 }}>₹16.8L Cr</div>
@@ -692,10 +692,10 @@ export default function NovaInvestWindow({
 
                 <div style={{ alignSelf: 'stretch', padding: '6px 14px 8px', background: '#161A26', marginTop: 'auto', display: 'inline-flex', gap: '8px' }}>
                   <div style={{ flex: 1, padding: '6px 10px', background: '#00C878', borderRadius: '8px', display: 'flex', justifyContent: 'center' }}>
-                    <div style={{ color: '#0C0E16', fontSize: '9px', fontWeight: 700 }}>BUY</div>
+                    <div style={{ color: '#0C0E16', fontSize: '12px', fontWeight: 700 }}>BUY</div>
                   </div>
                   <div style={{ flex: 1, padding: '6px 10px', border: '1px solid #F04450', borderRadius: '8px', display: 'flex', justifyContent: 'center' }}>
-                    <div style={{ color: '#F04450', fontSize: '9px', fontWeight: 700 }}>SELL</div>
+                    <div style={{ color: '#F04450', fontSize: '12px', fontWeight: 700 }}>SELL</div>
                   </div>
                 </div>
               </div>
@@ -714,18 +714,18 @@ export default function NovaInvestWindow({
                 }}
               >
                 <div style={{ alignSelf: 'stretch', padding: '6px 14px 4px', display: 'inline-flex', justifyContent: 'space-between' }}>
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>9:41</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>9:41</div>
                   <div style={{ color: '#F0F2F8', fontSize: '6px' }}>●●●</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '8px 14px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>Portfolio</div>
                   <div style={{ color: '#F0F2F8', fontSize: '16px', fontWeight: 700 }}>₹4,28,350.75</div>
-                  <div style={{ color: '#00C878', fontSize: '7px' }}>Total Returns +₹78,350 (+22.3%)</div>
+                  <div style={{ color: '#00C878', fontSize: '12px' }}>Total Returns +₹78,350 (+22.3%)</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', margin: '0 12px', padding: '8px 12px', background: '#161A26', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>Allocation</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>Allocation</div>
                   {[
                     { label: 'Large Cap', pct: '45%', bar: 58, color: '#3C78FF' },
                     { label: 'Mid Cap', pct: '30%', bar: 38, color: '#00C878' },
@@ -775,26 +775,26 @@ export default function NovaInvestWindow({
                 }}
               >
                 <div style={{ alignSelf: 'stretch', padding: '6px 14px 4px', display: 'inline-flex', justifyContent: 'space-between' }}>
-                  <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>9:41</div>
+                  <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>9:41</div>
                   <div style={{ color: '#F0F2F8', fontSize: '6px' }}>●●●</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '8px 14px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <div style={{ color: '#788296', fontSize: '8px' }}>← Buy RELIANCE</div>
+                  <div style={{ color: '#788296', fontSize: '12px' }}>← Buy RELIANCE</div>
                   <div style={{ color: '#F0F2F8', fontSize: '14px', fontWeight: 700 }}>₹2,487.30</div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '4px', margin: '0 14px', background: '#161A26', borderRadius: '8px', display: 'inline-flex' }}>
                   <div style={{ flex: 1, padding: '6px 10px', background: '#282C38', borderRadius: '6px', display: 'flex', justifyContent: 'center' }}>
-                    <div style={{ color: '#F0F2F8', fontSize: '8px', fontWeight: 700 }}>Market</div>
+                    <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>Market</div>
                   </div>
                   <div style={{ flex: 1, padding: '6px 10px', borderRadius: '6px', display: 'flex', justifyContent: 'center' }}>
-                    <div style={{ color: '#788296', fontSize: '8px', fontWeight: 700 }}>Limit</div>
+                    <div style={{ color: '#788296', fontSize: '12px', fontWeight: 700 }}>Limit</div>
                   </div>
                 </div>
 
                 <div style={{ alignSelf: 'stretch', padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <div style={{ color: '#788296', fontSize: '7px' }}>Quantity</div>
+                  <div style={{ color: '#788296', fontSize: '12px' }}>Quantity</div>
                   <div style={{ alignSelf: 'stretch', padding: '8px 12px', background: '#161A26', borderRadius: '8px', display: 'inline-flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ color: '#788296', fontSize: '12px', cursor: 'pointer' }}>−</div>
                     <div style={{ color: '#F0F2F8', fontSize: '14px', fontWeight: 700 }}>10</div>
@@ -803,17 +803,17 @@ export default function NovaInvestWindow({
 
                   <div style={{ alignSelf: 'stretch', padding: '8px 12px', background: '#161A26', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div style={{ alignSelf: 'stretch', display: 'inline-flex', justifyContent: 'space-between' }}>
-                      <div style={{ color: '#788296', fontSize: '7px' }}>Price per share</div>
-                      <div style={{ color: '#F0F2F8', fontSize: '7px', fontWeight: 700 }}>₹2,487.30</div>
+                      <div style={{ color: '#788296', fontSize: '12px' }}>Price per share</div>
+                      <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>₹2,487.30</div>
                     </div>
                     <div style={{ alignSelf: 'stretch', display: 'inline-flex', justifyContent: 'space-between' }}>
-                      <div style={{ color: '#788296', fontSize: '7px' }}>Estimated Total</div>
-                      <div style={{ color: '#F0F2F8', fontSize: '7px', fontWeight: 700 }}>₹24,873.00</div>
+                      <div style={{ color: '#788296', fontSize: '12px' }}>Estimated Total</div>
+                      <div style={{ color: '#F0F2F8', fontSize: '12px', fontWeight: 700 }}>₹24,873.00</div>
                     </div>
                   </div>
 
                   <div style={{ alignSelf: 'stretch', padding: '10px', background: '#00C878', borderRadius: '10px', display: 'inline-flex', justifyContent: 'center', cursor: 'pointer' }}>
-                    <div style={{ color: '#0C0E16', fontSize: '10px', fontWeight: 700 }}>Confirm Purchase</div>
+                    <div style={{ color: '#0C0E16', fontSize: '12px', fontWeight: 700 }}>Confirm Purchase</div>
                   </div>
                   <div style={{ alignSelf: 'stretch', textAlign: 'center', color: '#788296', fontSize: '5px' }}>
                     By proceeding you agree to the terms.
@@ -824,16 +824,16 @@ export default function NovaInvestWindow({
 
             {/* Screen Labels */}
             <div style={{ alignSelf: 'stretch', display: 'inline-flex', gap: '16px' }}>
-              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '8px', fontWeight: 700, letterSpacing: '0.50px' }}>
+              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '12px', fontWeight: 700, letterSpacing: '0.50px' }}>
                 01 — HOME
               </div>
-              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '8px', fontWeight: 700, letterSpacing: '0.50px' }}>
+              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '12px', fontWeight: 700, letterSpacing: '0.50px' }}>
                 02 — STOCK DETAIL
               </div>
-              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '8px', fontWeight: 700, letterSpacing: '0.50px' }}>
+              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '12px', fontWeight: 700, letterSpacing: '0.50px' }}>
                 03 — PORTFOLIO
               </div>
-              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '8px', fontWeight: 700, letterSpacing: '0.50px' }}>
+              <div style={{ flex: 1, textAlign: 'center', color: '#808080', fontSize: '12px', fontWeight: 700, letterSpacing: '0.50px' }}>
                 04 — ORDER
               </div>
             </div>
@@ -847,7 +847,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -864,10 +864,10 @@ export default function NovaInvestWindow({
               ].map((dec, dIdx) => (
                 <div key={dIdx} style={{ flex: 1, display: 'inline-flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ width: '3px', height: '16px', background: '#000080' }} />
-                  <div style={{ color: 'black', fontSize: '9px', fontWeight: 700, letterSpacing: '1px' }}>
+                  <div style={{ color: 'black', fontSize: '12px', fontWeight: 700, letterSpacing: '1px' }}>
                     {dec.title}
                   </div>
-                  <div style={{ color: '#808080', fontSize: '10px', lineHeight: '16px' }}>{dec.desc}</div>
+                  <div style={{ color: '#808080', fontSize: '12px', lineHeight: '16px' }}>{dec.desc}</div>
                 </div>
               ))}
             </div>
@@ -881,7 +881,7 @@ export default function NovaInvestWindow({
             <div
               style={{
                 color: 'black',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
                 fontWeight: 700,
                 letterSpacing: '1.50px',
@@ -908,11 +908,11 @@ export default function NovaInvestWindow({
                     display: 'flex',
                   }}
                 >
-                  <div style={{ color: 'black', fontSize: '9px' }}>{tag}</div>
+                  <div style={{ color: 'black', fontSize: '12px' }}>{tag}</div>
                 </div>
               ))}
             </div>
-            <div style={{ color: '#808080', fontSize: '9px', fontStyle: 'italic' }}>
+            <div style={{ color: '#808080', fontSize: '12px', fontStyle: 'italic' }}>
               📎 &quot;Not a real product. Very real design decisions.&quot;
             </div>
           </div>
@@ -949,7 +949,7 @@ export default function NovaInvestWindow({
               justifyContent: 'center',
             }}
           >
-            <div style={{ fontSize: '7px', color: 'black' }}>▲</div>
+            <div style={{ fontSize: '12px', color: 'black' }}>▲</div>
           </div>
 
           {/* Scroll Track */}
@@ -999,7 +999,7 @@ export default function NovaInvestWindow({
               justifyContent: 'center',
             }}
           >
-            <div style={{ fontSize: '7px', color: 'black' }}>▼</div>
+            <div style={{ fontSize: '12px', color: 'black' }}>▼</div>
           </div>
         </div>
       </div>

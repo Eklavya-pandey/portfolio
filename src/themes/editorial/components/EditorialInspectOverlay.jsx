@@ -31,8 +31,8 @@ export default function EditorialInspectOverlay({ isActive }) {
           !el.closest('.editorial-corner-ticks') &&
           !el.classList.contains('editorial-frame-column-grid') &&
           !el.closest('.editorial-frame-column-grid') &&
-          !el.classList.contains('editorial-cad-crossbox') &&
-          !el.closest('.editorial-cad-crossbox') &&
+          !el.classList.contains('editorial-section-icon') &&
+          !el.closest('.editorial-section-icon') &&
           !el.classList.contains('editorial-cad-reticle') &&
           !el.closest('.editorial-cad-reticle') &&
           el.closest('.editorial-window-frame')
