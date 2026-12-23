@@ -46,7 +46,7 @@
 
   // 3. Log Lines Definition
   const lines = [
-    { text: '> INIT naveen.design v2.6', ok: false },
+    { text: '> INIT naveen pandey v2.6', ok: false },
     { text: '> LOAD fonts .......... ', ok: true },
     { text: '> LOAD grid ........... ', ok: true },
     { text: '> LOAD portfolio ...... ', ok: true },

@@ -6,7 +6,7 @@
 export const EDITORIAL_CONTENT = {
   // Navigation
   nav: {
-    logo: 'naveen.design',
+    logo: 'naveen pandey',
     version: 'v2.6',
     links: [
       { label: 'Work', href: 'work.html', id: 'work' },

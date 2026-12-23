@@ -291,7 +291,7 @@
           <div id="proj_modal_desc" class="india-proj-desc">Summary details...</div>
           <div class="india-btn-row">
             <button type="button" id="btn_resume_from_project" class="india-action-btn india-btn-teal">CONTINUE LEVEL</button>
-            <a id="proj_modal_link" class="india-action-btn india-btn-brick" href="https://naveen.design" target="_blank" rel="noreferrer">VIEW STUDY</a>
+            <a id="proj_modal_link" class="india-action-btn india-btn-brick" href="https://eklavya-designs-eklavya12.vercel.app" target="_blank" rel="noreferrer">VIEW STUDY</a>
           </div>
         </div>
       </dialog>
@@ -913,25 +913,25 @@
       title: "Stock Trading App (MOR)",
       metrics: "Fintech Mobile | Zero-latency order execution | 6 core screens",
       desc: "End-to-end mobile trading experience engineered for high-frequency precision and instant order routing. Clean candlestick views and one-tap order entry.",
-      link: "https://naveen.design"
+      link: "https://eklavya-designs-eklavya12.vercel.app"
     },
     "investment-modules": {
       title: "Investment Modules & Option Chain",
       metrics: "Fintech Web & App | +266% conversion lift | BP Equities",
       desc: "Comprehensive mutual funds discovery, options chain terminal, and WealthBasket thematic investment journeys for retail and high-net-worth investors.",
-      link: "https://naveen.design"
+      link: "https://eklavya-designs-eklavya12.vercel.app"
     },
     "design-system": {
       title: "Neo Design System",
       metrics: "Design Systems | 140+ design tokens | 4 synced products",
       desc: "Unified multi-platform financial data visualization architecture powering 4 distinct investor applications with strict accessibility and density controls.",
-      link: "https://naveen.design"
+      link: "https://eklavya-designs-eklavya12.vercel.app"
     },
     "onestepprint": {
       title: "OneStepPrint Redesign",
       metrics: "Interactive Web Experience | CMYK scroll narrative",
       desc: "Transformed a static single-page site into an interactive print narrative with interactive scroll mechanics and structured product discovery.",
-      link: "https://naveen.design"
+      link: "https://eklavya-designs-eklavya12.vercel.app"
     }
   };
 
@@ -941,7 +941,7 @@
       title: "Featured Case Study",
       metrics: "Fintech Product Design",
       desc: "High-impact product design case study by Naveen Pandey.",
-      link: "https://naveen.design"
+      link: "https://eklavya-designs-eklavya12.vercel.app"
     };
 
     var modal = document.getElementById("modal_project");

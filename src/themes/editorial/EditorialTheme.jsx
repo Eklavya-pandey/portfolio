@@ -536,7 +536,7 @@ export default function EditorialTheme() {
         <header className="editorial-navbar">
           <EditorialLink href="/index.html" className="editorial-logo">
             <div className="editorial-logo-icon" />
-            <span className="editorial-logo-text">naveen.design</span>
+            <span className="editorial-logo-text">naveen pandey</span>
             <span className="editorial-nav-version-badge">v2.6</span>
           </EditorialLink>
 

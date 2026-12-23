@@ -24,10 +24,10 @@ export default function InternetExplorerWindow({
   onOpenWindow,
 }) {
   const [history, setHistory] = useState([
-    { url: 'http://naveen.design', title: 'Welcome to naveen.design', type: 'home' },
+    { url: 'https://eklavya-designs-eklavya12.vercel.app', title: 'Welcome to Naveen Pandey Portfolio', type: 'home' },
   ]);
   const [historyIndex, setHistoryIndex] = useState(0);
-  const [addressBar, setAddressBar] = useState('http://naveen.design');
+  const [addressBar, setAddressBar] = useState('https://eklavya-designs-eklavya12.vercel.app');
   const [statusText, setStatusText] = useState('Done');
   const [isLoading, setIsLoading] = useState(false);
   const [showAboutDialog, setShowAboutDialog] = useState(false);
@@ -35,8 +35,8 @@ export default function InternetExplorerWindow({
   const loadTimerRef = useRef(null);
 
   const currentPage = history[historyIndex] || {
-    url: 'http://naveen.design',
-    title: 'Welcome to naveen.design',
+    url: 'https://eklavya-designs-eklavya12.vercel.app',
+    title: 'Welcome to Naveen Pandey Portfolio',
     type: 'home',
   };
 
@@ -56,7 +56,7 @@ export default function InternetExplorerWindow({
 
   const navigateTo = (inputUrl, pushHistory = true) => {
     let cleanUrl = inputUrl.trim();
-    if (!cleanUrl) cleanUrl = 'http://naveen.design';
+    if (!cleanUrl) cleanUrl = 'https://eklavya-designs-eklavya12.vercel.app';
     if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
       cleanUrl = 'http://' + cleanUrl;
     }
@@ -68,16 +68,16 @@ export default function InternetExplorerWindow({
 
     loadTimerRef.current = setTimeout(() => {
       const isHome =
-        cleanUrl === 'http://naveen.design' ||
-        cleanUrl === 'http://naveen.design/' ||
-        cleanUrl === 'http://www.naveen.design' ||
-        cleanUrl === 'http://www.naveen.design/' ||
-        cleanUrl.toLowerCase().includes('naveen.design/home');
+        cleanUrl === 'https://eklavya-designs-eklavya12.vercel.app' ||
+        cleanUrl === 'https://eklavya-designs-eklavya12.vercel.app/' ||
+        cleanUrl === 'http://eklavya-designs-eklavya12.vercel.app' ||
+        cleanUrl === 'http://eklavya-designs-eklavya12.vercel.app/' ||
+        cleanUrl.toLowerCase().includes('eklavya-designs-eklavya12.vercel.app/home');
 
       const newPage = isHome
         ? {
-            url: 'http://naveen.design',
-            title: 'Welcome to naveen.design',
+            url: 'https://eklavya-designs-eklavya12.vercel.app',
+            title: 'Welcome to Naveen Pandey Portfolio',
             type: 'home',
           }
         : {
@@ -131,7 +131,7 @@ export default function InternetExplorerWindow({
   };
 
   const handleHome = () => {
-    navigateTo('http://naveen.design');
+    navigateTo('https://eklavya-designs-eklavya12.vercel.app');
   };
 
   const handleAddressSubmit = (e) => {
@@ -149,8 +149,8 @@ export default function InternetExplorerWindow({
     {
       label: 'File',
       items: [
-        { label: 'New Window', onClick: () => navigateTo('http://naveen.design') },
-        { label: 'Open...', onClick: () => navigateTo('http://naveen.design') },
+        { label: 'New Window', onClick: () => navigateTo('https://eklavya-designs-eklavya12.vercel.app') },
+        { label: 'Open...', onClick: () => navigateTo('https://eklavya-designs-eklavya12.vercel.app') },
         { isSeparator: true },
         { label: 'Save As...', disabled: true },
         { isSeparator: true },
@@ -220,7 +220,7 @@ export default function InternetExplorerWindow({
   });
 
   const windowTitle = currentPage.type === 'home'
-    ? 'Welcome to naveen.design - Microsoft Internet Explorer'
+    ? 'Welcome to Naveen Pandey Portfolio - Microsoft Internet Explorer'
     : `${currentPage.title} - Microsoft Internet Explorer`;
 
   return (
@@ -441,7 +441,7 @@ export default function InternetExplorerWindow({
                         color: '#FFFF00',
                       }}
                     >
-                      Welcome to naveen.design
+                      Welcome to Naveen Pandey Portfolio
                     </h1>
                     <div style={{ fontSize: '11px', marginTop: '2px', color: '#E0E0FF' }}>
                       Senior Product Designer: Fintech, Trading Terminals and AI Systems

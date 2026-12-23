@@ -166,7 +166,7 @@ export default function EditorialTypingTest({ isOpen = true, onClose, themeMode 
     editorialAudio.playSuccess();
     const diff = wpm - NAVEEN_WPM;
     const diffText = diff >= 0 ? `+${diff} WPM faster` : `${Math.abs(diff)} WPM behind`;
-    const summary = `⌨️ Speed Typing Benchmark: ${wpm} WPM (${accuracy}% accuracy in ${duration}s mode) | Naveen: ${NAVEEN_WPM} WPM (${diffText}) — naveen.design`;
+    const summary = `⌨️ Speed Typing Benchmark: ${wpm} WPM (${accuracy}% accuracy in ${duration}s mode) | Naveen: ${NAVEEN_WPM} WPM (${diffText}) — eklavya-designs-eklavya12.vercel.app`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summary);
@@ -288,7 +288,7 @@ export default function EditorialTypingTest({ isOpen = true, onClose, themeMode 
     // Footer
     ctx.fillStyle = textMuted;
     ctx.font = '700 14px "JetBrains Mono", monospace';
-    ctx.fillText(`VERIFIED ON NAVEEN.DESIGN · ${new Date().toISOString().split('T')[0]} · TABULAR FIGURES`, 100, 620);
+    ctx.fillText(`VERIFIED ON NAVEEN PANDEY PORTFOLIO · ${new Date().toISOString().split('T')[0]} · TABULAR FIGURES`, 100, 620);
 
     // Download
     const dataUrl = canvas.toDataURL('image/png');

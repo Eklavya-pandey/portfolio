@@ -385,7 +385,7 @@ export default function EditorialAsciiArt({ isOpen = true, onClose, isInline = f
 
     // Header stamp
     ctx.fillStyle = '#FF5E1F';
-    ctx.fillText('NAVEEN.DESIGN // ASCII TERMINAL RASTER', padding, 16);
+    ctx.fillText('NAVEEN PANDEY // ASCII TERMINAL RASTER', padding, 16);
 
     // Draw characters
     const startY = padding + 18;

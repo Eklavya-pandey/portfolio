@@ -227,9 +227,9 @@ export default function DesignFileTheme() {
     setTheme(THEMES.EDITORIAL);
   }, [setTheme]);
 
-  // Share Action: copies https://naveen.design to clipboard with toast
+  // Share Action: copies live portfolio URL to clipboard with toast
   const handleShare = useCallback(() => {
-    const url = 'https://naveen.design';
+    const url = 'https://eklavya-designs-eklavya12.vercel.app';
     try {
       navigator.clipboard.writeText(url);
       showToast('Link copied. Anyone can view.');
