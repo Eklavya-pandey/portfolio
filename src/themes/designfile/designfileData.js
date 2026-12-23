@@ -1,7 +1,7 @@
 /**
  * Design File Theme — Data Layer (NAVEEN_PORTFOLIO.fig)
  * Reads real content and shared PROJECTS source directly.
- * 5 Pages matching site nav: Home, Work, About, Playground, Contact.
+ * 5 pages: Home, Work, About, Experience, Contact.
  */
 import {
   PROJECTS,
@@ -25,11 +25,15 @@ export {
   portfolioData
 };
 
-/* ─── 4 Navigation Pages matching virtual Figma design file structure ─── */
+/* The one finished case study comes first */
+export const WORK_ORDER = [...PROJECTS].sort((a, b) => Number(Boolean(b.hasCaseStudy)) - Number(Boolean(a.hasCaseStudy)));
+
+/* ─── Navigation Pages matching virtual Figma design file structure ─── */
 export const PAGES = [
   { id: 'home', label: 'Home', icon: '◆' },
   { id: 'work', label: 'Work', icon: '◆' },
   { id: 'about', label: 'About', icon: '◆' },
+  { id: 'experience', label: 'Experience', icon: '◆' },
   { id: 'contact', label: 'Contact', icon: '◆' }
 ];
 
@@ -44,265 +48,91 @@ export const PAGE_FRAMES = {
   about: [
     { id: 'frame-about', page: 'about', name: 'About', tag: '02 // ABOUT', w: 1120 }
   ],
+  experience: [
+    { id: 'frame-experience', page: 'experience', name: 'Experience', tag: '03 // EXPERIENCE', w: 1120 }
+  ],
   contact: [
-    { id: 'frame-contact', page: 'contact', name: 'Contact', tag: '03 // CONTACT', w: 1120 }
+    { id: 'frame-contact', page: 'contact', name: 'Contact', tag: '04 // CONTACT', w: 1120 }
   ]
 };
 
-/* ─── Layers Tree per Page with Exact 16px Indent Per Level ─── */
+/* ─── Layers per page ─── */
+/* [id, label, type, children] keeps the tree readable */
+const layer = ([id, label, type = 'component', children]) => ({
+  id,
+  label,
+  fullName: label,
+  type,
+  ...(PROJECTS.some((p) => p.id === id) ? { projectId: id } : {}),
+  ...(children ? { children: children.map(layer) } : {})
+});
+const HEADER = ['hdr-group', 'Navigation', 'frame', [['hdr-logo', 'Photo'], ['hdr-nav', 'Page links'], ['hdr-cv', 'Download CV']]];
+const FOOTER = ['cta-group', 'Talk to me', 'frame', [['cta-headline', 'Headline', 'text'], ['cta-email', 'Buttons'], ['cta-socials', 'Social links']]];
+
 export const PAGE_LAYERS = {
   home: [
-    {
-      id: 'frame-home',
-      label: 'Home',
-      fullName: 'Home Portfolio Artboard (1120px)',
-      type: 'frame',
-      children: [
-        {
-          id: 'hdr-group',
-          label: 'Header & Navigation',
-          fullName: 'Top Navigation Bar (6 Cols)',
-          type: 'frame',
-          children: [
-            { id: 'hdr-logo', label: 'Logo: NAVEEN.', fullName: 'Brand Logo', type: 'text' },
-            { id: 'hdr-loc', label: 'Location: Goa, IN', fullName: 'Location Label', type: 'text' },
-            { id: 'hdr-nav', label: 'Nav: Work, About, Contact', fullName: 'Primary Nav Links', type: 'component' },
-            { id: 'hdr-cv', label: 'Action: Download CV', fullName: 'Download CV Button', type: 'component' }
-          ]
-        },
-        {
-          id: 'hero-group',
-          label: 'Hero Section',
-          fullName: 'Hero Section (1.65fr / 1fr)',
-          type: 'frame',
-          children: [
-            { id: 'hero-headline', label: 'Headline: NAVEEN PANDEY.', fullName: 'Display Headline Anton', type: 'text' },
-            { id: 'hero-tag', label: 'Tag: Fintech & Wealth', fullName: 'Role & Specialization Tag', type: 'text' },
-            { id: 'hero-ctas', label: 'CTAs: View Work + CV', fullName: 'Action Buttons', type: 'component' },
-            { id: 'hero-facts', label: '3 Key Facts', fullName: 'High-Frequency Fintech Facts', type: 'component' },
-            { id: 'hero-intro', label: 'Intro Bio Cell', fullName: 'Sentence-Case Bio', type: 'text' },
-            { id: 'hero-stats', label: 'Stats: 10+ Shipped / 5 Yrs', fullName: 'Stats Duo Grid', type: 'component' },
-            { id: 'hero-portrait', label: 'Portrait: Real Photo Frame', fullName: 'Portrait Photo Frame', type: 'component' }
-          ]
-        },
-        {
-          id: 'band-group',
-          label: 'Status Band',
-          fullName: 'Current Status & Availability',
-          type: 'frame',
-          children: [
-            { id: 'band-year', label: 'Year: (2026)', fullName: 'Vertical Year Indicator', type: 'text' },
-            { id: 'band-company', label: 'Company: Neo Wealth', fullName: 'Neo Wealth & Asset Mgmt', type: 'text' },
-            { id: 'band-status', label: 'Status: Open to Roles', fullName: 'Availability Action', type: 'component' }
-          ]
-        },
-        {
-          id: 'worked-with-group',
-          label: 'Worked With Strip',
-          fullName: 'Worked With Client Strip (6 Cells)',
-          type: 'frame',
-          children: [
-            { id: 'worked-with-01', label: 'Neo Wealth', fullName: 'Client: Neo Wealth', type: 'text' },
-            { id: 'worked-with-02', label: 'BP Equities', fullName: 'Client: BP Equities', type: 'text' },
-            { id: 'worked-with-03', label: 'Skydreams', fullName: 'Client: Skydreams', type: 'text' },
-            { id: 'worked-with-04', label: 'Pigeon Edu', fullName: 'Client: Pigeon Edu', type: 'text' },
-            { id: 'worked-with-05', label: 'The Souled Store', fullName: 'Client: The Souled Store', type: 'text' }
-          ]
-        },
-        {
-          id: 'featured-work-group',
-          label: 'Selected Work',
-          fullName: 'Selected Work (3 Projects with Outcomes)',
-          type: 'frame',
-          children: [
-            { id: 'stock-trading-app', label: '01 Stock Trading App', fullName: 'Project: Stock Trading App (2 platforms / ANDROID + iOS)', type: 'component', projectId: 'stock-trading-app' },
-            { id: 'investment-modules', label: '02 Investment Modules', fullName: 'Project: Investment Modules (1.2% → 4.4% / CONVERSION)', type: 'component', projectId: 'investment-modules' },
-            { id: 'markets-overview', label: '03 Design System', fullName: 'Project: Design System (4 apps / ONE SHARED SYSTEM)', type: 'component', projectId: 'markets-overview' },
-            { id: 'home-view-all-cta', label: 'Action: View All Work', fullName: 'View All Work Link', type: 'component' }
-          ]
-        },
-        {
-          id: 'about-teaser-group',
-          label: 'About Teaser',
-          fullName: 'Who I Am & Skills Teaser',
-          type: 'frame',
-          children: [
-            { id: 'about-star', label: 'Emblem: Asterisk', fullName: '6-Point Asterisk SVG', type: 'vector' },
-            { id: 'about-bio', label: 'Bio: Who I Am (2 Sentences)', fullName: 'Specific Approach & BP Equities Result', type: 'text' },
-            { id: 'about-more-cta', label: 'Action: More About Me', fullName: 'About Page Link', type: 'component' },
-            { id: 'about-skills', label: 'Skills: 5 Items (No Arrows)', fullName: 'Core Skills Index', type: 'component' }
-          ]
-        },
-        {
-          id: 'cta-group',
-          label: 'Contact CTA',
-          fullName: 'Footer Action & Socials',
-          type: 'frame',
-          children: [
-            { id: 'cta-headline', label: 'Headline: Hiring a Fintech Designer?', fullName: 'Red Headline Banner', type: 'text' },
-            { id: 'cta-email', label: 'Email & Copy Action', fullName: 'Contact Action Block', type: 'component' },
-            { id: 'cta-socials', label: 'Find Me: LinkedIn, Behance, WhatsApp', fullName: 'Full Social Links', type: 'component' }
-          ]
-        }
-      ]
-    }
-  ],
+    ['frame-home', 'Home', 'frame', [
+      HEADER,
+      ['hero-group', 'Desk', 'frame', [
+        ['hero-headline', 'Headline', 'text'],
+        ['hero-portrait', 'Photo of Naveen'],
+        ['hero-switch', 'Light switch'],
+        ['hero-tag', 'Role', 'text'],
+        ['hero-ctas', 'Buttons'],
+        ['play-hen-egg', 'Hen or egg'],
+        ['play-omelette', 'Frying pan'],
+        ['desk-note', 'Sticky note'],
+        ['desk-chart', 'Conversion folder'],
+        ['desk-voice', 'Voice tile'],
+        ['desk-clock', 'Clock, Goa time'],
+        ['desk-coin', 'Coin']
+      ]],
+      ['worked-with-group', 'Worked with', 'frame'],
+      ['featured-work-group', 'Selected work', 'frame', [
+        ['onestepprint', 'OneStepPrint'],
+        ['stock-trading-app', 'Stock trading app'],
+        ['investment-modules', 'Investment modules'],
+        ['markets-overview', 'Design system'],
+        ['home-view-all-cta', 'View all work']
+      ]],
+      ['about-teaser-group', 'Who I am', 'frame', [['about-bio', 'Story', 'text'], ['about-skills', 'Skills'], ['about-more-cta', 'More about me'], ['hero-stats', 'Numbers']]],
+      FOOTER
+    ]]
+  ].map(layer),
   work: [
-    {
-      id: 'frame-work',
-      label: 'Work',
-      fullName: 'Work Portfolio Artboard',
-      type: 'frame',
-      children: [
-        {
-          id: 'editorial-header',
-          label: 'Header & Navigation',
-          fullName: '6-Column Editorial Nav Bar',
-          type: 'frame',
-          children: [
-            { id: 'logo-brand', label: 'Brand: NAVEEN', fullName: 'Brand Monogram', type: 'text' },
-            { id: 'logo-location', label: 'Location: Goa, IN', fullName: 'Location Tag', type: 'text' },
-            { id: 'nav-work', label: 'Nav: WORK', fullName: 'Work Page Tab', type: 'component' },
-            { id: 'nav-about', label: 'Nav: ABOUT', fullName: 'About Page Tab', type: 'component' },
-            { id: 'nav-contact', label: 'Nav: CONTACT', fullName: 'Contact Page Tab', type: 'component' },
-            { id: 'nav-cv', label: 'Action: DOWNLOAD CV', fullName: 'Resume Download Button', type: 'component' }
-          ]
-        },
-        {
-          id: 'work-header',
-          label: 'Hero & Filters',
-          fullName: 'Work Hero & 5 Category Filters',
-          type: 'frame',
-          children: [
-            { id: 'work-headline', label: 'Headline: SELECTED WORK.', fullName: 'Selected Work Title', type: 'text' },
-            { id: 'work-intro', label: 'Intro: Trading apps, modules...', fullName: 'Work Subtitle', type: 'text' },
-            { id: 'work-counter', label: 'Counter: SHOWING X OF 8 PROJECTS', fullName: 'Dynamic Results Counter', type: 'text' },
-            { id: 'work-filters', label: 'Filters: ALL, FINTECH, DESIGN SYSTEM, AI, WEB', fullName: '5-Column Filter Row', type: 'component' }
-          ]
-        },
-        {
-          id: 'work-grid',
-          label: 'Projects Stack (8 Projects)',
-          fullName: 'Projects Catalog Stack',
-          type: 'frame',
-          children: PROJECTS.map((p) => ({
-            id: p.id,
-            label: `Row: ${p.title.length > 20 ? p.title.slice(0, 18) + '...' : p.title}`,
-            fullName: `Project Row: ${p.title}`,
-            type: 'component',
-            projectId: p.id
-          }))
-        },
-        {
-          id: 'cta-group',
-          label: 'Contact CTA',
-          fullName: 'Footer Action & Socials',
-          type: 'frame',
-          children: [
-            { id: 'cta-headline', label: 'Headline: Hiring a Fintech Designer?', fullName: 'Red Headline Banner', type: 'text' },
-            { id: 'cta-email', label: 'Email & Copy Action', fullName: 'Contact Action Block', type: 'component' },
-            { id: 'cta-socials', label: 'Find Me: LinkedIn, Behance, WhatsApp', fullName: 'Full Social Links', type: 'component' }
-          ]
-        }
-      ]
-    }
-  ],
+    ['frame-work', 'Work', 'frame', [
+      HEADER,
+      ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']]],
+      ['work-grid', 'Projects', 'frame', WORK_ORDER.map((p) => [p.id, p.title.length > 24 ? `${p.title.slice(0, 22)}…` : p.title])],
+      FOOTER
+    ]]
+  ].map(layer),
   about: [
-    {
-      id: 'frame-about',
-      label: 'About',
-      fullName: 'About Portfolio Artboard',
-      type: 'frame',
-      children: [
-        {
-          id: 'about-header',
-          label: 'Header',
-          fullName: 'About Header',
-          type: 'frame',
-          children: [
-            { id: 'about-hero-title', label: 'Headline', fullName: 'Headline: SENIOR PRODUCT DESIGNER.', type: 'text' },
-            { id: 'about-hero-ctas', label: 'CTAs', fullName: 'CTAs: Download CV + View Work', type: 'component' }
-          ]
-        },
-        {
-          id: 'about-whoiam',
-          label: 'Who I Am',
-          fullName: 'Yellow Cell + Bio Narrative',
-          type: 'frame',
-          children: [
-            { id: 'whoiam-yellow-cell', label: 'Cell: WHO I AM.', fullName: 'Yellow WHO I AM. Cell', type: 'component' },
-            { id: 'whoiam-prose', label: 'Narrative Prose', fullName: '1-Paragraph Career Statement', type: 'text' }
-          ]
-        },
-        {
-          id: 'about-experience',
-          label: 'Experience (5 Roles)',
-          fullName: 'Headline: EXPERIENCE. & 5 Roles Timeline',
-          type: 'frame',
-          children: [
-            { id: 'exp-row-neo', label: 'Neo Wealth (2 Internal Tools)', fullName: 'Role: Product Designer, Neo Wealth', type: 'component' },
-            { id: 'exp-row-bp', label: 'BP Equities (1.2% → 4.4%)', fullName: 'Role: Product Designer, BP Equities', type: 'component' },
-            { id: 'exp-row-skydreams', label: 'Skydreams (5 Clients · 100%)', fullName: 'Role: Product Designer, Skydreams', type: 'component' },
-            { id: 'exp-row-pigeon', label: 'Pigeon Edu (2,000+ Students)', fullName: 'Role: UI & Graphic Designer, Pigeon Edu', type: 'component' },
-            { id: 'exp-row-freelance', label: 'Freelance (3 Engagements)', fullName: 'Role: Product Designer, Freelance', type: 'component' }
-          ]
-        },
-        {
-          id: 'about-edu-certs',
-          label: 'Education & 11 Certifications',
-          fullName: 'Education & 11 Verified Certifications',
-          type: 'frame',
-          children: [
-            { id: 'about-education', label: 'B.Tech Civil (ABES College)', fullName: 'Education: B.Tech Civil Engineering', type: 'component' },
-            { id: 'about-certifications', label: '11 Certifications (01-11)', fullName: '11 Verified Industry Certifications', type: 'component' }
-          ]
-        },
-        {
-          id: 'about-skills',
-          label: 'Skills (5 Groups, 3+2 Grid)',
-          fullName: 'Categorized Skill Architecture',
-          type: 'frame',
-          children: [
-            { id: 'skills-product', label: 'Product Design', fullName: 'Product Design Competencies', type: 'component' },
-            { id: 'skills-research', label: 'Research & Strategy', fullName: 'Research & Strategy Competencies', type: 'component' },
-            { id: 'skills-tools', label: 'Design Tools', fullName: 'Design Tools & Applications', type: 'component' },
-            { id: 'skills-ai', label: 'AI & Prototyping', fullName: 'AI & Prototyping Tools', type: 'component' },
-            { id: 'skills-visual', label: 'Visual & Marketing', fullName: 'Visual & Marketing Design', type: 'component' }
-          ]
-        }
-      ]
-    }
-  ],
+    ['frame-about', 'About', 'frame', [
+      HEADER,
+      ['about-header', 'Intro', 'frame', [['about-hero-title', 'Headline', 'text'], ['about-hero-ctas', 'Buttons'], ['about-portrait', 'Polaroid'], ['about-hen', 'Hen sticker']]],
+      ['about-whoiam', 'Who I am', 'frame', [['whoiam-prose', 'Story', 'text']]],
+      ['about-experience', 'Where I have worked', 'frame', [['about-exp-cta', 'See my experience']]],
+      ['about-edu-certs', 'Education and certifications', 'frame', [['about-education', 'Education'], ['about-certifications', '11 certifications']]],
+      ['about-skills', 'Skills', 'frame', [['skills-product', 'Product design'], ['skills-research', 'Research and strategy'], ['skills-tools', 'Design tools'], ['skills-ai', 'AI and prototyping'], ['skills-visual', 'Visual and marketing']]],
+      FOOTER
+    ]]
+  ].map(layer),
+  experience: [
+    ['frame-experience', 'Experience', 'frame', [
+      HEADER,
+      ['exp-header', 'Intro', 'frame', [['exp-headline', 'Headline', 'text']]],
+      ['exp-timeline', 'Timeline', 'frame', [['exp-row-neo', 'Neo Wealth'], ['exp-row-bp', 'BP Equities'], ['exp-row-skydreams', 'Skydreams'], ['exp-row-pigeon', 'Pigeon Edu'], ['exp-row-degree', 'Civil engineering']]],
+      ['exp-row-freelance', 'Freelance', 'frame', [['exp-free-1', 'The Souled Store'], ['exp-free-2', 'Plus365'], ['exp-free-3', 'Key Education']]],
+      FOOTER
+    ]]
+  ].map(layer),
   contact: [
-    {
-      id: 'frame-contact',
-      label: 'Contact',
-      fullName: 'Contact Portfolio Artboard',
-      type: 'frame',
-      children: [
-        {
-          id: 'contact-hero-group',
-          label: 'Contact Hero & Open To',
-          fullName: 'Hero & Availability Grid',
-          type: 'frame',
-          children: [
-            { id: 'contact-headline', label: 'Headline: HIRING A FINTECH DESIGNER? TALK TO ME.', fullName: 'Contact Display Headline', type: 'text' },
-            { id: 'contact-open-cell', label: 'Yellow Cell: AVAILABILITY', fullName: 'Availability & What to Expect', type: 'component' }
-          ]
-        },
-        {
-          id: 'contact-body-row',
-          label: 'Contact Details & Form',
-          fullName: 'Contact Channels & Message Form',
-          type: 'frame',
-          children: [
-            { id: 'contact-channels', label: 'Contact Details & Find Me', fullName: 'Email, Base & Social Links', type: 'component' },
-            { id: 'contact-form-box', label: 'Send a Message Form', fullName: 'Interactive Inquiry Form', type: 'component' }
-          ]
-        }
-      ]
-    }
-  ],
+    ['frame-contact', 'Contact', 'frame', [
+      HEADER,
+      ['contact-hero-group', 'Letter desk', 'frame', [['contact-headline', 'Headline', 'text'], ['contact-channels', 'Email and links'], ['contact-open-cell', 'Sticky note'], ['contact-clock', 'Clock, Goa time'], ['contact-form-box', 'Message form']]]
+    ]]
+  ].map(layer),
   playground: [
     {
       id: 'frame-playground-hero',
@@ -390,14 +220,14 @@ export const ASSETS_COMPONENTS = [
 
 /* ─── Variables: Real Tokens (Read-only list in edit mode) ─── */
 export const VARIABLES_TOKENS = [
-  { name: 'Color / Accent', value: '#FF5A1F', group: 'Color' },
+  { name: 'Color / Yolk', value: '#FFC928', group: 'Color' },
   { name: 'Color / Selection Blue', value: '#0D99FF', group: 'Color' },
-  { name: 'Color / Text Dark', value: '#1E1E1E', group: 'Color' },
+  { name: 'Color / Ink', value: '#1D1D1F', group: 'Color' },
   { name: 'Color / Secondary Muted', value: '#6B6B6B', group: 'Color' },
   { name: 'Color / Border Subtle', value: '#E6E6E6', group: 'Color' },
   { name: 'Color / Canvas', value: '#F5F5F5', group: 'Color' },
-  { name: 'Typography / Display H1', value: '48px / 1.1', group: 'Typography' },
-  { name: 'Typography / Section H2', value: '24px / 1.25', group: 'Typography' },
+  { name: 'Typography / Display H1', value: '72px / 1.12', group: 'Typography' },
+  { name: 'Typography / Section H2', value: '44px / 1.1', group: 'Typography' },
   { name: 'Typography / Body Regular', value: '16px / 1.5', group: 'Typography' },
   { name: 'Typography / Chrome UI', value: '13px / 1.4', group: 'Typography' },
   { name: 'Typography / Mono Meta', value: '11px / 1.2', group: 'Typography' },

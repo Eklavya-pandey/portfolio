@@ -100,9 +100,10 @@ export function dealProjects(host) {
   if (cards.length < 2 || !cards[0].animate) return;
   hasDealt = true;
   const base = cards[0].offsetTop;
+  const centre = cards[0].parentElement.offsetWidth / 2;
   cards.forEach((card, i) => {
     const spread = i - (cards.length - 1) / 2;
-    const fan = `translate(${spread * 130}px, ${base - card.offsetTop + 90 + Math.abs(spread) * 16}px) rotate(${spread * 7}deg) scale(.46)`;
+    const fan = `translate(${centre - card.offsetLeft - card.offsetWidth / 2 + spread * 150}px, ${base - card.offsetTop + 90 + Math.abs(spread) * 16}px) rotate(${spread * 7}deg) scale(.62)`;
     card.style.position = 'relative';
     card.style.zIndex = String(5 + i);
     const run = card.animate(

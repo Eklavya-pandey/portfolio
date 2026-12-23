@@ -291,14 +291,15 @@ export default function Canvas({
 
     // Check what is under cursor
     const elem = document.elementFromPoint(e.clientX, e.clientY);
-    const frameEl = elem ? elem.closest('.df-canvas-frame, .editorial-project-card') : null;
+    if (elem?.closest('.proj, .bd-thing, .bd-toolbox')) {
+      // Cards and desk objects speak for themselves
+      setPresenceCursor((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+    const frameEl = elem ? elem.closest('.df-canvas-frame') : null;
 
     let sectionName = 'Hero Section';
-    const cardEl = elem?.closest('.editorial-project-card');
-    if (cardEl) {
-      const titleEl = cardEl.querySelector('.editorial-card-title');
-      sectionName = titleEl ? titleEl.textContent.trim() : 'Project Card';
-    } else if (frameEl) {
+    if (frameEl) {
       const containerEl = elem ? elem.closest('.df-canvas-frame-container') : null;
       const titleEl = containerEl ? containerEl.querySelector('.df-frame-title') : null;
       if (titleEl) {
@@ -737,7 +738,6 @@ export default function Canvas({
                     onMeasure={(id, measure) => onMeasure && onMeasure(id, measure)}
                     isAltHeld={isAltHeld}
                     isShiftAActive={isShiftAActive}
-                    onTriggerLockedDrag={onBlockedAction}
                     hasSeenInteractionHint={hasSeenInteractionHint}
                     copiedEmail={copiedEmail}
                     onCopyEmail={onCopyEmail}

@@ -65,7 +65,8 @@ export default function EditorialTheme() {
   const { theme, setTheme } = useTheme();
 
   // Multi-Page Client Router
-  const { currentPage, activeCaseStudySlug, navigateTo } = useEditorialPage();
+  const { currentPage: urlPage, activeCaseStudySlug, navigateTo } = useEditorialPage();
+  const currentPage = urlPage === 'experience' ? 'about' : urlPage; // Experience is part of About here
 
   // State
   const [activeFilter, setActiveFilter] = useState('ALL');

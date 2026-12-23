@@ -21,7 +21,7 @@ export default function App() {
       const link = document.createElement('link');
       link.id = 'theme-fonts-designfile';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Shantell+Sans:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap';
       document.head.appendChild(link);
     }
     if (activeTheme === THEMES.WINDOWS98 && !document.getElementById('theme-fonts-win98')) {

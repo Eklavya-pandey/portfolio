@@ -655,8 +655,7 @@ export default function DesignFileTheme() {
   }, [flight, isMobile]);
 
   const handlePageChange = useCallback((pageId) => {
-    const known = ['home', 'work', 'about', 'contact'].includes(pageId);
-    const safePage = known ? pageId : pageId === 'experience' ? 'about' : 'home';
+    const safePage = PAGE_FRAMES[pageId] ? pageId : 'home';
     if (safePage === activePage) {
       if (safePage === 'work' && getActiveCaseStudySlug()) {
         travel({ kind: 'case', to: 'work', slug: null }, () => commitCaseStudy(null));
@@ -782,7 +781,7 @@ export default function DesignFileTheme() {
     { label: 'Contact Naveen', action: () => handlePageChange('contact') }
   ];
   const mobileMenu = [
-    ...['home', 'work', 'about', 'contact'].map((id) => ({
+    ...Object.keys(PAGE_FRAMES).map((id) => ({
       label: id[0].toUpperCase() + id.slice(1),
       checked: activePage === id,
       action: () => handlePageChange(id)

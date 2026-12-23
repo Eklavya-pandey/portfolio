@@ -1,0 +1,102 @@
+import React from 'react';
+import { CASE_STUDIES } from '../../../data/projectsData';
+import { Board } from './pages';
+import { ReadingText, Thing } from './play';
+
+/* CMYK, the four dots that run through the OneStepPrint site */
+const DOTS = ['#00A7E1', '#E5007D', '#FFD500', '#1D1D1F'];
+
+export const hasCase = (slug) => Boolean(CASE_STUDIES[slug]);
+
+export function CasePage({ slug, ctx, onBack }) {
+  const c = CASE_STUDIES[slug];
+  const back = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onBack();
+  };
+  return (
+    <Board page="work" ctx={ctx}>
+      <section className="bd-section bd-case-top">
+        <a className="btn is-small" href="/work.html" onClick={back}>← All work</a>
+        <h1 data-rise>{c.title}</h1>
+        <p className="bd-tag" data-rise>{c.challenge.text}</p>
+        <dl className="bd-facts" data-rise>
+          {[['Role', c.header.meta.services], ['Client', c.header.meta.client], ['Date', c.header.meta.date]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </section>
+
+      <section className="bd-section">
+        <figure className="bd-browser" data-rise>
+          <i aria-hidden="true" /><picture>
+            <source srcSet={c.header.heroWebp} type="image/webp" />
+            <img src={c.header.heroImage} alt={c.header.heroAlt} />
+          </picture>
+        </figure>
+      </section>
+
+      <section className="bd-section bd-story">
+        <h2>The brief</h2>
+        <ReadingText>{c.brief.text}</ReadingText>
+      </section>
+
+      <section className="bd-section bd-pair">
+        <div className="bd-card" data-rise>
+          <h2>What was wrong</h2>
+          <ul className="bd-crossed">{c.problem.items.map((t, i) => <li key={t} style={{ '--i': i }}><span>{t}</span></li>)}</ul>
+        </div>
+        <div className="bd-card" data-rise style={{ '--i': 1 }}>
+          <h2>Who it is for</h2>
+          <ul className="bd-list">{c.audience.items.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="bd-section">
+        <div className="bd-title is-tall" data-rise>
+          <h2>{c.concept.title}</h2>
+          <p className="bd-tag">{c.concept.intro}</p>
+        </div>
+        <ol className="bd-press">
+          {c.concept.steps.map((s, i) => (
+            <li key={s.num} className="bd-card" data-rise style={{ '--i': i, '--dot': DOTS[i] }}>
+              <i aria-hidden="true" />
+              <h3>{s.title.replace(':', '')}</h3>
+              <p>{s.desc[0].toUpperCase() + s.desc.slice(1)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bd-section">
+        <div className="bd-title" data-rise><h2>How it was made</h2></div>
+        <ol className="bd-steps">
+          {c.process.items.map((s) => <li key={s.phase} data-rise><h3>{s.phase}</h3><p>{s.detail}</p></li>)}
+        </ol>
+      </section>
+
+      <section className="bd-section">
+        <div className="bd-title" data-rise><h2>The pages</h2></div>
+        <div className="bd-gallery">
+          {c.pages.map((p, i) => (
+            <figure key={p.src} className="bd-browser" data-rise><i aria-hidden="true" /><img src={p.src} alt={`OneStepPrint website, section ${i + 2}`} loading="lazy" /></figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="bd-section">
+        <div className="bd-title is-tall" data-rise>
+          <h2>What I took from it</h2>
+          <p className="bd-tag">{c.outcome.text}</p>
+        </div>
+        <div className="bd-desk bd-lessons">
+          {c.takeaways.items.map((t, i) => (
+            <Thing key={t} id={`case-note-${i + 1}`} x={[6, 346, 690][i]} y={[14, 36, 8][i]} tilt={[-3, 2, -2][i]} order={i} className="bd-note is-wide" ctx={ctx}>
+              <i className="bd-pin" aria-hidden="true" />{t}
+            </Thing>
+          ))}
+        </div>
+        <a className="btn" href="/work.html" onClick={back}>← All work</a>
+      </section>
+    </Board>
+  );
+}

@@ -77,7 +77,7 @@ const comicSans = async (el, ctx) => {
   };
 };
 
-const roundButtons = async (el, ctx) => {
+const squareButtons = async (el, ctx) => {
   const buttons = [...el.querySelectorAll('.btn, .filter-btn')];
   buttons.forEach(ctx.keep);
   let radius = 0;
@@ -86,8 +86,8 @@ const roundButtons = async (el, ctx) => {
     buttons.forEach((b) => b.style.setProperty('border-radius', `${v}px`, 'important'));
   };
   ctx.showValue(() => `Radius ${Math.round(radius)}`);
-  await ctx.tween(600, (t) => apply(26 * t));
-  return () => ctx.tween(350, (t) => apply(26 * (1 - t)));
+  await ctx.tween(600, (t) => apply(24 * (1 - t)));
+  return () => ctx.tween(350, (t) => apply(24 * t));
 };
 
 const recolour = (colour, label) => async (el, ctx) => {
@@ -125,9 +125,9 @@ const footerButtons = {
   who: 'Intern',
   find: '#cta-email .btns',
   label: 'Buttons',
-  change: roundButtons,
-  note: 'Rounded is trending.',
-  reply: 'Radius 0. It is a token.'
+  change: squareButtons,
+  note: 'Sharp corners are trending.',
+  reply: 'Radius 24. It is a token.'
 };
 const logo = {
   id: 'logo',
@@ -153,9 +153,9 @@ export const ACTS = {
     {
       id: 'home-name',
       who: 'Intern',
-      find: '#hero-headline',
+      find: '#hero-name',
       label: 'Text',
-      change: retype('PANDEY_V2.'),
+      change: retype('Naveen_v2'),
       note: 'Renamed it. Just to be safe.',
       reply: 'That is my name, not a file name.'
     },
@@ -165,27 +165,27 @@ export const ACTS = {
       who: 'Intern',
       find: '#hero-ctas',
       label: 'Buttons',
-      change: roundButtons,
-      note: 'Rounded is trending.',
-      reply: 'Radius 0. It is a token.'
+      change: squareButtons,
+      note: 'Sharp corners are trending.',
+      reply: 'Radius 24. It is a token.'
     },
     {
-      id: 'home-facts',
-      who: 'Developer',
-      find: '#hero-facts',
-      label: 'Frame',
-      change: nudge(14, 6),
-      note: 'It looked easy in Figma.',
-      reply: 'Back on the grid.'
-    },
-    {
-      id: 'home-status',
+      id: 'home-chart',
       who: 'Client',
-      find: '#band-year',
+      find: '#desk-chart .bd-bars',
+      label: 'Chart',
+      change: scaleBy(1.3, '50% 100%'),
+      note: 'Can we make it go up more?',
+      reply: 'That is not how data works.'
+    },
+    {
+      id: 'home-game',
+      who: 'Developer',
+      find: '#play-hen-egg .bd-game',
       label: 'Frame',
-      change: nudge(10, -8, 4),
-      note: 'I only touched it once.',
-      reply: 'Nobody saw that.'
+      change: nudge(12, -8, 3),
+      note: 'I have been testing this for an hour.',
+      reply: 'Back to work.'
     },
     {
       id: 'home-project',
@@ -214,7 +214,7 @@ export const ACTS = {
       who: 'Intern',
       find: 'main[data-page="work"] h1',
       label: 'Text',
-      change: retype('WORK_COPY_4.'),
+      change: retype('Selected work copy 4'),
       note: 'I made a backup.',
       reply: 'We have version history.'
     },
@@ -223,9 +223,9 @@ export const ACTS = {
       who: 'Intern',
       find: '.filter-row',
       label: 'Filters',
-      change: roundButtons,
-      note: 'Rounded is trending.',
-      reply: 'Radius 0. It is a token.'
+      change: squareButtons,
+      note: 'Sharp corners are trending.',
+      reply: 'Radius 24. It is a token.'
     },
     {
       id: 'work-cover',
@@ -239,8 +239,8 @@ export const ACTS = {
     {
       id: 'work-number',
       who: 'Developer',
-      find: 'main[data-page="work"] .proj .n',
-      label: 'Frame',
+      find: 'main[data-page="work"] .proj .proj-go',
+      label: 'Button',
       change: nudge(12, 6),
       note: 'It looked easy in Figma.',
       reply: 'Back on the grid.'
@@ -260,27 +260,18 @@ export const ACTS = {
       reply: 'That is close enough.'
     },
     {
-      id: 'about-yellow',
-      who: 'Client',
-      find: '#whoiam-yellow-cell',
-      label: 'Frame',
-      change: recolour('#F4FF00', '#F4FF00'),
-      note: 'Can the yellow be more yellow?',
-      reply: 'It was as yellow as it gets.'
-    },
-    {
       id: 'about-title',
       who: 'Intern',
-      find: '.about-hero h1',
+      find: '#about-hero-title',
       label: 'Text',
-      change: retype('DESIGNER_V9.'),
+      change: retype('Senior product designer v9'),
       note: 'Final version. For now.',
       reply: 'It was final before you came.'
     },
     {
       id: 'about-specs',
       who: 'Developer',
-      find: '.about-hero .spec-table',
+      find: '#about-whoiam .spec-table',
       label: 'Table',
       change: nudge(12, 6),
       note: 'It looked easy in Figma.',
@@ -289,11 +280,50 @@ export const ACTS = {
     {
       id: 'about-role',
       who: 'Developer',
-      find: '#about-experience .cell, #about-education, #about-certifications, #skills-product, #skills-tools',
+      find: '#about-education, #about-certifications, #skills-product, #skills-tools',
       label: 'Frame',
       change: nudge(-10, 6),
       note: 'Is this 24 or 25 pixels?',
       reply: '24. It is always 24.'
+    },
+    logo
+  ],
+  experience: [
+    {
+      id: 'exp-yellow',
+      who: 'Client',
+      find: '#exp-row-neo .bd-result, #exp-row-bp .bd-result',
+      label: 'Tag',
+      change: recolour('#F4FF00', '#F4FF00'),
+      note: 'Can the yellow be more yellow?',
+      reply: 'It was as yellow as it gets.'
+    },
+    {
+      id: 'exp-title',
+      who: 'Intern',
+      find: '#exp-headline',
+      label: 'Text',
+      change: retype('From intern to CEO'),
+      note: 'Fixed the ending.',
+      reply: 'Finish your internship first.'
+    },
+    {
+      id: 'exp-role',
+      who: 'Developer',
+      find: '.bd-stage .bd-card',
+      label: 'Frame',
+      change: nudge(-10, 6),
+      note: 'Is this 24 or 25 pixels?',
+      reply: '24. It is always 24.'
+    },
+    {
+      id: 'exp-hen',
+      who: 'Client',
+      find: '.bd-stage-art i',
+      label: 'Hen',
+      change: scaleBy(1.35, '50% 100%'),
+      note: 'Can the hen be bigger?',
+      reply: 'She prefers her real size.'
     },
     logo
   ],
@@ -307,7 +337,7 @@ export const ACTS = {
       note: 'Done by tomorrow.',
       reply: 'Which tomorrow?'
     },
-    { ...comic, id: 'contact-title', find: '#contact-headline h1, #contact-headline h2', label: 'Text' },
+    { ...comic, id: 'contact-title', find: '#contact-headline h1', label: 'Text' },
     {
       id: 'contact-open',
       who: 'Client',
