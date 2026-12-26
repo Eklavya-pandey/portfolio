@@ -1015,71 +1015,27 @@
     a.ball(48, 33, 6, 6, "#E0303A"); a.box(46, 30, 2, 2, "#FF9A9A");
     return a;
   }
-  function picEditorial() {
-    var a = pic("#F4EFE4", "#F4EFE4");
-    a.box(0, 0, 96, 60, "#F4EFE4");
-    a.box(6, 5, 84, 1, INK); a.box(6, 8, 20, 1, INK); a.box(70, 8, 20, 1, INK);
-    a.x.imageSmoothingEnabled = false;
-    var t = new Art(23, 7); t.text("WORK", 0, 0, INK); a.x.drawImage(t.c, 6, 13, 46, 14);
-    a.box(58, 13, 32, 34, INK); a.box(59, 14, 30, 32, "#E0503A"); a.ball(74, 28, 8, 8, "#F4EFE4"); a.box(59, 40, 30, 6, INK);
-    [32, 35, 38, 41, 44, 47].forEach(function(y, i) { a.box(6, y, 22, 1, "#7C7468"); a.box(31, y, i === 5 ? 12 : 22, 1, "#7C7468"); });
-    a.box(6, 53, 84, 1, INK);
-    return a;
-  }
-  function picWindows() {
-    var a = pic("#008080", "#008080");
-    a.box(0, 0, 96, 60, "#008080");
-    [6, 20, 34].forEach(function(y, i) { a.box(5, y, 8, 7, INK); a.box(6, y + 1, 6, 5, ["#FFC928", "#FFFFFF", "#3D9BE8"][i]); a.box(4, y + 9, 10, 1, "#FFFFFF"); });
-    a.box(24, 7, 62, 38, INK); a.box(24, 7, 61, 37, "#FFFFFF"); a.box(25, 8, 60, 36, "#C0C0C0");
-    a.box(26, 9, 58, 6, "#000080"); a.box(28, 11, 16, 2, "#FFFFFF"); a.box(78, 10, 5, 4, "#C0C0C0"); a.px(80, 11, INK); a.px(81, 12, INK);
-    for (var y = 0; y < 4; y++) for (var x = 0; x < 7; x++) {
-      a.box(28 + x * 8, 17 + y * 6, 7, 5, "#808080"); a.box(28 + x * 8, 17 + y * 6, 6, 4, "#FFFFFF"); a.box(29 + x * 8, 18 + y * 6, 5, 3, "#C0C0C0");
-    }
-    a.box(45, 24, 2, 2, "#E0303A"); a.box(61, 30, 2, 2, "#0000FF"); a.box(37, 36, 2, 2, "#008000");
-    a.box(0, 51, 96, 9, "#C0C0C0"); a.box(0, 51, 96, 1, "#FFFFFF"); a.box(2, 53, 18, 6, "#FFFFFF"); a.box(3, 54, 17, 5, "#A8A8A8");
-    a.box(4, 55, 2, 2, "#E0303A"); a.box(7, 55, 2, 2, "#38B85A"); a.box(11, 56, 7, 1, INK);
-    return a;
-  }
-  function picDesign() {
-    var a = pic("#1E1E1E", "#1E1E1E");
-    a.box(0, 0, 96, 60, "#1E1E1E");
-    a.box(0, 0, 96, 7, "#2C2C2C"); a.box(0, 7, 17, 53, "#2C2C2C"); a.box(79, 7, 17, 53, "#2C2C2C");
-    [12, 17, 22, 27, 32].forEach(function(y, i) { a.box(i % 2 ? 6 : 3, y, 9, 1, "#A0A0A0"); a.box(82, y, 10, 2, i % 2 ? "#3D9BE8" : "#606060"); });
-    ["#F0506C", "#FF8A1C", "#7A4CD0", "#3D9BE8", "#38C870"].forEach(function(c, i) { a.box(3 + i * 3, 2, 2, 3, c); });
-    a.box(22, 13, 32, 38, "#FFFFFF"); a.box(25, 16, 26, 14, "#7A4CD0"); a.box(25, 33, 18, 2, INK); a.box(25, 38, 24, 1, "#A0A0A0"); a.box(25, 41, 22, 1, "#A0A0A0"); a.box(25, 45, 9, 4, "#F0506C");
-    a.box(59, 13, 16, 24, "#FFFFFF"); a.box(61, 15, 12, 8, "#FF8A1C"); a.box(61, 26, 12, 1, INK); a.box(61, 29, 8, 1, "#A0A0A0");
-    a.box(21, 12, 34, 1, "#3D9BE8"); a.box(21, 51, 34, 1, "#3D9BE8"); a.box(21, 12, 1, 40, "#3D9BE8"); a.box(54, 12, 1, 40, "#3D9BE8");
-    [[20, 11], [53, 11], [20, 50], [53, 50]].forEach(function(p) { a.box(p[0], p[1], 3, 3, "#3D9BE8"); a.px(p[0] + 1, p[1] + 1, "#FFFFFF"); });
-    a.rows(62, 42, ["r", "rr", "rrr", "rrrr", "rrrrr", "rr", "..r"], { r: "#F0506C" }); a.box(67, 48, 10, 4, "#F0506C");
-    return a;
-  }
-  // 3D Scroll: a face made of dots on a turntable, half night and half day
-  function picScroll() {
-    var a = pic("#0B0B0C", "#0B0B0C");
-    a.box(0, 0, 96, 60, "#0B0B0C"); a.box(72, 0, 24, 60, "#F3F3EF");
-    for (var y = 0; y < 60; y += 4) { a.box(60, y, 1, 1, "#F3F3EF"); a.box(64, y, 2, 2, "#F3F3EF"); a.box(68, y, 3, 3, "#F3F3EF"); }
-    for (var fy = -17; fy <= 17; fy++) for (var fx = -13; fx <= 13; fx++) {
-      if (fx * fx / 169 + fy * fy / 289 > 1 || (fx * 7 + fy * 13 + 400) % 5 < (fx < 0 ? 1 : 3)) continue;
-      a.px(40 + fx, 25 + fy, "#F3F3EF");
-    }
-    a.box(32, 21, 6, 3, "#0B0B0C"); a.box(43, 21, 6, 3, "#0B0B0C"); a.box(34, 22, 2, 1, "#3DF073"); a.box(45, 22, 2, 1, "#3DF073");
-    a.box(35, 34, 11, 2, "#0B0B0C");
-    a.box(12, 46, 56, 3, "#5A5A5E"); a.box(12, 49, 56, 3, "#2C2C30");
-    return a;
-  }
-  function picRoad() {
-    var a = pic("#5CB4F0", "#2F7FD0");
-    a.x.imageSmoothingEnabled = false;
-    a.x.drawImage(get("ghat").canvas, 5, 1, 86, 56);
-    a.box(0, 54, 96, 6, STONE[1]); a.box(0, 54, 96, 1, STONE[0]);
-    return a;
-  }
-  function buildPoster(art) {
+  // The frame of a theme poster. The real screenshot is put in by loadPosters.
+  function buildPoster() {
     var a = new Art(104, 68);
     a.box(1, 1, 102, 66, WOOD[1]); a.box(1, 1, 102, 1, WOOD[0]); a.box(1, 65, 102, 2, WOOD[3]); a.box(3, 3, 98, 62, INK);
-    a.x.drawImage(art.c, 4, 4);
     return a.outline();
   }
+  // In the order of THEME_PIPES in portfolio-world.js; the last pipe plays this game again
+  var POSTERS = ["editorial", "windows98", "designfile", "scroll3d", "gaming"];
+  function loadPosters() {
+    POSTERS.forEach(function(theme) {
+      var shot = new Image();
+      shot.onload = function() {
+        var x = get("poster-" + theme).canvas.getContext("2d");
+        x.imageSmoothingEnabled = true;
+        x.imageSmoothingQuality = "high";
+        x.drawImage(shot, 8, 8, 192, 120);
+      };
+      shot.src = "/assets/themes/" + theme + ".webp";
+    });
+  }
+  window.addEventListener("load", loadPosters);
   // The room at the end where Mario picks another theme
   function buildRoom() {
     var a = new Art(64, 64);
@@ -1093,10 +1049,9 @@
   }
   function drawRoom(context, scrollX, w) {
     for (var y = 0; y < 480; y += 128) tile(context, "room", scrollX, y, w);
-    ["posterEditorial", "posterWindows", "posterDesign", "posterScroll"].forEach(function(name, i) {
-      context.drawImage(get(name).canvas, Math.round((48 + i * 56) * 4 - 104 - scrollX), 104);
+    POSTERS.forEach(function(theme, i) {
+      context.drawImage(get("poster-" + theme).canvas, Math.round((48 + i * 56) * 4 - 104 - scrollX), 104);
     });
-    context.drawImage(get("posterRoad").canvas, Math.round(272 * 4 - 104 - scrollX), 104);
   }
   function picBadge(text, pal) {
     var a = pic(CREAM[2], CREAM[3]);
@@ -1120,13 +1075,14 @@
     pole440: function() { return buildPole("440V"); }, poleKite: function() { return buildPole("KITE"); },
     crow: function() { return buildCrow(false); }, crowFly: function() { return buildCrow(true); },
     picTrading: picTrading, picInvest: picInvest, picSystem: picSystem, picBridge: picBridge, picChai: picChai, picPhone: picPhone,
-    trophy: buildTrophy, pedestal: buildPedestal, room: buildRoom, posterEditorial: function() { return buildPoster(picEditorial()); }, posterWindows: function() { return buildPoster(picWindows()); },
-    posterScroll: function() { return buildPoster(picScroll()); },
-    posterDesign: function() { return buildPoster(picDesign()); }, posterRoad: function() { return buildPoster(picRoad()); },
+    trophy: buildTrophy, pedestal: buildPedestal, room: buildRoom,
     picSchool: picSchool, picWeb: picWeb, picTower: picTower, picMail: picMail,
     picLinkedin: function() { return picBadge("IN", BLUE); }, picBehance: function() { return picBadge("BE", ["#8FA8FF", "#2F5BE0", "#2040A8", "#162C78"]); },
+    picWhatsapp: function() { return picBadge("WA", LEAF); },
     cloud1: function() { return buildCloud(1); }, cloud2: function() { return buildCloud(2); }, cloud3: function() { return buildCloud(3); }
   };
+  POSTERS.forEach(function(theme) { makers["poster-" + theme] = buildPoster; });
+
   function get(name) {
     if (!made[name]) {
       var art = makers[name]();

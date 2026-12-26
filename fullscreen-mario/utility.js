@@ -768,16 +768,14 @@ function generalMovement(me, dx, dy, cleartime) {
 }
 function blockBumpMovement(me) {
   var dir = -3, dd = .5;
-  // To do: addEventInterval?
-  var move = setInterval(function() {
+  // Counted in game steps, so it keeps pace with the game on phones that draw slowly
+  TimeHandler.addEventInterval(function() {
     shiftVert(me, dir);
     dir += dd;
-    if(dir == 3.5) {
-      clearInterval(move);
-      me.up = false;
-    }
+    if(dir == 3.5) me.up = false;
     determineThingCollisions(me); // for coins
-  }, timer);
+    return dir == 3.5;
+  }, 1, Infinity);
 }
 
 function emergeUp(me, solid) {
@@ -785,12 +783,11 @@ function emergeUp(me, solid) {
   flipHoriz(me);
   me.nomove = me.nocollide = me.alive = me.nofall = me.emerging = true;
   switchContainers(me, characters, scenery);
-  // Start moving up
-  var move = setInterval(function() {
+  // Start moving up, in game steps
+  TimeHandler.addEventInterval(function() {
         shiftVert(me, -unitsized8);
         // Stop once the bottom is high enough
         if(me.bottom <= solid.top) {
-          clearInterval(move);
           switchContainers(me, scenery, characters);
           me.nocollide = me.nomove = me.moveleft = me.nofall = me.emerging = false;
           // If it has a function to call after being completely out (vines), do it
@@ -807,8 +804,9 @@ function emergeUp(me, solid) {
               }
             }, 1, Infinity, me, solid);
           }
+          return true;
         }
-      }, timer);
+      }, 1, Infinity);
 }
 
 function flicker(me, cleartime, interval) {

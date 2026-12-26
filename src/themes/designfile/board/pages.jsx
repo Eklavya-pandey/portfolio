@@ -86,32 +86,12 @@ function Header({ page, ctx }) {
   );
 }
 
-/* The other themes, each drawn in its own look */
+/* The other themes, each with a screenshot of its real first screen */
 const OTHER_THEMES = [
-  [THEMES.GAMING, 'Super Naveen', 'is-mario', (
-    <svg viewBox="0 0 120 64" shapeRendering="crispEdges" aria-hidden="true">
-      <path fill="#C84C0C" d="M0 52h120v12H0z" /><path fill="#1C1430" d="M0 52h120v2H0zM20 54h2v10h-2zM50 54h2v10h-2zM80 54h2v10h-2zM110 54h2v10h-2z" />
-      <g className="is-moving"><path fill="#1C1430" d="M46 10h28v28H46z" /><path fill="#FFB300" d="M48 12h24v24H48z" /><path fill="#1C1430" d="M55 16h10v3h-10zM63 19h3v5h-3zM58 24h6v3h-6zM58 30h4v3h-4z" /></g>
-    </svg>
-  )],
-  [THEMES.EDITORIAL, 'Futuristic', 'is-future', (
-    <svg viewBox="0 0 120 64" fill="none" stroke="#1A1A1A" aria-hidden="true">
-      <path strokeOpacity=".25" d="M0 32h120M60 0v64" /><path d="M36 14h48v36H36z" />
-      <g className="is-moving"><path stroke="#FF5E1F" strokeWidth="3" d="M32 20v-10h10M88 44v10H78" /></g><circle cx="60" cy="32" r="7" fill="#FF5E1F" stroke="none" />
-    </svg>
-  )],
-  [THEMES.WINDOWS98, 'Windows 98', 'is-win', (
-    <svg viewBox="0 0 120 64" shapeRendering="crispEdges" aria-hidden="true">
-      <g className="is-moving"><path fill="#1A1A1A" d="M31 11h60v44H31z" /><path fill="#FFF" d="M30 10h59v43H30z" /><path fill="#C0C0C0" d="M31 11h58v42H31z" /><path fill="#000080" d="M33 13h54v9H33z" /><path fill="#C0C0C0" d="M79 15h6v5h-6z" /><path fill="#FFF" d="M33 24h54v27H33z" /><path fill="#000080" d="M38 34h7v7h-7zM47 34h7v7h-7zM56 34h7v7h-7z" /></g>
-    </svg>
-  )],
-  [THEMES.SCROLL3D, '3D Scroll', 'is-three', (
-    <svg viewBox="0 0 120 64" fill="none" stroke="#F5F5F0" aria-hidden="true">
-      <path strokeOpacity=".3" d="M0 0l38 18v28L0 64M120 0L82 18v28l38 18M38 18h44M38 46h44" />
-      <ellipse cx="60" cy="46" rx="24" ry="6" fill="#3A3A3C" stroke="none" />
-      <g className="is-moving"><path fill="#3DF07A" stroke="none" d="M60 12l14 7v15l-14 7-14-7V19z" /><path stroke="#0B0B0B" strokeWidth="1.500" d="M46 19l14 7 14-7M60 26v15" /></g>
-    </svg>
-  )]
+  [THEMES.GAMING, 'Super Naveen'],
+  [THEMES.EDITORIAL, 'Futuristic'],
+  [THEMES.WINDOWS98, 'Windows 98'],
+  [THEMES.SCROLL3D, '3D Scroll']
 ];
 
 function Footer({ ctx, withCall }) {
@@ -136,9 +116,9 @@ function Footer({ ctx, withCall }) {
         )}
         <p className="bd-other-title">Same designer, four other websites</p>
         <div className="bd-other">
-          {OTHER_THEMES.map(([id, name, look, art]) => (
-            <button key={id} type="button" className={look} onClick={(e) => { if (ctx.direct) { e.stopPropagation(); setTheme(id); } }}>
-              {art}<span>{name}</span>
+          {OTHER_THEMES.map(([id, name]) => (
+            <button key={id} type="button" onClick={(e) => { if (ctx.direct) { e.stopPropagation(); setTheme(id); } }}>
+              <img src={`/assets/themes/${id}.webp`} alt="" width="640" height="400" loading="lazy" draggable="false" /><span>{name}</span>
             </button>
           ))}
         </div>

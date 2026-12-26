@@ -678,6 +678,7 @@ function fireEnemy(enemy, me) {
     scoreEnemyFire(enemy);
     if(window.THEME === "india" && window.addIndiaScoreFloat) {
       window.addIndiaScoreFloat("PHATT!", enemy.left, enemy.top - 30);
+      AudioPlayer.play("Chappal Hit");
     }
   }
   me.death(me);
@@ -1504,6 +1505,8 @@ function setPlayerSizeLarge(me) {
 
 // To do: add in unitsize measurement?
 function movePlayer(me) {
+  if(window.touchJumpStep) touchJumpStep(me);
+
   // Not jumping
   if(!me.keys.up) me.keys.jump = 0;
   
@@ -1771,7 +1774,8 @@ function emergeFire(me) {
 function playerStar(me) {
   if(me.star) return;
   ++me.star;
-  AudioPlayer.play("Powerup");
+  // The auto ride brings its own shout, so the jingle would only cover it
+  if(window.THEME !== "india") AudioPlayer.play("Powerup");
   AudioPlayer.playTheme("Star", true);
   TimeHandler.addEvent(playerRemoveStar, 560, me);
   // In the India theme the star is an auto that Mario drives, so he keeps his own colours
@@ -2030,13 +2034,13 @@ function placeShards(me) {
 }
 
 function attachEmerge(me, solid) {
-  me.animate = setInterval(function() {
+  me.animate = TimeHandler.addEventInterval(function() {
     setBottom(me, solid.top, true);
     if(!solid.up) {
-      clearInterval(me.animate);
       me.animate = false;
+      return true;
     }
-  }, timer);
+  }, 1, Infinity);
 }
 
 function blockBump(me, character) {

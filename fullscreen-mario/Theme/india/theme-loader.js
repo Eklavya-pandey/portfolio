@@ -266,7 +266,6 @@
               ${mushroomCursor}<span>HIRE ME</span>
             </button>
           </nav>
-          <div class="nes-title-top">TOP- FINTECH UX</div>
         </div>
       </div>
 
@@ -736,7 +735,10 @@
         var dr = btnDown.getBoundingClientRect();
         if(lr.width === 0) return null;
         if(previous === "down") return "down";
-        if(!previous && clientX > (rr.right + dr.left) / 2) return "down";
+        // Down counts only on the button itself; everything around it steers
+        if(!previous && document.body.classList.contains("india-can-duck") &&
+            clientX >= dr.left - 6 && clientX <= dr.right + 6 &&
+            clientY >= dr.top - 12 && clientY <= dr.bottom + 4) return "down";
         return clientX < (lr.right + rr.left) / 2 ? "left" : "right";
       }
 
@@ -825,6 +827,51 @@
       if(!cluster || !pads.a.btn || !pads.b.btn) return;
       var fingers = {}; // id -> { a: bool, b: bool }
 
+      // Jump. A keyboard repeats a held key, a finger presses only once. So a press that comes
+      // just before landing is kept for a moment, and a very quick tap still gets a real jump.
+      var KEEP_STEPS = 9, SHORTEST_JUMP = 5;
+      var jump = { held: false, started: true, keep: 0, steps: 0, letGo: false };
+
+      function pipeJump(isDown) {
+        if(window.InputWriter) InputWriter.pipe(isDown ? "onkeydown" : "onkeyup", "keyCode")({ keyCode: pads.a.code });
+      }
+      function tryJump() {
+        pipeJump(true);
+        if(!window.player || !player.keys || !player.keys.jump) return;
+        jump.started = true;
+        jump.steps = 0;
+        jump.letGo = !jump.held;
+      }
+      function pressJump() {
+        pipeJump(false); // a release lost during a pause or a pipe would block this press
+        jump = { held: true, started: false, keep: KEEP_STEPS, steps: 0, letGo: false };
+        tryJump();
+      }
+      function releaseJump() {
+        jump.held = false;
+        if(!jump.started && jump.keep > 0) return;
+        if(jump.started && jump.steps < SHORTEST_JUMP) jump.letGo = true;
+        else pipeJump(false);
+      }
+      // Called by movePlayer on every game step
+      window.touchJumpStep = function(me) {
+        document.body.classList.toggle("india-can-duck",
+          me.power > 1 || !!(me.resting && me.resting.entrance && me.resting.actionTop));
+        if(!jump.started) {
+          if(!jump.held && jump.keep <= 0) {
+            jump.started = true;
+            pipeJump(false);
+          }
+          else if(me.resting) tryJump();
+          jump.keep--;
+        }
+        else if(jump.letGo && ++jump.steps >= SHORTEST_JUMP) {
+          jump.letGo = false;
+          pipeJump(false);
+        }
+        else if(!jump.letGo) jump.steps++;
+      };
+
       function sync() {
         ["a", "b"].forEach(function(name) {
           var pad = pads[name];
@@ -832,7 +879,11 @@
           if(wanted === pad.down) return;
           pad.down = wanted;
           pad.btn.classList.toggle("is-pressed", wanted);
-          if(window.InputWriter) InputWriter.pipe(wanted ? "onkeydown" : "onkeyup", "keyCode")({ keyCode: pad.code });
+          if(name === "a") {
+            if(wanted) pressJump();
+            else releaseJump();
+          }
+          else if(window.InputWriter) InputWriter.pipe(wanted ? "onkeydown" : "onkeyup", "keyCode")({ keyCode: pad.code });
         });
       }
 
@@ -846,14 +897,14 @@
 
       function press(id, x, y) {
         var first = nearest(x, y);
-        fingers[id] = { a: first === "a", b: first === "b", startedOnB: first === "b" };
+        fingers[id] = { a: first === "a", b: first === "b", startedOnA: first === "a", startedOnB: first === "b" };
         sync();
       }
       function move(id, x, y) {
         var finger = fingers[id];
         if(!finger) return;
         var over = nearest(x, y);
-        finger.a = over === "a";
+        finger.a = over === "a" || finger.startedOnA; // a drifting thumb must not cut the jump
         finger.b = over === "b" || finger.startedOnB;
         sync();
       }
@@ -863,7 +914,14 @@
         sync();
       }
 
-      touchResetters.push(function() { fingers = {}; sync(); });
+      touchResetters.push(function() {
+        fingers = {};
+        sync();
+        jump.started = true;
+        jump.keep = 0;
+        jump.letGo = false;
+        pipeJump(false);
+      });
       cluster.addEventListener("contextmenu", function(e) { e.preventDefault(); });
 
       if(window.PointerEvent) {

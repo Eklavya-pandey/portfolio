@@ -1,6 +1,6 @@
 /* theme/india/sfx.js */
 // 8-bit WebAudio synthesizer for Naveen Portfolio (Goa 1-1)
-// Raag Bhoopali BGM, Indian folk percussion, sitar twangs, zero external audio files.
+// Synthesized effects, plus recorded files for the theme, the chai, deaths, chappal hits and the auto ride.
 
 (function() {
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -25,7 +25,7 @@
     var resume = function() {
       if(!isMuted) {
         getContext();
-        if(isBgmPlaying && bgmAudio && bgmAudio.paused) {
+        if(isBgmPlaying && !lead && bgmAudio && bgmAudio.paused) {
           var p = bgmAudio.play();
           if(p && typeof p.catch === "function") p.catch(function() {});
         }
@@ -88,7 +88,8 @@
 
   function startBgm() {
     isBgmPlaying = true;
-    if(isMuted) return;
+    // While a lead clip plays, the theme waits; the clip starts it when it ends
+    if(isMuted || lead) return;
     try {
       var audio = ensureBgmAudio();
       if(!audio) return;
@@ -133,8 +134,146 @@
 
   ensureChaiAudio();
 
+  // Death clips: a random one each time, never the same one twice in a row.
+  // They outlast the quick respawn, so they keep playing into the next try.
+  var DEATH_CLIPS = [
+    { src: "Sounds/death-are-baap-re.mp3", volume: 1 },
+    { src: "Sounds/death-vyaktigat-nishkarsh.mp3", volume: 0.8 },
+    { src: "Sounds/death-sad-bgm-india.mp3", volume: 0.75 }
+  ];
+
+  // Cheers for a chappal that lands on an enemy, picked at random
+  var HIT_CLIPS = [
+    { src: "Sounds/hit-good-shot-bhaiya.mp3", volume: 1.4 },
+    { src: "Sounds/hit-le-beta.mp3", volume: 1 }
+  ];
+  var hitSource = null;
+
+  // Star power is an auto ride: a shout first, then music until the power ends
+  var RIDE_CLIPS = [
+    { src: "Sounds/auto-chaloo.mp3", volume: 1 },
+    { src: "Sounds/auto-mission-impossible.mp3", volume: 0.7 }
+  ];
+
+  // The clip that has taken over from the theme (a death or a ride), if any:
+  // { queue, loopLast, ride, source, startedAt, offset, suspended }
+  var lead = null;
+
+  function loadClips(clips) {
+    var Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if(!Offline || typeof fetch !== "function") return;
+    clips.forEach(function(clip) {
+      fetch(clip.src).then(function(res) {
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        return res.arrayBuffer();
+      }).then(function(data) {
+        // Decoding offline needs no user gesture
+        return new Promise(function(done, fail) {
+          new Offline(1, 1, 44100).decodeAudioData(data, done, fail);
+        });
+      }).then(function(buffer) {
+        clip.buffer = buffer;
+      }).catch(function() {}); // a missing clip is skipped
+    });
+  }
+
+  // A random loaded clip, or null if none has loaded. With three or more to
+  // choose from it never repeats the last pick (with two, that would just alternate).
+  function pickClip(clips) {
+    var ready = [];
+    clips.forEach(function(clip, i) { if(clip.buffer) ready.push(i); });
+    if(!ready.length) return null;
+    if(ready.length > 2) ready = ready.filter(function(i) { return i !== clips.last; });
+    clips.last = ready[Math.floor(Math.random() * ready.length)];
+    return clips[clips.last];
+  }
+
+  function createClipSource(clip) {
+    var ac = getContext(), source = ac.createBufferSource(), gain = ac.createGain();
+    source.buffer = clip.buffer;
+    gain.gain.value = clip.volume;
+    source.connect(gain);
+    gain.connect(ac.destination);
+    return source;
+  }
+
+  function stopSource(source) {
+    if(source) try { source.stop(); } catch(e) {}
+  }
+
+  // A new hit cuts off the previous cheer, so quick throws never pile up
+  function playHitClip() {
+    stopSource(hitSource);
+    var clip = pickClip(HIT_CLIPS);
+    if(!clip) return;
+    hitSource = createClipSource(clip);
+    hitSource.start(0);
+  }
+
+  function startLeadSource(offset) {
+    var current = lead, source = createClipSource(current.queue[0]);
+    source.loop = current.loopLast && current.queue.length === 1;
+    source.onended = function() {
+      if(lead !== current || current.source !== source) return;
+      current.queue.shift();
+      if(current.queue.length) return startLeadSource(0);
+      lead = null;
+      if(isBgmPlaying) startBgm();
+    };
+    current.source = source;
+    current.offset = offset;
+    current.startedAt = ctx.currentTime;
+    current.suspended = false;
+    source.start(0, offset % source.buffer.duration);
+  }
+
+  function silenceLeadSource() {
+    var source = lead.source;
+    lead.source = null;
+    stopSource(source);
+  }
+
+  function stopLead() {
+    if(!lead) return;
+    silenceLeadSource();
+    lead = null;
+  }
+
+  function suspendLead() {
+    if(!lead || lead.suspended) return;
+    lead.offset += ctx.currentTime - lead.startedAt;
+    lead.suspended = true;
+    silenceLeadSource();
+  }
+
+  // Both return false if no clip has loaded, so the caller can use the synth instead
+  function playDeathClip() {
+    stopLead();
+    stopSource(hitSource);
+    var clip = pickClip(DEATH_CLIPS);
+    if(!clip) return false;
+    lead = { queue: [clip] };
+    startLeadSource(0);
+    return true;
+  }
+
+  function playRide() {
+    stopLead();
+    var queue = RIDE_CLIPS.filter(function(clip) { return clip.buffer; });
+    if(!queue.length) return false;
+    if(bgmAudio) bgmAudio.pause();
+    lead = { queue: queue, loopLast: queue.indexOf(RIDE_CLIPS[1]) >= 0, ride: true };
+    startLeadSource(0);
+    return true;
+  }
+
+  loadClips(DEATH_CLIPS);
+  loadClips(HIT_CLIPS);
+  loadClips(RIDE_CLIPS);
+
   var IndiaSFX = {
     play: function(name) {
+      if(name === "Stage Clear" || name === "World Clear" || name === "Game Over") stopLead();
       if(name === "Stage Clear" || name === "World Clear") {
         stageClearEnded = false;
         setTimeout(function() {
@@ -215,7 +354,12 @@
           });
           break;
 
+        case "Chappal Hit":
+          playHitClip();
+          break;
+
         case "Player Dies":
+          if(playDeathClip()) break;
           [392, 349, 311, 261, 196].forEach(function(f, i) {
             setTimeout(function() {
               playTone(f, "triangle", 0.2, 0.35, 0.01, f * 0.75);
@@ -285,12 +429,24 @@
       IndiaSFX.play(name);
     },
 
-    playTheme: function() {
+    playTheme: function(name) {
+      if(name === "Star") {
+        isBgmPlaying = true;
+        if(isMuted || playRide()) return;
+        IndiaSFX.play("Powerup");
+      } else if(lead && lead.ride) {
+        stopLead();
+      }
       startBgm();
     },
 
     pause: function() {
       stopBgm();
+      // Respawning pauses and unpauses in one go; only a real pause holds the lead clip
+      if(lead) setTimeout(function() {
+        if(window.onTitleScreen) stopLead();
+        else if(window.paused) suspendLead();
+      }, 0);
     },
 
     pauseTheme: function() {
@@ -298,6 +454,9 @@
     },
 
     resume: function() {
+      // A ride does not survive a new map
+      if(lead && lead.ride && !(window.player && window.player.star)) stopLead();
+      if(lead && lead.suspended) startLeadSource(lead.offset);
       if(!isMuted) startBgm();
     },
 
@@ -309,6 +468,8 @@
       isMuted = !isMuted;
       if(isMuted) {
         stopBgm();
+        stopLead();
+        stopSource(hitSource);
         if(chaiAudio && !chaiAudio.paused) chaiAudio.pause();
       } else {
         startBgm();
@@ -320,6 +481,8 @@
       isMuted = !!val;
       if(isMuted) {
         stopBgm();
+        stopLead();
+        stopSource(hitSource);
         if(chaiAudio && !chaiAudio.paused) chaiAudio.pause();
       } else {
         startBgm();

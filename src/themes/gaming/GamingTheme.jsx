@@ -21,7 +21,6 @@ export default function GamingTheme() {
           allow="autoplay; fullscreen"
         />
         <span className="gaming-stage__safe" aria-hidden="true" />
-        <p className="gaming-stage__turn">TURN SIDEWAYS TO PLAY</p>
       </div>
     </div>
   );

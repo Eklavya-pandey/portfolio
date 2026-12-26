@@ -426,7 +426,8 @@ function resetMapsManager() {
         {"thing":"Block","x":72,"y":32,"infoKey":"contact-email"},
         {"thing":"Block","x":120,"y":32,"infoKey":"contact-linkedin"},
         {"thing":"Block","x":168,"y":32,"infoKey":"contact-behance"},
-        {"macro":"Fill","thing":"Coin","x":209,"y":31,"xnum":3,"xwidth":8},
+        {"thing":"Block","x":216,"y":32,"infoKey":"contact-whatsapp"},
+        {"macro":"Fill","thing":"Coin","x":233,"y":31,"xnum":3,"xwidth":8},
         {"macro":"Water","x":256,"y":0,"width":24},
         {"macro":"Floor","x":280,"y":16,"width":24},
         {"thing":"Coin","x":289,"y":39},
@@ -544,14 +545,15 @@ function intoPipeVertical(me, pipe) {
   pipePreparations(me);
   switchContainers(me, characters, scenery);
   unpause();
-  var entrance = pipe.entrance,
-      move = setInterval(function() {
-        shiftVert(me, unitsized4);
-        if(me.top >= pipe.top) {
-          clearInterval(move);
-          setTimeout(function() { goToTransport(entrance); }, 700);
-        }
-      }, timer);
+  var entrance = pipe.entrance;
+  // Counted in game steps, so it keeps pace with the game on phones that draw slowly
+  TimeHandler.addEventInterval(function() {
+    shiftVert(me, unitsized4);
+    if(me.top >= pipe.top) {
+      setTimeout(function() { goToTransport(entrance); }, 700);
+      return true;
+    }
+  }, 1, Infinity);
 }
 function intoPipeHorizontal(me, pipe) {
   // If Player isn't resting or swimming, he shouldn't be allowed to pipe
@@ -561,14 +563,14 @@ function intoPipeHorizontal(me, pipe) {
   pipePreparations(me);
   switchContainers(me, characters, scenery);
   unpause();
-  var entrance = pipe.entrance,
-      move = setInterval(function() {
-      shiftHoriz(me, unitsized4);
-      if(me.left >= pipe.left) {
-        clearInterval(move);
-        setTimeout(function() { goToTransport(entrance); }, 700);
-      }
-    }, timer);
+  var entrance = pipe.entrance;
+  TimeHandler.addEventInterval(function() {
+    shiftHoriz(me, unitsized4);
+    if(me.left >= pipe.left) {
+      setTimeout(function() { goToTransport(entrance); }, 700);
+      return true;
+    }
+  }, 1, Infinity);
 }
 function pipePreparations(me) {
   AudioPlayer.pauseTheme();
@@ -584,15 +586,16 @@ function exitPipeVertical(pipe) {
   AudioPlayer.play("Pipe");
   setTop(player, pipe.top);
   setMidXObj(player, pipe, true);
-  var dy = unitsize / -4, move = setInterval(function() {
+  var dy = unitsize / -4;
+  TimeHandler.addEventInterval(function() {
     shiftVert(player, dy, true);
     if(player.bottom <= pipe.top) {
       switchContainers(player, scenery, characters);
-      clearInterval(move);
       player.nocollide = player.nofall = nokeys = notime = false;
       player.movement = movePlayer;
+      return true;
     }
-  }, timer);
+  }, 1, Infinity);
 }
 
 function walkToPipe() {

@@ -16,9 +16,9 @@
     6: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
     7: { city: "GOA", title: "GOA - SECRET BONUS", kind: "goa" },
     8: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
-    9: { city: "PALACE", title: "PALACE - CONTACT", kind: "palace", keys: ["contact-email", "contact-linkedin", "contact-behance"] },
+    9: { city: "PALACE", title: "PALACE - CONTACT", kind: "palace", keys: ["contact-email", "contact-linkedin", "contact-behance", "contact-whatsapp"] },
     10: { city: "THEMES", title: "CHOOSE YOUR NEXT WORLD", kind: "themes" },
-    11: { city: "PALACE", title: "PALACE - CONTACT", kind: "palace", keys: ["contact-email", "contact-linkedin", "contact-behance"] }
+    11: { city: "PALACE", title: "PALACE - CONTACT", kind: "palace", keys: ["contact-email", "contact-linkedin", "contact-behance", "contact-whatsapp"] }
   };
 
   var ENTRANCE_PIPES = [
@@ -56,7 +56,8 @@
 
     "contact-email": { label: "EMAIL", title: "EMAIL NAVEEN", pic: "picMail", body: "naveen85pandey@gmail.com", isContact: "email" },
     "contact-linkedin": { label: "LINKEDIN", title: "LINKEDIN", pic: "picLinkedin", body: "linkedin.com/in/naveen-pandey85", link: "https://linkedin.com/in/naveen-pandey85/", linkText: "OPEN LINKEDIN", isContact: "linkedin" },
-    "contact-behance": { label: "BEHANCE", title: "BEHANCE", pic: "picBehance", body: "behance.net/naveen_pandey", link: "https://behance.net/naveen_pandey", linkText: "OPEN BEHANCE", isContact: "behance" }
+    "contact-behance": { label: "BEHANCE", title: "BEHANCE", pic: "picBehance", body: "behance.net/naveen_pandey", link: "https://behance.net/naveen_pandey", linkText: "OPEN BEHANCE", isContact: "behance" },
+    "contact-whatsapp": { label: "WHATSAPP", title: "WHATSAPP", pic: "picWhatsapp", body: "+91 96347 46009", link: "https://wa.me/919634746009", linkText: "OPEN WHATSAPP", isContact: "whatsapp" }
   };
 
   // Until the real projects are in, the Work city says so. GamingTheme.jsx adds ?work=ready
@@ -980,6 +981,7 @@
         if (me.infoKey && INFO_CONTENT[me.infoKey]) {
           openedInfoKeys[me.infoKey] = true;
           openInfoDialog(me.infoKey);
+          openContactLink(INFO_CONTENT[me.infoKey]);
           var meta = STAGE_META[currentLocationIndex];
           if (meta && meta.keys && allKeysOpened(meta.keys) && !stageShabashShown[currentLocationIndex]) {
             stageShabashShown[currentLocationIndex] = true;
@@ -1160,6 +1162,20 @@
         copyBtn.textContent = "COPIED!";
       });
     }
+  }
+
+  // A contact box goes straight to its link. The panel stays open behind it: the game waits
+  // there, and its button still works if the browser blocks the new tab.
+  function openContactLink(item) {
+    if (!item.isContact) return;
+    var open = function() {
+      if (item.isContact === "email") window.open("mailto:naveen85pandey@gmail.com", "_self");
+      else window.open(item.link, "_blank", "noopener,noreferrer");
+    };
+    // Phones allow a new tab only once the finger is lifted, and it is often still on JUMP here
+    if (!navigator.userActivation || navigator.userActivation.isActive) return open();
+    document.addEventListener("touchend", open, { once: true, capture: true });
+    setTimeout(function() { document.removeEventListener("touchend", open, true); }, 1500);
   }
 
   function openMapDialog() {

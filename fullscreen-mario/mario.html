@@ -10,6 +10,20 @@
     <link href="Fonts/stylesheet.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
+    <link rel="preload" href="Fonts/pressstart2p-webfont.woff" as="font" type="font/woff" crossorigin>
+
+</head>
+<body onload="FullScreenMario()">
+    <!-- Shown at once, while the scripts below load. loader.js takes it away. -->
+    <div id="game_loader" role="status">
+      <p class="loader-text">EVERY DESIGNER IS BUSY MAKING A SERIOUS PORTFOLIO OF THEIR DESIGN WORK...</p>
+      <p class="loader-text loader-punchline">AND THEN THERE'S ME.</p>
+      <div class="loader-runner" aria-hidden="true"></div>
+    </div>
+    <main id="game_main" aria-label="Interactive Portfolio Game Stage">
+      <div id="canvas_container"></div>
+    </main>
+
     <script src="data.js"></script>
     <script src="gamepad.js"></script>
     <script src="library.js"></script>
@@ -40,7 +54,9 @@
     <script src="Theme/india/auto-ride.js"></script>
     <script src="Theme/india/final-boss.js"></script>
     <script src="Theme/india/portfolio-world.js"></script>
+    <script src="Theme/india/loader.js"></script>
 
+    <!-- After the scripts above: the India theme has to hook in before the game starts -->
     <script>
       window.addEventListener("DOMContentLoaded", function() {
         if(!window.player && typeof window.FullScreenMario === "function") {
@@ -48,11 +64,5 @@
         }
       });
     </script>
-
-</head>
-<body onload="FullScreenMario()">
-    <main id="game_main" aria-label="Interactive Portfolio Game Stage">
-      <div id="canvas_container"></div>
-    </main>
 </body>
 </html>
