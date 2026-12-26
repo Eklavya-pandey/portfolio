@@ -8,7 +8,8 @@ const MIN_SCALE = 0.2;
 const MAX_SCALE = 3.0;
 const ZOOM_STEP = 0.08;
 export const FRAME_WIDTH = 1120;
-const MIN_VISIBLE_PX = 200;
+const SIDE_MARGIN = 24;
+const TOP_MARGIN = 32;
 const TOOLBAR_SPACE_PX = 96;
 const COLUMN_BOTTOM_SPACE = 300; // 80px frame margin + 220px column padding under the last frame
 
@@ -22,7 +23,7 @@ const getBoardHeight = () => {
 export const getFitView = (viewportW) => {
   const availableW = Math.max(240, viewportW - 48);
   const scale = Math.min(1.0, Math.max(0.40, availableW / FRAME_WIDTH));
-  return { x: Math.round((viewportW - FRAME_WIDTH * scale) / 2), y: 32, scale };
+  return { x: Math.round((viewportW - FRAME_WIDTH * scale) / 2), y: TOP_MARGIN, scale };
 };
 
 export default function useCanvasTransform() {
@@ -38,13 +39,14 @@ export default function useCanvasTransform() {
     const w = vw || viewportRef.current.w || 1200;
     const h = vh || viewportRef.current.h || 800;
     const scaledW = FRAME_WIDTH * scale;
-    const minX = MIN_VISIBLE_PX - scaledW;
-    const maxX = w - MIN_VISIBLE_PX;
-    const clampedX = Math.max(minX, Math.min(maxX, x));
+    // The page never slides over the canvas: it stays centred, and only a page
+    // zoomed wider than the view can be moved sideways, up to its own edges
+    const clampedX = scaledW + SIDE_MARGIN * 2 <= w
+      ? (w - scaledW) / 2
+      : Math.max(w - scaledW - SIDE_MARGIN, Math.min(SIDE_MARGIN, x));
     // The page stops when its own end sits just above the toolbar, never in empty canvas
-    const maxY = Math.round(h * 0.35);
-    const minY = Math.min(32, h - TOOLBAR_SPACE_PX - getBoardHeight() * scale);
-    const clampedY = Math.max(minY, Math.min(maxY, y));
+    const minY = Math.min(TOP_MARGIN, h - TOOLBAR_SPACE_PX - getBoardHeight() * scale);
+    const clampedY = Math.max(minY, Math.min(TOP_MARGIN, y));
     return { x: Math.round(clampedX), y: Math.round(clampedY) };
   }, []);
 

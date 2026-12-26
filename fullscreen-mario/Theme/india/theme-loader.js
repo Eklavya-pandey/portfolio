@@ -290,7 +290,7 @@
             <p>MOR Trading App, Options Chain terminal, Mutual Fund flows. Lifted conversion from 1.2% to 4.4%.</p>
           </div>
           <div class="india-timeline-card india-timeline-card--green">
-            <div class="india-job-head"><h4>Skydreams Agency</h4><span>May 2023 - Jan 2024</span></div>
+            <div class="india-job-head"><h4>Skydreamers Club</h4><span>May 2023 - Jan 2024</span></div>
             <div class="india-job-role">UI/UX Designer</div>
             <p>5 client digital web &amp; mobile applications.</p>
           </div>

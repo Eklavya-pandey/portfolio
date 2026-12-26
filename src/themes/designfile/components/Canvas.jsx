@@ -77,6 +77,7 @@ export default function Canvas({
   deletedNodeIds = []
 }) {
   const containerRef = useRef(null);
+  const lastLeft = useRef(0); // where the canvas began on screen before the panels moved
   const [viewportSize, setViewportSize] = useState({ w: 0, h: 0 });
 
   const {
@@ -94,6 +95,7 @@ export default function Canvas({
     if (!el) return;
     const updateSize = () => {
       if (containerRef.current) {
+        lastLeft.current = containerRef.current.getBoundingClientRect().left;
         setViewportSize({
           w: containerRef.current.clientWidth,
           h: containerRef.current.clientHeight
@@ -206,8 +208,10 @@ export default function Canvas({
     };
     const types = ['pointerdown', 'mousedown', 'click', 'keydown', 'wheel'];
     types.forEach((t) => window.addEventListener(t, skip, true));
-    const start = { ...transform };
+    // Hiding the panel widens the canvas: the page must not jump sideways with it
+    const start = { ...transform, x: transform.x + lastLeft.current - containerRef.current.getBoundingClientRect().left };
     put(start);
+    if (flight.byHand) root.dataset.visit = 'out'; // the panel was used, so it slides away now
 
     const fly = async () => {
       await animate(34, () => {}, isStopped); // let the other pages draw first
@@ -221,7 +225,7 @@ export default function Canvas({
 
       // 1. Step back. The panel comes in if it is not on screen
       await animate(pace.out, (t) => {
-        if (t > 0.35 && !cancelled) root.dataset.visit = 'in';
+        if (t > 0.35 && !cancelled && !flight.byHand) root.dataset.visit = 'in';
         put(out(t));
       }, isStopped);
 

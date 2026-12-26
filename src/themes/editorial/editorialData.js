@@ -164,7 +164,7 @@ export const EXPERIENCES = [
   {
     id: 'skydreams',
     role: 'UI/UX Designer',
-    company: 'Skydreams',
+    company: 'Skydreamers Club',
     location: 'Mumbai',
     period: 'May 2023 – Jan 2024',
     summary: 'End-to-end web design across 5 client engagements.',

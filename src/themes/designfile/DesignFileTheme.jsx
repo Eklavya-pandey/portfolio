@@ -722,11 +722,22 @@ export default function DesignFileTheme() {
     travel({ kind: 'page', to: safePage, byHand: byHand === true }, () => commitPage(safePage));
   }, [activePage, travel, commitPage, commitCaseStudy]);
 
-  const handlePanelPage = useCallback((pageId) => handlePageChange(pageId, true), [handlePageChange]);
+  // A page picked in the side panel puts the panel away again, except while editing
+  const handlePanelPage = useCallback((pageId) => {
+    if (flight) return;
+    if (!isEditMode) setIsMinimized(true);
+    handlePageChange(pageId, true);
+  }, [flight, isEditMode, handlePageChange]);
 
   const handleOpenCaseStudy = useCallback((slug) => {
     travel({ kind: 'case', to: 'work', slug }, () => commitCaseStudy(slug));
   }, [travel, commitCaseStudy]);
+
+  const handlePanelCase = useCallback((slug) => {
+    if (flight) return;
+    if (!isEditMode) setIsMinimized(true);
+    travel({ kind: 'case', to: 'work', slug, byHand: true }, () => commitCaseStudy(slug));
+  }, [flight, isEditMode, travel, commitCaseStudy]);
 
   const handleFlightSwap = useCallback((f) => commitCaseStudy(f.slug), [commitCaseStudy]);
   const handleFlightEnd = useCallback((f, fit) => {
@@ -877,7 +888,7 @@ export default function DesignFileTheme() {
           <LeftSidebar
             activePage={shownPage}
             activeCaseSlug={shownPage === 'work' && !flight ? caseSlug : flight?.slug || null}
-            onOpenCaseStudy={handleOpenCaseStudy}
+            onOpenCaseStudy={handlePanelCase}
             onPageChange={handlePanelPage}
             selectedId={selectedId}
             onSelectLayer={handleSelectLayer}

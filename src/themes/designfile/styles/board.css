@@ -127,19 +127,15 @@
 .bd-game { width: 246px; padding: 30px 22px 20px; border-radius: 10px; background: repeating-linear-gradient(#fff 0 27px, #EDEDEF 27px 28px); color: #1D1D1F; box-shadow: var(--high); text-align: center; }
 .bd-game::before { content: ""; position: absolute; left: 16px; right: 16px; top: 13px; height: 8px; background: radial-gradient(circle, #E6E6E8 3.500px, transparent 4px) 0 0 / 17.800px 8px; }
 .bd .bd-game-status { margin: 2px 0 6px; font: 600 19px/28px "Shantell Sans", "Comic Sans MS", cursive; }
-.bd-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 202px; }
+.bd-grid { position: relative; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); height: 202px; } /* equal rows, so every square matches the drawn lines */
 .bd-grid-ink { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #1D1D1F; stroke-width: 1.800; stroke-linecap: round; pointer-events: none; }
-.bd-grid button { display: grid; place-items: center; padding: 6px; border: 0; background: none; cursor: pointer; }
+.bd-grid button { display: grid; place-items: center; min-height: 0; padding: 6px; border: 0; border-radius: 16px; background: none content-box; cursor: pointer; }
 .bd-grid button[aria-disabled="true"] { cursor: default; }
-.bd-grid button svg { width: 52px; animation: bd-pop .35s cubic-bezier(.3,1.7,.5,1); }
-.bd-grid button:not([aria-disabled="true"]):hover { background: rgba(255,201,40,.22); }
+.bd-grid button svg { width: 52px; height: 52px; animation: bd-pop .35s cubic-bezier(.3,1.7,.5,1); }
+@media (hover: hover) { .bd-grid button:not([aria-disabled="true"]):hover { background-color: rgba(255,201,40,.22); } }
 .bd-grid button.is-win svg { animation: bd-hop .55s ease-in-out infinite alternate; }
 @keyframes bd-pop { from { transform: scale(0) rotate(-20deg); } }
 @keyframes bd-hop { to { transform: translateY(-7px) rotate(5deg); } }
-.bd-game-actions { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
-.bd-game-actions button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(29,29,31,.07), 0 6px 12px -4px rgba(29,29,31,.2); font-size: 15px; font-weight: 500; cursor: pointer; }
-.bd-game-actions button:hover { background: var(--yolk); }
-.bd-game-closed { width: 92px; height: 92px; padding: 16px; border: 0; border-radius: 26px; background: #fff; box-shadow: var(--high); cursor: pointer; }
 
 /* Fry, flip, serve */
 .bd .bd-fry { position: relative; display: block; width: 296px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -181,7 +177,22 @@
 .bd-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
 .bd-clients { display: flex; align-items: center; gap: 48px; margin: 0 64px 120px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .bd-clients p { color: var(--soft); white-space: nowrap; }
-.bd-clients ul { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.bd-strip { flex: 1; min-width: 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 48px calc(100% - 48px), transparent); mask: linear-gradient(90deg, transparent, #000 48px calc(100% - 48px), transparent); }
+.bd-strip-track { display: flex; width: max-content; animation: bd-strip 64s linear infinite; }
+.bd-strip:hover .bd-strip-track { animation-play-state: paused; }
+.bd-strip ul { flex: none; display: flex; align-items: center; }
+.bd-strip li { display: flex; align-items: center; gap: 12px; height: 44px; margin-right: 64px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.bd-strip img { width: auto; height: 36px; object-fit: contain; }
+.bd-strip img[src*="skydreams"] { filter: brightness(0) drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000); } /* the thin bird is see-through */
+.bd-strip img[src*="pigeon"] { height: 26px; }
+.bd.is-night .bd-strip img[src*="skydreams"] { filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff); }
+@keyframes bd-strip { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bd-strip { -webkit-mask: none; mask: none; }
+  .bd-strip-track { width: auto; animation: none; }
+  .bd-strip ul { flex: 1; flex-wrap: wrap; }
+  .bd-strip ul + ul { display: none; }
+}
 .bd-card { border-radius: 24px; background: var(--card); box-shadow: var(--lift); }
 
 /* Projects */
@@ -280,7 +291,6 @@
 .bd-learn { display: grid; grid-template-columns: 1fr 1.7fr; gap: 24px; }
 .bd-learn .bd-card { padding: 32px; }
 .bd-learn h2 { margin-bottom: 24px; font-size: 30px; }
-.bd-bridge { display: block; width: 100%; margin-top: 48px; fill: none; stroke: var(--ink); stroke-width: 2.500; stroke-linejoin: round; stroke-linecap: round; }
 .bd-certs { columns: 2; column-gap: 32px; }
 .bd-certs li { break-inside: avoid; margin-bottom: 14px; font-size: 15px; line-height: 1.4; }
 .bd-certs + .bd-small { margin-top: 14px !important; }
@@ -298,7 +308,9 @@
 .bd-toolbox-back, .bd-toolbox-front { position: absolute; left: 50%; bottom: 60px; width: 220px; height: 150px; margin-left: -110px; border-radius: 6px 22px 22px 22px; background: linear-gradient(#F2B70F, #E0A100); box-shadow: var(--high); }
 .bd-toolbox-back::before { content: ""; position: absolute; left: 0; top: -18px; width: 92px; height: 24px; border-radius: 12px 16px 0 0; background: #F2B70F; }
 .bd-toolbox-front { display: grid; place-items: end start; height: 128px; padding: 16px 20px; border-radius: 20px; background: linear-gradient(#FFDA62, #FFC928); color: #1D1D1F; font-size: 19px; font-weight: 600; transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.3,1.4,.5,1); }
-.bd-toolbox i { position: absolute; left: 50%; bottom: 118px; display: grid; place-items: center; width: 66px; height: 66px; margin-left: -33px; border-radius: 19px; color: #fff; box-shadow: inset 0 2px 0 rgba(255,255,255,.3), var(--high); font-size: 22px; font-style: normal; font-weight: 600; transform: translate(calc(var(--x) * .28), calc(var(--y) * .4)) rotate(var(--r)) scale(.8); transition: transform .55s cubic-bezier(.25,1.45,.45,1) calc(var(--i) * 18ms); }
+.bd-toolbox i { position: absolute; left: 50%; bottom: 118px; display: grid; place-items: center; width: 66px; height: 66px; margin-left: -33px; border-radius: 19px; overflow: hidden; box-shadow: 0 0 0 1px rgba(29,29,31,.06), var(--high); transform: translate(calc(var(--x) * .28), calc(var(--y) * .4)) rotate(var(--r)) scale(.8); transition: transform .55s cubic-bezier(.25,1.45,.45,1) calc(var(--i) * 18ms); }
+.bd-toolbox i img { width: 36px; height: 36px; object-fit: contain; }
+.bd-toolbox i.is-tile img { width: 100%; height: 100%; object-fit: cover; }
 .bd-toolbox:hover i, .bd-toolbox:focus-visible i, .bd-toolbox.is-open i { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
 .bd-toolbox:hover .bd-toolbox-front, .bd-toolbox:focus-visible .bd-toolbox-front, .bd-toolbox.is-open .bd-toolbox-front { transform: perspective(600px) rotateX(-24deg); }
 
@@ -317,7 +329,6 @@
 .bd-stage:hover .bd-stage-art i { transform: translateY(-8px) rotate(-5deg); }
 .bd-stage-art p { display: inline-block; margin-top: 12px !important; padding: 2px 8px !important; background: var(--paper); font: 500 18px/1.2 "Shantell Sans", "Comic Sans MS", cursive; transition: background-color .5s; }
 .bd-degree { padding: 34px 36px; }
-.bd-degree .bd-bridge { max-width: 420px; margin-top: 24px; }
 .bd-lessons { height: 230px; }
 #exp-row-freelance .bd-lessons { height: 130px; }
 
@@ -438,7 +449,8 @@
   .bd-hero #desk-voice, .bd-hero #desk-clock, .bd-hero #desk-coin { order: 4; }
   .bd-section { margin-bottom: 88px; padding-left: 20px; padding-right: 20px; }
   .bd-clients { display: block; margin: 0 20px 80px; }
-  .bd-clients ul { justify-content: flex-start; margin-top: 12px; }
+  .bd-strip { margin-top: 12px; }
+  .bd-strip li { margin-right: 44px; }
   .bd .bd-reading { font-size: clamp(27px, 5.400cqi, 44px); }
   .about-hero, .bd-write, .bd-learn, .bd-skills { grid-template-columns: minmax(0, 1fr); }
   .bd-desk, .bd-desk.is-low, #exp-row-freelance .bd-lessons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; height: auto; margin-top: 36px; }

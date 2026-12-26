@@ -14,6 +14,14 @@ import { Clock, Coin, FryEgg, HatchEggs, HenEggGame, LayingHen, ReadingText, Thi
 const CV = '/assets/Naveen_Pandey_CV.pdf';
 const EMAIL = 'naveen85pandey@gmail.com';
 const PHOTO = '/assets/board/naveen-portrait.jpg';
+const CLIENTS = [
+  ['Neo Wealth', '/assets/logos/neo.webp'],
+  ['BP Equities', '/assets/logos/bp.webp'],
+  ['Skydreamers Club', '/assets/logos/skydreams.webp'],
+  ['Pigeon Edu', '/assets/logos/pigeon-edu.webp'],
+  ['The Souled Store', '/assets/logos/souled-store.webp'],
+  ['Plus365', '/assets/logos/plus365.webp']
+];
 
 /* The light switch in the headline changes every page at once */
 let isNight = false;
@@ -49,6 +57,17 @@ const RESULTS = {
 };
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 
+/* One link or button as a layer of its own, so a click picks it and not the whole row */
+const part = (ctx, id, base, to, run) => ({
+  id,
+  className: ctx.cls(id, base),
+  onClick: (e) => {
+    if (!run || !ctx.direct) return ctx.act(id, e, to);
+    e.stopPropagation();
+    return run();
+  }
+});
+
 export function Board({ page, ctx, arrivals, children }) {
   const [night] = useLights();
   const ref = useRef(null);
@@ -73,7 +92,7 @@ function Header({ page, ctx }) {
         </a>
         <nav {...pill} id="hdr-nav" className={ctx.cls('hdr-nav', 'bd-links')} aria-label="Primary" onClick={(e) => ctx.act('hdr-nav', e)}>
           {['work', 'about', 'experience', 'contact'].map((p) => (
-            <a key={p} data-nav={p} href={`#${p}`} aria-current={page === p ? 'page' : undefined} onClick={(e) => ctx.act('hdr-nav', e, p)}>
+            <a key={p} data-nav={p} href={`#${p}`} aria-current={page === p ? 'page' : undefined} {...part(ctx, `hdr-nav-${p}`, '', p)}>
               {p[0].toUpperCase() + p.slice(1)}
             </a>
           ))}
@@ -106,8 +125,8 @@ function Footer({ ctx, withCall }) {
             </div>
             <div id="cta-email" className={ctx.cls('cta-email')} onClick={(e) => ctx.act('cta-email', e)}>
               <div className="btns">
-                <a className="btn is-yolk" href="#contact" onClick={(e) => ctx.act('cta-email', e, 'contact')}>Go to contact</a>
-                <button type="button" className="btn is-glass" onClick={(e) => (ctx.direct ? (e.stopPropagation(), ctx.copyEmail()) : undefined)}>
+                <a href="#contact" {...part(ctx, 'cta-contact', 'btn is-yolk', 'contact')}>Go to contact</a>
+                <button type="button" {...part(ctx, 'cta-copy', 'btn is-glass', undefined, () => ctx.copyEmail())}>
                   {ctx.copied ? 'Copied' : 'Copy my email'}
                 </button>
               </div>
@@ -117,14 +136,14 @@ function Footer({ ctx, withCall }) {
         <p className="bd-other-title">Same designer, four other websites</p>
         <div className="bd-other">
           {OTHER_THEMES.map(([id, name]) => (
-            <button key={id} type="button" onClick={(e) => { if (ctx.direct) { e.stopPropagation(); setTheme(id); } }}>
+            <button key={id} type="button" {...part(ctx, `cta-theme-${id}`, '', undefined, () => setTheme(id))}>
               <img src={`/assets/themes/${id}.webp`} alt="" width="640" height="400" loading="lazy" draggable="false" /><span>{name}</span>
             </button>
           ))}
         </div>
         <div className="bd-cta-end">
           <div id="cta-socials" className={ctx.cls('cta-socials', 'bd-socials')} onClick={(e) => ctx.act('cta-socials', e)}>
-            <Socials />
+            <Socials ctx={ctx} at="cta" />
           </div>
           <p>© 2026 · Goa, India</p>
         </div>
@@ -134,11 +153,11 @@ function Footer({ ctx, withCall }) {
   );
 }
 
-const Socials = () => (
+const Socials = ({ ctx, at }) => (
   <>
-    <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    <a href="https://behance.net/naveen_pandey" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-    <a href="https://wa.me/919634746009" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    <a href="https://linkedin.com/in/naveen-pandey85/" target="_blank" rel="noopener noreferrer" {...part(ctx, `${at}-linkedin`)}>LinkedIn ↗</a>
+    <a href="https://behance.net/naveen_pandey" target="_blank" rel="noopener noreferrer" {...part(ctx, `${at}-behance`)}>Behance ↗</a>
+    <a href="https://wa.me/919634746009" target="_blank" rel="noopener noreferrer" {...part(ctx, `${at}-whatsapp`)}>WhatsApp ↗</a>
   </>
 );
 
@@ -209,9 +228,9 @@ export function HomePage({ ctx }) {
           </p>
           <div data-rise style={{ '--i': 4 }} id="hero-ctas" className={ctx.cls('hero-ctas', 'btns')} onClick={(e) => ctx.act('hero-ctas', e)}>
             {WORK_COMING_SOON
-              ? <a className="btn is-dark" href="#experience" onClick={(e) => ctx.act('hero-ctas', e, 'experience')}>See my experience</a>
-              : <a className="btn is-dark" href="#work" onClick={(e) => ctx.act('hero-ctas', e, 'work')}>View work</a>}
-            <a className="btn" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('hero-ctas', e)}>Download CV</a>
+              ? <a href="#experience" {...part(ctx, 'hero-cta-main', 'btn is-dark', 'experience')}>See my experience</a>
+              : <a href="#work" {...part(ctx, 'hero-cta-main', 'btn is-dark', 'work')}>View work</a>}
+            <a href={CV} download="Naveen_Pandey_CV.pdf" {...part(ctx, 'hero-cta-cv', 'btn')}>Download CV</a>
           </div>
         </div>
 
@@ -237,7 +256,16 @@ export function HomePage({ ctx }) {
 
       <section id="worked-with-group" className={ctx.cls('worked-with-group', 'bd-clients')} onClick={(e) => ctx.act('worked-with-group', e)}>
         <p>Worked with</p>
-        <ul>{['Neo Wealth', 'BP Equities', 'Skydreams', 'Pigeon Edu', 'The Souled Store'].map((c) => <li key={c}>{c}</li>)}</ul>
+        <div className="bd-strip">
+          <div className="bd-strip-track">
+            {/* Four copies: two fill the row, two follow so the loop has no seam */}
+            {[0, 1, 2, 3].map((copy) => (
+              <ul key={copy} aria-hidden={copy > 0 || undefined}>
+                {CLIENTS.map(([name, logo]) => <li key={name}><img src={logo} alt="" draggable="false" />{name}</li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="featured-work-group" className={ctx.cls('featured-work-group', 'bd-section')} onClick={(e) => ctx.act('featured-work-group', e)}>
@@ -304,8 +332,8 @@ export function WorkPage({ ctx, filter, setFilter }) {
         <section id="work-soon" className={ctx.cls('work-soon', 'bd-section is-soon-page')} onClick={(e) => ctx.act('work-soon', e)}>
           <WorkSoon as="h1">
             <div className="btns">
-              <a className="btn is-dark" href="#experience" onClick={(e) => ctx.act('work-soon', e, 'experience')}>See my experience</a>
-              <a className="btn" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('work-soon', e)}>Download CV</a>
+              <a href="#experience" {...part(ctx, 'work-cta-main', 'btn is-dark', 'experience')}>See my experience</a>
+              <a href={CV} download="Naveen_Pandey_CV.pdf" {...part(ctx, 'work-cta-cv', 'btn')}>Download CV</a>
             </div>
           </WorkSoon>
         </section>
@@ -341,13 +369,10 @@ export function WorkPage({ ctx, filter, setFilter }) {
 const ROLES = [
   { id: 'neo', dates: 'Dec 2025 – Present', company: 'Neo Wealth and Asset Management', role: 'Product Designer, Goa', result: '2 internal tools', did: ['AI voice-based trading app for Android and iOS.', 'Mutual fund portal for the web, in progress.', 'Design system across web and mobile.', 'Two internal tools: invoicing, and an AI chatbot now live in the company.'], with: ['Figma', 'Design systems', 'Conversation design', 'Interaction design', 'UX research', 'iOS / Android'] },
   { id: 'bp', dates: 'Feb 2024 – Dec 2025', company: 'BP Equities', role: 'Sr. Executive UI/UX Designer, Mumbai', result: '1.2% → 4.4% conversion', did: ['Designed the Mutual Funds, Option Chain and WealthBasket modules.', 'Designed landing pages alongside the product.', '40K → 61K Instagram followers.'], with: ['Figma', 'Mutual funds', 'Option chain', 'WealthBasket', 'Landing pages'] },
-  { id: 'skydreams', dates: 'May 2023 – Jan 2024', company: 'Skydreams', role: 'UI/UX Designer, Mumbai', result: '100% first-launch approval', did: ['Web design for 5 clients.', 'Responsive design, prototyping and developer handoff.'], with: ['Figma', 'Web design', 'Responsive design', 'Prototyping', 'Developer handoff'] },
+  { id: 'skydreams', dates: 'May 2023 – Jan 2024', company: 'Skydreamers Club', role: 'UI/UX Designer, Mumbai', result: '100% first-launch approval', did: ['Web design for 5 clients.', 'Responsive design, prototyping and developer handoff.'], with: ['Figma', 'Web design', 'Responsive design', 'Prototyping', 'Developer handoff'] },
   { id: 'pigeon', dates: 'Nov 2021 – Apr 2023', company: 'Pigeon Edu Technology', role: 'UI & Graphic Designer, Bengaluru', result: '2,000+ students', did: ['Dashboard design.', 'Study material design for 2,000+ students.'], with: ['Figma', 'Adobe Photoshop', 'Illustrator', 'Dashboard design', 'Study material design'] },
   { id: 'freelance', dates: 'Freelance', company: 'Freelance', role: 'Product Designer', result: '3 engagements', did: ['The Souled Store', 'Plus365 (Abu Dhabi)', 'Key Education Foundation'], with: [] }
 ];
-const Bridge = () => (
-  <svg className="bd-bridge" viewBox="0 0 240 90" aria-hidden="true"><path d="M4 66h232M40 66v20m160-20v20M20 66l30-40h140l30 40M50 26v40m35-40v40m35-40v40m35-40v40m35-40v40M50 26l35 40 35-40 35 40 35-40" /></svg>
-);
 const CERTS = ['PMI: Becoming an AI-First Product Leader', 'PMI: Technical Product Management', 'PMI: Product Management First Steps', 'PMI: Product Strategy & Roadmap', 'Google (Udacity): Product Design', 'Product School: AI Micro-Certification', 'Outskill: Generative AI Mastermind', 'FutureLearn: Digital Skills, User Experience', 'Coursera: Low-Fidelity Prototype', 'Infosys Springboard: HTML5, The Language', 'Simplilearn: Introduction to Front End Development'];
 const SKILLS = [
   ['product', 'Product design', ['Product strategy', 'UX strategy', 'Product discovery', 'Interaction design', 'Information architecture', 'User flows', 'Prototyping', 'UI design', 'Wireframes']],
@@ -365,10 +390,10 @@ export function AboutPage({ ctx }) {
           <h1 data-rise id="about-hero-title" className={ctx.cls('about-hero-title')} onClick={(e) => ctx.act('about-hero-title', e)}>Senior product designer</h1>
           <p data-rise className="bd-tag">5 years designing fintech for web and mobile, from an AI voice-based trading app to mutual funds and wealth dashboards.</p>
           <div id="about-hero-ctas" className={ctx.cls('about-hero-ctas', 'btns')} onClick={(e) => ctx.act('about-hero-ctas', e)}>
-            <a className="btn is-dark" href={CV} download="Naveen_Pandey_CV.pdf" onClick={(e) => ctx.act('about-hero-ctas', e)}>Download CV</a>
+            <a href={CV} download="Naveen_Pandey_CV.pdf" {...part(ctx, 'about-cta-cv', 'btn is-dark')}>Download CV</a>
             {WORK_COMING_SOON
-              ? <a className="btn" href="#experience" onClick={(e) => ctx.act('about-hero-ctas', e, 'experience')}>See my experience</a>
-              : <a className="btn" href="#work" onClick={(e) => ctx.act('about-hero-ctas', e, 'work')}>View work</a>}
+              ? <a href="#experience" {...part(ctx, 'about-cta-main', 'btn', 'experience')}>See my experience</a>
+              : <a href="#work" {...part(ctx, 'about-cta-main', 'btn', 'work')}>View work</a>}
           </div>
         </div>
         <div className="bd-desk">
@@ -407,7 +432,6 @@ export function AboutPage({ ctx }) {
           <h3>B.Tech Civil Engineering</h3>
           <p>ABES Engineering College, Ghaziabad</p>
           <p className="bd-small">2015 – 2019</p>
-          <Bridge />
         </div>
         <div data-rise style={{ '--i': 1 }} id="about-certifications" className={ctx.cls('about-certifications', 'bd-card')} onClick={(e) => ctx.act('about-certifications', e)}>
           <h2>Certifications</h2>
@@ -419,7 +443,7 @@ export function AboutPage({ ctx }) {
       <section id="about-skills" className={ctx.cls('about-skills', 'bd-section')} onClick={(e) => ctx.act('about-skills', e)}>
         <div className="bd-title" data-rise><h2>Skills</h2></div>
         <div className="bd-skills">
-        <Toolbox />
+        <Toolbox ctx={ctx} />
         <div>
         {SKILLS.map(([id, title, items]) => (
           <div data-rise key={id} id={`skills-${id}`} className={ctx.cls(`skills-${id}`, 'bd-skill')} onClick={(e) => ctx.act(`skills-${id}`, e)}>
@@ -473,7 +497,6 @@ export function ExperiencePage({ ctx }) {
             <p className="bd-small">2015 – 2019</p>
             <h2>B.Tech Civil Engineering</h2>
             <p>ABES Engineering College, Ghaziabad</p>
-            <Bridge />
           </div>
         </article>
       </section>
@@ -514,11 +537,11 @@ export function ContactPage({ ctx }) {
           <p className="bd-tag">Senior product designer for trading and wealth products, design systems and internal tools. Open to full-time roles and select contracts.</p>
           <div id="contact-channels" className={ctx.cls('contact-channels', 'bd-channels')} onClick={(e) => ctx.act('contact-channels', e)}>
             <div className="btns">
-              <a className="btn is-dark" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <button type="button" className="btn" onClick={(e) => { e.stopPropagation(); ctx.copyEmail(); }}>{ctx.copied ? 'Copied' : 'Copy'}</button>
+              <a href={`mailto:${EMAIL}`} {...part(ctx, 'contact-email-link', 'btn is-dark')}>{EMAIL}</a>
+              <button type="button" {...part(ctx, 'contact-copy', 'btn', undefined, () => ctx.copyEmail())}>{ctx.copied ? 'Copied' : 'Copy'}</button>
             </div>
             <p className="bd-small">Goa, India (UTC +5:30)</p>
-            <div className="bd-socials"><Socials /></div>
+            <div className="bd-socials"><Socials ctx={ctx} at="contact" /></div>
           </div>
           <div className="bd-desk is-low">
             <Thing id="contact-open-cell" x={0} y={16} tilt={-3} className="bd-note is-wide" ctx={ctx}>

@@ -1605,28 +1605,27 @@ body[data-theme="windows98"] {
   overflow: visible !important;
 }
 
-/* Windows 98 Shell Standards: Dotted Focus, Close button, Mobile Notice */
-button:focus-visible,
-button:focus,
-button:focus-visible,
-.win-btn:focus,
-.win-btn:focus-visible,
-.Button:focus,
-.Button:focus-visible,
-.MenuItem:focus,
-.MenuItem:focus-visible,
-[role="menuitem"]:focus,
-[role="menuitem"]:focus-visible,
-[role="button"]:focus,
-[role="button"]:focus-visible,
-.ButtonWindowButton:focus,
-.ButtonWindowButton:focus-visible,
-input:focus,
-input:focus-visible,
-select:focus,
-select:focus-visible,
-textarea:focus,
-textarea:focus-visible {
+/* Windows 98 Shell Standards: Dotted Focus (this theme only: the file loads in every theme), Close button, Mobile Notice */
+:where(body[data-theme="windows98"]) button:focus-visible,
+:where(body[data-theme="windows98"]) button:focus,
+:where(body[data-theme="windows98"]) .win-btn:focus,
+:where(body[data-theme="windows98"]) .win-btn:focus-visible,
+:where(body[data-theme="windows98"]) .Button:focus,
+:where(body[data-theme="windows98"]) .Button:focus-visible,
+:where(body[data-theme="windows98"]) .MenuItem:focus,
+:where(body[data-theme="windows98"]) .MenuItem:focus-visible,
+:where(body[data-theme="windows98"]) [role="menuitem"]:focus,
+:where(body[data-theme="windows98"]) [role="menuitem"]:focus-visible,
+:where(body[data-theme="windows98"]) [role="button"]:focus,
+:where(body[data-theme="windows98"]) [role="button"]:focus-visible,
+:where(body[data-theme="windows98"]) .ButtonWindowButton:focus,
+:where(body[data-theme="windows98"]) .ButtonWindowButton:focus-visible,
+:where(body[data-theme="windows98"]) input:focus,
+:where(body[data-theme="windows98"]) input:focus-visible,
+:where(body[data-theme="windows98"]) select:focus,
+:where(body[data-theme="windows98"]) select:focus-visible,
+:where(body[data-theme="windows98"]) textarea:focus,
+:where(body[data-theme="windows98"]) textarea:focus-visible {
   outline: 1px dotted #000000 !important;
   outline-offset: -2px;
 }

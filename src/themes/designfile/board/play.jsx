@@ -90,7 +90,6 @@ function eggMove(board) {
 export function HenEggGame() {
   const [board, setBoard] = useState(Array(9).fill(null));
   const [turn, setTurn] = useState('hen');
-  const [open, setOpen] = useState(true);
   const line = winner(board);
   const over = Boolean(line) || board.every(Boolean);
 
@@ -109,25 +108,21 @@ export function HenEggGame() {
 
   const result = line ? (board[line[0]] === 'hen' ? 'win' : 'lose') : over ? 'draw' : null;
   useEffect(() => {
-    if (result) play(result);
+    if (!result) return undefined;
+    play(result);
+    // Time to read who won, then a fresh round
+    const t = setTimeout(() => {
+      play('paper');
+      setBoard(Array(9).fill(null));
+      setTurn('hen');
+    }, 3000);
+    return () => clearTimeout(t);
   }, [result]);
 
-  const restart = () => {
-    play('paper');
-    setBoard(Array(9).fill(null));
-    setTurn('hen');
-  };
   const status = line
     ? board[line[0]] === 'hen' ? 'The hen came first.' : 'The egg came first.'
     : over ? 'Still nobody knows.' : turn === 'hen' ? 'Your turn' : 'Egg is thinking';
 
-  if (!open) {
-    return (
-      <button type="button" className="bd-game-closed" aria-label="Open the hen or egg game" onClick={() => { play('egg'); setOpen(true); }}>
-        <Egg />
-      </button>
-    );
-  }
   return (
     <div className="bd-game" role="group" aria-label="Hen or egg, a game of tic-tac-toe">
       <i className="bd-tape" aria-hidden="true" />
@@ -154,10 +149,6 @@ export function HenEggGame() {
             {cell === 'egg' && <Egg />}
           </button>
         ))}
-      </div>
-      <div className="bd-game-actions">
-        <button type="button" onClick={restart}>Restart</button>
-        <button type="button" onClick={() => { play('paper'); setOpen(false); }}>Close</button>
       </div>
     </div>
   );
@@ -293,18 +284,29 @@ export function HatchEggs() {
   );
 }
 
-const TOOLS = [['Fi', 'Figma', '#8E44EC'], ['Ps', 'Photoshop', '#0F6FC5'], ['Ai', 'Illustrator', '#B45200'], ['Id', 'InDesign', '#C72B62'], ['</>', 'HTML & CSS', '#1D1D1F'], ['Po', 'Postman', '#C74314'], ['Cu', 'Cursor', '#4A4A50'], ['Lo', 'Lovable', '#D03A7B'], ['Fr', 'Framer', '#0B6BCB']];
+/* Adobe's logos are whole tiles, the others are marks on a tile */
+const TOOLS = [
+  ['Figma', 'figma', '#FFFFFF'],
+  ['Photoshop', 'photoshop', '#001E36', true],
+  ['Illustrator', 'illustrator', '#330000', true],
+  ['InDesign', 'indesign', '#49021F', true],
+  ['HTML & CSS', 'html5', '#FFFFFF'],
+  ['Postman', 'postman', '#FFFFFF'],
+  ['Cursor', 'cursor', '#14120B'],
+  ['Lovable', 'lovable', '#FFFFFF'],
+  ['Framer', 'framer', '#FFFFFF']
+];
 
 /** The toolbox bursts open under the pointer, or on a tap */
-export function Toolbox() {
+export function Toolbox({ ctx }) {
   const [open, setOpen] = useState(false);
   return (
-    <button type="button" className={`bd-toolbox ${open ? 'is-open' : ''}`} aria-expanded={open} aria-label="My toolbox" onClick={() => { play('tools'); setOpen(!open); }}>
+    <button type="button" id="about-toolbox" className={ctx.cls('about-toolbox', `bd-toolbox ${open ? 'is-open' : ''}`)} aria-expanded={open} aria-label="My toolbox" onClick={(e) => { if (!ctx.direct) { ctx.act('about-toolbox', e); return; } e.stopPropagation(); play('tools'); setOpen(!open); }}>
       <span className="bd-toolbox-back" />
-      {TOOLS.map(([short, name, colour], i) => {
-        const a = ((i / (TOOLS.length - 1)) * 150 - 165) * (Math.PI / 180);
-        const far = i % 2 ? 176 : 122;
-        return <i key={name} title={name} style={{ background: colour, '--x': `${Math.cos(a) * far}px`, '--y': `${Math.sin(a) * far}px`, '--r': `${(i - 4) * 7}deg`, '--i': i }}>{short}</i>;
+      {TOOLS.map(([name, file, colour, isTile], i) => {
+        const a = ((i / (TOOLS.length - 1)) * 126 - 153) * (Math.PI / 180);
+        const far = i % 2 ? 198 : 136;
+        return <i key={name} title={name} className={isTile ? 'is-tile' : undefined} style={{ background: colour, '--x': `${Math.cos(a) * far}px`, '--y': `${Math.sin(a) * far}px`, '--r': `${(i - 4) * 7}deg`, '--i': i }}><img src={`/assets/tools/${file}.svg`} alt="" draggable="false" /></i>;
       })}
       <span className="bd-toolbox-front">Toolbox</span>
     </button>
@@ -321,7 +323,7 @@ export function ReadingText({ children }) {
       return undefined;
     }
     const io = new IntersectionObserver(
-      (items) => items.forEach((it) => it.target.classList.toggle('is-read', it.isIntersecting || it.boundingClientRect.top < 0)),
+      (items) => items.forEach((it) => it.target.classList.toggle('is-read', it.isIntersecting || it.boundingClientRect.top < it.rootBounds.bottom)),
       { rootMargin: '0px 0px -34% 0px' }
     );
     words.forEach((w) => io.observe(w));

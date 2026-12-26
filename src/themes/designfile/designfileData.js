@@ -67,8 +67,9 @@ const layer = ([id, label, type = 'component', children]) => ({
   ...(PROJECTS.some((p) => p.id === id) ? { projectId: id } : {}),
   ...(children ? { children: children.map(layer) } : {})
 });
-const HEADER = ['hdr-group', 'Navigation', 'frame', [['hdr-logo', 'Photo'], ['hdr-nav', 'Page links'], ['hdr-cv', 'Download CV']]];
-const FOOTER = ['cta-group', 'Talk to me', 'frame', [['cta-headline', 'Headline', 'text'], ['cta-email', 'Buttons'], ['cta-socials', 'Social links']]];
+const HEADER = ['hdr-group', 'Navigation', 'frame', [['hdr-logo', 'Photo'], ['hdr-nav', 'Page links', 'frame', [['hdr-nav-work', 'Work'], ['hdr-nav-about', 'About'], ['hdr-nav-experience', 'Experience'], ['hdr-nav-contact', 'Contact']]], ['hdr-cv', 'Download CV']]];
+const SOCIALS = (at) => [`${at}-socials`, 'Social links', 'frame', [[`${at}-linkedin`, 'LinkedIn'], [`${at}-behance`, 'Behance'], [`${at}-whatsapp`, 'WhatsApp']]];
+const FOOTER = ['cta-group', 'Talk to me', 'frame', [['cta-headline', 'Headline', 'text'], ['cta-email', 'Buttons', 'frame', [['cta-contact', 'Go to contact'], ['cta-copy', 'Copy my email']]], ['cta-theme-gaming', 'Super Naveen'], ['cta-theme-editorial', 'Futuristic'], ['cta-theme-windows98', 'Windows 98'], ['cta-theme-scroll3d', '3D Scroll'], SOCIALS('cta')]];
 
 export const PAGE_LAYERS = {
   home: [
@@ -79,7 +80,7 @@ export const PAGE_LAYERS = {
         ['hero-portrait', 'Photo of Naveen'],
         ['hero-switch', 'Light switch'],
         ['hero-tag', 'Role', 'text'],
-        ['hero-ctas', 'Buttons'],
+        ['hero-ctas', 'Buttons', 'frame', [['hero-cta-main', WORK_COMING_SOON ? 'See my experience' : 'View work'], ['hero-cta-cv', 'Download CV']]],
         ['play-hen-egg', 'Hen or egg'],
         ['play-omelette', 'Frying pan'],
         ['desk-note', 'Sticky note'],
@@ -103,7 +104,7 @@ export const PAGE_LAYERS = {
   work: [
     ['frame-work', 'Work', 'frame', [
       HEADER,
-      ...(WORK_COMING_SOON ? [['work-soon', 'Coming soon', 'frame']] : [
+      ...(WORK_COMING_SOON ? [['work-soon', 'Coming soon', 'frame', [['work-cta-main', 'See my experience'], ['work-cta-cv', 'Download CV']]]] : [
         ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']]],
         ['work-grid', 'Projects', 'frame', WORK_ORDER.map((p) => [p.id, p.title.length > 24 ? `${p.title.slice(0, 22)}…` : p.title])]
       ]),
@@ -113,11 +114,11 @@ export const PAGE_LAYERS = {
   about: [
     ['frame-about', 'About', 'frame', [
       HEADER,
-      ['about-header', 'Intro', 'frame', [['about-hero-title', 'Headline', 'text'], ['about-hero-ctas', 'Buttons'], ['about-portrait', 'Polaroid'], ['about-hen', 'Hen sticker']]],
+      ['about-header', 'Intro', 'frame', [['about-hero-title', 'Headline', 'text'], ['about-hero-ctas', 'Buttons', 'frame', [['about-cta-cv', 'Download CV'], ['about-cta-main', WORK_COMING_SOON ? 'See my experience' : 'View work']]], ['about-portrait', 'Polaroid'], ['about-hen', 'Hen sticker']]],
       ['about-whoiam', 'Who I am', 'frame', [['whoiam-prose', 'Story', 'text']]],
       ['about-experience', 'Where I have worked', 'frame', [['about-exp-cta', 'See my experience']]],
       ['about-edu-certs', 'Education and certifications', 'frame', [['about-education', 'Education'], ['about-certifications', '11 certifications']]],
-      ['about-skills', 'Skills', 'frame', [['skills-product', 'Product design'], ['skills-research', 'Research and strategy'], ['skills-tools', 'Design tools'], ['skills-ai', 'AI and prototyping'], ['skills-visual', 'Visual and marketing']]],
+      ['about-skills', 'Skills', 'frame', [['about-toolbox', 'Toolbox'], ['skills-product', 'Product design'], ['skills-research', 'Research and strategy'], ['skills-tools', 'Design tools'], ['skills-ai', 'AI and prototyping'], ['skills-visual', 'Visual and marketing']]],
       FOOTER
     ]]
   ].map(layer),
@@ -125,7 +126,7 @@ export const PAGE_LAYERS = {
     ['frame-experience', 'Experience', 'frame', [
       HEADER,
       ['exp-header', 'Intro', 'frame', [['exp-headline', 'Headline', 'text']]],
-      ['exp-timeline', 'Timeline', 'frame', [['exp-row-neo', 'Neo Wealth'], ['exp-row-bp', 'BP Equities'], ['exp-row-skydreams', 'Skydreams'], ['exp-row-pigeon', 'Pigeon Edu'], ['exp-row-degree', 'Civil engineering']]],
+      ['exp-timeline', 'Timeline', 'frame', [['exp-row-neo', 'Neo Wealth'], ['exp-row-bp', 'BP Equities'], ['exp-row-skydreams', 'Skydreamers Club'], ['exp-row-pigeon', 'Pigeon Edu'], ['exp-row-degree', 'Civil engineering']]],
       ['exp-row-freelance', 'Freelance', 'frame', [['exp-free-1', 'The Souled Store'], ['exp-free-2', 'Plus365'], ['exp-free-3', 'Key Education']]],
       FOOTER
     ]]
@@ -133,7 +134,7 @@ export const PAGE_LAYERS = {
   contact: [
     ['frame-contact', 'Contact', 'frame', [
       HEADER,
-      ['contact-hero-group', 'Letter desk', 'frame', [['contact-headline', 'Headline', 'text'], ['contact-channels', 'Email and links'], ['contact-open-cell', 'Sticky note'], ['contact-clock', 'Clock, Goa time'], ['contact-form-box', 'Message form']]]
+      ['contact-hero-group', 'Letter desk', 'frame', [['contact-headline', 'Headline', 'text'], ['contact-channels', 'Email and links', 'frame', [['contact-email-link', 'Email'], ['contact-copy', 'Copy'], ['contact-linkedin', 'LinkedIn'], ['contact-behance', 'Behance'], ['contact-whatsapp', 'WhatsApp']]], ['contact-open-cell', 'Sticky note'], ['contact-clock', 'Clock, Goa time'], ['contact-form-box', 'Message form']]]
     ]]
   ].map(layer),
   playground: [
@@ -201,7 +202,7 @@ export const VERSION_HISTORY = [
   {
     version: 'v2.0',
     period: 'May 2023 to Jan 2024',
-    company: 'Skydreams',
+    company: 'Skydreamers Club',
     desc: '5 client web projects, 100% first-launch approval.'
   },
   {

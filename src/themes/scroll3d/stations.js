@@ -40,8 +40,8 @@ export const STATIONS = [
   {
     id: 'skydreams',
     tick: '2023–24',
-    label: 'Skydreams',
-    title: 'SKYDREAMS',
+    label: 'Skydreamers Club',
+    title: 'SKYDREAMERS CLUB',
     figure: 'megaphone',
     years: '2023 — 2024',
     role: 'UI/UX Designer, Mumbai',

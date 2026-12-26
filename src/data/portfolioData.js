@@ -48,7 +48,7 @@ export const portfolioData = {
     {
       id: 'skydreams',
       role: 'UI/UX Designer',
-      company: 'Skydreams',
+      company: 'Skydreamers Club',
       period: 'May 2023 – Jan 2024',
       focus: 'Digital Agency • Web & Mobile',
       description: 'Created conversion-optimized web designs, brand identities, and cross-platform mobile apps for enterprise clients.'
@@ -82,7 +82,7 @@ export const portfolioData = {
     {
       id: 'projects-delivered',
       stat: '5',
-      label: 'Client web projects at Skydreams'
+      label: 'Client web projects at Skydreamers Club'
     }
   ],
 
@@ -231,7 +231,7 @@ export const portfolioData = {
       id: 'client-web-projects',
       name: 'Client Web Projects',
       type: 'Web',
-      location: 'Skydreams',
+      location: 'Skydreamers Club',
       role: 'UI/UX Designer',
       platform: 'Responsive Web',
       focus: 'Brand Sites, E-commerce, Conversion Optimization'
