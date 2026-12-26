@@ -199,6 +199,16 @@ function maintainPlayer(update) {
     player.xvel = max(0, player.xvel);
   }
   
+  // Where a level ends there is no wall, Player just can't go any further
+  var playerEnd = MapsManager.getArea().playerEnd;
+  if(playerEnd && !player.piping) {
+    var past = gamescreen.left + player.right - playerEnd * unitsize;
+    if(past > 0) {
+      shiftHoriz(player, -past);
+      player.xvel = min(0, player.xvel);
+    }
+  }
+  
   // Player is hitting something (stop jumping)
   if(player.under) player.jumpcount = 0;
   

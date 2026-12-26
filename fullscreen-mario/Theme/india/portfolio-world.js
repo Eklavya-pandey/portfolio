@@ -14,7 +14,7 @@
     4: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
     5: { city: "DELHI", title: "DELHI - WORK", kind: "delhi", keys: ["onestepprint", "stock-trading-app", "investment-modules", "design-system"] },
     6: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
-    7: { city: "GOA", title: "GOA - SECRET BONUS", kind: "goa" },
+    7: { city: "GOA", title: "GOA - SECRET LAST MISSION", kind: "goa" },
     8: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
     9: { city: "PALACE", title: "PALACE - CONTACT", kind: "palace", keys: ["contact-email", "contact-linkedin", "contact-behance", "contact-whatsapp"] },
     10: { city: "THEMES", title: "CHOOSE YOUR NEXT WORLD", kind: "themes" },
@@ -22,9 +22,10 @@
   };
 
   var ENTRANCE_PIPES = [
-    { x: 224, loc: 1, title: "ABOUT ME" },
-    { x: 464, loc: 3, title: "EXPERIENCE" },
-    { x: 1048, loc: 5, title: "WORK" }
+    { x: 224, height: 16, loc: 1, title: "ABOUT ME" },
+    { x: 464, height: 32, loc: 3, title: "EXPERIENCE" },
+    { x: 1048, height: 16, loc: 5, title: "WORK" },
+    { x: 1512, height: 16, loc: 7, title: ["SECRET", "LAST MISSION"], secret: true }
   ];
 
   var EXIT_PIPE_XS = [304, 552, 1120, 1640];
@@ -90,6 +91,7 @@
   var stageBannerText = "";
   var stageBannerUntil = 0;
   var introBannerUntil = 0;
+  var secretHintShown = false;
   var deathLineText = "";
   var deathLineUntil = 0;
   var floatingScores = [];
@@ -835,8 +837,18 @@
       ENTRANCE_PIPES.forEach(function(p) {
         var screenX = Math.round(p.x * u - gsLeft + 32);
         if (screenX < 0 || screenX > cv.width) return;
-        drawIndiaLabel(context, p.title, screenX, 236, { size: 16, clamp: false, bg: "#7A1F1F", border: "#FFB300", color: "#FFF1D0" });
+        drawIndiaLabel(context, p.title, screenX, 236, p.secret
+          ? { size: 16, clamp: false, bg: "#FFB300", border: "#1A0F0A", color: "#1A0F0A", shadow: "#FFE08A" }
+          : { size: 16, clamp: false, bg: "#7A1F1F", border: "#FFB300", color: "#FFF1D0" });
+        drawPipeArrow(context, screenX, (window.map_settings.floor - p.height) * u);
       });
+      // Players know the flag is the end and run for it, and nobody can walk back to a missed pipe
+      var playerX = window.player ? (window.player.left + gsLeft) / u : 0;
+      if (!secretHintShown && playerX > 1440 && playerX < 1512) {
+        secretHintShown = true;
+        stageBannerText = ["WAIT! THE FLAG CAN WAIT", "SECRET MISSION IN THIS PIPE"];
+        stageBannerUntil = now + 4000;
+      }
     }
 
     // 4. Palace message on entering Contact room
@@ -884,11 +896,24 @@
     if (deathLineUntil > now && deathLineText) {
       drawIndiaLabel(context, deathLineText, cv.width / 2, cv.height / 2, { size: 24, bg: "#7A1F1F", border: "#FFB300" });
     } else if (stageBannerUntil > now && stageBannerText) {
-      drawIndiaLabel(context, stageBannerText, cv.width / 2, meta.kind === "themes" ? 98 : getCanvasScale() < 0.6 ? 250 : window.isPhoneScreen() ? 156 : 130, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
+      drawIndiaLabel(context, stageBannerText, cv.width / 2, meta.kind === "themes" ? 98 : Array.isArray(stageBannerText) ? 156 : getCanvasScale() < 0.6 ? 250 : window.isPhoneScreen() ? 156 : 130, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
     } else if (introBannerUntil > now && meta.kind === "road") {
       drawIndiaLabel(context, "ENTER THE PIPES TO KNOW ME", cv.width / 2, 128, { size: 16, bg: "#1A0F0A", border: "#FFB300" });
     }
   };
+
+  // A bouncing arrow over the mouth of a pipe. It steps aside while Naveen stands on the pipe.
+  function drawPipeArrow(context, x, pipeTop) {
+    var me = window.player;
+    if (me && me.right > x - 32 && me.left < x + 32) return;
+    var y = Math.round(pipeTop - 42 + (reducedMotion ? 0 : Math.floor(tickCount / 12) % 3 * 4));
+    [["#1A0F0A", 2], ["#FFD54A", 0]].forEach(function(layer) {
+      var o = layer[1];
+      context.fillStyle = layer[0];
+      context.fillRect(x - 4 - o, y - o, 8 + o * 2, 12 + o * 2);
+      for (var i = 0; i < 6; i++) context.fillRect(x - 12 + i * 2 - o, y + 12 + i * 2 - o, 24 - i * 4 + o * 2, 2 + o * 2);
+    });
+  }
 
   function allKeysOpened(keys) {
     if (!keys || !keys.length) return false;
@@ -931,6 +956,8 @@
         if (meta.kind === "road" && idx === 0 && !window.onTitleScreen && !introBannerUntil) {
           introBannerUntil = Date.now() + 6000;
         }
+        // A new run, or a new life before the pipe, gets the hint again
+        if (meta.kind === "road") secretHintShown = idx === 8;
         if (meta.kind === "palace") {
           palaceEnteredAt = Date.now();
           window.FinalBoss.reset();

@@ -210,17 +210,13 @@ function resetThings() {
           },
           Pirhana: {
             height: 12,
-            counter: 0,
-            countermax: 12 * unitsize, // height * unitsize
-            dir: unitsized8,
             toly: unitsizet8,
             nofall: true,
             deadly: true,
             nocollidesolid: true,
             death: killPirhana,
-            movement: false,
+            movement: movePirhanaInit,
             spriteCycleSynched: [["one", "two"]]
-            // movement: movePirhanaInit
           },
           Blooper: {
             height: 12,
@@ -928,44 +924,45 @@ function killKoopa(me, big) {
   else return spawn;
 }
 
-// The visual representation of a pirhana is visual_scenery; the collider is a character
+// A pirhana comes out of its pipe, waits, goes back in and waits again.
+// refillCanvas draws it behind the pipe, so the pipe covers whatever is inside.
+var PIRHANA_WAIT = 60; // about a second
 function movePirhanaInit(me) {
-  me.hidden = true;
-  var scenery = me.visual_scenery = ObjectMaker.make("PirhanaScenery");
-  addThing(scenery, me.left, me.top);
-  TimeHandler.addSpriteCycle(scenery, ["one", "two"]);
-  me.movement = movePirhanaNew;
-  // Pirhanas start out minimal
-  movePirhanaNew(me, me.height * unitsize);
+  // The map places it fully out; it starts inside
+  me.depth = me.height * unitsize;
+  me.wait = PIRHANA_WAIT / 2;
+  me.dir = -1;
+  shiftVert(me, me.depth);
+  setPirhanaInside(me, true);
+  me.movement = movePirhana;
 }
-// Moving a pirhana moves both it and its scenery
-function movePirhanaNew(me, amount) {
-  amount = amount || me.dir;
-  me.counter += amount;
-  shiftVert(me, amount);
-  shiftVert(me.visual_scenery, amount);
-  
-  // Height is 0
-  if(me.counter <= 0 || me.counter >= me.countermax) {
-    me.movement = false;
-    me.dir *= -1;
-    TimeHandler.addEvent(movePirhanaRestart, 35, me);
-  }
+// Inside the pipe it can neither hurt nor be hurt
+function setPirhanaInside(me, inside) {
+  me.hidden = me.nocollide = inside;
 }
-function movePirhanaRestart(me) {
-  var marmid = getMidX(player);
-  // If Player's too close and counter == 0, don't do anything
-  if(me.counter >= me.countermax && marmid > me.left - unitsizet8 && marmid < me.right + unitsizet8) {
-    setTimeout(movePirhanaRestart, 7, me);
+function movePirhana(me) {
+  if(me.wait > 0) {
+    --me.wait;
     return;
   }
-  // Otherwise start again
-  me.movement = movePirhanaNew;
+  var depthmax = me.height * unitsize;
+  if(me.depth >= depthmax) {
+    // It stays in while the player is on or right beside the pipe
+    var marmid = getMidX(player);
+    if(marmid > me.left - unitsizet8 && marmid < me.right + unitsizet8) return;
+    setPirhanaInside(me, false);
+  }
+  me.depth += me.dir;
+  shiftVert(me, me.dir);
+  if(me.depth <= 0 || me.depth >= depthmax) {
+    if(me.depth >= depthmax) setPirhanaInside(me, true);
+    me.dir *= -1;
+    me.wait = PIRHANA_WAIT;
+  }
 }
 function killPirhana(me) {
   if(!me && !(me = this)) return;
   killNormal(me);
-  killNormal(me.visual_scenery);
 }
 
 // Really just checks toly for pirhanas.
@@ -1970,6 +1967,7 @@ function Brick(me, content) {
 function funnyBump(me, character) {
   if(!me.funnyLabel || me.up) return false;
   me.funnyTicks = 90;
+  if(me.funnySound) AudioPlayer.play(me.funnySound);
   if(!me.empty) return false;
   AudioPlayer.play("Bump");
   me.up = character;
@@ -2419,7 +2417,7 @@ function FlagOff(me, solid) {
   
   // The walking happens a little bit later as well
   TimeHandler.addEvent(function() {
-    AudioPlayer.play("Stage Clear");
+    AudioPlayer.play("Castle Walk");
     playerHopsOff(me, true);
   }, 14, me);
 }

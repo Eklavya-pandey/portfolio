@@ -130,13 +130,13 @@ function resetMapsManager() {
         {"macro":"Fill","thing":"Brick","x":760,"y":64,"xnum":5,"xwidth":8},
         {"macro":"Floor","x":808,"width":624},
         {"macro":"Fill","thing":"Brick","x":824,"y":64,"xnum":3,"xwidth":8},
-        {"thing":"Brick","x":848,"y":32,"empty":true,"funnyLabel":["SORRY","OUT OF CASH!"]},
+        {"thing":"Brick","x":848,"y":32,"empty":true,"funnyLabel":["SORRY","OUT OF CASH!"],"funnySound":"Out Of Cash"},
         {"thing":"Block","x":848,"y":64},
         {"thing":"Goomba","x":872,"y":8},
         {"thing":"Goomba","x":884,"y":8},
         {"thing":"Brick","x":896,"y":32},
         {"thing":"Brick","x":904,"y":32,"contents":"Star"},
-        {"thing":"Block","x":944,"y":32,"empty":true,"funnyLabel":["ATM","OUT OF SERVICE!"]},
+        {"thing":"Block","x":944,"y":32,"empty":true,"funnyLabel":["ATM","OUT OF SERVICE!"],"funnySound":"ATM Closed"},
         {"thing":"Koopa","x":952,"y":12},
         {"thing":"Block","x":968,"y":32},
         {"thing":"Block","x":968,"y":64,"contents":"Mushroom"},
@@ -191,7 +191,7 @@ function resetMapsManager() {
         {"macro":"Pipe","x":1120,"height":16,"exit":6}
       ] },
       // ABOUT ME (MUMBAI)
-      { "setting": "Underworld", "creation": [
+      { "setting": "Underworld", "playerEnd": 944, "creation": [
         // Built from half of the original 1-2
         {"location":1},
         {"macro":"Floor","width":640},
@@ -261,10 +261,10 @@ function resetMapsManager() {
         {"macro":"Pipe","x":848,"height":32,"pirhana":true},
         {"thing":"Goomba","x":880,"y":8},
         {"thing":"PipeHorizontal","x":912,"y":16,"entrance":2,"width":16},
-        {"thing":"PipeVertical","x":928,"y":88,"height":88}
+        {"macro":"Pipe","x":928,"height":24,"entrance":2}
       ] },
       // EXPERIENCE (JAIPUR)
-      { "setting": "Overworld", "creation": [
+      { "setting": "Overworld", "playerEnd": 1360, "creation": [
         // Built from the trees and lifts of the original 1-3, then the flying fish bridges of 2-3
         {"location":3},
         {"macro":"Pattern","pattern":"BackCloud","x":0,"y":4,"repeat":5},
@@ -307,11 +307,10 @@ function resetMapsManager() {
         {"macro":"Bridge","x":1096,"y":24,"width":128,"end":true},
         {"macro":"Floor","x":1240,"width":296},
         {"thing":"Koopa","x":1270,"y":12},
-        {"macro":"Pipe","x":1312,"height":16,"entrance":4},
-        {"thing":"Stone","x":1360,"y":88,"height":88}
+        {"macro":"Pipe","x":1312,"height":16,"entrance":4}
       ] },
       // WORK (DELHI)
-      { "setting": "Overworld", "creation": [
+      { "setting": "Overworld", "playerEnd": 1032, "creation": [
         // Built from the street of the original 2-1
         {"location":5},
         {"macro":"Floor","width":736},
@@ -363,11 +362,10 @@ function resetMapsManager() {
         {"thing":"Block","x":904,"y":32,"infoKey":"design-system"},
         {"thing":"Goomba","x":916,"y":24},
         {"thing":"Goomba","x":962,"y":8},
-        {"macro":"Pipe","x":984,"height":16,"entrance":6},
-        {"thing":"Stone","x":1032,"y":88,"height":88}
+        {"macro":"Pipe","x":984,"height":16,"entrance":6}
       ] },
       // SECRET BONUS (GOA - underwater, no portfolio content)
-      { "setting": "Underwater", "underwater": true, "creation": [
+      { "setting": "Underwater", "underwater": true, "playerEnd": 984, "creation": [
         // Built from half of the original 2-2
         {"location":7},
         {"macro":"Floor","width":536},
@@ -416,7 +414,7 @@ function resetMapsManager() {
         {"thing":"Goomba","x":890,"y":8},
         {"thing":"Stone","x":928,"y":40,"width":16},
         {"thing":"PipeHorizontal","x":952,"y":16,"entrance":8,"width":16},
-        {"thing":"PipeVertical","x":968,"y":88,"height":88}
+        {"macro":"Pipe","x":968,"height":24,"entrance":8}
       ] },
       // PALACE (CONTACT): contact blocks, then the lava, fire bars, bridge and boss of the original 1-4
       { "setting": "Castle", "creation": [
@@ -449,16 +447,14 @@ function resetMapsManager() {
         {"thing":"Stone","x":672,"y":32,"width":24,"height":32}
       ] },
       // CHOOSE YOUR NEXT WORLD (pipes to the other themes)
-      { "setting": "Underworld", "creation": [
+      { "setting": "Underworld", "playerEnd": 304, "creation": [
         {"location":10},
         {"macro":"Floor","x":0,"y":0,"width":360},
-        {"macro":"Fill","thing":"Brick","x":0,"y":8,"ynum":11,"yheight":8},
         {"macro":"Pipe","x":40,"height":16,"entrance":"theme:editorial"},
         {"macro":"Pipe","x":96,"height":16,"entrance":"theme:windows98"},
         {"macro":"Pipe","x":152,"height":16,"entrance":"theme:designfile"},
         {"macro":"Pipe","x":208,"height":16,"entrance":"theme:scroll3d"},
-        {"macro":"Pipe","x":264,"height":16,"entrance":"theme:road"},
-        {"macro":"Fill","thing":"Brick","x":304,"y":8,"xnum":7,"ynum":11,"xwidth":8,"yheight":8}
+        {"macro":"Pipe","x":264,"height":16,"entrance":"theme:road"}
       ] }
     ]
   };

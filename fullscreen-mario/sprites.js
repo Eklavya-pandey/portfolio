@@ -398,8 +398,10 @@ function refillCanvas() {
       drawThingOnCanvas(context, thing);
     }
   }
+  // Pirhanas go behind their pipes
+  for(i = characters.length - 1; i >= 0; --i) if(characters[i].title === "Pirhana") drawThingOnCanvas(context, characters[i]);
   for(i = solids.length - 1; i >= 0; --i) drawThingOnCanvas(context, solids[i]);
-  for(i = characters.length - 1; i >= 0; --i) drawThingOnCanvas(context, characters[i]);
+  for(i = characters.length - 1; i >= 0; --i) if(characters[i].title !== "Pirhana") drawThingOnCanvas(context, characters[i]);
   if(window.THEME === "india" && window.drawIndiaOverlays) {
     window.drawIndiaOverlays(context);
   }

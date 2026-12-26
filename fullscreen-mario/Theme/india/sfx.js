@@ -1,6 +1,6 @@
 /* theme/india/sfx.js */
 // 8-bit WebAudio synthesizer for Naveen Portfolio (Goa 1-1)
-// Synthesized effects, plus recorded files for the theme, the chai, deaths, chappal hits and the auto ride.
+// Synthesized effects, plus recorded files for the theme, the chai, deaths, chappal hits, coins, the auto ride and a few spoken lines.
 
 (function() {
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -139,7 +139,8 @@
   var DEATH_CLIPS = [
     { src: "Sounds/death-are-baap-re.mp3", volume: 1 },
     { src: "Sounds/death-vyaktigat-nishkarsh.mp3", volume: 0.8 },
-    { src: "Sounds/death-sad-bgm-india.mp3", volume: 0.75 }
+    { src: "Sounds/death-sad-bgm-india.mp3", volume: 0.75 },
+    { src: "Sounds/death-aji-mangal.mp3", volume: 0.8 }
   ];
 
   // Cheers for a chappal that lands on an enemy, picked at random
@@ -148,6 +149,10 @@
     { src: "Sounds/hit-le-beta.mp3", volume: 1 }
   ];
   var hitSource = null;
+  var RIDE_QUIET = 0.12;
+
+  var COIN_CLIP = [{ src: "Sounds/coin.mp3", volume: 0.5 }];
+  var coinSource = null;
 
   // Star power is an auto ride: a shout first, then music until the power ends
   var RIDE_CLIPS = [
@@ -155,7 +160,15 @@
     { src: "Sounds/auto-mission-impossible.mp3", volume: 0.7 }
   ];
 
-  // The clip that has taken over from the theme (a death or a ride), if any:
+  // One line as the game starts, and one from each block that has no cash. The theme waits for them.
+  var START_CLIP = [{ src: "Sounds/start-dekho-ab-main.mp3", volume: 1 }];
+  var CASH_CLIP = [{ src: "Sounds/cash-jo-gareeb.mp3", volume: 0.9 }];
+  var ATM_CLIP = [{ src: "Sounds/atm-kaisa-laga-majak.mp3", volume: 1 }];
+  // From the flag to the castle
+  var CASTLE_CLIP = [{ src: "Sounds/castle-7-crore.mp3", volume: 1 }];
+  var overRide = null; // the line spoken over the auto's music, if any
+
+  // The clip that has taken over from the theme (a death, a ride or one of these lines), if any:
   // { queue, loopLast, ride, source, startedAt, offset, suspended }
   var lead = null;
 
@@ -194,6 +207,7 @@
     gain.gain.value = clip.volume;
     source.connect(gain);
     gain.connect(ac.destination);
+    source.level = gain.gain;
     return source;
   }
 
@@ -210,9 +224,23 @@
     hitSource.start(0);
   }
 
+  // The next coin fades the last one out, so a row of coins stays crisp and never gets louder
+  function playCoinClip() {
+    if(!COIN_CLIP[0].buffer) return false;
+    if(coinSource) {
+      coinSource.level.setTargetAtTime(0, ctx.currentTime, 0.012);
+      coinSource.stop(ctx.currentTime + 0.08);
+    }
+    var source = coinSource = createClipSource(COIN_CLIP[0]);
+    source.onended = function() { if(coinSource === source) coinSource = null; };
+    source.start(0);
+    return true;
+  }
+
   function startLeadSource(offset) {
     var current = lead, source = createClipSource(current.queue[0]);
     source.loop = current.loopLast && current.queue.length === 1;
+    if(overRide) source.level.value = RIDE_QUIET;
     source.onended = function() {
       if(lead !== current || current.source !== source) return;
       current.queue.shift();
@@ -234,6 +262,7 @@
   }
 
   function stopLead() {
+    stopOverRide();
     if(!lead) return;
     silenceLeadSource();
     lead = null;
@@ -243,6 +272,7 @@
     if(!lead || lead.suspended) return;
     lead.offset += ctx.currentTime - lead.startedAt;
     lead.suspended = true;
+    stopOverRide();
     silenceLeadSource();
   }
 
@@ -255,6 +285,33 @@
     lead = { queue: [clip] };
     startLeadSource(0);
     return true;
+  }
+
+  function stopOverRide() {
+    var source = overRide;
+    overRide = null;
+    stopSource(source);
+  }
+
+  // In the auto the music only goes quiet under the line. A second hit does not start it again.
+  function playLine(clips) {
+    var clip = clips[0];
+    if(!clip.buffer || overRide || (lead && lead.queue[0] === clip)) return;
+    if(lead && lead.ride && lead.source) {
+      var line = overRide = createClipSource(clip);
+      lead.source.level.value = RIDE_QUIET;
+      line.onended = function() {
+        if(overRide !== line) return;
+        overRide = null;
+        if(lead && lead.ride && lead.source) lead.source.level.value = lead.queue[0].volume;
+      };
+      line.start(0);
+      return;
+    }
+    stopLead();
+    if(bgmAudio) bgmAudio.pause();
+    lead = { queue: [clip] };
+    startLeadSource(0);
   }
 
   function playRide() {
@@ -270,11 +327,19 @@
   loadClips(DEATH_CLIPS);
   loadClips(HIT_CLIPS);
   loadClips(RIDE_CLIPS);
+  loadClips(COIN_CLIP);
+  loadClips(START_CLIP);
+  loadClips(CASH_CLIP);
+  loadClips(ATM_CLIP);
+  loadClips(CASTLE_CLIP);
 
   var IndiaSFX = {
     play: function(name) {
-      if(name === "Stage Clear" || name === "World Clear" || name === "Game Over") stopLead();
-      if(name === "Stage Clear" || name === "World Clear") {
+      var isClear = name === "Stage Clear" || name === "World Clear" || name === "Castle Walk";
+      if(isClear || name === "Game Over") stopLead();
+      if(isClear) {
+        // The next place waits until the line has been said
+        var castleLine = name === "Castle Walk" && !isMuted && CASTLE_CLIP[0].buffer;
         stageClearEnded = false;
         setTimeout(function() {
           stageClearEnded = true;
@@ -283,7 +348,7 @@
             delete listeners["Stage Clear"]["ended"];
             cb();
           }
-        }, 1200);
+        }, castleLine ? castleLine.duration * 1000 : 1200);
       }
       if(isMuted) return;
       if(name === "Chai Drink") {
@@ -311,7 +376,8 @@
           break;
 
         case "Coin":
-          // Sitar twang high note (B5 to E6)
+          if(playCoinClip()) break;
+          // Until the recording has loaded: sitar twang high note (B5 to E6)
           playTone(987.77, "square", 0.09, 0.22, 0.01, 1318.51);
           setTimeout(function() {
             playTone(1318.51, "sine", 0.16, 0.26, 0.001);
@@ -358,6 +424,18 @@
           playHitClip();
           break;
 
+        case "Game Start":
+          playLine(START_CLIP);
+          break;
+
+        case "Out Of Cash":
+          playLine(CASH_CLIP);
+          break;
+
+        case "ATM Closed":
+          playLine(ATM_CLIP);
+          break;
+
         case "Player Dies":
           if(playDeathClip()) break;
           [392, 349, 311, 261, 196].forEach(function(f, i) {
@@ -376,6 +454,12 @@
           });
           break;
 
+        case "Castle Walk":
+          if(castleLine) {
+            playLine(CASTLE_CLIP);
+            break;
+          }
+          // falls through
         case "Stage Clear":
         case "World Clear":
           // Celebratory arpeggio

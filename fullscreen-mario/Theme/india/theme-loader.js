@@ -650,6 +650,7 @@
       if(titleScreen) titleScreen.style.display = "none";
       setMap([1, 1]);
       setTimeout(alignHudToCanvas, 0);
+      if(window.IndiaSFX) IndiaSFX.play("Game Start");
       if(window.AudioPlayer) AudioPlayer.playTheme();
       if(window.canvas && typeof window.canvas.focus === "function") {
         try { window.canvas.focus({ preventScroll: true }); } catch(err) {}
