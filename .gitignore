@@ -6,3 +6,6 @@ dist/
 scratch/
 .env
 .env.*
+
+# My own originals and notes, kept on this Mac only
+my-files/
