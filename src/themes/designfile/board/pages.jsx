@@ -13,7 +13,7 @@ import { Clock, Coin, FryEgg, HatchEggs, HenEggGame, LayingHen, ReadingText, Thi
  */
 const CV = '/assets/Naveen_Pandey_CV.pdf';
 const EMAIL = 'naveen85pandey@gmail.com';
-const PHOTO = '/assets/board/naveen.jpg';
+const PHOTO = '/assets/board/naveen-portrait.jpg';
 
 /* The light switch in the headline changes every page at once */
 let isNight = false;
