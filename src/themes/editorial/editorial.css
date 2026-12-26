@@ -10041,9 +10041,9 @@
 }
 
 .editorial-contact-info-tag {
-  font-size: 11px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: #1A1A1A;
 }
 
@@ -11376,6 +11376,19 @@
   font-size: var(--fs-12);
   letter-spacing: var(--ls-label);
   line-height: 1.4;
+}
+
+/* Sections with no headline of their own: the title has to stand above the content */
+.editorial-section-title.is-heading {
+  font-size: var(--fs-24);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .editorial-section-title.is-heading {
+    font-size: var(--fs-20);
+  }
 }
 
 @media (max-width: 600px) {

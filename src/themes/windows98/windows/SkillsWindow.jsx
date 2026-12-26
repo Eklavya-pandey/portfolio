@@ -108,7 +108,7 @@ export default function SkillsWindow({
         >
           <div
             style={{
-              color: 'black',
+              color: '#000080',
               fontSize: '12px',
               fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
               fontWeight: 700,

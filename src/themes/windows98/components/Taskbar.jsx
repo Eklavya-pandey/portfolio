@@ -6,6 +6,8 @@ export default function Taskbar({
   isStartMenuOpen = false,
   onToggleStart,
   onWindowTabClick,
+  showClock = true,
+  clock24 = false,
 }) {
   const [timeStr, setTimeStr] = useState('');
 
@@ -14,6 +16,10 @@ export default function Taskbar({
       const now = new Date();
       let hours = now.getHours();
       const minutes = now.getMinutes().toString().padStart(2, '0');
+      if (clock24) {
+        setTimeStr(`${hours.toString().padStart(2, '0')}:${minutes}`);
+        return;
+      }
       const ampm = hours >= 12 ? 'PM' : 'AM';
       hours = hours % 12;
       hours = hours ? hours : 12;
@@ -23,7 +29,7 @@ export default function Taskbar({
     updateClock();
     const interval = setInterval(updateClock, 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [clock24]);
 
   return (
     <div
@@ -229,7 +235,7 @@ export default function Taskbar({
         <div style={{ width: '16px', height: '16px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <SpeakerIcon />
         </div>
-        <div
+        {showClock && <div
           id="taskbar-clock"
           data-layer="clock"
           className="Clock"
@@ -244,7 +250,7 @@ export default function Taskbar({
           }}
         >
           {timeStr || '10:36 PM'}
-        </div>
+        </div>}
       </div>
     </div>
   );

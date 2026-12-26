@@ -186,7 +186,7 @@ export default function MyComputerWindow({
               >
                 <span
                   style={{
-                    color: '#000000',
+                    color: '#000080',
                     fontSize: '12px',
                     fontWeight: 700,
                   }}
@@ -265,7 +265,7 @@ export default function MyComputerWindow({
               >
                 <span
                   style={{
-                    color: '#000000',
+                    color: '#000080',
                     fontSize: '12px',
                     fontWeight: 700,
                   }}
@@ -316,7 +316,7 @@ export default function MyComputerWindow({
               >
                 <span
                   style={{
-                    color: '#000000',
+                    color: '#000080',
                     fontSize: '12px',
                     fontWeight: 700,
                   }}

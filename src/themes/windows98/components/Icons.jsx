@@ -318,3 +318,80 @@ export const WinampIcon = () => (
   </svg>
 );
 
+// 16x16 Start menu icons
+const MenuSvg = ({ children }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ shapeRendering: 'crispEdges', display: 'block' }} aria-hidden="true">
+    {children}
+  </svg>
+);
+
+export const SettingsIconSmall = () => (
+  <MenuSvg>
+    <path d="M7 1h2v2h2V2h2v2h-1v3h3v2h-3v3h1v2h-2v-1H9v2H7v-2H5v1H3v-2h1V9H1V7h3V4H3V2h2v1h2z" fill="#808080" />
+    <path d="M5 4h6v1h1v6h-1v1H5v-1H4V5h1z" fill="#DFDFDF" />
+    <path d="M5 11h7v1H5zM11 5h1v6h-1z" fill="#808080" />
+    <rect x="6" y="6" width="4" height="4" fill="#000000" />
+    <rect x="7" y="7" width="2" height="2" fill="#FFFF00" />
+  </MenuSvg>
+);
+
+export const ControlPanelIconSmall = () => (
+  <MenuSvg>
+    <rect x="1" y="2" width="14" height="12" fill="#000000" />
+    <rect x="2" y="3" width="12" height="10" fill="#FFFFFF" />
+    <rect x="2" y="3" width="12" height="2" fill="#000080" />
+    <path d="M4 6h1v6H4zM8 6h1v6H8zM11 6h1v6h-1z" fill="#808080" />
+    <rect x="3" y="9" width="3" height="2" fill="#CC0000" />
+    <rect x="7" y="7" width="3" height="2" fill="#008000" />
+    <rect x="10" y="10" width="3" height="2" fill="#0000CC" />
+  </MenuSvg>
+);
+
+export const TaskbarIconSmall = () => (
+  <MenuSvg>
+    <rect x="1" y="2" width="14" height="12" fill="#000000" />
+    <rect x="2" y="3" width="12" height="7" fill="#008080" />
+    <rect x="2" y="10" width="12" height="3" fill="#C0C0C0" />
+    <rect x="2" y="10" width="12" height="1" fill="#FFFFFF" />
+    <rect x="3" y="11" width="3" height="2" fill="#000080" />
+    <rect x="11" y="11" width="2" height="1" fill="#808080" />
+  </MenuSvg>
+);
+
+export const FindIconSmall = () => (
+  <MenuSvg>
+    <path d="M4 1h5v1h1v1h1v1h1v5h-1v1h-1v1H9v1H4v-1H3v-1H2V9H1V4h1V3h1V2h1z" fill="#000000" />
+    <path d="M4 2h5v1h1v1h1v5h-1v1H9v1H4v-1H3V9H2V4h1V3h1z" fill="#808080" />
+    <path d="M4 3h5v1h1v5H9v1H4V9H3V4h1z" fill="#A6E4F5" />
+    <path d="M4 5h1V4h2v1H6v1H5v1H4z" fill="#FFFFFF" />
+    <path d="M10 10h2v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1z" fill="#000000" />
+  </MenuSvg>
+);
+
+export const HelpIconSmall = () => (
+  <MenuSvg>
+    <path d="M2 1h11v1h1v13H3v-1H2z" fill="#000000" />
+    <rect x="3" y="2" width="10" height="10" fill="#800080" />
+    <rect x="4" y="13" width="9" height="1" fill="#FFFFFF" />
+    <path d="M6 3h4v1h1v2h-1v1H9v1H7V6h2V4H7v1H5V4h1zM7 9h2v2H7z" fill="#FFFF00" />
+  </MenuSvg>
+);
+
+export const RunIconSmall = () => (
+  <MenuSvg>
+    <rect x="1" y="2" width="14" height="12" fill="#000000" />
+    <rect x="2" y="3" width="12" height="10" fill="#FFFFFF" />
+    <rect x="2" y="3" width="12" height="2" fill="#000080" />
+    <path d="M3 8h5V6h1v1h1v1h1v1h1v1h-1v0h-1v1H9v1H8v-2H3z" fill="#008000" />
+  </MenuSvg>
+);
+
+export const ShutDownIconSmall = () => (
+  <MenuSvg>
+    <path d="M1 1h14v10h-5v2h3v2H3v-2h3v-2H1z" fill="#000000" />
+    <rect x="2" y="2" width="12" height="8" fill="#C0C0C0" />
+    <rect x="3" y="3" width="10" height="6" fill="#000080" />
+    <path d="M7 3h2v3H7zM5 4h1v1H5zM10 4h1v1h-1zM4 5h1v2H4zM11 5h1v2h-1zM5 7h1v1H5zM10 7h1v1h-1zM6 8h4v1H6z" fill="#FFFF00" />
+    <rect x="4" y="13" width="8" height="1" fill="#C0C0C0" />
+  </MenuSvg>
+);

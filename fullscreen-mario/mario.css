@@ -730,7 +730,6 @@ dialog.india-dialog::backdrop {
   line-height: 1.7;
 }
 
-.india-timeline-card strong { color: #FFB300; }
 .india-timeline-card--teal { border-left-color: #00897B; }
 .india-timeline-card--orange { border-left-color: #FF7A00; }
 .india-timeline-card--green { border-left-color: #138808; }
@@ -816,10 +815,45 @@ dialog.india-dialog::backdrop {
 }
 
 .india-section-label {
-  color: #FFB300;
-  font-size: 10px;
+  color: #1A0F0A;
+  background: #FFB300;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 7px 10px 5px;
   margin: 0 0 8px;
 }
+
+/* Recruiter Dossier: pixel type for names and labels, a plain font for the sentences */
+.india-job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.india-timeline-card h4,
+.india-metric-box h4 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.india-timeline-card h4 { color: #FFB300; font-size: 12px; }
+.india-metric-box h4 { font-size: 10px; margin-bottom: 4px; }
+.india-job-head span { color: #C9A97C; font-size: 9px; }
+.india-job-role { color: #FFFFFF; font-size: 10px; margin: 4px 0 6px; }
+
+.india-timeline-card p,
+.india-metric-box p {
+  margin: 0;
+  color: #E9DCC3;
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.india-metric-box p + h4 { margin-top: 10px; }
+.india-metric-big { color: #FFFFFF; font-size: 20px; }
 
 .india-list {
   margin: 0;

@@ -278,28 +278,34 @@
           </div>
           <div class="india-dialog-sub">Senior Product Designer (Trading &amp; Wealth) | 5 Years Experience</div>
 
-          <div class="india-section-label">CAREER TIMELINE</div>
+          <h3 class="india-section-label">CAREER TIMELINE</h3>
           <div class="india-timeline-card india-timeline-card--teal">
-            <strong>Neo Wealth &amp; Asset Management</strong> (Dec 2025 - Present)<br>
-            Product Designer | AI voice-based trading app, mutual fund portal (in progress), internal AI chatbot, cross-platform design system.
+            <div class="india-job-head"><h4>Neo Wealth &amp; Asset Management</h4><span>Dec 2025 - Present</span></div>
+            <div class="india-job-role">Product Designer</div>
+            <p>AI voice-based trading app, mutual fund portal (in progress), internal AI chatbot, cross-platform design system.</p>
           </div>
           <div class="india-timeline-card india-timeline-card--orange">
-            <strong>BP Equities Pvt. Ltd.</strong> (Feb 2024 - Dec 2025)<br>
-            Sr. Executive UI/UX Designer | MOR Trading App, Options Chain terminal, Mutual Fund flows. Lifted conversion from 1.2% to 4.4%.
+            <div class="india-job-head"><h4>BP Equities Pvt. Ltd.</h4><span>Feb 2024 - Dec 2025</span></div>
+            <div class="india-job-role">Sr. Executive UI/UX Designer</div>
+            <p>MOR Trading App, Options Chain terminal, Mutual Fund flows. Lifted conversion from 1.2% to 4.4%.</p>
           </div>
           <div class="india-timeline-card india-timeline-card--green">
-            <strong>Skydreams Agency</strong> (May 2023 - Jan 2024)<br>
-            UI/UX Designer | 5 client digital web &amp; mobile applications.
+            <div class="india-job-head"><h4>Skydreams Agency</h4><span>May 2023 - Jan 2024</span></div>
+            <div class="india-job-role">UI/UX Designer</div>
+            <p>5 client digital web &amp; mobile applications.</p>
           </div>
 
-          <div class="india-section-label" style="margin-top:12px;">KEY METRICS &amp; SKILLS</div>
+          <h3 class="india-section-label" style="margin-top:18px;">KEY METRICS &amp; SKILLS</h3>
           <div class="india-grid-2">
             <div class="india-metric-box">
-              <span class="accent-teal">Conversion:</span> +266%<br>(1.2% -&gt; 4.4%)<br>
-              <span class="accent-teal">Tools:</span> Figma, FigJam, Claude, Framer.
+              <h4 class="accent-teal">Conversion</h4>
+              <p><b class="india-metric-big">+266%</b> (1.2% -&gt; 4.4%)</p>
+              <h4 class="accent-teal">Tools</h4>
+              <p>Figma, FigJam, Claude, Framer.</p>
             </div>
             <div class="india-metric-box">
-              <span class="accent-amber">Core Skills:</span> Fintech UX, Design Systems, Prototyping, UX Research, Accessibility.
+              <h4 class="accent-amber">Core Skills</h4>
+              <p>Fintech UX, Design Systems, Prototyping, UX Research, Accessibility.</p>
             </div>
           </div>
 

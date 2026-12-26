@@ -44,8 +44,8 @@
     "about-3": { label: "NOW", title: "WHAT I DO", pic: "picPhone", body: "At Neo I led UX for an AI voice-based trading app, built a cross-platform design system, and am now designing a mutual fund portal for the web." },
     "about-4": { label: "MOTTO", title: "MY MOTTO", pic: "picChai", body: "\"I make complicated things look simple. Sometimes I even know why.\"" },
 
-    "exp-1": { label: "2021", title: "PIGEON EDU. TECHNOLOGY", pic: "picSchool", body: "Designed educational software interfaces, interactive learning components and digital marketing materials.", facts: [["ROLE", "UI & Graphic Designer"], ["WHEN", "Nov 2021 to Apr 2023"]] },
-    "exp-2": { label: "2023", title: "SKYDREAMS", pic: "picWeb", body: "Conversion-optimised web designs, brand identities and cross-platform mobile apps.", facts: [["ROLE", "UI/UX Designer"], ["WHEN", "May 2023 to Jan 2024"]] },
+    "exp-1": { label: "2021", title: "PIGEON EDU. TECHNOLOGY", photo: "/assets/logos/pigeon-edu.webp", alt: "Pigeon Edu logo", isLogo: true, body: "Designed educational software interfaces, interactive learning components and digital marketing materials.", facts: [["ROLE", "UI & Graphic Designer"], ["WHEN", "Nov 2021 to Apr 2023"]] },
+    "exp-2": { label: "2023", title: "SKYDREAMS", photo: "/assets/logos/skydreams.webp", alt: "Skydreams logo", isLogo: true, body: "Conversion-optimised web designs, brand identities and cross-platform mobile apps.", facts: [["ROLE", "UI/UX Designer"], ["WHEN", "May 2023 to Jan 2024"]] },
     "exp-3": { label: "2024", title: "BP EQUITIES PVT. LTD.", pic: "picTrading", body: "Led UI/UX for retail trading platforms, options trading chain, mutual fund flows and thematic baskets.", facts: [["ROLE", "Sr. Executive UI/UX Designer"], ["WHEN", "Feb 2024 to Dec 2025"]] },
     "exp-4": { label: "NOW", title: "NEO WEALTH AND ASSET MANAGEMENT", pic: "picTower", body: "An AI voice-based trading app, a mutual fund portal in progress, and two internal tools: invoicing and an AI chatbot.", facts: [["ROLE", "Product Designer"], ["WHEN", "Dec 2025 to present"]] },
 
@@ -1016,6 +1016,7 @@
       ".ip-pic{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:center top;image-rendering:pixelated;border:4px solid #1C1430;box-sizing:border-box;box-shadow:4px 4px 0 #E5C894}",
       "img.ip-pic{image-rendering:auto}",
       "img.ip-pic.is-face{aspect-ratio:1}",
+      "img.ip-pic.is-logo{object-fit:contain;object-position:center;padding:14px;background:#FFFFFF}",
       ".ip-dialog h2{margin:0 0 12px;font:16px/1.5 'Press Start 2P',monospace;color:#1C1430;overflow-wrap:break-word}",
       ".ip-dialog p{margin:0;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1C1430;overflow-wrap:break-word}",
       ".ip-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}",
@@ -1135,7 +1136,7 @@
     var body = itemHtml(item);
     var pic = "";
     if (item.photo) {
-      pic = "<img class='ip-pic" + (key === "about-1" ? " is-face" : "") + "' src='" + item.photo + "' alt='" + item.alt + "'>";
+      pic = "<img class='ip-pic" + (key === "about-1" ? " is-face" : "") + (item.isLogo ? " is-logo" : "") + "' src='" + item.photo + "' alt='" + item.alt + "'>";
     } else if (item.pic) {
       pic = "<img class='ip-pic' style='image-rendering:pixelated' src='" + window.MathuraArt.get(item.pic).canvas.toDataURL() + "' alt=''>";
     }

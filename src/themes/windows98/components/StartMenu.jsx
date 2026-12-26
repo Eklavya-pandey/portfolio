@@ -1,9 +1,15 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   FolderIconSmall,
   FileIconSmall,
   ProgramIconSmall,
-  InternetExplorerIcon,
+  SettingsIconSmall,
+  ControlPanelIconSmall,
+  TaskbarIconSmall,
+  FindIconSmall,
+  HelpIconSmall,
+  RunIconSmall,
+  ShutDownIconSmall,
 } from './Icons';
 import { MinesweeperIconSmall } from '../windows/games/MinesweeperWindow';
 import { SolitaireIconSmall } from '../windows/games/SolitaireWindow';
@@ -22,13 +28,13 @@ import { WORK_COMING_SOON } from '../../../data/workStatus';
 const MAIN_ITEMS = [
   { key: 'programs', label: 'Programs', hasSubmenu: true, icon: <FolderIconSmall /> },
   { key: 'documents', label: 'Documents', hasSubmenu: true, icon: <FileIconSmall /> },
-  { key: 'settings', label: 'Settings', hasSubmenu: true, icon: null },
+  { key: 'settings', label: 'Settings', hasSubmenu: true, icon: <SettingsIconSmall /> },
   { key: 'themes', label: 'Themes', hasSubmenu: true, icon: <ProgramIconSmall /> },
-  { key: 'find', label: 'Find', hasSubmenu: true, icon: null },
-  { key: 'help', label: 'Help', hasSubmenu: false, icon: null },
-  { key: 'run', label: 'Run...', hasSubmenu: false, icon: null },
+  { key: 'find', label: 'Find', hasSubmenu: true, icon: <FindIconSmall /> },
+  { key: 'help', label: 'Help', hasSubmenu: false, icon: <HelpIconSmall /> },
+  { key: 'run', label: 'Run...', hasSubmenu: false, icon: <RunIconSmall /> },
   { isSeparator: true },
-  { key: 'shutdown', label: 'Shut Down...', hasSubmenu: false, icon: null },
+  { key: 'shutdown', label: 'Shut Down...', hasSubmenu: false, icon: <ShutDownIconSmall /> },
 ];
 
 const SUBMENUS = {
@@ -43,13 +49,6 @@ const SUBMENUS = {
     { key: 'solitaire', label: 'Solitaire', icon: <SolitaireIconSmall /> },
     { key: 'freecell', label: 'FreeCell', icon: <FreeCellIconSmall /> },
     { key: 'chess', label: 'Chess', icon: <ChessIconSmall /> },
-    { key: 'made', label: 'Made', icon: <FolderIconSmall /> },
-    { key: 'about', label: 'ABOUT_ME.EXE', icon: <ProgramIconSmall /> },
-    { key: 'skills', label: 'SKILLS.EXE', icon: <FolderIconSmall /> },
-    { key: 'resume', label: 'RESUME.EXE', icon: <FolderIconSmall /> },
-    { key: 'hello', label: 'HELLO.EXE', icon: <FolderIconSmall /> },
-    ...(WORK_COMING_SOON ? [] : [{ key: 'nova', label: 'NOVA_INVEST.EXE', icon: <FolderIconSmall /> }]),
-    { key: 'myComputer', label: 'Me.exe', icon: <ProgramIconSmall /> },
   ],
   documents: [
     { key: 'resume', label: 'Resume.doc', icon: <FileIconSmall /> },
@@ -58,8 +57,8 @@ const SUBMENUS = {
     { key: 'made', label: WORK_COMING_SOON ? 'Projects (coming soon)' : 'Projects Overview', icon: <FileIconSmall /> },
   ],
   settings: [
-    { key: 'myComputer', label: 'Control Panel', icon: <ProgramIconSmall /> },
-    { key: 'myComputer', label: 'Taskbar & Start Menu...', icon: null },
+    { key: 'controlPanel', label: 'Control Panel', icon: <ControlPanelIconSmall /> },
+    { key: 'taskbar', label: 'Taskbar & Start Menu...', icon: <TaskbarIconSmall /> },
   ],
   themes: [
     { theme: THEMES.GAMING, key: 'theme-gaming', label: 'Super Naveen (Game)', icon: <ProgramIconSmall /> },
@@ -72,13 +71,25 @@ const SUBMENUS = {
   ],
 };
 
-export default function StartMenu({ isOpen, onClose, onSelectItem }) {
+export default function StartMenu({ isOpen, onClose, onSelectItem, showBanner = true }) {
   const { playSound } = useSound();
   const { setTheme } = useTheme();
   const [activeSubmenu, setActiveSubmenu] = useState(null);
   const [highlightedIndex, setHighlightedIndex] = useState(null);
   const [highlightedSubIndex, setHighlightedSubIndex] = useState(null);
   const menuRef = useRef(null);
+  const submenuRef = useRef(null);
+  const [submenuTop, setSubmenuTop] = useState(0);
+
+  // Open each flyout level with its row, moved up when it would run past the taskbar
+  useLayoutEffect(() => {
+    const flyout = submenuRef.current;
+    const row = document.getElementById(`menu-item-${activeSubmenu}`);
+    if (!flyout || !row) return;
+    const listTop = flyout.parentElement.getBoundingClientRect().top;
+    const lowest = menuRef.current.getBoundingClientRect().bottom - flyout.offsetHeight - listTop;
+    setSubmenuTop(Math.max(4 - listTop, Math.min(row.offsetTop - 2, lowest)));
+  }, [activeSubmenu]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -247,7 +258,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
       onClick={(e) => e.stopPropagation()}
     >
       {/* Brand Strip: Matches exact Naveen 96 reference */}
-      <div
+      {showBanner && <div
         data-layer="brand-strip"
         className="BrandStrip"
         style={{
@@ -295,7 +306,7 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
         >
           96
         </div>
-      </div>
+      </div>}
 
       {/* Main Menu Items */}
       <div
@@ -418,22 +429,16 @@ export default function StartMenu({ isOpen, onClose, onSelectItem }) {
         {/* Submenu Flyout */}
         {activeSubmenu && SUBMENUS[activeSubmenu] && (
           <div
+            ref={submenuRef}
             id={`submenu-${activeSubmenu}`}
             className="StartSubmenu"
             style={{
               position: 'absolute',
               left: '100%',
-              top:
-                activeSubmenu === 'programs'
-                  ? '0px'
-                  : activeSubmenu === 'documents'
-                  ? '26px'
-                  : activeSubmenu === 'settings'
-                  ? '52px'
-                  : activeSubmenu === 'themes'
-                  ? '78px'
-                  : '104px',
+              top: `${submenuTop}px`,
               minWidth: '170px',
+              maxHeight: 'calc(100vh - 36px)',
+              overflowY: 'auto',
               background: '#C0C0C0',
               boxShadow:
                 '1px 1px 0px white inset, -1px -1px 0px black inset, 2px 2px 0px #DFDFDF inset, -2px -2px 0px #808080 inset',

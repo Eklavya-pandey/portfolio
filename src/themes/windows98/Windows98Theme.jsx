@@ -16,6 +16,8 @@ import {
   FolderIconSmall,
   FileIconSmall,
   RecycleIconSmall,
+  ControlPanelIconSmall,
+  TaskbarIconSmall,
 } from './components/Icons';
 
 import AboutWindow from './windows/AboutWindow';
@@ -28,6 +30,7 @@ import MadeWindow from './windows/MadeWindow';
 import { WORK_COMING_SOON } from '../../data/workStatus';
 import NovaInvestWindow from './windows/NovaInvestWindow';
 import OneStepPrintWindow from './windows/OneStepPrintWindow';
+import { ControlPanelWindow, TaskbarPropertiesWindow } from './windows/SettingsWindows';
 import DesktopContextMenu from './components/DesktopContextMenu';
 
 // New Games & Shell Apps
@@ -247,7 +250,35 @@ const ICON_COMPONENT_MAP = {
   chess: <ChessIcon />,
 };
 
+const DEFAULT_SETTINGS = {
+  color: '#008080',
+  sounds: true,
+  showClock: true,
+  clock24: false,
+  showBanner: true,
+};
+
 const INITIAL_WINDOWS = {
+  controlPanel: {
+    id: 'controlPanel',
+    title: 'Control Panel',
+    icon: <ControlPanelIconSmall />,
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    position: { x: 300, y: 90 },
+    zIndex: 30,
+  },
+  taskbar: {
+    id: 'taskbar',
+    title: 'Taskbar Properties',
+    icon: <TaskbarIconSmall />,
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    position: { x: 300, y: 90 },
+    zIndex: 30,
+  },
   about: {
     id: 'about',
     title: 'ABOUT_ME.EXE',
@@ -449,7 +480,23 @@ const INITIAL_WINDOWS = {
 };
 
 export default function Windows98Theme() {
-  const { playSound, unlockAudio } = useSound();
+  const { playSound, setMuted, unlockAudio } = useSound();
+  const [settings, setSettings] = useState(() => {
+    try {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('win98_settings')) };
+    } catch {
+      return DEFAULT_SETTINGS;
+    }
+  });
+  const changeSettings = (change) => setSettings((prev) => ({ ...prev, ...change }));
+
+  useEffect(() => {
+    setMuted(!settings.sounds);
+    try {
+      localStorage.setItem('win98_settings', JSON.stringify(settings));
+    } catch {}
+    return () => setMuted(false);
+  }, [settings, setMuted]);
 
   const [biosDone, setBiosDone] = useState(() => {
     try {
@@ -910,7 +957,8 @@ export default function Windows98Theme() {
           height: '100vh',
           overflow: 'hidden',
           position: 'relative',
-          background: '#008080',
+          '--win-bg': settings.color,
+          background: 'var(--win-bg)',
           userSelect: 'none',
         }}
       >
@@ -936,7 +984,7 @@ export default function Windows98Theme() {
               height: 'calc(100% - 38px)',
               position: 'relative',
               overflow: 'hidden',
-              background: '#008080',
+              background: 'var(--win-bg)',
             }}
           >
             {/* Mobile Device Notice (dismissible, positioned clear of top icons) */}
@@ -1292,6 +1340,31 @@ export default function Windows98Theme() {
             />
           )}
 
+          {/* Settings */}
+          <ControlPanelWindow
+            isOpen={windows.controlPanel.isOpen && !windows.controlPanel.isMinimized}
+            isActive={activeWindowId === 'controlPanel'}
+            zIndex={windows.controlPanel.zIndex}
+            position={windows.controlPanel.position}
+            settings={settings}
+            onChange={changeSettings}
+            onFocus={() => focusWindow('controlPanel')}
+            onClose={() => closeWindow('controlPanel')}
+            onTestSound={() => playSound('tada')}
+            onOpenSystem={() => openWindow('myComputer')}
+            onOpenTaskbar={() => openWindow('taskbar')}
+          />
+          <TaskbarPropertiesWindow
+            isOpen={windows.taskbar.isOpen && !windows.taskbar.isMinimized}
+            isActive={activeWindowId === 'taskbar'}
+            zIndex={windows.taskbar.zIndex}
+            position={windows.taskbar.position}
+            settings={settings}
+            onChange={changeSettings}
+            onFocus={() => focusWindow('taskbar')}
+            onClose={() => closeWindow('taskbar')}
+          />
+
           {/* Window 19: Chess */}
           {windows.chess && (
             <ChessWindow
@@ -1310,6 +1383,7 @@ export default function Windows98Theme() {
 
         {/* Start Menu */}
         <StartMenu
+          showBanner={settings.showBanner}
           isOpen={isStartMenuOpen}
           onClose={() => setIsStartMenuOpen(false)}
           onSelectItem={(key) => {
@@ -1325,7 +1399,11 @@ export default function Windows98Theme() {
               openWindow('resume');
             } else if (key === 'find') {
               openWindow('made');
-            } else if (key === 'settings' || key === 'myComputer') {
+            } else if (key === 'settings' || key === 'controlPanel') {
+              openWindow('controlPanel');
+            } else if (key === 'taskbar') {
+              openWindow('taskbar');
+            } else if (key === 'myComputer') {
               openWindow('myComputer');
             } else if (key === 'skills') {
               openWindow('skills');
@@ -1381,6 +1459,8 @@ export default function Windows98Theme() {
         {/* Taskbar */}
         <Taskbar
           openWindows={openWindowsList}
+          showClock={settings.showClock}
+          clock24={settings.clock24}
           isStartMenuOpen={isStartMenuOpen}
           onToggleStart={() => {
             playSound('start');

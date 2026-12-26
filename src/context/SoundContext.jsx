@@ -21,6 +21,11 @@ const SOUND_FILES = {
 export function SoundProvider({ children }) {
   const audioCache = useRef({});
   const isUnlocked = useRef(false);
+  const isMuted = useRef(false);
+
+  const setMuted = useCallback((muted) => {
+    isMuted.current = muted;
+  }, []);
 
   const unlockAudio = useCallback(() => {
     isUnlocked.current = true;
@@ -63,6 +68,7 @@ export function SoundProvider({ children }) {
   }, []);
 
   const playSound = useCallback((soundName, options = {}) => {
+    if (isMuted.current) return;
     const audio = audioCache.current[soundName];
     if (!audio) {
       console.warn(`Sound "${soundName}" not found in SoundPack.`);
@@ -86,7 +92,7 @@ export function SoundProvider({ children }) {
   }, []);
 
   return (
-    <SoundContext.Provider value={{ playSound, unlockAudio, sounds: SOUND_FILES }}>
+    <SoundContext.Provider value={{ playSound, setMuted, unlockAudio, sounds: SOUND_FILES }}>
       {children}
     </SoundContext.Provider>
   );

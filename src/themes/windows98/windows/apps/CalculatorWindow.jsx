@@ -366,7 +366,7 @@ export default function CalculatorWindow({
           </div>
 
           {/* Row 1: Memory Box | Backspace | CE | C */}
-          <div style={{ display: 'grid', gridTemplateColumns: '32px repeat(3, 62px)', gap: '5px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '32px 80px 1fr 1fr', width: '232px', gap: '5px', alignItems: 'center' }}>
             {/* Memory Indicator Box */}
             <div
               style={{

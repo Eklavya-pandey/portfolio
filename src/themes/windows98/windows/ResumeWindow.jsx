@@ -3,6 +3,28 @@ import Window from '../components/Window';
 import { FolderIconSmall } from '../components/Icons';
 import { portfolioData } from '../../../data/portfolioData';
 
+function Section({ title, children }) {
+  return (
+    <section>
+      <h2 className="cv-heading">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+// Dates sit in their own column, so the roles read straight down
+function Entry({ period, title, place }) {
+  return (
+    <div className="cv-entry">
+      <div className={`cv-period ${period.includes('Present') ? 'is-current' : ''}`}>{period}</div>
+      <div>
+        <h3 className="cv-role">{title}</h3>
+        <div className="cv-italic">{place}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function ResumeWindow({
   isOpen,
   isActive,
@@ -142,294 +164,54 @@ export default function ResumeWindow({
             overflowY: 'auto',
             outline: '1px solid #808080',
             flexDirection: 'column',
-            gap: '14px',
+            gap: '24px',
             display: 'flex',
             boxSizing: 'border-box',
           }}
           onScroll={updateThumbPosition}
         >
-          <div
-            style={{
-              alignSelf: 'stretch',
-              color: '#595959',
-              fontSize: '12px',
-              fontFamily: 'Inter, sans-serif',
-              fontStyle: 'italic',
-              fontWeight: 400,
-            }}
-          >
-            &quot;The official version of events.&quot;
-          </div>
-
-          {/* Header */}
-          <div style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <div
-              style={{
-                alignSelf: 'stretch',
-                color: 'black',
-                fontSize: '22px',
-                fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                fontWeight: 700,
-              }}
-            >
-              {profile.name.toUpperCase()}
-            </div>
-            <div
-              style={{
-                alignSelf: 'stretch',
-                color: '#000080',
-                fontSize: '12px',
-                fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                fontWeight: 700,
-              }}
-            >
-              {profile.title}
-            </div>
-            <div
-              style={{
-                alignSelf: 'stretch',
-                color: '#595959',
-                fontSize: '12px',
-                fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                fontWeight: 400,
-              }}
-            >
-              {profile.focus}
-            </div>
-          </div>
-
-          <div style={{ alignSelf: 'stretch', paddingTop: '6px' }}>
-            <div
-              style={{
-                alignSelf: 'stretch',
-                color: 'black',
-                fontSize: '12px',
-                fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                fontWeight: 400,
-              }}
-            >
+          <header>
+            <h1 className="cv-name">{profile.name.toUpperCase()}</h1>
+            <p className="cv-title">{profile.title}</p>
+            <p className="cv-muted">{profile.focus}</p>
+            <p className="cv-intro">
               5 years of experience building fintech platforms, web experiences and mobile products.
-            </div>
-          </div>
+            </p>
+            <p className="cv-muted cv-italic">&quot;The official version of events.&quot;</p>
+          </header>
 
-          {/* Divider */}
-          <div style={{ alignSelf: 'stretch', height: '2px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ height: '1px', borderBottom: '1px solid #808080' }} />
-            <div style={{ height: '1px', borderBottom: '1px solid white' }} />
-          </div>
-
-          {/* Experience Section */}
-          <div
-            style={{
-              color: '#595959',
-              fontSize: '12px',
-              fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-              fontWeight: 700,
-              letterSpacing: '1px',
-            }}
-          >
-            EXPERIENCE
-          </div>
-
-          <div style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {experience.map((job, idx) => (
-              <div key={idx} style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <div
-                  style={{
-                    alignSelf: 'stretch',
-                    color: 'black',
-                    fontSize: '12px',
-                    fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                    fontWeight: 700,
-                  }}
-                >
-                  {job.role}
-                </div>
-                <div
-                  style={{
-                    alignSelf: 'stretch',
-                    color: 'black',
-                    fontSize: '12px',
-                    fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                    fontWeight: 400,
-                  }}
-                >
-                  {job.company}
-                </div>
-                <div
-                  style={{
-                    alignSelf: 'stretch',
-                    color: '#595959',
-                    fontSize: '12px',
-                    fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                    fontWeight: 400,
-                  }}
-                >
-                  {job.period}
-                </div>
-              </div>
+          <Section title="Experience">
+            {experience.map((job) => (
+              <Entry key={job.id} period={job.period} title={job.role} place={job.company} />
             ))}
-          </div>
+          </Section>
 
-          {/* Divider */}
-          <div style={{ alignSelf: 'stretch', height: '2px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ height: '1px', borderBottom: '1px solid #808080' }} />
-            <div style={{ height: '1px', borderBottom: '1px solid white' }} />
-          </div>
-
-          {/* Selected Highlights (only shown when populated) */}
           {Array.isArray(highlights) && highlights.length > 0 && (
-            <>
-              <div
-                style={{
-                  color: '#595959',
-                  fontSize: '12px',
-                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                  fontWeight: 700,
-                  letterSpacing: '1px',
-                }}
-              >
-                SELECTED HIGHLIGHTS
+            <Section title="Selected Highlights">
+              <div className="cv-stats">
+                {highlights.map((hl) => (
+                  <div key={hl.id}>
+                    <div className="cv-stat">{hl.stat || hl.metric}</div>
+                    <div className="cv-muted">{hl.label || hl.description}</div>
+                  </div>
+                ))}
               </div>
-
-              <div
-                style={{
-                  alignSelf: 'stretch',
-                  display: 'flex',
-                  gap: '16px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                {highlights.map((hl, idx) => (
-              <div
-                key={idx}
-                style={{
-                  width: '150px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '2px',
-                }}
-              >
-                <div
-                  style={{
-                    alignSelf: 'stretch',
-                    color: '#000080',
-                    fontSize: '13px',
-                    fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                    fontWeight: 700,
-                  }}
-                >
-                  {hl.stat || hl.metric}
-                </div>
-                <div
-                  style={{
-                    alignSelf: 'stretch',
-                    color: '#595959',
-                    fontSize: '12px',
-                    fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                    fontWeight: 400,
-                  }}
-                >
-                  {hl.label || hl.description}
-                </div>
-              </div>
-            ))}
-              </div>
-            </>
+            </Section>
           )}
 
-          {/* Divider */}
-          <div style={{ alignSelf: 'stretch', height: '2px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ height: '1px', borderBottom: '1px solid #808080' }} />
-            <div style={{ height: '1px', borderBottom: '1px solid white' }} />
-          </div>
-
-          {/* Education */}
-          <div
-            style={{
-              color: '#595959',
-              fontSize: '12px',
-              fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-              fontWeight: 700,
-              letterSpacing: '1px',
-            }}
-          >
-            EDUCATION
-          </div>
-
-          {education.map((edu, idx) => (
-            <div key={idx} style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <div
-                style={{
-                  alignSelf: 'stretch',
-                  color: 'black',
-                  fontSize: '12px',
-                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                  fontWeight: 700,
-                }}
-              >
-                {edu.degree}
-              </div>
-              <div
-                style={{
-                  alignSelf: 'stretch',
-                  color: 'black',
-                  fontSize: '12px',
-                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                  fontWeight: 400,
-                }}
-              >
-                {edu.institution}
-              </div>
-              <div
-                style={{
-                  alignSelf: 'stretch',
-                  color: '#595959',
-                  fontSize: '12px',
-                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                  fontWeight: 400,
-                }}
-              >
-                {edu.period}
-              </div>
-            </div>
-          ))}
-
-          {/* Divider */}
-          <div style={{ alignSelf: 'stretch', height: '2px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ height: '1px', borderBottom: '1px solid #808080' }} />
-            <div style={{ height: '1px', borderBottom: '1px solid white' }} />
-          </div>
-
-          {/* Freelance */}
-          <div
-            style={{
-              color: '#595959',
-              fontSize: '12px',
-              fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-              fontWeight: 700,
-              letterSpacing: '1px',
-            }}
-          >
-            FREELANCE
-          </div>
-
-          <div style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-            {freelanceClients.map((client, idx) => (
-              <div
-                key={idx}
-                style={{
-                  alignSelf: 'stretch',
-                  color: 'black',
-                  fontSize: '12px',
-                  fontFamily: "'MS W98 UI', 'Segoe UI', Tahoma, sans-serif",
-                  fontWeight: 400,
-                }}
-              >
-                {client}
-              </div>
+          <Section title="Education">
+            {education.map((edu) => (
+              <Entry key={edu.id} period={edu.period} title={edu.degree} place={edu.institution} />
             ))}
-          </div>
+          </Section>
+
+          <Section title="Freelance">
+            <ul className="cv-list">
+              {freelanceClients.map((client) => (
+                <li key={client}>{client}</li>
+              ))}
+            </ul>
+          </Section>
         </div>
 
         {/* Custom Retro Scrollbar */}

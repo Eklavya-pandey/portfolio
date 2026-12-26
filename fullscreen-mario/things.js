@@ -1789,7 +1789,8 @@ function playerRemoveStar(me) {
   if(window.AutoRide) window.AutoRide.stop(me);
   removeClasses(me, "star star1 star2 star3 star4");
   TimeHandler.clearClassCycle(me, "star");
-  addClass(me, "normal");
+  // The auto never took "normal" away; a second one would pick the wrong walking pictures
+  switchClass(me, "normal", "normal");
   AudioPlayer.playTheme();
 }
 

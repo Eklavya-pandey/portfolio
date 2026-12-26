@@ -95,7 +95,7 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               WHO I AM
             </EditorialScrambleText>
@@ -167,7 +167,7 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               EXPERIENCE
             </EditorialScrambleText>
@@ -343,7 +343,7 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               EDUCATION
             </EditorialScrambleText>
@@ -374,7 +374,7 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               CERTIFICATIONS
             </EditorialScrambleText>
@@ -408,7 +408,7 @@ export default function EditorialAboutPage() {
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               SKILLS
             </EditorialScrambleText>

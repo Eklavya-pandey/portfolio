@@ -336,7 +336,7 @@ export default function EditorialHomePage({
         <EditorialCornerTicks />
         <div className="editorial-section-tag">
           <span className="editorial-section-indicator" />
-          <h2 className="editorial-section-title">
+          <h2 className="editorial-section-title is-heading">
             <EditorialScrambleText triggerOnMount={false} triggerOnHover={true} speed={20}>
               02 / ABOUT_ME
             </EditorialScrambleText>

@@ -49,9 +49,7 @@ body[data-theme="windows98"] {
 
 .Windows98Experience,
 .Windows98Experience * {
-  -webkit-font-smoothing: none !important;
-  -moz-osx-font-smoothing: unset !important;
-  font-smooth: never !important;
+  -webkit-font-smoothing: antialiased; /* "none" makes Chrome on Mac draw normal text thick and bold text thin */
   text-rendering: optimizeSpeed !important;
   letter-spacing: 0.75px; /* keeps each letter apart and on the pixel grid */
   word-spacing: 0.5125px;
@@ -1102,7 +1100,7 @@ body[data-theme="windows98"] {
   font-family: var(--win-font);
 }
 
-.StartMenu .MenuItems > div:not(.Separator) {
+.StartMenu .MenuItems > div:not(.Separator, .StartSubmenu) {
   cursor: pointer;
   min-height: 24px;
   display: flex;
@@ -1111,16 +1109,16 @@ body[data-theme="windows98"] {
   transition: none;
 }
 
-.StartMenu .MenuItems > div:not(.Separator):hover,
-.StartMenu .MenuItems > div:not(.Separator).is-selected,
+.StartMenu .MenuItems > div:not(.Separator, .StartSubmenu):hover,
+.StartMenu .MenuItems > div:not(.Separator, .StartSubmenu).is-selected,
 .StartSubmenu div.submenu-item:hover,
 .StartSubmenu div.submenu-item.is-selected,
 .DesktopContextMenu div.context-item:hover {
   background: #000080 !important;
 }
 
-.StartMenu .MenuItems > div:not(.Separator):hover *,
-.StartMenu .MenuItems > div:not(.Separator).is-selected *,
+.StartMenu .MenuItems > div:not(.Separator, .StartSubmenu):hover *,
+.StartMenu .MenuItems > div:not(.Separator, .StartSubmenu).is-selected *,
 .StartSubmenu div.submenu-item:hover *,
 .StartSubmenu div.submenu-item.is-selected *,
 .DesktopContextMenu div.context-item:hover * {
@@ -1364,7 +1362,7 @@ body[data-theme="windows98"] {
     height: auto !important;
   }
 
-  .StartMenu .MenuItems > div:not(.Separator) {
+  .StartMenu .MenuItems > div:not(.Separator, .StartSubmenu) {
     min-height: 32px !important;
     padding-top: 6px !important;
     padding-bottom: 6px !important;
@@ -1784,14 +1782,16 @@ textarea:focus-visible {
     flex: 1 1 auto !important;
   }
 
+  /* The cross looks the same size as its neighbours; only its tap area is bigger */
   .win-btn-close {
-    min-width: 44px !important;
-    min-height: 44px !important;
+    position: relative;
   }
 
-  .Titlebar {
-    min-height: 44px;
-    padding-right: 0 !important;
+  .win-btn-close::after {
+    content: '';
+    position: absolute;
+    inset: -8px -6px -14px 0;
+    z-index: 2;
   }
 
   .win95-window input,
@@ -1911,4 +1911,30 @@ textarea:focus-visible {
   #calculator-window { height: auto !important; }
   #calculator-window .WindowContentArea { flex: 0 0 auto !important; }
   #hello-window .WindowContentArea > div > div > div { flex: 0 0 auto !important; }
+}
+
+/* Proof window. The pixel font is sharpest at 12px and 24px. */
+#resume-doc-area { color: #000; font: 400 12px/16px 'MS W98 UI', Tahoma, sans-serif; }
+#resume-doc-area > * { flex-shrink: 0; align-self: stretch; }
+#resume-doc-area :is(h1, h2, h3, p, ul) { margin: 0; padding: 0; font-weight: 400; }
+#resume-doc-area .cv-name { font-size: 24px; line-height: 28px; }
+#resume-doc-area .cv-title { margin: 4px 0; color: #000080; }
+#resume-doc-area .cv-intro { margin: 12px 0 8px; }
+#resume-doc-area .cv-muted { color: #595959; }
+#resume-doc-area .cv-italic { font-style: italic; }
+#resume-doc-area .cv-heading { margin-bottom: 14px; padding: 4px 8px; background: #000080; color: #FFF; font-size: 16px; line-height: 18px; }
+#resume-doc-area .cv-entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 16px; padding: 0 8px; }
+#resume-doc-area .cv-entry + .cv-entry { margin-top: 12px; padding-top: 12px; border-top: 1px dotted #808080; }
+#resume-doc-area .cv-period { color: #595959; line-height: 20px; }
+#resume-doc-area .cv-period.is-current { color: #000080; }
+#resume-doc-area .cv-role { font-size: 16px; line-height: 20px; }
+#resume-doc-area .cv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 0 8px; }
+#resume-doc-area .cv-stat { color: #000080; font-size: 24px; line-height: 28px; }
+#resume-doc-area .cv-list { display: grid; gap: 8px; padding: 0 8px 0 24px; list-style: square; }
+#resume-doc-area :is(.cv-name, .cv-title, .cv-heading, .cv-role, .cv-stat, .is-current) { font-weight: 700; }
+#resume-doc-area .cv-list li::marker { color: #000080; }
+
+@media (max-width: 600px) {
+  #resume-doc-area .cv-entry { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  #resume-doc-area .cv-stats { grid-template-columns: 1fr 1fr; padding: 0; }
 }
