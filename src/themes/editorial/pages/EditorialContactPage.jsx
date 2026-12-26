@@ -4,10 +4,10 @@ import { EditorialCornerTicks, SectionIcon, IconArrow } from '../components/Edit
 import EditorialScrambleText from '../components/EditorialScrambleText';
 import { EditorialLink } from '../editorialRouter';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
+import { buildContactMailto, isValidEmail } from '../../../utils/contactMail';
 
 export default function EditorialContactPage({ onCopyEmail }) {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -19,8 +19,7 @@ export default function EditorialContactPage({ onCopyEmail }) {
 
   const validateEmail = (val) => {
     if (!val || !val.trim()) return 'Email address is required.';
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(val.trim())) return 'Please enter a valid email address.';
+    if (!isValidEmail(val)) return 'Please enter a valid email address.';
     return null;
   };
 
@@ -46,6 +45,8 @@ export default function EditorialContactPage({ onCopyEmail }) {
     }, 2000);
   };
 
+  const mailto = buildContactMailto({ ...formData, topic: formData.roleOrProject });
+
   const handleSubmit = (e) => {
     e.preventDefault();
     editorialAudio.playClick();
@@ -70,14 +71,9 @@ export default function EditorialContactPage({ onCopyEmail }) {
     }
 
     setErrors({});
-    setIsSubmitting(true);
-
-    // Simulate technical transmission dispatch
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFormSubmitted(true);
-      editorialAudio.playSuccess();
-    }, 650);
+    window.location.href = mailto;
+    setFormSubmitted(true);
+    editorialAudio.playSuccess();
   };
 
   return (
@@ -272,19 +268,19 @@ export default function EditorialContactPage({ onCopyEmail }) {
 
           {formSubmitted ? (
             <div className="editorial-form-success-box" role="status" aria-live="polite">
-              <div className="editorial-form-success-icon">✓</div>
-              <h3 className="editorial-form-success-title">MESSAGE RECEIVED</h3>
+              <div className="editorial-form-success-icon" aria-hidden="true">→</div>
+              <h3 className="editorial-form-success-title">ONE STEP LEFT</h3>
               <p className="editorial-form-success-msg">
-                Thank you{formData.name ? `, ${formData.name}` : ''}! Your dispatch has been logged. I review all inquiries directly and will reply within 24 hours.
+                Your email app should now be open with this message filled in. Press send there and it reaches my inbox. Nothing opened? Email me at naveen85pandey@gmail.com.
               </p>
               <div className="editorial-form-success-actions">
                 <a
-                  href={`mailto:naveen85pandey@gmail.com?subject=Design%20Inquiry%20from%20${encodeURIComponent(formData.name || 'Visitor')}&body=${encodeURIComponent((formData.roleOrProject ? 'Engagement: ' + formData.roleOrProject + '\n\n' : '') + (formData.message || ''))}`}
+                  href={mailto}
                   className="editorial-cta-btn"
-                  data-text="SEND BACKUP VIA EMAIL →"
+                  data-text="OPEN EMAIL AGAIN →"
                   onClick={() => editorialAudio.playClick()}
                 >
-                  <span>SEND BACKUP VIA EMAIL</span>
+                  <span>OPEN EMAIL AGAIN</span>
                   <IconArrow size={11} />
                 </a>
                 <button
@@ -293,11 +289,9 @@ export default function EditorialContactPage({ onCopyEmail }) {
                   onClick={() => {
                     editorialAudio.playClick();
                     setFormSubmitted(false);
-                    setFormData({ name: '', email: '', roleOrProject: '', message: '' });
-                    setErrors({});
                   }}
                 >
-                  SEND ANOTHER MESSAGE
+                  EDIT MESSAGE
                 </button>
               </div>
             </div>
@@ -418,15 +412,14 @@ export default function EditorialContactPage({ onCopyEmail }) {
               <div className="editorial-form-footer">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
                   className="editorial-cta-btn submit-btn"
-                  data-text={isSubmitting ? "SENDING..." : "SEND MESSAGE →"}
+                  data-text="SEND MESSAGE →"
                 >
-                  <span>{isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}</span>
+                  <span>SEND MESSAGE</span>
                   <IconArrow size={11} />
                 </button>
                 <span className="editorial-form-note">
-                  Sent directly to my inbox
+                  Opens your email app, ready to send
                 </span>
               </div>
 

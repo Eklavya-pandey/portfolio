@@ -147,6 +147,7 @@ export const ACTS = {
       id: 'home-photo',
       who: 'Client',
       find: '#hero-portrait',
+      above: true,
       label: 'Image',
       change: zoomPhoto(1.55),
       note: 'Can you zoom in? A bit more. More.',

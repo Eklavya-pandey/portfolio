@@ -33,6 +33,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
 }
 .df-live-cursor.is-left .df-live-tag { left: auto; right: 2px; border-radius: 12px 4px 12px 12px; }
+.df-live-cursor.is-above .df-live-tag { top: auto; right: auto; bottom: calc(100% + 10px); border-radius: 12px 12px 12px 4px; }
 .df-live-name { display: block; font-size: 11px; font-weight: 600; }
 .df-live-note { display: none; font-size: 13px; }
 .df-live-cursor.is-talking .df-live-note { display: block; }
@@ -63,6 +64,7 @@
 .df-live-label { bottom: calc(100% + 5px); left: -1.5px; }
 .df-live-box.is-low .df-live-label { bottom: auto; top: 6px; left: 6px; }
 .df-live-value { top: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.df-live-label:empty,
 .df-live-value:empty { display: none; }
 
 /* Unsupervised client */

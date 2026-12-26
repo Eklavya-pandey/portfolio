@@ -24,7 +24,23 @@ export default function EditorialPlaygroundPage({
         window.history.scrollRestoration = 'manual';
       }
       window.scrollTo(0, 0);
+      // A link to one experiment (#typing-test) opens on that experiment
+      const section = document.getElementById(window.location.hash.slice(1));
+      if (!section) return undefined;
+      const jump = () => section.scrollIntoView({ behavior: 'instant' });
+      const timer = setTimeout(jump, 120);
+      // Fonts change the heights above it, so line it up once more when they are in
+      let current = true;
+      const stop = () => { current = false; };
+      ['wheel', 'touchstart', 'keydown'].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
+      document.fonts?.ready.then(() => setTimeout(() => current && jump(), 200));
+      return () => {
+        stop();
+        clearTimeout(timer);
+        ['wheel', 'touchstart', 'keydown'].forEach((t) => window.removeEventListener(t, stop));
+      };
     }
+    return undefined;
   }, []);
 
   // Load all 6 preset fonts when the Font Pairing section comes near the viewport

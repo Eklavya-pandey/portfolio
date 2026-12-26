@@ -322,15 +322,19 @@ export default class CursorEngine {
   async play({ act, el }, a, run) {
     this.done.add(act.id);
     this.lastId = act.id;
+    /* On a phone the photo sits inside the headline, so the cursors carry their label above it */
+    const above = a.small && act.above;
     const actor = this.cursor(act.who, a);
+    actor.el.classList.toggle('is-above', !!above);
     if (!a.small) {
       const naveen = this.cursor('Naveen', a);
       this.move(naveen, () => naveen.rest || (naveen.rest = this.restSpot(a)), run).catch(() => {});
     }
-    await this.move(actor, this.grip(el), run);
+    await this.move(actor, above ? this.grip(el, 0.72, 0.2) : this.grip(el), run);
     await this.click(actor, run);
     this.keep(el);
-    let box = this.select(el, act.who, act.label);
+    let box = this.select(el, act.who, above ? '' : act.label);
+    box.quiet = above;
     await this.wait(350, run);
     const undo = await act.change(el, this.context(el, box, run));
     const value = box.value;
@@ -341,13 +345,14 @@ export default class CursorEngine {
     if (a.small) this.leave(act.who);
     const naveen = this.cursor('Naveen', a);
     naveen.rest = null;
-    await this.move(naveen, this.grip(el, 0.18, 0.74), run);
+    naveen.el.classList.toggle('is-above', !!above);
+    await this.move(naveen, above ? this.grip(el, 0.18, 0.2) : this.grip(el, 0.18, 0.74), run);
     this.hush(actor);
     if (!a.small) this.move(actor, ((spot) => () => spot)(this.restSpot(a)), run).catch(() => {});
     await this.click(naveen, run);
     this.deselect(box);
-    box = this.select(el, 'Naveen', act.label);
-    box.value = value;
+    box = this.select(el, 'Naveen', above ? '' : act.label);
+    box.value = above ? null : value;
     if (undo) await undo();
     this.restoreAll();
     box.value = null;
@@ -470,12 +475,15 @@ export default class CursorEngine {
       b.el.style.height = `${r.height}px`;
       b.el.classList.toggle('is-low', r.top - a.top < 22);
       const v = b.el.lastElementChild;
-      const text = b.value ? b.value() : '';
+      const text = b.value && !b.quiet ? b.value() : '';
       if (v.textContent !== text) v.textContent = text;
     });
     this.cursors.forEach((c) => {
       const tag = c.el.lastElementChild;
       const w = tag.offsetWidth + 16;
+      if (c.el.classList.contains('is-above')) {
+        tag.style.left = `${Math.max(a.left + 6 - c.x, Math.min(0, a.right - 6 - c.x - tag.offsetWidth))}px`;
+      } else if (tag.style.left) tag.style.left = '';
       c.el.classList.toggle('is-left', c.x + w > a.right - 6 && c.x - w > a.left);
       c.el.style.transform = `translate(${c.x - a.left}px, ${c.y - a.top}px) scale(${c.press})`;
     });

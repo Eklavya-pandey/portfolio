@@ -4,6 +4,7 @@ import Button from '../components/Button';
 import { FolderIconSmall } from '../components/Icons';
 import { portfolioData } from '../../../data/portfolioData';
 import { useSound } from '../../../context/SoundContext';
+import { CONTACT_EMAIL, buildContactMailto, isValidEmail } from '../../../utils/contactMail';
 
 export default function HelloWindow({
   isOpen,
@@ -31,20 +32,24 @@ export default function HelloWindow({
 
   const handleSend = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() && !formData.email.trim() && !formData.message.trim()) {
+    const problem =
+      (!formData.name.trim() && ['contact-name', 'Please type your name.']) ||
+      (!isValidEmail(formData.email) && ['contact-email', 'Please type a valid email address, like you@company.com.']) ||
+      (!formData.message.trim() && ['contact-message', 'Please type a message.']);
+    if (problem) {
       playSound('notify');
-      alert('Please fill in your details before sending.');
+      alert(problem[1]);
+      document.querySelector(`#hello-window #${problem[0]}`)?.focus();
       return;
     }
 
     playSound('ringout');
+    window.location.href = buildContactMailto(formData);
 
     setTimeout(() => {
       playSound('tada');
-      alert(`Thank you, ${formData.name || 'friend'}!\n\nYour message has been sent to Naveen Kumar Pandey.`);
-      setFormData({ name: '', email: '', message: '' });
-      hasTriggeredRingin.current = false;
-    }, 700);
+      alert(`One step left, ${formData.name.trim()}!\n\nYour email app should now be open with this message. Press send there.\n\nNothing opened? Write to ${CONTACT_EMAIL}`);
+    }, 1200);
   };
 
   return (

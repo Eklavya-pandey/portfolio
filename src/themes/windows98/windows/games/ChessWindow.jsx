@@ -522,6 +522,7 @@ export default function ChessWindow({
         onClose={onClose}
       >
         <div
+          className="chess-layout"
           style={{
             width: '100%',
             height: '100%',

@@ -39,6 +39,7 @@
     .cursor svg { display: block; }
     .cursor div { position: absolute; left: 13px; top: 15px; width: max-content; max-width: 190px; padding: 4px 9px; border-radius: 4px 12px 12px 12px; background: var(--who); color: #fff; font-size: 13px; }
     .cursor b { display: block; font-size: 11px; font-weight: 600; }
+    @media (max-width: 480px) { .cursor div { max-width: 250px; } }
     @media (max-width: 720px) { nav { grid-template-columns: repeat(2, minmax(0, 150px)); } body { gap: 60px; } }
     @media (prefers-reduced-motion: reduce) { .cursor { transition: none; } }
   </style>
@@ -86,12 +87,20 @@
       var i = 0;
       function next() {
         var line = lines[i % lines.length], el = cursors[line[0]], w = frame.clientWidth;
-        put(el, i % 2 ? w - 40 : 0, w * 0.75);
+        el.querySelector('span').textContent = line[1];
+        var tag = el.querySelector('div'), room = document.documentElement.clientWidth - frame.getBoundingClientRect().left - 8;
+        // The empty strip beside the number, or above the frame on a phone, so nothing is covered
+        var beside = w > 396 && w * 0.56 + 13 + tag.offsetWidth <= room;
+        var x = beside ? w * 0.56 : Math.max(0, w - 15 - tag.offsetWidth);
+        var y = beside ? w * 0.015 : -(tag.offsetHeight + 21);
+        el.style.transition = 'none';
+        if (beside) put(el, i % 2 ? w - 40 : 0, w * 0.75);
+        else put(el, Math.max(0, x - 60), y);
+        el.getBoundingClientRect();
+        el.style.transition = '';
         setTimeout(function () {
-          el.querySelector('span').textContent = line[1];
           el.style.opacity = 1;
-          // Always in the empty strip beside the number, so nothing is covered
-          put(el, w * 0.56, w * 0.015);
+          put(el, x, y);
         }, 40);
         if (still) return;
         setTimeout(function () { el.style.opacity = 0; }, 3600);

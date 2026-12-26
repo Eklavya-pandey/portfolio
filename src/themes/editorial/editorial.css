@@ -11808,3 +11808,8 @@ body[data-theme="editorial"]:has(.editorial-root[data-mode="blueprint"]) {
   .editorial-logo { min-height: 44px; }
   .editorial-contact-email-link { display: inline-flex; align-items: center; min-height: 44px; }
 }
+/* Between phone and laptop the portrait card has no fixed height, so the picture keeps its own square */
+@media (min-width: 769px) and (max-width: 900px) {
+  .editorial-hero-card { height: auto; }
+  .editorial-hero-card-image-wrap { flex: none; }
+}

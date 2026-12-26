@@ -1938,3 +1938,11 @@ textarea:focus-visible {
   #resume-doc-area .cv-entry { grid-template-columns: minmax(0, 1fr); padding: 0; }
   #resume-doc-area .cv-stats { grid-template-columns: 1fr 1fr; padding: 0; }
 }
+
+/* Chess on a phone: the moves go under the board */
+@media (max-width: 520px) {
+  .chess-layout { flex-wrap: wrap; align-content: flex-start; }
+}
+@media (max-width: 380px) {
+  .chess-layout > :first-child { zoom: 0.78; }
+}

@@ -592,6 +592,11 @@ body.india-on-title #btn_pause {
   text-shadow: 2px 2px 0 #1C1430, -1px 0 0 #1C1430, 0 -1px 0 #1C1430;
 }
 
+/* A full outline keeps the words readable while a white cloud passes behind them */
+.nes-title-option {
+  text-shadow: 2px 0 0 #1C1430, -2px 0 0 #1C1430, 0 2px 0 #1C1430, 0 -2px 0 #1C1430, 2px 2px 0 #1C1430, 3px 3px 0 #1C1430;
+}
+
 .nes-title-sub {
   align-self: flex-end;
   margin-top: 10px;
@@ -1220,8 +1225,10 @@ body:not(.india-can-duck) .dpad-down {
 }
 
 /* The picture ends well above the bottom here, so the title sits in its upper part, clear of the bricks */
-@media (min-width: 768px) and (max-width: 1100px) and (orientation: landscape) {
-  #nes_title_screen { justify-content: flex-start; padding-top: 16dvh; }
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: landscape),
+  (min-width: 768px) and (max-width: 1100px) and (hover: hover) and (pointer: fine) {
+  /* The picture is 16:9 and centred, so this starts the sign just under the counters */
+  #nes_title_screen { justify-content: flex-start; padding-top: max(62px, calc((100dvh - var(--hud-h) - 56.25vw) / 2 + 62px)); }
   .nes-title-panel { width: 380px; }
   .nes-title-h1 { font-size: 46px; }
   .nes-title-banner { padding: 20px 28px 14px; }
