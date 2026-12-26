@@ -6,6 +6,15 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      // Vercel Web Analytics: on every built page, not on the local copy.
+      // The Super Naveen game sits in a frame inside these pages, so it needs no line of its own.
+      name: 'visit-counter',
+      apply: 'build',
+      transformIndexHtml: () => [
+        { tag: 'script', attrs: { defer: true, src: '/_vercel/insights/script.js' }, injectTo: 'head' }
+      ]
+    },
+    {
       name: 'work-route-fallback',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
