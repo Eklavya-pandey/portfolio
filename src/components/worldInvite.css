@@ -1,0 +1,85 @@
+/* The card that offers the other themes. Shared bones first, then one skin per theme. */
+.wi { position: fixed; right: 24px; bottom: 24px; z-index: 700; box-sizing: border-box; width: 340px; max-width: calc(100vw - 24px); text-align: left; animation: wi-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.wi *, .wi *::before { box-sizing: border-box; }
+@keyframes wi-in { from { opacity: 0; transform: translateY(16px); } }
+.wi header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wi button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.wi p { margin: 0; }
+.wi .wi-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; }
+.wi-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.wi-list button { display: grid; gap: 5px; min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
+.wi-pic { position: relative; display: block; overflow: hidden; }
+.wi-pic img { display: block; width: 100%; height: auto; }
+.wi-pic i { position: absolute; right: 4px; bottom: 4px; padding: 2px 6px; background: #0B0B0C; color: #FFFFFF; font-size: 11px; font-style: normal; line-height: 1.4; }
+
+/* Design File: a comment on the canvas */
+.wi-designfile { right: 264px; bottom: 84px; padding: 10px 12px 12px 16px; border: 1px solid #444444; border-radius: 13px 13px 13px 3px; background: #2C2C2C; color: #FFFFFF; font: 400 13px/1.45 Inter, system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.df-minimized .wi-designfile { right: 20px; }
+.wi-designfile header strong { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.wi-designfile header img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.wi-designfile header small { color: #B3B3B3; font-size: 12px; font-weight: 400; }
+.wi-designfile .wi-body { padding-right: 4px; }
+.wi-designfile .wi-pic { border-radius: 6px; box-shadow: 0 0 0 1px #4A4A4A; }
+.wi-designfile .wi-pic i { border-radius: 4px; }
+.wi-designfile .wi-close { color: #B3B3B3; }
+.wi-designfile .wi-list button:hover .wi-pic, .wi-designfile .wi-list button:focus-visible .wi-pic { box-shadow: 0 0 0 2px #0C8CE9; }
+.wi-designfile .wi-count { color: #B3B3B3; font-size: 12px; }
+
+/* Futuristic: a terminal note, bottom left because the music button sits bottom right */
+.wi-editorial { left: 28px; right: auto; z-index: 900; border: 1px solid #1A1A1A; background: #F7F7F5; color: #1A1A1A; font: 400 14px/1.45 var(--font-body, 'Chakra Petch', sans-serif); }
+.wi-editorial header { padding-left: 14px; border-bottom: 1px solid #C9C9C5; }
+.wi-editorial header strong { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.wi-editorial header strong::before { content: ""; width: 9px; height: 9px; border: 1px solid #1A1A1A; background: #FF5E1F; }
+.wi-editorial .wi-body { padding: 12px 14px 14px; }
+.wi-editorial .wi-text p + p { margin-top: 2px; }
+.wi-editorial .wi-pic { border: 1px solid #1A1A1A; }
+.wi-editorial .wi-list button:hover, .wi-editorial .wi-list button:focus-visible { color: #B23A0A; }
+.wi-editorial .wi-list button:hover .wi-pic, .wi-editorial .wi-list button:focus-visible .wi-pic { border-color: #FF5E1F; box-shadow: 0 0 0 1px #FF5E1F; }
+.wi-editorial .wi-count { color: #55554F; font-size: 13px; }
+.editorial-root[data-mode="blueprint"] .wi-editorial { border-color: #383B44; background: #17181D; color: #EDEDED; }
+.editorial-root[data-mode="blueprint"] .wi-editorial header { border-color: #383B44; }
+.editorial-root[data-mode="blueprint"] .wi-editorial .wi-count { color: #A3A8B3; }
+.editorial-root[data-mode="blueprint"] .wi-editorial .wi-list button:hover { color: #FF8A54; }
+
+/* Windows 98: a message box above the taskbar */
+.wi-windows98 { right: 12px; bottom: 42px; z-index: 9000; padding: 3px; background: #C0C0C0; color: #000000; box-shadow: inset 1px 1px 0 #DFDFDF, inset -1px -1px 0 #000000, inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #808080; font: 12px/1.4 var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif); animation: none; }
+.wi-windows98 header { padding: 2px 2px 2px 6px; background: linear-gradient(90deg, #000080, #1084D0); color: #FFFFFF; }
+.wi-windows98 .wi-close { position: relative; width: 18px; height: 16px; background: #C0C0C0; color: #000000; box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #000000, inset -2px -2px 0 #808080; font: 700 13px/1 Tahoma, sans-serif; }
+.wi-windows98 .wi-close::before { content: ""; position: absolute; inset: -12px -6px -12px -16px; } /* easier to hit than it looks */
+.wi-windows98 .wi-body { padding: 12px; }
+.wi-windows98 .wi-text { display: flex; align-items: center; gap: 12px; }
+.wi-windows98 .wi-text b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #000000; border-radius: 50%; background: #FFFFFF; color: #0000FF; font: 700 22px/1 "Times New Roman", serif; }
+.wi-windows98 .wi-list button { padding: 5px; background: #C0C0C0; box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #000000, inset -2px -2px 0 #808080; text-align: center; }
+.wi-windows98 .wi-list button:active { box-shadow: inset 1px 1px 0 #000000, inset 2px 2px 0 #808080; }
+.wi-windows98 .wi-list button:focus-visible { outline: 1px dotted #000000; outline-offset: -4px; }
+.wi-windows98 .wi-pic i { right: 0; bottom: 0; background: #000080; }
+
+/* 3D Scroll: the same green box the thrown letter opens */
+.wi-scroll3d { right: 32px; bottom: 124px; z-index: 2; padding: 8px 10px 16px 18px; border-radius: 14px; background: #3DF073; color: #0B0B0C; font: 400 14px/1.4 Archivo, sans-serif; }
+.wi-scroll3d header strong { font-size: 16px; font-weight: 600; }
+.wi-scroll3d .wi-body { padding-right: 8px; }
+.wi-scroll3d .wi-text:empty { display: none; }
+.wi-scroll3d .wi-list { margin-top: 4px; }
+.wi-scroll3d .wi-pic { border-radius: 8px; }
+.wi-scroll3d .wi-pic i { border-radius: 8px; }
+.wi-scroll3d .wi-list button { font-weight: 600; }
+.wi-scroll3d .wi-list button:hover .wi-pic, .wi-scroll3d .wi-list button:focus-visible .wi-pic { box-shadow: 0 0 0 3px #0B0B0C; }
+
+/* Phones: one row of four pictures along the bottom, so the page stays in view */
+@media (max-width: 600px), (max-height: 560px) {
+  .wi { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: 480px; margin: 0 auto; }
+  .wi-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .wi-list button { align-content: start; font-size: 12px; line-height: 1.25; }
+  .wi-pic i { right: 0; bottom: 0; padding: 1px 4px; font-size: 10px; }
+  .wi-editorial { bottom: 76px; }
+  .wi-windows98 { bottom: 40px; }
+  .wi-windows98 .wi-list button { padding: 3px 3px 5px; }
+  .wi-scroll3d { bottom: 100px; }
+}
+@media (max-width: 1100px) {
+  .wi.wi-designfile { bottom: 60px; }
+}
+@media (min-width: 601px) and (max-width: 1100px) { .wi.wi-designfile { right: 20px; } }
+@media (max-width: 600px) { .wi.wi-designfile { right: 12px; } }
+@media (max-height: 560px) and (orientation: landscape) { .wi-scroll3d, .wi-editorial { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .wi { animation: none; } }

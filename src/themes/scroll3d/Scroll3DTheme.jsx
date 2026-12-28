@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTheme, THEMES } from '../../context/ThemeContext';
+import WorldInvite from '../../components/WorldInvite';
 import CasePanel from './CasePanel';
 import { createScene } from './scene';
 import { fall, pick, pop, setEffects, setMusic, stopMusic, thud, tick, unlock, whoosh } from './sound';
@@ -267,6 +268,12 @@ export default function Scroll3DTheme() {
           <button type="button" className="s3-broken-close" aria-label="Close" onClick={() => setBroken(false)}>×</button>
         </aside>
       )}
+      <WorldInvite
+        theme={THEMES.SCROLL3D}
+        title="Same Naveen, 4 more websites:"
+        isBusy={() => Boolean(!opened || caseSlug || picking || broken)}
+        isAtEnd={() => index === STATIONS.length - 1}
+      />
       {caseSlug && <CasePanel slug={caseSlug} onClose={closeCase} />}
     </div>
   );

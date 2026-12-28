@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import WorldInvite from '../../components/WorldInvite';
 import './designfile.css';
 import '../editorial/editorial.css';
 import './styles/figmaShell.css';
@@ -28,6 +29,8 @@ import {
   recordEasterEgg,
   getDiscoveredEasterEggs
 } from './designfileData';
+
+const topOf = (selector) => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
 
 export default function DesignFileTheme() {
   const { setTheme } = useTheme();
@@ -1149,6 +1152,16 @@ export default function DesignFileTheme() {
           onUndone={() => showToast('Restored. The invoice is on its way.')}
         />
       )}
+
+      {/* An invite to the other themes, as a comment from Naveen */}
+      <WorldInvite
+        theme={THEMES.DESIGNFILE}
+        title={<><img src="/assets/board/naveen-portrait.jpg" alt="" /><span>Naveen <small>just now</small></span></>}
+        isBusy={() => Boolean((activePage === 'work' && caseSlug) || flight || isEditMode || isCommandPaletteOpen || isReloadingOverlay || isMobileSheetOpen || isTopMenuOpen || topOf('.bd-other') < window.innerHeight)} // that row shows the same four themes
+        isAtEnd={() => topOf('.bd-other') < window.innerHeight * 1.8}
+      >
+        <p>I made this portfolio four other ways too. Want to see one?</p>
+      </WorldInvite>
 
       {/* 3. Command Palette (⌘K) */}
       <CommandPalette

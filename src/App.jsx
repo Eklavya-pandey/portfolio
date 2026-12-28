@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { useTheme, THEMES } from './context/ThemeContext';
+import { markWorldSeen } from './utils/worlds';
 import { editorialMusic } from './themes/editorial/editorialMusic';
 import Windows98Theme from './themes/windows98/Windows98Theme';
 import EditorialTheme from './themes/editorial/EditorialTheme';
@@ -15,6 +16,7 @@ export default function App() {
 
   useEffect(() => {
     document.body.setAttribute('data-theme', activeTheme);
+    markWorldSeen(activeTheme);
 
     // Lazy-load theme-specific Google Fonts so Editorial stays lean
     if (activeTheme === THEMES.DESIGNFILE && !document.getElementById('theme-fonts-designfile')) {

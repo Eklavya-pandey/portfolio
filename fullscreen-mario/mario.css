@@ -1299,3 +1299,42 @@ body:not(.india-can-duck) .dpad-down {
 @media (prefers-reduced-motion: reduce) {
   .loader-runner { animation: loader-show 0.01s 2.4s both; }
 }
+
+/* Invites to the other themes (Theme/india/worlds.js) */
+.iw-card { display: grid; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: 9px/1.4 'Press Start 2P', monospace; text-align: center; cursor: pointer; }
+.iw-pic { position: relative; display: block; border: 3px solid #1C1430; background: #1C1430; }
+.iw-pic img { display: block; width: 100%; height: auto; }
+.iw-pic i { position: absolute; right: 0; bottom: 0; padding: 4px 4px 3px; background: #14746C; color: #FFFFFF; font: 8px/1 'Press Start 2P', monospace; }
+.iw-card b { font-weight: 400; }
+.iw-card:hover .iw-pic, .iw-card:focus-visible .iw-pic { border-color: #FFC928; outline: 3px solid #1C1430; }
+.iw-card:focus-visible { outline: none; }
+.iw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ip-dialog p.iw-count { margin-top: 16px; font: 9px/1.5 'Press Start 2P', monospace; color: #8A3A20; }
+
+#iw_title { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; width: max-content; max-width: calc(100% - 28px); padding: 10px 14px 10px 18px; box-sizing: border-box; background: #1A0F0A; border: 3px solid #FFB300; color: #FFF1D0; cursor: default; }
+#iw_title p { margin: 0; font: 11px/1.6 'Press Start 2P', monospace; color: #FFC928; }
+#iw_title p span { display: block; max-width: 15em; margin-top: 4px; font-size: 8px; line-height: 1.7; color: #FFF1D0; }
+#iw_title > div { display: flex; gap: 12px; }
+#iw_title .iw-card { width: 100px; font-size: 8px; }
+#iw_title .iw-pic { border-width: 2px; border-color: #FFF1D0; }
+#iw_title .iw-card:hover, #iw_title .iw-card:focus-visible { color: #FFC928; }
+#iw_title .iw-card:hover .iw-pic, #iw_title .iw-card:focus-visible .iw-pic { border-color: #FFC928; outline: 2px solid #FFC928; }
+
+/* Low screens and phones held sideways: names only, on the ground */
+@media (max-height: 700px) {
+  #iw_title { bottom: max(4px, var(--safe-bottom, 0px)); gap: 12px; padding: 2px 4px 2px 12px; border-width: 2px; }
+  #iw_title p { font-size: 9px; white-space: nowrap; }
+  #iw_title p span, #iw_title .iw-pic { display: none; }
+  #iw_title > div { gap: 4px; }
+  #iw_title .iw-card { width: auto; min-height: 40px; padding: 0 9px; align-content: center; white-space: nowrap; border: 1px solid #7A5A3A; }
+}
+@media (max-height: 700px) and (max-width: 640px) { #iw_title p { display: none; } #iw_title { padding: 2px; } #iw_title .iw-card { padding: 0 6px; font-size: 7px; } }
+@media (max-width: 600px) {
+  .iw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) and (min-height: 701px) {
+  #iw_title { flex-direction: column; width: calc(100% - 28px); padding: 14px; text-align: center; }
+  #iw_title p span { max-width: none; }
+  #iw_title > div { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #iw_title .iw-card { width: auto; }
+}

@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import WorldInvite from '../../components/WorldInvite';
+import { THEMES } from '../../context/ThemeContext';
 import BiosScreen from './components/BiosScreen';
 import DesktopIcon from './components/DesktopIcon';
 import Taskbar from './components/Taskbar';
@@ -478,6 +480,8 @@ const INITIAL_WINDOWS = {
     zIndex: 30,
   },
 };
+
+const INVITE_WAITS_FOR = ['nova', 'onestepprint', 'resume', 'hello', 'notepad', 'paint', 'minesweeper', 'solitaire', 'freecell', 'chess'];
 
 export default function Windows98Theme() {
   const { playSound, setMuted, unlockAudio } = useSound();
@@ -1449,6 +1453,16 @@ export default function Windows98Theme() {
           onClose={() => setIsShutDownOpen(false)}
           onRestart={handleRestartBios}
         />
+
+        {/* An invite to the other themes. It waits while someone reads, writes or plays */}
+        <WorldInvite
+          theme={THEMES.WINDOWS98}
+          title="New worlds found"
+          isBusy={() => !biosDone || showWelcome || isShutDownOpen || isStartMenuOpen || Boolean(activeWindowId && INVITE_WAITS_FOR.includes(activeWindowId) && windows[activeWindowId]?.isOpen && !windows[activeWindowId].isMinimized)}
+        >
+          <b aria-hidden="true">i</b>
+          <p>Windows found 4 more versions of Naveen. Which one do you want to open?</p>
+        </WorldInvite>
 
         {/* Welcome Dialog */}
         <WelcomeDialog

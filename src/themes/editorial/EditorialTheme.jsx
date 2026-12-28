@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import WorldInvite from '../../components/WorldInvite';
 import { useTheme, THEMES } from '../../context/ThemeContext';
 import { PROJECTS } from './editorialData';
 import { WORK_COMING_SOON } from '../../data/workStatus';
@@ -1084,6 +1085,17 @@ export default function EditorialTheme() {
         mode={mode}
         isHidden={Boolean(activeCaseStudy || isCmdOpen || activeTool || isMobileNavOpen)}
       />
+
+      {/* An invite to the other themes */}
+      <WorldInvite
+        theme={THEMES.EDITORIAL}
+        title="other worlds found"
+        isBusy={() => Boolean(window.__nd_boot_active || activeCaseStudy || activeCaseStudySlug || isCmdOpen || activeTool || isMobileNavOpen)}
+        isAtEnd={() => window.scrollY > 200 && window.scrollY + window.innerHeight > document.documentElement.scrollHeight * 0.8}
+      >
+        <p>&gt; Same Naveen, 4 more worlds.</p>
+        <p>&gt; Pick one to load it.</p>
+      </WorldInvite>
 
       {/* System Toast Notification */}
       <EditorialToast toast={toast} />

@@ -980,7 +980,7 @@
     // Override end of main road to enter the Palace (location 9)
     window.handleEndLevel = function() {
       if (window.THEME === "india" && window.MapsManager) {
-        window.MapsManager.setLocation(9);
+        window.IndiaWorlds.levelDone(function() { window.MapsManager.setLocation(9); });
       }
     };
 
@@ -991,11 +991,13 @@
       if (currentLocationIndex === 9 && (window.gamescreen.left + window.player.left) / window.unitsize > 528) respawnLocation = 11;
       deathLineText = DEATH_LINES[Math.floor(Math.random() * DEATH_LINES.length)];
       deathLineUntil = Date.now() + 1500;
+      window.IndiaWorlds.died();
     };
 
     window.restoreIndiaCheckpoint = function() {
       if (window.MapsManager) {
         window.MapsManager.setLocation(respawnLocation);
+        window.IndiaWorlds.respawned();
       }
     };
 
@@ -1102,7 +1104,7 @@
 
   var CITY_COLORS = { road: "#C04A28", mumbai: "#8A2430", jaipur: "#B8386C", delhi: "#1F5FA8", goa: "#14746C", palace: "#8A2430", themes: "#33285F" };
 
-  // options: head (small line in the top bar), pic (picture html)
+  // options: head (small line in the top bar), pic (picture html), onClose
   function showModal(id, title, bodyHtml, actionsHtml, options) {
     ensureStyles();
     var existing = document.getElementById(id);
@@ -1125,11 +1127,13 @@
       try { dlg.close(); } catch (e) {}
       dlg.remove();
       resumeFromDialog();
+      if (opts.onClose) opts.onClose();
     };
     dlg.addEventListener("close", function() {
       if (infoDialogOpen) {
         dlg.remove();
         resumeFromDialog();
+        if (opts.onClose) opts.onClose();
       }
     });
     dlg.addEventListener("keydown", function(e) {
@@ -1146,6 +1150,8 @@
     try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
     return { dlg: dlg, close: closeIt };
   }
+
+  window.showIndiaDialog = showModal;
 
   function itemHtml(item) {
     var html = "<h2>" + item.title + "</h2>";
