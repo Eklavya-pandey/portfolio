@@ -5255,6 +5255,13 @@
   gap: 16px;
 }
 
+/* Five cards: three, then two that share the second row */
+@media (min-width: 1100px) {
+  .editorial-cs-deliverables-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .editorial-cs-deliverables-grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .editorial-cs-deliverables-grid:has(> :nth-child(5):last-child) > :nth-child(n + 4) { grid-column: span 3; }
+}
+
 .editorial-cs-deliverable-item {
   padding: 16px;
   background: #FFFFFF;

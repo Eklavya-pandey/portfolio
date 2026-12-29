@@ -23,8 +23,8 @@ export const CASE_STUDIES = {
       }
     },
     links: [
-      { label: 'Fly it yourself', href: '/indigo/index.html' },
-      { label: 'See the live map', href: '/indigo/live.html' }
+      { label: 'Fly it yourself', href: 'https://indigoflight.vercel.app/' },
+      { label: 'See the live map', href: 'https://indigoflight.vercel.app/live.html' }
     ],
     brief: {
       label: 'BRIEF',
@@ -68,7 +68,6 @@ export const CASE_STUDIES = {
       label: 'PROCESS',
       heading: 'How it was made',
       items: [
-        { phase: 'Borrow', detail: 'The scroll idea comes from a Vande Bharat train story by swagatux that I admired. I wanted to know if it could carry an airline.' },
         { phase: 'Paint', detail: 'The art was made with an AI image tool from written prompts. The interface uses only IndiGo blue and white, so the paintings carry the colour.' },
         { phase: 'Direct', detail: 'At first the aircraft changed its angle in plain sight, and it looked like a trick. Now each place keeps one angle, and clouds hide the change. Day turns to night behind one of them.' },
         { phase: 'Sound', detail: 'Engines at take-off, wind in the clouds and tyres on the runway follow the scroll. The music turns itself down for them.' },
