@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/indigo", "destination": "/indigo/index.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/indigo/api/flights", "destination": "/api/indigo-flights" },
     { "source": "/work/:slug", "destination": "/work.html" }
