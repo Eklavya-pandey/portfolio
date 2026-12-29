@@ -1,7 +1,7 @@
 // The page: follows the scroll, moves the aircraft through its five places and paints the picture.
 import * as THREE from '../vendor/three.module.min.js';
 import { NOISE, clamp, mix, ease, sheet } from './paint.js';
-import { aircraft, aircraftPaintings } from './plane.js';
+import { aircraft, aircraftPaintings, FIT, GROUND } from './plane.js';
 import { col, v3, skyMaterial, delhi, cruise, leh, kochi, bombay, paintings } from './scenes.js';
 import { words } from './words.js';
 import { flights } from './search.js';
@@ -106,32 +106,33 @@ function size() {
 const STORM = { top: col('#6f7090'), mid: col('#9797ae'), low: col('#cbc5cf'), glow: col('#e6e0e2'), cloud: col('#8b8ca6'), lit: col('#dcdde8'), dark: col('#74759f'), bounce: col('#a3a2bd'), fog: col('#b9b7c6') };      // the hard years are lit by bad weather
 const DAWN = [col('#acd4f1'), col('#eef6fb')];
 function pose(s, t) {
-  const k = inPlace(s), L = LOOK[k], tall = clamp((1.5 - camera.aspect) / 1.04), p = plane.position, r = TURN, show = plane.userData.show, air = calm.matches ? 0 : 1, bob = Math.sin(t * .7) * .22 * air, roll = Math.sin(t * .53) * .012 * air; let eye, look, fov = 32, gear = 0, haze = 0, stormy = 0;
+  const k = inPlace(s), L = LOOK[k], tall = clamp((1.5 - camera.aspect) / 1.04), p = plane.position, r = TURN, show = plane.userData.show, air = calm.matches ? 0 : 1, bob = Math.sin(t * .7) * .22 * air, roll = Math.sin(t * .53) * .012 * air; let eye, look, fov = 32, size = 1, back = k ? .62 : .42, gear = 0, haze = 0, stormy = 0;
   places.forEach((q, i) => { q.all.visible = i === k; }); title.visible = k === 0 && s < 2.4;
   if (k === 0) {
     const turn = ease(.35, 3.5, s), go = clamp((s - 3.7) / 3.05), rise = ease(4.7, 6.9, s), alt = Math.pow(Math.max(0, s - 4.75), 2) * 17;
     r.set(0, -.02, ease(4.45, 5.3, s) * .20 - .03 * ease(5.9, 6.7, s)); p.set(go * go * 5, ease(4.75, 6.6, s) * 5, 0); gear = ease(5.3, 5.9, s); show('side', gear);
-    places[0].move({ roll: 620 * go * go, yaw: r.y, alt, rush: ease(3.8, 5, s) }, t); eye = v3(mix(2.2 * (1 - tall), 0, turn), mix(-1.2, .6, turn) + rise * 1.5, mix(38, 50, turn)); look = v3(mix(2 * (1 - tall), 0, turn) + go * 2, mix(phone || tall > .8 ? 3.7 : 1.4, 3.4, turn) + rise * 2, 0); look.x += mix(5, 8, turn) * tall; eye.x += mix(4.6, 8, turn) * tall;
+    places[0].move({ roll: 620 * go * go, yaw: r.y, alt, rush: ease(3.8, 5, s) }, t); eye = v3(mix(2.2 * (1 - tall), 0, turn), mix(-1.2, .6, turn) + rise * 1.5, mix(38, 50, turn)); look = v3(mix(2 * (1 - tall), 0, turn) + go * 2, mix(phone || tall > .8 ? 3.7 : 1.4, 3.4, turn) + rise * 2, 0); look.x += mix(5, -.4, turn) * tall; eye.x += mix(4.6, -.4, turn) * tall; size = mix(1, .54, turn * tall); back = mix(.42, .70, turn); p.x *= size; p.y += GROUND * (1 - size);
   } else if (k === 1) {
     const u = clamp((s - CHANGE[0]) / (CHANGE[1] - CHANGE[0])), o = ease(.30, .95, u), n = ease(.42, .75, u);
-    r.set(roll - ease(.45, .8, u) * .10, mix(.10, .74, o), .035); p.set(mix(-7, 3, ease(0, .6, u)), bob + mix(-7.6, .5, n), mix(-22, 0, n)); show('back');
+    r.set(roll - ease(.45, .8, u) * .10, mix(.10, .74, o), .035); p.set(mix(-7, 3, ease(0, .6, u)), bob + mix(-7.6, .5, n), mix(-22, 0, n)); show('back'); size = mix(1, .57, tall); p.x *= mix(1, .1, tall);
     places[1].move({ way: u * 190 }, t); eye = v3(0, mix(2, 10, o), 50); look = v3(0, mix(3, .5, o), 0);
   } else if (k === 2) {
     const u = clamp((s - CHANGE[1]) / (CHANGE[2] - CHANGE[1])), n = ease(.28, .92, u);
-    r.set(roll + Math.sin(u * 5) * .13, mix(.34, -.72, ease(.35, .95, u)), .02); p.set(mix(-56, 5 - 4.5 * tall, ease(0, .85, u)), mix(24, 0, n) + bob, mix(-150, 0, n)); show('front'); haze = mix(.24, 0, n);
+    r.set(roll + Math.sin(u * 5) * .13, mix(.34, -.72, ease(.35, .95, u)), .02); p.set(mix(-56, 5 - 4.5 * tall, ease(0, mix(.85, .66, tall), u)), mix(24, 0, n) + bob, mix(-150, 0, n)); show('front'); size = mix(1, .66, tall); haze = mix(.24, 0, n);
     stormy = Math.max(1 - ease(17.2, 18, s), ease(18.8, 19.4, s) * (1 - ease(20.4, 21, s))); places[2].move({ way: u * 230, storm: stormy }, t); eye = v3(0, mix(16, 5, n), 48); look = v3(0, mix(16.5, 5, n), 0); fov = 34;
   } else if (k === 3) {
     const u = clamp((s - CHANGE[2]) / (CHANGE[3] - CHANGE[2])), n = ease(.05, .75, u);
-    r.set(roll, mix(-.35, .06, ease(.1, .8, u)), mix(-.05, .05, ease(.6, 1, u))); p.set(mix(-48, 0, n), mix(34, 5.5, n) + bob, mix(-70, -4, n)); show('side'); haze = mix(.12, 0, n);
+    r.set(roll, mix(-.35, .06, ease(.1, .8, u)), mix(-.05, .05, ease(.6, 1, u))); p.set(mix(-48, .3 * tall, ease(.05, mix(.75, .46, tall), u)), mix(34, 5.5, n) + bob, mix(-70, -4, n)); show('side'); size = mix(1, .58, tall); haze = mix(.12, 0, n);
     places[3].move({ way: u * 330 }, t); eye = v3(0, mix(4, 1, n), 52); look = v3(0, mix(7, 3.4, n), 0); fov = 34;
   } else {      // down to the runway: it sinks more and more softly, touches with the main wheels, lowers its nose and rolls out
     const V = 230, stop = 3.1, x = s - DOWN, on = clamp(x, 0, stop), way = 330 + (x < 0 ? x * V : V * (on - on * on / (2 * stop))), alt = 46 * Math.pow(clamp(-x / 3), 1.7), n = ease(CHANGE[3], 30.4, s), q = Math.max(0, x);
-    r.set(roll * (1 - ease(-1.2, -.1, x)) - .05 * (1 - n), mix(-.30, -.05, n), x < 0 ? mix(.035, .085, ease(-1.3, -.1, x)) : .085 * (1 - ease(.08, .75, x))); p.set(mix(-16, 0, n), mix(6, 0, n) + bob * (1 - ease(-1.6, -.3, x)) - Math.sin(q * 11) * Math.exp(-q * 6) * .16, mix(-16, 0, n)); gear = 1 - ease(28.9, 30, s); show('side', gear); haze = mix(.1, 0, n);
-    places[4].move({ way, alt, tall, rush: x < 0 ? 1 : 1 - on / stop, since: x < 0 ? -1 : way - 330 }, t); const l = ease(-.6, 2.6, x); eye = v3(mix(-2, 9, l), mix(7, 4.2, n), mix(52, 50, n)); look = v3(mix(1, 1.5, l), mix(3.5, 4.6, n), 0); fov = 34; look.x += 4 * tall; eye.x += 4 * tall;
+    r.set(roll * (1 - ease(-1.2, -.1, x)) - .05 * (1 - n), mix(-.30, -.05, n), x < 0 ? mix(.035, .085, ease(-1.3, -.1, x)) : .085 * (1 - ease(.08, .75, x))); p.set(mix(-16, .4 * tall, ease(CHANGE[3], mix(30.4, 29.1, tall), s)), mix(6, 0, n) + bob * (1 - ease(-1.6, -.3, x)) - Math.sin(q * 11) * Math.exp(-q * 6) * .16, mix(-16, 0, n)); gear = 1 - ease(28.9, 30, s); show('side', gear); haze = mix(.1, 0, n);
+    places[4].move({ way, alt, tall, rush: x < 0 ? 1 : 1 - on / stop, since: x < 0 ? -1 : way - 330 }, t); const l = ease(-.6, 2.6, x); eye = v3(mix(-2, 9, l), mix(7, 4.2, n), mix(52, 50, n)); look = v3(mix(1, 1.5, l), mix(3.5, 4.6, n), 0); fov = 34; look.x -= 1.1 * tall; size = mix(1, .56, tall); p.y += GROUND * (1 - size);
   }
+  plane.scale.setScalar(size); FIT.value = size;
   const lean = plane.rotation.z = r.z + r.x * .3; plane.userData.edge.value = title.visible ? 1 - ease(1, 2, s) : 0;
-  fleet.forEach((f, i) => { const e = k === 1 ? ease(11 + i * .16, 12.3 + i * .16, s) : 0, [x, y, z] = FLEET[i]; f.visible = e > 0; if (e > 0) { f.position.set(x - (1 - e) * 300, y + Math.sin(t * .6 + i * 1.7) * .35 * air - (1 - e) * 10, z); f.rotation.z = lean + Math.sin(t * .5 + i) * .01 * air; } });
-  camera.position.set(eye.x, eye.y, eye.z * (1 + tall * (k ? .62 : .42))); camera.fov = fov; camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  fleet.forEach((f, i) => { const e = k === 1 ? ease(11 + i * .16, 12.3 + i * .16, s) : 0, [x, y, z] = FLEET[i]; f.visible = e > 0; if (e > 0) { f.scale.setScalar(size); f.position.set(x * mix(1, .36, tall) - (1 - e) * 300, y * mix(1, 2.3, tall) + Math.sin(t * .6 + i * 1.7) * .35 * air - (1 - e) * 10, z); f.rotation.z = lean + Math.sin(t * .5 + i) * .01 * air; } });
+  camera.position.set(eye.x, eye.y, eye.z * (1 + tall * back)); camera.fov = fov; camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   if (title.visible) {      // always at the same place of the screen, behind the aircraft
     const d = 106, H = 2 * d * Math.tan(fov * Math.PI / 360), W = Math.min(H * camera.aspect * .9, H * 1.26); title.scale.setScalar(W); title.position.set(0, H * (mix(.232, .262, tall) + ease(.25, 2.2, s) * .75), -d).applyMatrix4(camera.matrixWorld); title.quaternion.copy(camera.quaternion); title.material.uniforms.uA.value = 1 - ease(1.5, 2.3, s);
   }

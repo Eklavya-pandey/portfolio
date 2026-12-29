@@ -1,7 +1,7 @@
 // The five places of the flight. The aircraft stays near the middle of the world and everything else moves past it.
 import * as THREE from '../vendor/three.module.min.js';
 import { NOISE, clamp, mix, ease, random } from './paint.js';
-import { GROUND } from './plane.js';
+import { FIT, GROUND } from './plane.js';
 
 // ---------- the paintings, made for this page as cut-outs with a clear background ----------
 const PIECES = ['clouds', 'delhi-terminal', 'delhi-tower', 'leh-far', 'leh-middle', 'leh-near', 'kochi-bank', 'kochi-houseboat', 'kochi-palm-1', 'kochi-palm-2', 'kochi-palm-3', 'mumbai-skyline', 'mumbai-sea-link', 'mumbai-viaduct', 'mumbai-gateway', 'lights-skyline', 'lights-link', 'lights-viaduct'], art = {};
@@ -78,9 +78,9 @@ const TARMAC = `
 export function delhi(atlas) {
   const all = new THREE.Group(), world = new THREE.Group(), r = random(3); all.add(world);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-    uniforms: { uRoll: { value: 0 }, uTurn: { value: 0 }, uSpeed: { value: 0 }, uStand: { value: 1 }, uFog: { value: col('#d9e5ec') }, uLit: { value: col('#c3c7ca') }, uDark: { value: col('#74797f') } },
+    uniforms: { uFit: FIT, uRoll: { value: 0 }, uTurn: { value: 0 }, uSpeed: { value: 0 }, uStand: { value: 1 }, uFog: { value: col('#d9e5ec') }, uLit: { value: col('#c3c7ca') }, uDark: { value: col('#74797f') } },
     vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `precision highp float; varying vec3 vW; uniform vec3 uFog,uLit,uDark; uniform float uRoll,uTurn,uStand,uSpeed; ${NOISE}
+    fragmentShader: `precision highp float; varying vec3 vW; uniform vec3 uFog,uLit,uDark; uniform float uRoll,uTurn,uStand,uSpeed,uFit; ${NOISE}
       ${TARMAC}
       void main(){
         float D=length(vW-cameraPosition), c=cos(uTurn), s=sin(uTurn); vec2 g=vec2(c*vW.x-s*vW.z,s*vW.x+c*vW.z), p=g+vec2(uRoll,0.);      // g: seen from the aircraft
@@ -88,7 +88,7 @@ export function delhi(atlas) {
         float near=1.-smoothstep(40.,190.,D); vec2 m=p/vec2(15.,7.5), f=fwidth(m), e=abs(fract(m)-.5)*vec2(15.,7.5), t=max(f*vec2(15.,7.5),vec2(.004));      // straight joints between the slabs
         vec2 j=(1.-smoothstep(vec2(.045)-t*.75,vec2(.045)+t*.75,vec2(7.5,3.75)-e))*min(vec2(1.),.09/t); k=mix(k,uDark*.86,max(j.x*(1.-uSpeed),j.y)*.42*near);
         k=mix(k,vec3(1.,.74,.27),line(p.y,.17)*(1.-smoothstep(60.,500.,D))); k=mix(k,vec3(.98),(line(p.y-24.,.36)+line(p.y+24.,.36))*.85*(1.-smoothstep(80.,600.,D)));
-        vec2 q=g-vec2(-1.5,2.6); float sh=cap(q,vec2(-18.,0.),vec2(17.,0.),1.7);
+        vec2 q=g/uFit-vec2(-1.5,2.6); float sh=cap(q,vec2(-18.,0.),vec2(17.,0.),1.7);
         for(int i=0;i<2;i++){ float z=i==0?1.:-1.; sh=min(sh,cap(q,vec2(2.,z),vec2(-4.2,z*17.),1.9-abs(q.y)*.065)); sh=min(sh,cap(q,vec2(5.,z*5.7),vec2(1.,z*5.7),1.2)); sh=min(sh,cap(q,vec2(-16.,0.),vec2(-18.5,z*6.),.9)); }
         k=mix(k,uDark*vec3(.60,.62,.70),(1.-smoothstep(-.28,.28,sh))*.72*uStand);
         k=mix(k,mix(vec3(.40,.50,.33),vec3(.62,.69,.46),clamp(n*1.3+.5,0.,1.)),smoothstep(70.,73.,-vW.z+n*3.)*(1.-smoothstep(112.,120.,-vW.z))*.8);
@@ -152,9 +152,9 @@ export const COAST = 60;                      // the runway begins here, straigh
 export function bombay(atlas) {
   const all = new THREE.Group(), world = new THREE.Group(), r = random(88); all.add(world);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-    uniforms: { uT: { value: 0 }, uWay: { value: 0 }, uSpeed: { value: 1 }, uAlt: { value: 0 }, uFog: { value: col(NIGHT) } },
+    uniforms: { uFit: FIT, uT: { value: 0 }, uWay: { value: 0 }, uSpeed: { value: 1 }, uAlt: { value: 0 }, uFog: { value: col(NIGHT) } },
     vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `precision highp float; varying vec3 vW; uniform float uT,uWay,uSpeed,uAlt; uniform vec3 uFog; ${NOISE}
+    fragmentShader: `precision highp float; varying vec3 vW; uniform float uT,uWay,uSpeed,uAlt,uFit; uniform vec3 uFog; ${NOISE}
       ${TARMAC}
       void main(){
         float D=length(vW-cameraPosition); vec2 g=vW.xz, p=vec2(vW.x+uWay,vW.z);
@@ -170,13 +170,13 @@ export function bombay(atlas) {
         t=mix(t,vec3(.72,.78,.92),line(vW.z,.30)*dash*near); t=mix(t,vec3(.66,.72,.88),(line(vW.z-22.,.40)+line(vW.z+22.,.40))*.9*near);
         t=mix(t,vec3(.72,.78,.92),step(8.,x)*step(x,40.)*smoothstep(.30,.36,abs(fract(vW.z/4.4)-.5))*step(3.,abs(vW.z))*step(abs(vW.z),20.)*.9);      // the piano keys at its start
         t=mix(t,vec3(.045,.055,.10),(2.-smoothstep(.2,2.,abs(vW.z-3.8))-smoothstep(.2,2.,abs(vW.z+3.8)))*smoothstep(200.,320.,x)*(1.-smoothstep(560.,700.,x))*(.35+n*.4));       // rubber of all the landings before
-        l=mix(l,t,way); vec2 q=vec2((fract(p.x/26.)-.5)*26.*mix(1.,.25,uSpeed),abs(vW.z)-24.6); float lamp=length(q), on=step(%s.,p.x); l+=t*vec3(2.6,2.2,1.5)*way*exp(-pow(length((g-vec2(33.,0.))/vec2(17.,5.2)),2.))*(1.-smoothstep(4.,30.,uAlt));      // the landing lights on the ground in front of the nose
+        l=mix(l,t,way); vec2 q=vec2((fract(p.x/26.)-.5)*26.*mix(1.,.25,uSpeed),abs(vW.z)-24.6); float lamp=length(q), on=step(%s.,p.x); l+=t*vec3(2.6,2.2,1.5)*way*exp(-pow(length((g/uFit-vec2(33.,0.))/vec2(17.,5.2)),2.))*(1.-smoothstep(4.,30.,uAlt));      // the landing lights on the ground in front of the nose
         l+=vec3(1.,.72,.38)*exp(-lamp*.42)*.34*on; l=mix(l,vec3(1.,.93,.74),(1.-smoothstep(.45,.85,lamp))*on);
         q=vec2((fract(p.x/13.)-.5)*13.*mix(1.,.25,uSpeed),vW.z); float mid=length(q); l+=vec3(.75,.85,1.)*exp(-mid*1.1)*.30*on; l=mix(l,vec3(.95,.98,1.),(1.-smoothstep(.22,.46,mid))*on);
         q=vec2(x-3.,(fract(vW.z/3.2)-.5)*3.2); float gate=length(q), wide=step(abs(vW.z),24.); l+=vec3(.10,1.,.55)*exp(-gate*.8)*.45*wide; l=mix(l,vec3(.62,1.,.80),(1.-smoothstep(.3,.6,gate))*wide);      // green: here the runway begins
         k=mix(k,l,land);
         // the shadow comes up to meet the wheels
-        q=g-vec2(-1.5,2.6)-uAlt*vec2(-.35,.5); float sh=cap(q,vec2(-18.,0.),vec2(17.,0.),1.7);
+        q=g/uFit-vec2(-1.5,2.6)-uAlt*vec2(-.35,.5); float sh=cap(q,vec2(-18.,0.),vec2(17.,0.),1.7);
         for(int i=0;i<2;i++){ float z=i==0?1.:-1.; sh=min(sh,cap(q,vec2(2.,z),vec2(-4.2,z*17.),1.9-abs(q.y)*.065)); sh=min(sh,cap(q,vec2(5.,z*5.7),vec2(1.,z*5.7),1.2)); sh=min(sh,cap(q,vec2(-16.,0.),vec2(-18.5,z*6.),.9)); }
         k=mix(k,vec3(.030,.040,.085),(1.-smoothstep(-.28-uAlt*.12,.28+uAlt*.25,sh))*.70*(1.-smoothstep(3.,26.,uAlt)));
         gl_FragColor=vec4(mix(k,uFog,smoothstep(140.,900.,D)*.8),1.); }`.replaceAll('%s', COAST)

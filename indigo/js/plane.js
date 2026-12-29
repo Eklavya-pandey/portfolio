@@ -2,6 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { NOISE } from './paint.js';
 
+export const FIT = { value: 1 };               // its size: smaller on narrow screens, so all of it can be seen
 export const GROUND = -3.78;                 // the wheels stand here
 const W = 1376, H = 768, METRE = .0297, WHEELS = GROUND / METRE;
 // where each painting has the middle of the aircraft, in its own pixels
