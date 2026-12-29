@@ -50,9 +50,9 @@
     "exp-3": { label: "2024", title: "BP EQUITIES PVT. LTD.", photo: "/assets/logos/bp.webp", alt: "BP logo", isLogo: true, body: "Led UI/UX for retail trading platforms, options trading chain, mutual fund flows and thematic baskets.", facts: [["ROLE", "Sr. Executive UI/UX Designer"], ["WHEN", "Feb 2024 to Dec 2025"]] },
     "exp-4": { label: "NOW", title: "NEO WEALTH AND ASSET MANAGEMENT", photo: "/assets/logos/neo.webp", alt: "Neo logo", isLogo: true, body: "An AI voice-based trading app, a mutual fund portal in progress, and two internal tools: invoicing and an AI chatbot.", facts: [["ROLE", "Product Designer"], ["WHEN", "Dec 2025 to present"]] },
 
-    "onestepprint": { label: "ONESTEPPRINT", title: "ONESTEPPRINT REDESIGN", photo: "/assets/projects/onestepprint/hero.webp", alt: "OneStepPrint website hero", tags: ["WEB"], body: "A single-page pamphlet site became a multi-page site where scrolling feels like watching a print job.", facts: [["CLIENT", "Viraj Patel"], ["SERVICES", "UI design and prototyping"]], link: "/work/onestepprint?theme=editorial", linkText: "VIEW CASE STUDY" },
+    "onestepprint": { label: "ONESTEPPRINT", title: "ONESTEPPRINT REDESIGN", photo: "/assets/projects/onestepprint/hero.webp", alt: "OneStepPrint website hero", tags: ["WEB"], body: "A single-page pamphlet site became a multi-page site where scrolling feels like watching a print job.", facts: [["CLIENT", "Viraj Patel"], ["SERVICES", "UI design and prototyping"]], caseSlug: "onestepprint" },
     // The Work city has four blocks. The two after the finished projects keep a joke until the next case study is in
-    "stock-trading-app": { label: "INDIGO", title: "INDIGO, IF IT WERE AN ANIME", photo: "/assets/projects/indigo/hero.webp", alt: "A painted IndiGo aircraft on the runway", tags: ["CONCEPT", "WEB"], body: "Twenty years of the airline, told as one painted flight. You scroll and it flies. Made for fun, not for IndiGo.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], link: "/work/indigo?theme=editorial", linkText: "VIEW CASE STUDY" },
+    "stock-trading-app": { label: "INDIGO", title: "INDIGO, IF IT WERE AN ANIME", photo: "/assets/projects/indigo/hero.webp", alt: "A painted IndiGo aircraft on the runway", tags: ["CONCEPT", "WEB"], body: "Twenty years of the airline, told as one painted flight. You scroll and it flies. Made for fun, not for IndiGo.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], caseSlug: "indigo" },
     "investment-modules": { label: "CHAI BREAK", title: "THE DESIGNER IS AT CHAI", pic: "picChai", body: "More case studies are on the way. Finished work only, no half plates." },
     "design-system": { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "The next case study will hide in this block. Until then, my experience is in Jaipur." },
 
@@ -1068,7 +1068,36 @@
       "@media (max-width:767px) and (orientation:portrait){.ip-skip-btn{top:auto;bottom:calc(max(18px,var(--safe-bottom,0px)) + 150px)}}",
       "@media (max-height:500px){.ip-skip-btn{top:44px;right:auto;left:50%;transform:translateX(-50%)}}",
       "@media(max-width:600px){.ip-main.has-pic{grid-template-columns:1fr}.ip-main{padding:16px;gap:16px}.ip-row{padding:0 16px 16px}img.ip-pic.is-face{width:160px}.ip-dialog h2{font-size:14px}}",
-      "@media(max-width:400px){.ip-main:not(.has-pic) .ip-grid{grid-template-columns:1fr}}"
+      "@media(max-width:400px){.ip-main:not(.has-pic) .ip-grid{grid-template-columns:1fr}}",
+      // The case study: a wide panel to read, with the way back always in sight
+      "dialog.ip-dialog.is-case{max-width:920px;overscroll-behavior:contain}",
+      ".is-case .ip-main{padding:28px 32px 40px}",
+      ".is-case .ip-row{position:sticky;bottom:0;z-index:1;padding:12px 32px;background:#FFF3D6;border-top:4px solid #1C1430}",
+      ".is-case .ip-row .ip-btn{flex:0 1 auto;padding:8px 20px}",
+      ".ip-case{display:grid;gap:36px;outline:none}",
+      ".ip-case h2{margin:0;font-size:20px;text-wrap:balance}",
+      ".ip-case h3{margin:0 0 14px;font:13px/1.6 'Press Start 2P',monospace;color:#8A2430;text-wrap:balance}",
+      ".ip-case img{display:block;width:100%;height:auto;border:4px solid #1C1430;box-sizing:border-box;box-shadow:4px 4px 0 #E5C894}",
+      ".ip-case .ip-lead{font-size:19px}",
+      ".ip-case .ip-lead,.ip-case section>p,.ip-case section>ul{max-width:68ch}",
+      ".ip-case ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+      ".ip-case h3+ul{margin-top:0}",
+      ".ip-case ul li{position:relative;padding-left:22px}",
+      ".ip-case ul li::before{content:'';position:absolute;left:0;top:7px;width:10px;height:10px;box-sizing:border-box;background:#FFC928;border:2px solid #1C1430}",
+      ".ip-case .ip-facts{margin:0}",
+      ".ip-case .ip-row-links{display:flex;flex-wrap:wrap;gap:12px}",
+      ".ip-case .ip-row-links .ip-btn{flex:0 1 auto;padding:8px 18px}",
+      ".ip-steps{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}",
+      "h3+.ip-steps{margin-top:0}",
+      ".ip-steps li{padding:14px 16px;background:#FFFFFF;border:3px solid #1C1430;font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+      ".ip-steps b{display:block;margin:0 0 6px;font-size:16px;line-height:1.35}",
+      ".ip-steps li:last-child:nth-child(odd){grid-column:1/-1}",
+      ".ip-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}",
+      ".ip-shots figure{margin:0}",
+      ".ip-shots figcaption{margin:10px 0 0;font:15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+      ".ip-shots figure:last-child:nth-child(odd){grid-column:1/-1}",
+      "@media(max-height:500px){.is-case .ip-row{position:static}}",
+      "@media(max-width:600px){.is-case .ip-main{padding:20px 16px 28px}.is-case .ip-row{padding:12px 16px}.ip-case h2{font-size:16px}.ip-steps,.ip-shots{grid-template-columns:1fr}}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -1112,8 +1141,8 @@
     if (existing) existing.remove();
     var dlg = document.createElement("dialog");
     dlg.id = id;
-    dlg.className = "ip-dialog india-dialog";
     var opts = options || {};
+    dlg.className = "ip-dialog india-dialog" + (opts.reading ? " is-case" : "");
     dlg.setAttribute("aria-label", title);
     dlg.style.setProperty("--ip-city", CITY_COLORS[(STAGE_META[currentLocationIndex] || STAGE_META[0]).kind]);
     dlg.innerHTML =
@@ -1138,6 +1167,12 @@
       }
     });
     dlg.addEventListener("keydown", function(e) {
+      if (opts.reading) {
+        // Space and the arrows scroll the page here, and must not reach the game
+        e.stopPropagation();
+        if (e.key === "Escape") { e.preventDefault(); closeIt(); }
+        return;
+      }
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         if (e.target.tagName !== "A" && !e.target.hasAttribute("data-keep")) {
           e.preventDefault();
@@ -1149,6 +1184,7 @@
       b.addEventListener("click", closeIt);
     });
     try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+    dlg.scrollTop = 0;
     return { dlg: dlg, close: closeIt };
   }
 
@@ -1162,6 +1198,41 @@
       html += "<dl class='ip-facts'>" + item.facts.map(function(f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + "</dl>";
     }
     return html;
+  }
+
+  // The case studies live in the portfolio around this frame
+  function caseStudy(slug) {
+    try { return (window.parent.NAVEEN_CASES || {})[slug] || null; } catch (e) { return null; }
+  }
+
+  function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+  }
+
+  function caseHtml(c) {
+    var list = function(items) { return "<ul>" + items.map(function(t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; };
+    var steps = function(items) { return "<ol class='ip-steps'>" + items.map(function(s) { return "<li><b>" + esc(s[0]) + "</b>" + esc(s[1]) + "</li>"; }).join("") + "</ol>"; };
+    var part = function(title, html) { return "<section><h3>" + esc(title) + "</h3>" + html + "</section>"; };
+    var h = c.header, m = h.meta;
+    return "<article class='ip-case' tabindex='-1' autofocus>" +
+      "<h2>" + esc(h.title) + "</h2>" +
+      "<img src='" + esc(h.heroWebp) + "' alt='" + esc(h.heroAlt) + "'>" +
+      "<p class='ip-lead'>" + esc(c.brief.text) + "</p>" +
+      (c.links ? "<div class='ip-row-links'>" + c.links.map(function(l) { return "<a class='ip-btn' href='" + esc(l.href) + "' target='_blank' rel='noopener'>" + esc(l.label.toUpperCase()) + "</a>"; }).join("") + "</div>" : "") +
+      "<dl class='ip-facts'>" + [["CLIENT", m.client], ["SERVICES", m.services], ["DATE", m.date]].map(function(f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      part("The challenge", "<p>" + esc(c.challenge.text) + "</p>") +
+      part(c.problem.heading || "The problem", list(c.problem.items)) +
+      part("Who it is for", list(c.audience.items)) +
+      part(c.concept.title, "<p>" + esc(c.concept.intro) + "</p>" + steps(c.concept.steps.map(function(s) { return [s.title.replace(/:$/, ""), s.desc.charAt(0).toUpperCase() + s.desc.slice(1)]; }))) +
+      part(c.process.heading || "How it was made", steps(c.process.items.map(function(p) { return [p.phase, p.detail]; }))) +
+      part(c.pagesHeading || "The pages", "<div class='ip-shots'>" + c.pages.map(function(p) { return "<figure><img src='" + esc(p.src) + "' alt='' loading='lazy'><figcaption>" + esc(p.label) + "</figcaption></figure>"; }).join("") + "</div>") +
+      part("How it turned out", "<p>" + esc(c.outcome.text) + "</p>") +
+      part("What I took from it", list(c.takeaways.items)) +
+      "</article>";
+  }
+
+  function openCaseStudy(c) {
+    showModal("ip_case_dialog", c.header.title, caseHtml(c), "<button type='button' class='ip-btn' data-close>BACK TO GAME</button>", { head: "CASE STUDY", reading: true });
   }
 
   function openInfoDialog(key) {
@@ -1182,6 +1253,13 @@
       actions += "<a class='ip-btn' data-keep href='mailto:naveen85pandey@gmail.com'>EMAIL ME</a>";
       actions += "<button type='button' class='ip-btn ip-btn-alt' data-keep id='ip_copy_email'>COPY EMAIL</button>";
     }
+    var study = item.caseSlug && caseStudy(item.caseSlug);
+    if (study) {
+      actions += "<button type='button' class='ip-btn' data-keep id='ip_open_case'>VIEW CASE STUDY</button>";
+    } else if (item.caseSlug) {
+      // The game opened on its own, outside the portfolio: the case study page is the only way
+      actions += "<a class='ip-btn' data-keep href='/work/" + item.caseSlug + "' target='_blank' rel='noreferrer'>VIEW CASE STUDY</a>";
+    }
     if (item.link) {
       actions += "<a class='ip-btn' data-keep href='" + item.link + "' target='_blank' rel='noreferrer'>" + (item.linkText || "OPEN") + "</a>";
     }
@@ -1190,6 +1268,13 @@
     }
     actions += "<button type='button' class='ip-btn ip-btn-alt' data-close>CONTINUE</button>";
     var modal = showModal("ip_info_dialog", item.title, body, actions, { head: head, pic: pic });
+    var caseBtn = modal.dlg.querySelector("#ip_open_case");
+    if (caseBtn) {
+      caseBtn.addEventListener("click", function() {
+        modal.dlg.remove(); // the game stays paused while one panel takes the place of the other
+        openCaseStudy(study);
+      });
+    }
     var copyBtn = modal.dlg.querySelector("#ip_copy_email");
     if (copyBtn) {
       copyBtn.addEventListener("click", function() {

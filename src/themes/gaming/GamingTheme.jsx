@@ -1,6 +1,10 @@
 import React from 'react';
 import { WORK_COMING_SOON } from '../../data/workStatus';
+import { CASE_STUDIES } from '../../data/projectsData';
 import './gaming.css';
+
+// The game runs in a frame and reads its case studies from here, so all themes share one text
+window.NAVEEN_CASES = CASE_STUDIES;
 
 /**
  * Super Naveen Bros. // Gaming Theme
