@@ -196,3 +196,6 @@
   .s3-start { margin-top: 16px; }
 }
 @media (max-height: 560px) and (orientation: landscape) { .s3-line ol { display: none; } }
+
+.s3-case-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.s3-case-links a { padding: 10px 0; color: inherit; text-underline-offset: 4px; }

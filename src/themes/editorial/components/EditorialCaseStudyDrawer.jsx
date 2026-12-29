@@ -325,7 +325,7 @@ export default function EditorialCaseStudyDrawer({
             )}
 
             <a
-              href="mailto:naveen.pandey.design@gmail.com?subject=Inquiry%20regarding%20Case%20Study"
+              href="mailto:naveen85pandey@gmail.com?subject=Inquiry%20regarding%20Case%20Study"
               className="editorial-drawer-cta-btn"
             >
               INQUIRE ABOUT THIS PROJECT

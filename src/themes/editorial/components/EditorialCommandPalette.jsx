@@ -1,3 +1,4 @@
+import { PROJECTS } from '../../../data/projectsData';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
 import React, { useState, useEffect, useRef } from 'react';
 import { editorialAudio } from '../editorialAudio';
@@ -58,11 +59,7 @@ export default function EditorialCommandPalette({
     { id: 'nav-contact', category: 'NAVIGATION', label: 'Go to 04 / CONTACT', run: () => { window.history.pushState(null, '', 'contact.html'); window.dispatchEvent(new Event('editorial_navigate')); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
 
     // Projects (no keyboard shortcuts wired)
-    ...(WORK_COMING_SOON ? [] : [
-      { id: 'proj-1', category: 'PROJECTS', label: 'Open: Stock Trading App (Fintech)', run: () => onSelectProject('stock-trading-app') },
-      { id: 'proj-2', category: 'PROJECTS', label: 'Open: IPO Application Flow (Dark UI)', run: () => onSelectProject('ipo-application-flow') },
-      { id: 'proj-3', category: 'PROJECTS', label: 'Open: Markets Overview (Design System)', run: () => onSelectProject('markets-overview') },
-    ]),
+    ...(WORK_COMING_SOON ? [] : PROJECTS.map((p) => ({ id: `proj-${p.id}`, category: 'PROJECTS', label: `Open: ${p.title}`, run: () => onSelectProject(p.id) }))),
 
     // Preferences & Modes
     {
@@ -84,7 +81,7 @@ export default function EditorialCommandPalette({
       id: 'act-resume',
       category: 'ACTIONS',
       label: 'Open Resume / CV (PDF)',
-      run: () => window.open('mailto:naveen.pandey.design@gmail.com?subject=Resume%20Request', '_blank')
+      run: () => window.open('mailto:naveen85pandey@gmail.com?subject=Resume%20Request', '_blank')
     },
     { id: 'act-win98', category: 'THEME', label: 'Switch to Windows 98 Theme', shortcut: '98', run: onSwitchToWin98 },
     {

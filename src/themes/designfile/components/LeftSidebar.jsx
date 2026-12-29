@@ -379,7 +379,7 @@ export default function LeftSidebar({
                           }
                         }}
                       >
-                        <span className="df-page-nav-label">{p.title.split(' ')[0]}</span>
+                        <span className="df-page-nav-label">{p.name || p.title.split(' ')[0]}</span>
                       </li>
                     );
                   })

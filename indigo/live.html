@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IndiGo flights in the air now: an unofficial concept</title>
+<meta name="description" content="A painted live map of IndiGo flights over India. An unofficial concept with open flight data.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001b94">
+<link rel="icon" type="image/svg+xml" href="art/icon.svg">
+<link rel="stylesheet" href="live.css">
+<script type="module" src="js/live.js"></script>
+<script type="module" src="js/sound.js"></script>
+</head>
+<body>
+<h1 class="hidden">IndiGo flights in the air now</h1>
+<canvas id="map" tabindex="0" role="application" aria-label="Painted map of India with IndiGo aircraft. Arrow keys move the map, plus and minus zoom. Use the search box to pick a flight."></canvas>
+<header>
+  <a class="home" href="./"><img src="art/logo.webp" width="435" height="91" alt="IndiGo"></a>
+  <form class="find" id="find" role="search" autocomplete="off">
+    <label class="hidden" for="q">Find a flight or an airport</label>
+    <input id="q" type="search" placeholder="Flight or city" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <ul id="hits" role="listbox" aria-label="Results" hidden></ul>
+  </form>
+</header>
+<p class="count" id="count" role="status"><b>Looking for flights</b></p>
+<div class="tools">
+  <button class="sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5.2v13.6L19 12z"/><path class="two" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <button type="button" id="all">All India</button>
+</div>
+<aside class="card" id="card" aria-live="polite" hidden></aside>
+<p class="credit" id="credit">Positions come from volunteer receivers, so some aircraft are missing. Not made or endorsed by IndiGo. Not for navigation.</p>
+</body>
+</html>

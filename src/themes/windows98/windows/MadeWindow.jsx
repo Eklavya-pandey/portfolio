@@ -1,21 +1,16 @@
 import React, { useState, useRef } from 'react';
 import Window from '../components/Window';
 import { FolderIconSmall, GearFileIconSmall, GlobeFileIconSmall } from '../components/Icons';
-import { portfolioData } from '../../../data/portfolioData';
+import { PROJECTS } from '../../../data/projectsData';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
 import { useSound } from '../../../context/SoundContext';
 
-const PROJECT_NOTES = {
-  'Stock Trading App': 'Buy high, sell low is not a feature. Everything else is.',
-  'Mutual Fund Portal': 'Still compounding. Please check back later.',
-  'Mutual Funds': 'Making SIPs less scary than they sound.',
-  'Option Chain': 'A wall of numbers, made readable. Yes, really.',
-  'WealthBasket': 'A basket that holds wealth. Eggs not included.',
-  'Distributor Dashboard': 'A dashboard for people who live in dashboards.',
-  'AI Support Chatbot': "Teaching a bot to say 'I understand your frustration' convincingly.",
-  'Client Web Projects': 'Pixels for clients. Revisions not included. Revisions were included.',
-  'OneStepPrint website redesign': 'Print, but make it scroll.',
+/* One line per project in the details at the bottom */
+const NOTES = {
+  indigo: { platform: 'Web, laptop and phone', focus: 'Scroll story, Art direction, Sound, Seat picker, Boarding pass', note: 'The only flight where you control the speed.' },
+  onestepprint: { platform: 'Responsive Web', focus: 'Scroll Storytelling, CMYK Print Concept, Prototyping, Figma, Developer Build', note: 'Print, but make it scroll.' },
 };
+const FILES = PROJECTS.map((p) => ({ id: p.id, name: p.title, type: p.tag === 'CONCEPT' ? 'Concept' : 'Web', location: p.client, role: p.services, ...NOTES[p.id] }));
 
 export default function MadeWindow({
   isOpen,
@@ -27,98 +22,26 @@ export default function MadeWindow({
   onMinimize,
   onMaximize,
   onClose,
-  onOpenNova,
-  onOpenOneStepPrint,
+  onOpenCase,
 }) {
-  const { projects } = portfolioData;
+  const projects = FILES;
   const { playSound } = useSound();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const selectedProject = projects[selectedIndex] || projects[0];
 
-  const projectMetadata = [
-    {
-      title: 'Stock Trading App',
-      role: 'Product Designer',
-      platform: 'Android + iOS',
-      focus: ['AI Voice', 'Information Architecture', 'Market Data', 'Portfolio', 'Charts'],
-    },
-    {
-      title: 'Mutual Fund Portal',
-      role: 'Product Designer',
-      platform: 'Web',
-      focus: ['Fund Discovery', 'SIP', 'Invest Flow'],
-    },
-    {
-      title: 'Mutual Funds',
-      role: 'Lead Product Designer',
-      platform: 'Android + iOS • Web',
-      focus: ['Mutual Fund Onboarding', 'SIP Flow', 'Fund Comparison', 'Risk Profiler', 'KYC'],
-    },
-    {
-      title: 'Option Chain',
-      role: 'Product Designer',
-      platform: 'Web & Mobile',
-      focus: ['Option Greeks', 'Strike Prices', 'Real-Time P&L', 'Fast Execution', 'Multi-Leg Orders'],
-    },
-    {
-      title: 'WealthBasket',
-      role: 'Product Designer',
-      platform: 'Mobile App',
-      focus: ['Thematic Investing', 'Model Portfolios', 'Rebalancing Engine', 'Performance Analytics'],
-    },
-    {
-      title: 'Distributor Dashboard',
-      role: 'Internal Tool Designer',
-      platform: 'Desktop Web',
-      focus: ['AUM Tracking', 'Commission Reports', 'Client Management', 'Regulatory Compliance'],
-    },
-    {
-      title: 'AI Support Chatbot',
-      role: 'Product & Conversational Designer',
-      platform: 'Internal, live',
-      focus: ['Conversation Design', 'Support Workflows', 'Escalation Paths', 'Agent Handoff'],
-    },
-    {
-      title: 'Client Web Projects',
-      role: 'Web & UI/UX Designer',
-      platform: 'Responsive Web',
-      focus: ['Brand Identity', 'Marketing Websites', 'Design Systems', 'Animation', 'SEO'],
-    },
-    {
-      title: 'OneStepPrint website redesign',
-      role: 'UI design and prototyping',
-      platform: 'Responsive Web',
-      focus: ['Scroll Storytelling', 'CMYK Print Concept', 'Prototyping', 'Figma', 'Developer Build'],
-    },
-  ];
-
-  const currentMeta = projectMetadata[selectedIndex] || projectMetadata[0];
-  const currentNote = PROJECT_NOTES[selectedProject?.name] || 'Things I made instead of sleeping.';
+  const currentMeta = selectedProject;
+  const currentNote = selectedProject?.note || 'Things I made instead of sleeping.';
 
   const handleRowClick = (idx) => {
     playSound('ding');
     setSelectedIndex(idx);
   };
 
-  const handleRowDoubleClick = (idx) => {
-    const proj = projects[idx];
-    if (proj?.id === 'onestepprint' || proj?.deepDiveKey === 'onestepprint') {
-      if (onOpenOneStepPrint) onOpenOneStepPrint();
-    } else if (idx === 0 && onOpenNova) {
-      onOpenNova();
-    }
-  };
+  const handleRowDoubleClick = (idx) => onOpenCase?.(projects[idx].id);
 
   const handleRowTouchEnd = (idx) => {
-    if (window.innerWidth <= 768) {
-      const proj = projects[idx];
-      if (proj?.id === 'onestepprint' || proj?.deepDiveKey === 'onestepprint') {
-        if (onOpenOneStepPrint) onOpenOneStepPrint();
-      } else if (idx === 0 && onOpenNova) {
-        onOpenNova();
-      }
-    }
+    if (window.innerWidth <= 768) handleRowDoubleClick(idx);
   };
 
   const getItemType = (proj) => {

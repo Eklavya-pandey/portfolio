@@ -27,6 +27,12 @@ export {
 };
 
 /* The one finished case study comes first */
+const FILTERS = [['ALL', 'All'], ['FINTECH', 'Fintech'], ['DESIGN SYSTEM', 'Design system'], ['AI', 'AI'], ['WEB', 'Web']];
+/* A filter earns its place when it leaves something out */
+export const WORK_FILTERS = FILTERS.filter(([id]) => {
+  const kept = PROJECTS.filter((p) => [p.tag, ...p.categories].some((c) => c.toUpperCase() === id)).length;
+  return id === 'ALL' || (kept > 0 && kept < PROJECTS.length);
+});
 export const WORK_ORDER = [...PROJECTS].sort((a, b) => Number(Boolean(b.hasCaseStudy)) - Number(Boolean(a.hasCaseStudy)));
 
 /* ─── Navigation Pages matching virtual Figma design file structure ─── */
@@ -91,10 +97,7 @@ export const PAGE_LAYERS = {
       ]],
       ['worked-with-group', 'Worked with', 'frame'],
       ['featured-work-group', 'Selected work', 'frame', WORK_COMING_SOON ? undefined : [
-        ['onestepprint', 'OneStepPrint'],
-        ['stock-trading-app', 'Stock trading app'],
-        ['investment-modules', 'Investment modules'],
-        ['markets-overview', 'Design system'],
+        ...PROJECTS.slice(0, 4).map((p) => [p.id, p.name || p.title]),
         ['home-view-all-cta', 'View all work']
       ]],
       ['about-teaser-group', 'Who I am', 'frame', [['about-bio', 'Story', 'text'], ['about-skills', 'Skills'], ['about-more-cta', 'More about me'], ['hero-stats', 'Numbers']]],
@@ -105,7 +108,7 @@ export const PAGE_LAYERS = {
     ['frame-work', 'Work', 'frame', [
       HEADER,
       ...(WORK_COMING_SOON ? [['work-soon', 'Coming soon', 'frame', [['work-cta-main', 'See my experience'], ['work-cta-cv', 'Download CV']]]] : [
-        ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']]],
+        ['work-header', 'Intro', 'frame', [['work-headline', 'Headline', 'text'], ['work-intro', 'Text', 'text'], ...(WORK_FILTERS.length > 1 ? [['work-filters', 'Filters'], ['work-counter', 'Counter', 'text']] : [])]],
         ['work-grid', 'Projects', 'frame', WORK_ORDER.map((p) => [p.id, p.title.length > 24 ? `${p.title.slice(0, 22)}…` : p.title])]
       ]),
       FOOTER

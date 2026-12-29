@@ -1,0 +1,5 @@
+vite.config.js
+node_modules
+.vite
+.DS_Store
+**/.DS_Store

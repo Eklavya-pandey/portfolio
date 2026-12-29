@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
+import { feed } from './indigo/feed.mjs';
 
 export default defineConfig({
   plugins: [
@@ -17,6 +18,7 @@ export default defineConfig({
     {
       name: 'work-route-fallback',
       configureServer(server) {
+        server.middlewares.use('/indigo', feed); // the live flights of the IndiGo project
         server.middlewares.use((req, res, next) => {
           if (req.url && req.url.startsWith('/work/')) {
             req.url = '/work.html';

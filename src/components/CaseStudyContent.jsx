@@ -57,7 +57,7 @@ export default function CaseStudyContent({
   const specPlatform =
     data.header?.meta?.client || project.client || project.stats?.[1]?.val || 'Viraj Patel';
   const specDeliverables =
-    data.outcome?.text ? 'UI design and prototyping' : (project.stats?.[3]?.val || 'Design System');
+    data.header?.meta?.deliverables || project.stats?.[3]?.val || 'Design System';
 
   // KPI Metrics list (only rendered if verified metrics exist)
   const metricsList = project.metrics || data.metrics || null;
@@ -67,13 +67,6 @@ export default function CaseStudyContent({
   const rawProcess = data.process?.items || project.keyDeliverables || [];
   const deliverablesList = Array.isArray(rawProcess) ? rawProcess : [];
   const hasDeliverables = deliverablesList.length > 0;
-
-  // Page Labels for Production Pages Showcase
-  const pageLabels = [
-    'Homepage',
-    'Products',
-    'Capabilities'
-  ];
 
   const handleBackClick = (e) => {
     if (onBack) {
@@ -136,10 +129,16 @@ export default function CaseStudyContent({
           </div>
         </header>
 
+        {data.links && (
+          <div className="editorial-cs-links">
+            {data.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener" className="editorial-cs-action-btn">{l.label} ↗</a>)}
+          </div>
+        )}
+
         {/* 2. HERO VISUAL MOCKUP FRAME */}
         <div className="editorial-cs-image-frame">
           <div className="editorial-cs-image-banner">
-            <span>Homepage</span>
+            <span>{data.header?.heroLabel || 'Homepage'}</span>
           </div>
           {heroAvailable && (
             <picture>
@@ -204,13 +203,14 @@ export default function CaseStudyContent({
             <div className="editorial-cs-box challenge-box">
               <div className="editorial-cs-box-header">
                 <span className="editorial-cs-box-dot challenge-dot" />
-                <h3 className="editorial-cs-box-title">The Challenge & Friction Points</h3>
+                <h3 className="editorial-cs-box-title">{data.problem?.heading ? 'The challenge' : 'The Challenge & Friction Points'}</h3>
               </div>
               {(data.challenge?.text || project.challenge) && (
                 <p className="editorial-cs-box-desc">
                   {data.challenge?.text || project.challenge}
                 </p>
               )}
+              {data.problem?.heading && <h4 className="editorial-cs-box-sub">{data.problem.heading}</h4>}
               {data.problem?.items && data.problem.items.length > 0 && (
                 <ul className="editorial-cs-box-bullets challenge-bullets">
                   {data.problem.items.map((item, idx) => (
@@ -306,7 +306,7 @@ export default function CaseStudyContent({
           <section className="editorial-cs-section">
             <div className="editorial-cs-section-label">
               <span className="editorial-cs-num">0{edSectionCount++}</span>
-              <h2 className="editorial-cs-section-heading">Key Deliverables & Shipped Architecture</h2>
+              <h2 className="editorial-cs-section-heading">{data.process?.heading || 'Key Deliverables & Shipped Architecture'}</h2>
             </div>
 
             <div className="editorial-cs-deliverables-grid">
@@ -330,12 +330,12 @@ export default function CaseStudyContent({
           <section className="editorial-cs-section">
             <div className="editorial-cs-section-label">
               <span className="editorial-cs-num">0{edSectionCount++}</span>
-              <h2 className="editorial-cs-section-heading">Production Pages & Design Showcase</h2>
+              <h2 className="editorial-cs-section-heading">{data.pagesHeading || 'Production Pages & Design Showcase'}</h2>
             </div>
 
             <div className="editorial-cs-pages-grid">
               {data.pages.map((page, idx) => {
-                const label = pageLabels[idx] || page.caption || `Page ${idx + 1}`;
+                const label = page.label || `Page ${idx + 1}`;
                 return (
                   <div key={idx} className="editorial-cs-page-card">
                     <div className="editorial-cs-page-banner">
@@ -386,16 +386,18 @@ export default function CaseStudyContent({
 
         {/* 8. PAGINATION & NAVIGATION */}
         {prevProject && nextProject && (
-          <section className="editorial-cs-pagination">
-            <button
-              type="button"
-              className="editorial-cs-nav-card prev-card"
-              onClick={() => onSelectProject?.(prevProject)}
-            >
-              <span className="editorial-cs-nav-dir">← PREVIOUS CASE STUDY</span>
-              <span className="editorial-cs-nav-name">{prevProject.title}</span>
-              <span className="editorial-cs-nav-tag">{prevProject.tag || 'CASE STUDY'}</span>
-            </button>
+          <section className={`editorial-cs-pagination ${prevProject === nextProject ? 'is-single' : ''}`}>
+            {prevProject !== nextProject && (
+              <button
+                type="button"
+                className="editorial-cs-nav-card prev-card"
+                onClick={() => onSelectProject?.(prevProject)}
+              >
+                <span className="editorial-cs-nav-dir">← PREVIOUS CASE STUDY</span>
+                <span className="editorial-cs-nav-name">{prevProject.title}</span>
+                <span className="editorial-cs-nav-tag">{prevProject.tag || 'CASE STUDY'}</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -418,7 +420,7 @@ export default function CaseStudyContent({
             </h2>
             <div className="editorial-cta-actions">
               <a
-                href="mailto:naveen.pandey.design@gmail.com?subject=Project%20Inquiry%20from%20Portfolio"
+                href="mailto:naveen85pandey@gmail.com?subject=Project%20Inquiry%20from%20Portfolio"
                 className="editorial-cta-btn"
                 data-text="Inquire About Project"
               >
@@ -490,8 +492,8 @@ export default function CaseStudyContent({
           >
             [ &lt; Back to Work ]
           </button>
-          <span style={{ fontSize: '12px', color: '#595959', fontFamily: 'monospace' }}>
-            C:\PORTFOLIO\WORK\ONESTEPPRINT.DOC
+          <span className="win98-cs-path" style={{ fontSize: '12px', color: '#595959', fontFamily: 'monospace' }}>
+            {`C:\\PORTFOLIO\\WORK\\${slug.toUpperCase()}.DOC`}
           </span>
         </div>
 
@@ -586,6 +588,12 @@ export default function CaseStudyContent({
           </fieldset>
         </div>
 
+        {data.links && (
+          <div className="win98-cs-links">
+            {data.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </div>
+        )}
+
         {/* Hero Banner Inset Frame */}
         <div
           style={{
@@ -606,7 +614,7 @@ export default function CaseStudyContent({
               marginBottom: '3px'
             }}
           >
-            <span>Homepage</span>
+            <span>{data.header?.heroLabel || 'Homepage'}</span>
           </div>
           <img
             src={heroImageSrc}
@@ -669,13 +677,14 @@ export default function CaseStudyContent({
               }}
             >
               <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#800000', marginBottom: '6px' }}>
-                CHALLENGE &amp; FRICTION POINTS
+                {data.problem?.heading ? 'THE CHALLENGE' : <>CHALLENGE &amp; FRICTION POINTS</>}
               </div>
               {(data.challenge?.text || project.challenge) && (
                 <p style={{ fontSize: '12px', lineHeight: '16px', margin: '0 0 8px 0' }}>
                   {data.challenge?.text || project.challenge}
                 </p>
               )}
+              {data.problem?.heading && <p style={{ fontSize: '12px', fontWeight: 'bold', margin: '0 0 4px 0' }}>{data.problem.heading}</p>}
               {data.problem?.items && data.problem.items.length > 0 && (
                 <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: '18px' }}>
                   {data.problem.items.map((item, idx) => (
@@ -722,7 +731,7 @@ export default function CaseStudyContent({
               }}
             >
               <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#000080', marginBottom: '4px' }}>
-                CONCEPT: SCROLL AS A PRINT JOB
+                CONCEPT: {data.concept.title.replace(/\.$/, '').toUpperCase()}
               </div>
               <p style={{ fontSize: '12px', color: '#444', margin: '0 0 12px 0' }}>
                 {data.concept.intro}
@@ -813,7 +822,7 @@ export default function CaseStudyContent({
                 padding: '0 6px'
               }}
             >
-              02 // KEY DELIVERABLES &amp; SHIPPED ARCHITECTURE
+              02 // {(data.process?.heading || 'Key deliverables & shipped architecture').toUpperCase()}
             </legend>
 
             <div
@@ -867,12 +876,12 @@ export default function CaseStudyContent({
                 padding: '0 6px'
               }}
             >
-              03 // PRODUCTION PAGES &amp; DESIGN SHOWCASE
+              03 // {(data.pagesHeading || 'Production pages & design showcase').toUpperCase()}
             </legend>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {data.pages.map((page, idx) => {
-                const label = pageLabels[idx] || `PAGE 0${idx + 1} / ${page.caption?.toUpperCase()}`;
+                const label = page.label || `Page ${idx + 1}`;
                 return (
                   <div
                     key={idx}
@@ -1001,7 +1010,7 @@ export default function CaseStudyContent({
             [ &lt; Back to all Projects ]
           </button>
           <span style={{ fontSize: '12px', color: '#595959' }}>
-            OneStepPrint website redesign · Case Study
+            {title} · Case Study
           </span>
         </div>
       </div>

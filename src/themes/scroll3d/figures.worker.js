@@ -355,6 +355,35 @@ const FIGURES = {
     ];
   },
 
+  aeroplane: () => {
+    const lift = 0.14; // nose up
+    const at = (x, y, z) => [x * Math.cos(lift) - y * Math.sin(lift), 1.36 + x * Math.sin(lift) + y * Math.cos(lift), z];
+    const along = [0, 0, lift - Math.PI / 2];
+    const fly = { act: [NOD, 0.6, 1.3] };
+    const white = { ink: 0.1, shade: 0.8, ...fly };
+    const wing = (x1, y1, x2, y2, thick, z, look) => {
+      const [a, b] = [at(x1, y1, z), at(x2, y2, z)];
+      return bar(a[0], a[1], b[0], b[1], thick, z, { ink: 0.5, ...fly, ...look });
+    };
+    const cloud = (x, y, s, phase) => [[0, 0, 0.3], [-0.26, -0.05, 0.2], [0.28, -0.04, 0.22], [0.52, -0.09, 0.13], [-0.48, -0.09, 0.13]].map(([dx, dy, r]) =>
+      ball([x + dx * s, y + dy * s, 0.72], [r * s * 1.15, r * s * 0.8, r * s * 0.5], null, { ink: 0.04, shade: 0.55, act: [NOD, phase, y] }));
+    return [
+      cyl(at(0, 0, 0), [0.25, 1.0, 0.25], along, white),
+      ball(at(1.0, 0, 0), [0.42, 0.25, 0.25], [0, 0, lift], white),
+      ball(at(-1.0, 0.05, 0), [0.68, 0.2, 0.2], [0, 0, lift + 0.09], white),
+      ...[0, 1, 2, 3, 4].map((i) => wing(-1.16 - i * 0.055, 0.14, -1.42 - i * 0.055, 0.82, 0.05, 0, { hot: 1, ink: 0.75 })),
+      wing(-1.2, 0.08, -1.62, 0.0, 0.045, 0.24, { hot: 1 }),
+      ...[0, 1, 2, 3].map((i) => wing(0.28 - i * 0.09, -0.12, -0.62 - i * 0.03, -0.46, 0.05, 0.42, {})),
+      wing(-0.62, -0.46, -0.76, -0.2, 0.035, 0.46, { hot: 1, ink: 0.9 }),
+      ball(at(0.24, -0.38, 0.5), [0.28, 0.16, 0.16], [0, 0, lift], { hot: 1, ink: 0.6, ...fly }),
+      ...Array.from({ length: 13 }, (_, i) => ball(at(-0.8 + i * 0.13, 0.06, 0.25), [0.026, 0.034, 0.02], null, { ink: 1, soft: true, dense: 4, ...fly })),
+      wing(1.1, 0.1, 1.24, 0.07, 0.035, 0.24, { ink: 1, dense: 2 }),
+      ...cloud(-0.95, 0.42, 1, 1.2),
+      ...cloud(0.8, 0.32, 1.25, 3.4),
+      ...cloud(0.2, 2.2, 0.5, 5)
+    ];
+  },
+
   bull: () => {
     const candles = [
       [-1.35, 0.55, 0.22, 0],

@@ -155,7 +155,7 @@ const COVERS = {
 
 export function Cover({ project }) {
   if (project.hasCaseStudy) {
-    return <span className="bd-browser"><i /><img src="/assets/projects/onestepprint/hero.webp" alt="OneStepPrint website" loading="lazy" /></span>;
+    return <span className="bd-browser"><i /><img src={project.image.replace(/\.jpg$/, '.webp')} alt={project.imageAlt} loading="lazy" /></span>;
   }
   return <svg viewBox="100 20 460 370" aria-hidden="true">{COVERS[project.id]}</svg>;
 }

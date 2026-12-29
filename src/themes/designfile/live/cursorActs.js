@@ -193,7 +193,7 @@ export const ACTS = {
     {
       id: 'home-project',
       who: 'Developer',
-      find: '#stock-trading-app .mockup-frame, #investment-modules .mockup-frame, #markets-overview .mockup-frame',
+      find: '#indigo .mockup-frame, #onestepprint .mockup-frame',
       label: 'Image',
       change: zoomPhoto(1.25),
       note: 'Which breakpoint is this?',

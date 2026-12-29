@@ -30,8 +30,8 @@ import RecycleBinWindow from './windows/RecycleBinWindow';
 import MyComputerWindow from './windows/MyComputerWindow';
 import MadeWindow from './windows/MadeWindow';
 import { WORK_COMING_SOON } from '../../data/workStatus';
-import NovaInvestWindow from './windows/NovaInvestWindow';
-import OneStepPrintWindow from './windows/OneStepPrintWindow';
+import CaseStudyWindow from './windows/CaseStudyWindow';
+import { CASE_STUDIES } from '../../data/projectsData';
 import { ControlPanelWindow, TaskbarPropertiesWindow } from './windows/SettingsWindows';
 import DesktopContextMenu from './components/DesktopContextMenu';
 
@@ -260,6 +260,13 @@ const DEFAULT_SETTINGS = {
   showBanner: true,
 };
 
+const CASES = Object.keys(CASE_STUDIES);
+/* The case study an address asks for: /work/indigo, #indigo or ?project=indigo */
+const askedCase = () => {
+  const { pathname, hash, search } = window.location;
+  return CASES.find((slug) => `${pathname}${hash}`.toLowerCase().includes(slug) || new URLSearchParams(search).get('project') === slug);
+};
+
 const INITIAL_WINDOWS = {
   controlPanel: {
     id: 'controlPanel',
@@ -357,26 +364,16 @@ const INITIAL_WINDOWS = {
     position: { x: 330, y: 80 },
     zIndex: 30,
   },
-  nova: {
-    id: 'nova',
-    title: 'NOVA_INVEST.EXE',
+  ...Object.fromEntries(CASES.map((slug, i) => [slug, {
+    id: slug,
+    title: `${CASE_STUDIES[slug].title} - Case Study`,
     icon: <FolderIconSmall />,
     isOpen: false,
     isMinimized: false,
     isMaximized: false,
-    position: { x: 200, y: 30 },
+    position: { x: 220 + i * 30, y: 40 + i * 24 },
     zIndex: 30,
-  },
-  onestepprint: {
-    id: 'onestepprint',
-    title: 'OneStepPrint website redesign - Case Study',
-    icon: <FolderIconSmall />,
-    isOpen: false,
-    isMinimized: false,
-    isMaximized: false,
-    position: { x: 220, y: 40 },
-    zIndex: 30,
-  },
+  }])),
   // Shell Apps
   internetExplorer: {
     id: 'internetExplorer',
@@ -481,7 +478,7 @@ const INITIAL_WINDOWS = {
   },
 };
 
-const INVITE_WAITS_FOR = ['nova', 'onestepprint', 'resume', 'hello', 'notepad', 'paint', 'minesweeper', 'solitaire', 'freecell', 'chess'];
+const INVITE_WAITS_FOR = [...CASES, 'resume', 'hello', 'notepad', 'paint', 'minesweeper', 'solitaire', 'freecell', 'chess'];
 
 export default function Windows98Theme() {
   const { playSound, setMuted, unlockAudio } = useSound();
@@ -630,7 +627,7 @@ export default function Windows98Theme() {
   const openWindow = useCallback(
     (wanted) => {
       // The case studies are not ready, so their links open the Made folder that says so
-      const winKey = WORK_COMING_SOON && (wanted === 'nova' || wanted === 'onestepprint') ? 'made' : wanted;
+      const winKey = WORK_COMING_SOON && CASES.includes(wanted) ? 'made' : wanted;
       if (typeof unlockAudio === 'function') unlockAudio();
       setWindows((prev) => {
         const current = prev[winKey];
@@ -667,9 +664,9 @@ export default function Windows98Theme() {
 
       setActiveWindowId(winKey);
 
-      if (winKey === 'onestepprint') {
+      if (CASES.includes(winKey)) {
         try {
-          window.history.pushState(null, '', '/work/onestepprint');
+          window.history.pushState(null, '', `/work/${winKey}`);
         } catch {}
       }
     },
@@ -693,7 +690,7 @@ export default function Windows98Theme() {
         };
       });
 
-      if (winKey === 'onestepprint' && window.location.pathname.includes('/work/onestepprint')) {
+      if (CASES.includes(winKey) && window.location.pathname.includes(`/work/${winKey}`)) {
         try {
           window.history.pushState(null, '', '/work.html');
         } catch {}
@@ -783,8 +780,9 @@ export default function Windows98Theme() {
 
     // Auto open requested window or ABOUT_ME.EXE after delay
     setTimeout(() => {
-      if (path.includes('onestepprint') || hash.includes('onestepprint') || params.get('project') === 'onestepprint') {
-        openWindow('onestepprint');
+      const wanted = askedCase();
+      if (wanted) {
+        openWindow(wanted);
         return;
       }
 
@@ -801,8 +799,7 @@ export default function Windows98Theme() {
           recycle: 'recycle',
           made: 'made',
           projects: 'made',
-          nova: 'nova',
-          onestepprint: 'onestepprint',
+          ...Object.fromEntries(CASES.map((slug) => [slug, slug])),
           mycomputer: 'myComputer',
         };
         const target = paramMap[screenParam.toLowerCase()];
@@ -836,15 +833,9 @@ export default function Windows98Theme() {
       document.body.classList.add('desktop-mode');
 
       // Check if user deep-linked directly to case study while BIOS was already skipped
-      const path = window.location.pathname.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      const search = new URLSearchParams(window.location.search);
-      if (
-        path.includes('onestepprint') ||
-        hash.includes('onestepprint') ||
-        search.get('project') === 'onestepprint'
-      ) {
-        openWindow('onestepprint');
+      const wanted = askedCase();
+      if (wanted) {
+        openWindow(wanted);
       }
     } else {
       document.body.classList.remove('desktop-mode');
@@ -1178,37 +1169,25 @@ export default function Windows98Theme() {
             onMinimize={() => minimizeWindow('made')}
             onMaximize={() => toggleMaximize('made')}
             onClose={() => closeWindow('made')}
-            onOpenNova={() => openWindow('nova')}
-            onOpenOneStepPrint={() => openWindow('onestepprint')}
+            onOpenCase={openWindow}
           />
 
-          {/* Window 8: NOVA_INVEST.EXE */}
-          <NovaInvestWindow
-            isOpen={windows.nova.isOpen && !windows.nova.isMinimized}
-            isActive={activeWindowId === 'nova'}
-            isMaximized={windows.nova.isMaximized}
-            zIndex={windows.nova.zIndex}
-            position={windows.nova.position}
-            onFocus={() => focusWindow('nova')}
-            onMinimize={() => minimizeWindow('nova')}
-            onMaximize={() => toggleMaximize('nova')}
-            onClose={() => closeWindow('nova')}
-          />
-
-          {/* Window 9: ONESTEPPRINT CASE STUDY */}
-          {windows.onestepprint && (
-            <OneStepPrintWindow
-              isOpen={windows.onestepprint.isOpen && !windows.onestepprint.isMinimized}
-              isActive={activeWindowId === 'onestepprint'}
-              isMaximized={windows.onestepprint.isMaximized}
-              zIndex={windows.onestepprint.zIndex}
-              position={windows.onestepprint.position}
-              onFocus={() => focusWindow('onestepprint')}
-              onMinimize={() => minimizeWindow('onestepprint')}
-              onMaximize={() => toggleMaximize('onestepprint')}
-              onClose={() => closeWindow('onestepprint')}
+          {/* Windows 8 and up: one for each case study */}
+          {CASES.map((slug) => (
+            <CaseStudyWindow
+              key={slug}
+              slug={slug}
+              isOpen={windows[slug].isOpen && !windows[slug].isMinimized}
+              isActive={activeWindowId === slug}
+              isMaximized={windows[slug].isMaximized}
+              zIndex={windows[slug].zIndex}
+              position={windows[slug].position}
+              onFocus={() => focusWindow(slug)}
+              onMinimize={() => minimizeWindow(slug)}
+              onMaximize={() => toggleMaximize(slug)}
+              onClose={() => closeWindow(slug)}
             />
-          )}
+          ))}
 
           {/* Window 10: Internet Explorer */}
           {windows.internetExplorer && (
@@ -1413,8 +1392,8 @@ export default function Windows98Theme() {
               openWindow('skills');
             } else if (key === 'hello') {
               openWindow('hello');
-            } else if (key === 'nova') {
-              openWindow('nova');
+            } else if (CASES.includes(key)) {
+              openWindow(key);
             } else if (key === 'onestepprint') {
               openWindow('onestepprint');
             } else if (key === 'recycle') {

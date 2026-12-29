@@ -5,6 +5,101 @@
  */
 
 export const CASE_STUDIES = {
+  indigo: {
+    slug: 'indigo',
+    title: 'IndiGo, if it were an anime',
+    header: {
+      heroImage: '/assets/projects/indigo/hero.jpg',
+      heroWebp: '/assets/projects/indigo/hero.webp',
+      heroAlt: 'A painted IndiGo aircraft on the runway in Delhi, under the words The Sky Is IndiGo',
+      heroLabel: 'First screen',
+      heroPosition: 'center top',
+      title: 'IndiGo, if it were an anime',
+      meta: {
+        date: 'December 2026',
+        services: 'Concept, art direction, UI design',
+        client: 'None, a self-started concept',
+        deliverables: 'A working website'
+      }
+    },
+    links: [
+      { label: 'Fly it yourself', href: '/indigo/index.html' },
+      { label: 'See the live map', href: '/indigo/live.html' }
+    ],
+    brief: {
+      label: 'BRIEF',
+      text: 'IndiGo’s website is made for booking, and it does that job. I wanted to play with the other side: what if the airline looked like an anime, and you flew through its twenty years by scrolling? This is a concept made for fun. IndiGo did not ask for it and was not involved.'
+    },
+    challenge: {
+      label: 'CHALLENGE',
+      text: 'Tell twenty years of an airline in one scroll, and keep booking on the first screen.'
+    },
+    problem: {
+      label: 'WHAT I NOTICED',
+      heading: 'What I noticed on the real site',
+      items: [
+        'The first screen has offers and a form, but no aircraft',
+        'The twenty-year story is one small card, far down the page',
+        'Offers for fares, cards and hotels all come before it'
+      ]
+    },
+    audience: {
+      label: 'AUDIENCE',
+      items: [
+        'People who fly IndiGo and never heard how it began',
+        'People who only want to book: the first screen has the real site’s fares, travellers and ways to pay',
+        'Anyone on a phone, where the same flight works upright'
+      ]
+    },
+    concept: {
+      label: 'CONCEPT',
+      title: 'One scroll, one flight.',
+      intro: 'You scroll and the aircraft flies, from morning in Delhi to night in Mumbai. Every part of the story has its own place and its own weather.',
+      colors: ['#4F9AD8', '#8FC4EC', '#7F7BA6', '#2E3AA8'],
+      steps: [
+        { num: 1, title: '2006, Delhi:', desc: 'a clear morning. The first aircraft rolls and takes off.' },
+        { num: 2, title: '2009 to 2019, above the clouds:', desc: 'the airline grows, so a fleet gathers around the aircraft.' },
+        { num: 3, title: '2020 to 2025, the mountains:', desc: 'rain and grey sky for the pandemic and the cancelled flights, with sun in between.' },
+        { num: 4, title: 'Today, Kochi to Mumbai:', desc: 'low over the backwaters, then past the Sea Link with the city lit up, and down on the runway at night.' }
+      ]
+    },
+    video: null,
+    process: {
+      label: 'PROCESS',
+      heading: 'How it was made',
+      items: [
+        { phase: 'Borrow', detail: 'The scroll idea comes from a Vande Bharat train story by swagatux that I admired. I wanted to know if it could carry an airline.' },
+        { phase: 'Paint', detail: 'The art was made with an AI image tool from written prompts. The interface uses only IndiGo blue and white, so the paintings carry the colour.' },
+        { phase: 'Direct', detail: 'At first the aircraft changed its angle in plain sight, and it looked like a trick. Now each place keeps one angle, and clouds hide the change. Day turns to night behind one of them.' },
+        { phase: 'Sound', detail: 'Engines at take-off, wind in the clouds and tyres on the runway follow the scroll. The music turns itself down for them.' },
+        { phase: 'Board', detail: 'Search a route, pick a seat and see the view from its window. Then add your name and keep a boarding pass, clearly marked as a souvenir.' },
+        { phase: 'Build', detail: 'Built with an AI coding assistant, in Three.js and GSAP. A second page shows IndiGo flights in the air, from open flight data.' }
+      ]
+    },
+    pagesHeading: 'Stops on the way',
+    pages: [
+      { src: '/assets/projects/indigo/pages/delhi.webp', label: 'Take-off from Delhi' },
+      { src: '/assets/projects/indigo/pages/storm.webp', label: 'The hard years' },
+      { src: '/assets/projects/indigo/pages/kochi.webp', label: 'Kochi, today' },
+      { src: '/assets/projects/indigo/pages/mumbai.webp', label: 'Night landing in Mumbai' },
+      { src: '/assets/projects/indigo/pages/seat.webp', label: 'Choose your seat' },
+      { src: '/assets/projects/indigo/pages/pass.webp', label: 'A pass to keep' },
+      { src: '/assets/projects/indigo/pages/places.webp', label: 'New places to fly' },
+      { src: '/assets/projects/indigo/pages/live.webp', label: 'Live flight map' }
+    ],
+    outcome: {
+      label: 'OUTCOME',
+      text: 'A working website for laptop and phone, with a full booking card, offers, a seat to choose, a boarding pass to keep and a live flight map. It is a concept, so it has not been tested with travellers.'
+    },
+    takeaways: {
+      label: 'TAKEAWAYS',
+      items: [
+        'Weather and light tell the story before the words do. Rain explains 2020, and night says the journey is over.',
+        'When something has to change, hide the change. People should stay in the scene.',
+        'A playful page still needs its boring parts. Fares, offers and flight status are all here.'
+      ]
+    }
+  },
   onestepprint: {
     slug: 'onestepprint',
     title: 'OneStepPrint website redesign',
@@ -17,7 +112,8 @@ export const CASE_STUDIES = {
       meta: {
         date: '3 August 2023',
         services: 'UI design and prototyping',
-        client: 'Viraj Patel'
+        client: 'Viraj Patel',
+        deliverables: 'Multi-page website',
         // company row is empty/hidden
       }
     },
@@ -106,15 +202,15 @@ export const CASE_STUDIES = {
     pages: [
       {
         src: '/assets/projects/onestepprint/pages/section-2.webp',
-        caption: 'section-2'
+        label: 'Homepage'
       },
       {
         src: '/assets/projects/onestepprint/pages/section-3.webp',
-        caption: 'section-3'
+        label: 'Products'
       },
       {
         src: '/assets/projects/onestepprint/pages/last.webp',
-        caption: 'last'
+        label: 'Capabilities'
       }
     ],
     outcome: {
@@ -132,7 +228,34 @@ export const CASE_STUDIES = {
   }
 };
 
-export const PROJECTS = [
+const ALL_PROJECTS = [
+  {
+    id: 'indigo',
+    slug: 'indigo',
+    name: 'IndiGo',
+    tag: 'CONCEPT',
+    category: 'concept',
+    categories: ['Web', 'Concept'],
+    title: 'IndiGo, if it were an anime',
+    tagline: 'A playful concept: twenty years of the airline, told as one painted flight.',
+    description: 'A playful concept: twenty years of the airline, told as one painted flight.',
+    problemLine: 'You scroll and the aircraft flies, from its first morning in Delhi to a night landing in Mumbai.',
+    metric: null,
+    stats: null,
+    role: 'Concept, art direction, UI design',
+    services: 'Concept, art direction, UI design',
+    shortRole: 'Art direction',
+    date: 'December 2026',
+    client: 'Self-started',
+    company: '',
+    cover: '/assets/projects/indigo/hero.jpg',
+    image: '/assets/projects/indigo/hero.webp',
+    imagePosition: 'center top',
+    imageAlt: 'A painted IndiGo aircraft on the runway in Delhi',
+    caseStudyUrl: '/work/indigo',
+    hasCaseStudy: true,
+    cardLabel: 'VIEW CASE STUDY'
+  },
   {
     id: 'stock-trading-app',
     tag: 'FINTECH',
@@ -249,6 +372,7 @@ export const PROJECTS = [
   {
     id: 'onestepprint',
     slug: 'onestepprint',
+    name: 'OneStepPrint',
     tag: 'WEB',
     category: 'web',
     categories: ['Web'],
@@ -316,6 +440,9 @@ export const PROJECTS = [
     cardLabel: null
   }
 ];
+
+// Only finished case studies are shown. Give a project a case study and `hasCaseStudy: true`, and every theme picks it up.
+export const PROJECTS = ALL_PROJECTS.filter((p) => p.hasCaseStudy);
 
 export function getProjectBySlug(slug) {
   if (!slug) return null;

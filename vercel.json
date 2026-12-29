@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/indigo/api/flights", "destination": "/api/indigo-flights" },
     { "source": "/work/:slug", "destination": "/work.html" }
   ]
 }

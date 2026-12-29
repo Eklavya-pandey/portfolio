@@ -217,6 +217,8 @@
 .mockup-frame .bd-browser { width: 400px; height: 258px; margin: 30px auto 0; border-radius: 12px; }
 .mockup-frame .bd-browser img { height: auto; transition: none; }
 .is-onestepprint { background: #E2E2DF; }
+.is-indigo { background: #C9DDF3; }
+.bd-stack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .is-investment-modules { background: #DCE8E1 !important; }
 .is-markets-overview { background: #DDE3F0 !important; }
 .is-internal-ai-chatbot { background: #F0E1DB !important; }
@@ -337,6 +339,7 @@
 .bd-case-top h1 { max-width: 11em; margin: 36px 0 20px; }
 .bd-case-top .bd-tag { font-size: 22px; }
 .bd-facts { display: flex; flex-wrap: wrap; gap: 20px 64px; margin-top: 40px !important; }
+.bd-facts + .btns { margin-top: 28px; }
 .bd-facts dt { color: var(--soft); font-size: 14px; }
 .bd-facts dd { font-size: 18px; font-weight: 500; }
 .bd-browser img { width: 100%; }

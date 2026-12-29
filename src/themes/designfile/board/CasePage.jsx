@@ -4,7 +4,7 @@ import { WORK_COMING_SOON } from '../../../data/workStatus';
 import { Board } from './pages';
 import { ReadingText, Thing } from './play';
 
-/* CMYK, the four dots that run through the OneStepPrint site */
+/* One dot per step. CMYK by default, the four dots that run through the OneStepPrint site */
 const DOTS = ['#00A7E1', '#E5007D', '#FFD500', '#1D1D1F'];
 
 export const hasCase = (slug) => !WORK_COMING_SOON && Boolean(CASE_STUDIES[slug]);
@@ -25,6 +25,11 @@ export function CasePage({ slug, ctx, onBack }) {
         <dl className="bd-facts" data-rise>
           {[['Role', c.header.meta.services], ['Client', c.header.meta.client], ['Date', c.header.meta.date]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
+        {c.links && (
+          <div className="btns" data-rise>
+            {c.links.map((l, i) => <a key={l.href} className={`btn ${i ? '' : 'is-dark'}`} href={l.href} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>{l.label} ↗</a>)}
+          </div>
+        )}
       </section>
 
       <section className="bd-section">
@@ -43,8 +48,8 @@ export function CasePage({ slug, ctx, onBack }) {
 
       <section className="bd-section bd-pair">
         <div className="bd-card" data-rise>
-          <h2>What was wrong</h2>
-          <ul className="bd-crossed">{c.problem.items.map((t, i) => <li key={t} style={{ '--i': i }}><span>{t}</span></li>)}</ul>
+          <h2>{c.problem.heading || 'What was wrong'}</h2>
+          <ul className={c.problem.heading ? 'bd-list' : 'bd-crossed'}>{c.problem.items.map((t, i) => <li key={t} style={{ '--i': i }}><span>{t}</span></li>)}</ul>
         </div>
         <div className="bd-card" data-rise style={{ '--i': 1 }}>
           <h2>Who it is for</h2>
@@ -59,7 +64,7 @@ export function CasePage({ slug, ctx, onBack }) {
         </div>
         <ol className="bd-press">
           {c.concept.steps.map((s, i) => (
-            <li key={s.num} className="bd-card" data-rise style={{ '--i': i, '--dot': DOTS[i] }}>
+            <li key={s.num} className="bd-card" data-rise style={{ '--i': i, '--dot': (c.concept.colors || DOTS)[i] }}>
               <i aria-hidden="true" />
               <h3>{s.title.replace(':', '')}</h3>
               <p>{s.desc[0].toUpperCase() + s.desc.slice(1)}</p>
@@ -76,10 +81,10 @@ export function CasePage({ slug, ctx, onBack }) {
       </section>
 
       <section className="bd-section">
-        <div className="bd-title" data-rise><h2>The pages</h2></div>
+        <div className="bd-title" data-rise><h2>{c.pagesHeading || 'The pages'}</h2></div>
         <div className="bd-gallery">
-          {c.pages.map((p, i) => (
-            <figure key={p.src} className="bd-browser" data-rise><i aria-hidden="true" /><img src={p.src} alt={`OneStepPrint website, section ${i + 2}`} loading="lazy" /></figure>
+          {c.pages.map((p) => (
+            <figure key={p.src} className="bd-browser" data-rise><i aria-hidden="true" /><img src={p.src} alt={`${c.title}: ${p.label}`} loading="lazy" /></figure>
           ))}
         </div>
       </section>

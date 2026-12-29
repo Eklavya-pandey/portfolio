@@ -238,7 +238,10 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
   const store = createFigures(COUNT);
   const opening = await store.get(stations[first].figure, !stations[first].light);
   // The next stop first, then the rest, while the visitor looks around
-  stations.forEach((s) => store.get(s.figure, !s.light));
+  // The rest one by one, so a jump to a far stop waits for one figure at most
+  (async () => {
+    for (const s of stations) await store.get(s.figure, !s.light, true);
+  })();
   // The opening shape: one line that weaves through itself, inside a thin shell of dust
   const HEART = 1.62;
   const knot = new Float32Array(COUNT * 3);

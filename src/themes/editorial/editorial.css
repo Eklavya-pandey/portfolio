@@ -11813,3 +11813,13 @@ body[data-theme="editorial"]:has(.editorial-root[data-mode="blueprint"]) {
   .editorial-hero-card { height: auto; }
   .editorial-hero-card-image-wrap { flex: none; }
 }
+
+/* Links to the finished thing, under a case study's title */
+.editorial-cs-links { display: flex; flex-wrap: wrap; gap: 12px; padding: 24px 36px; }
+@media (max-width: 768px) { .editorial-cs-links { padding: 16px; } }
+.editorial-cs-box-sub { margin: 16px 0 0; font-size: 14px; font-weight: 600; }
+.editorial-cs-pagination.is-single { grid-template-columns: 1fr; }
+.editorial-cs-links a { min-height: 44px; padding: 0 18px; text-decoration: none; }
+
+/* Two projects fill the row instead of leaving a hole for a third */
+@media (min-width: 769px) { .editorial-project-grid.is-pair { grid-template-columns: repeat(2, 1fr); } }

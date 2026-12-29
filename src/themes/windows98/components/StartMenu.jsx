@@ -23,6 +23,7 @@ import { MediaPlayerIconSmall } from '../windows/apps/MediaPlayerWindow';
 import { WinampIconSmall } from '../windows/apps/WinampWindow';
 import { useSound } from '../../../context/SoundContext';
 import { useTheme, THEMES } from '../../../context/ThemeContext';
+import { PROJECTS } from '../../../data/projectsData';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
 
 const MAIN_ITEMS = [
@@ -53,7 +54,7 @@ const SUBMENUS = {
   documents: [
     { key: 'resume', label: 'Resume.doc', icon: <FileIconSmall /> },
     { key: 'notepad', label: 'Resume.txt (Notepad)', icon: <NotepadIconSmall /> },
-    ...(WORK_COMING_SOON ? [] : [{ key: 'nova', label: 'Case Study - Nova Invest', icon: <FileIconSmall /> }]),
+    ...(WORK_COMING_SOON ? [] : PROJECTS.map((p) => ({ key: p.id, label: `Case Study - ${p.name}`, icon: <FileIconSmall /> }))),
     { key: 'made', label: WORK_COMING_SOON ? 'Projects (coming soon)' : 'Projects Overview', icon: <FileIconSmall /> },
   ],
   settings: [

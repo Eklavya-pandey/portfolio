@@ -12,7 +12,7 @@ export default function CasePanel({ slug, onClose }) {
   }, []);
 
   if (!c) return null;
-  const { header, brief, challenge, problem, audience, concept, process, pages, outcome, takeaways } = c;
+  const { header, links, brief, challenge, problem, audience, concept, process, pages, outcome, takeaways } = c;
   const close = () => {
     ref.current.classList.add('is-leaving');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,8 +46,9 @@ export default function CasePanel({ slug, onClose }) {
           <div><dt>Date</dt><dd>{header.meta.date}</dd></div>
         </dl>
         <p className="s3-case-lead">{brief.text}</p>
+        {links && <p className="s3-case-links">{links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>}
         <section>
-          <h3>Challenge</h3>
+          <h3>{problem.heading || 'Challenge'}</h3>
           <div>
             <p>{challenge.text}</p>
             <ul>{problem.items.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -63,7 +64,7 @@ export default function CasePanel({ slug, onClose }) {
             <p>{concept.intro}</p>
             <ol>
               {concept.steps.map((step, i) => (
-                <li key={step.num} style={{ '--dot': ['#0DAEED', '#ED1A85', '#FAD10D', 'currentColor'][i % 4] }}>
+                <li key={step.num} style={{ '--dot': (concept.colors || ['#0DAEED', '#ED1A85', '#FAD10D', 'currentColor'])[i % 4] }}>
                   <b>{step.title.replace(/:$/, '')}</b>
                   <span>{step.desc.charAt(0).toUpperCase() + step.desc.slice(1)}</span>
                 </li>
@@ -71,8 +72,8 @@ export default function CasePanel({ slug, onClose }) {
             </ol>
           </div>
         </section>
-        {pages.map((page, i) => (
-          <img key={page.src} src={page.src} alt={`OneStepPrint website, screen ${i + 1}`} loading="lazy" />
+        {pages.map((page) => (
+          <img key={page.src} src={page.src} alt={`${header.title}: ${page.label}`} loading="lazy" />
         ))}
         <section>
           <h3>Process</h3>

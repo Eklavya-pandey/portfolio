@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IndiGo, from zero to sky: an unofficial concept</title>
+<meta name="description" content="An unofficial redesign concept for IndiGo. Scroll through twenty years, from an airline with no aircraft to the largest in India, in a painted flight.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001b94">
+<link rel="icon" type="image/svg+xml" href="art/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anybody.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/sound.js"></script>
+</head>
+<body>
+<a class="skip" href="#ground">Skip the story</a>
+
+<p class="alert" role="note"><span><i>Flying today? </i>Bad weather can change plans. <a href="https://www.goindigo.in/check-flight-status.html" target="_blank" rel="noopener">Check your flight</a></span><button type="button" aria-label="Close this notice">×</button></p>
+<header class="top">
+  <a class="name" href="#start"><img src="art/logo.webp" width="435" height="91" alt="IndiGo"></a>
+  <div class="side"><a class="live" href="live.html">Live flights</a><button class="sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5.2v13.6L19 12z"/><path class="two" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button class="book" type="button" aria-expanded="false" aria-controls="search" aria-label="Book a flight">Book<span> a flight</span></button></div>
+</header>
+
+<main>
+<section class="journey" id="journey" aria-label="The story of IndiGo, from 2005 to today">
+  <div class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="A white and indigo aircraft stands on the apron in Delhi at dawn."></canvas>
+    <h1 class="hidden">The sky is IndiGo</h1>
+
+    <div class="cards">
+      <div class="card" data-in="7.3" data-out="8.9" style="--ink:#fff;--air:#000f5c"><h2><span>Climbing</span><span>fast</span></h2><p>2009 to 2019</p></div>
+      <div class="card" data-in="14.4" data-out="15.9" style="--ink:#fff;--air:#000f5c"><h2><span>Then it</span><span>got hard</span></h2><p>2020 to 2025</p></div>
+      <div class="card" data-in="21.6" data-out="23.1" style="--ink:#fff;--air:#000f5c"><h2><span>IndiGo</span><span>today</span></h2><p>Twenty years on</p></div>
+    </div>
+
+    <div class="notes">
+      <div class="note right" data-in="1.8" data-out="3.2" style="--ink:#fff;--air:0,15,92"><h3>Zero</h3><p>In 2005 Rahul Bhatia and Rakesh Gangwal had an airline on paper and not one aircraft. They ordered 100.</p></div>
+      <div class="note right" data-in="3.4" data-out="4.7" style="--ink:#fff;--air:0,15,92"><h3>2006</h3><p>The first aircraft arrived on 28 July. One week later, on 4 August, flights began from Delhi to Imphal by way of Guwahati.</p></div>
+      <div class="note" data-in="4.9" data-out="6.1" style="--ink:#fff;--air:0,15,92"><h3>2009</h3><p>Only three years in, IndiGo turned a profit and passed 10 million customers.</p></div>
+      <div class="note" data-in="9.0" data-out="10.2" style="--ink:#fff;--air:0,15,92"><h3>2011</h3><p>The first flight abroad left Delhi for Dubai on 1 September.</p></div>
+      <div class="note" data-in="10.4" data-out="11.6" style="--ink:#fff;--air:0,15,92"><h3>2012</h3><p>Six years after its first take-off, it was the largest airline in India.</p></div>
+      <div class="note" data-in="11.8" data-out="13.4" style="--ink:#fff;--air:0,15,92"><h3>100</h3><p>The 100th aircraft arrived in November 2014. The order made with nothing in the air was complete.</p></div>
+      <div class="note right" data-in="16.0" data-out="17.3" style="--ink:#fff;--air:0,15,92"><h3>2020</h3><p>The pandemic emptied the sky. IndiGo carried cargo, and lost ₹5,830 crore in the year to March 2021.</p></div>
+      <div class="note right" data-in="17.6" data-out="18.9" style="--ink:#001b94;--air:236,241,255"><h3>2023</h3><p>Back, and bigger: 100 million customers in one year, and an order for 500 aircraft, the largest in aviation history.</p></div>
+      <div class="note right" data-in="19.1" data-out="20.4" style="--ink:#fff;--air:0,15,92"><h3>2025</h3><p>New crew rest rules caught it unprepared. About 4,500 flights were cancelled in ten days, and its chief executive later resigned.</p></div>
+      <div class="note" data-in="23.2" data-out="24.5" style="--ink:#fff;--air:0,15,92"><h3>2,200+</h3><p>Flights every day now, to more than 95 places in India and 40 abroad.</p></div>
+      <div class="note" data-in="24.7" data-out="26.0" style="--ink:#fff;--air:0,15,92"><h3>Stretch</h3><p>Business class arrived in 2024. So did BluChip, which pays you back for flying.</p></div>
+      <div class="note" data-in="26.2" data-out="27.4" style="--ink:#fff;--air:0,15,92"><h3>Athens</h3><p>Now reached direct, on India’s first Airbus A321XLR. It all began with Delhi to Imphal.</p></div>
+      <div class="note" data-in="28.9" data-out="30.5" style="--ink:#fff;--air:0,15,92"><h3>Mumbai</h3><p>Past the Sea Link, wheels down. Another flight is coming in to land.</p></div>
+      <div class="note" data-in="31.7" data-out="33.7" style="--ink:#fff;--air:0,15,92"><h3>850 million+</h3><p>Customers flown and landed since that first morning in Delhi.</p></div>
+    </div>
+
+    <div class="thanks"><div class="veil"></div><h2><span>Where to</span><span>next?</span></h2><p><button class="again" type="button">Choose a destination</button></p></div>
+    <div class="hint" aria-hidden="true">Scroll to take off<i></i></div>
+    <div class="load" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="search" id="search" role="region" aria-label="Book and manage">
+  <div class="services" role="tablist" aria-label="Services">
+    <button type="button" role="tab" id="tab-flights" aria-controls="pane-flights" aria-selected="true">Flights</button>
+    <button type="button" role="tab" id="tab-checkin" aria-controls="pane-checkin" aria-selected="false" tabindex="-1">Check-in</button>
+    <button type="button" role="tab" id="tab-cards" aria-controls="pane-cards" aria-selected="false" tabindex="-1">IndiGo Cards</button>
+    <button type="button" role="tab" id="tab-hotels" aria-controls="pane-hotels" aria-selected="false" tabindex="-1">Hotels</button>
+    <button type="button" role="tab" id="tab-cabs" aria-controls="pane-cabs" aria-selected="false" tabindex="-1">6EPick Cabs</button>
+  </div>
+  <button class="close" type="button" aria-label="Close">×</button>
+<form class="pane" id="pane-flights" role="tabpanel" aria-labelledby="tab-flights">
+  <fieldset class="trip"><legend class="hidden">Trip</legend>
+    <label><input type="radio" name="trip" value="one" checked><span>One way</span></label>
+    <label><input type="radio" name="trip" value="round"><span>Round trip</span></label>
+    <label><input type="radio" name="trip" value="multi"><span>Multi city</span></label>
+  </fieldset>
+  <div class="terms">
+    <label><span>Fare</span><select name="fare"><option value="">Regular</option><option value="student">Students</option><option value="forces">Armed Forces</option><option value="family">Family &amp; Friends</option><option value="six">6Exclusive</option><option value="minor">Unaccompanied Minor</option></select></label>
+    <label><span>Pay</span><select name="pay"><option value="cash">Cash</option><option value="mix">BluChips + Cash</option></select></label>
+    <label class="bare"><span>Currency</span><select name="money"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="AED">AED</option><option value="SGD">SGD</option></select></label>
+    <label class="promo"><span>Promo code</span><input name="promo" maxlength="16" placeholder="Optional" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  </div>
+  <div class="fields">
+    <label class="from"><span>From</span><select name="from"></select></label>
+    <button class="swap" type="button" aria-label="Swap from and to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
+    <label class="to"><span>To</span><select name="to"></select></label>
+    <label class="day"><span>Departure</span><input type="date" name="depart" required></label>
+    <label class="day back" hidden><span>Return</span><input type="date" name="return"></label>
+    <button class="who" type="button" aria-expanded="false" aria-controls="crew"><span>Travellers</span><b>1 passenger</b></button>
+    <button class="go" type="submit">Search flights</button>
+  </div>
+  <div class="crew" id="crew" role="group" aria-label="Travellers" hidden></div>
+  <p class="term" role="status" hidden></p>
+  <div class="result" role="status" hidden><p></p><div><button class="aboard" type="button">Choose your seat</button><button class="fly" type="button">Fly there in the scene</button><a href="https://www.goindigo.in/" target="_blank" rel="noopener">Check fares on goindigo.in</a></div></div>
+</form>
+<div class="pane" id="pane-checkin" role="tabpanel" aria-labelledby="tab-checkin" hidden>
+  <p class="about-pane">Check in free, from 48 hours to 60 minutes before a flight in India. This concept never asks for your booking reference.</p>
+  <ul class="banks"><li><a href="https://www.goindigo.in/web-check-in.html" target="_blank" rel="noopener">Check in on goindigo.in</a></li></ul>
+</div>
+<div class="pane" id="pane-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+  <p class="about-pane">Credit cards that earn IndiGo BluChips as you spend.</p>
+  <ul class="banks"><li><a href="https://www.goindigo.in/loyalty/partners/sbi-bank-credit-card.html" target="_blank" rel="noopener">IndiGo SBI Card</a></li><li><a href="https://www.goindigo.in/loyalty/partners/axis-credit-card.html" target="_blank" rel="noopener">IndiGo Axis Bank</a></li><li><a href="https://www.goindigo.in/loyalty/partners/idfc-first-bank-credit-card.html" target="_blank" rel="noopener">IndiGo IDFC FIRST</a></li><li><a href="https://www.goindigo.in/loyalty/partners/kotak-mahindra-bank-credit-card.html" target="_blank" rel="noopener">IndiGo Kotak</a></li></ul>
+</div>
+<form class="pane" id="pane-hotels" role="tabpanel" aria-labelledby="tab-hotels" autocomplete="off" hidden>
+  <p class="about-pane">Earn up to 8 IndiGo BluChips for every ₹100 spent on a stay.</p>
+  <div class="fields">
+    <label class="wide"><span>Destination or property</span><input name="where" required placeholder="Where to?"></label>
+    <label><span>Check-in</span><input type="date" name="in" required></label>
+    <label><span>Check-out</span><input type="date" name="out" required></label>
+    <label><span>Guests and rooms</span><select name="who"><option>1 adult, 1 room</option><option selected>2 adults, 1 room</option><option>3 adults, 2 rooms</option><option>4 adults, 2 rooms</option></select></label>
+    <button class="go" type="submit">Search hotels</button>
+  </div>
+  <div class="result" role="status" hidden><p></p><div><a href="https://www.goindigo.in/hotels" target="_blank" rel="noopener">See hotels on goindigo.in</a></div></div>
+</form>
+<form class="pane" id="pane-cabs" role="tabpanel" aria-labelledby="tab-cabs" autocomplete="off" hidden>
+  <fieldset class="trip"><legend class="hidden">Direction</legend>
+    <label><input type="radio" name="way" value="drop" checked><span>Airport drop</span></label>
+    <label><input type="radio" name="way" value="pick"><span>Airport pick-up</span></label>
+  </fieldset>
+  <div class="fields">
+    <label class="wide"><span class="spot">Pick-up place</span><input name="place" required placeholder="Area or address"></label>
+    <label><span>Airport</span><select name="port"></select></label>
+    <label><span>Date</span><input type="date" name="day" required></label>
+    <label><span>Time</span><input type="time" name="time" value="09:00" required></label>
+    <button class="go" type="submit">Search cabs</button>
+  </div>
+  <div class="result" role="status" hidden><p></p><div><a href="https://www.goindigo.in/cabs.html" target="_blank" rel="noopener">See cabs on goindigo.in</a></div></div>
+</form>
+</div>
+
+<section class="ground" id="ground">
+  <div class="wrap">
+    <h2>New on the map</h2>
+    <ul class="places" id="places"></ul>
+    <h2 class="second">Where India flies</h2>
+    <ul class="cities" id="cities"></ul>
+    <a class="livemap" href="live.html">See the flights in the air now</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>From nothing to number one</h2>
+    <p class="lead">Two founders, one idea: affordable fares, flights that are on time, and a courteous, easy trip. Here is how far it has come.</p>
+    <table class="grown">
+      <thead><tr><td></td><th scope="col">Then</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Aircraft</th><td><b>6</b> at the end of 2006</td><td>400+</td></tr>
+      <tr><th scope="row">Flights a day</th><td><b>100+</b> in 2007</td><td>2,200+</td></tr>
+      <tr><th scope="row">Places to fly</th><td><b>17</b> in 2008</td><td>135+</td></tr>
+      <tr><th scope="row">Places abroad</th><td><b>None</b> until 2011</td><td>40+</td></tr>
+      <tr><th scope="row">Customers</th><td><b>10 million</b> by 2009</td><td>850 million+</td></tr>
+      </tbody>
+    </table>
+    <div class="three">
+      <div><h3>What you get today</h3><ul><li>Web check-in from 48 hours before</li><li>IndiGoStretch business class</li><li>BluChip rewards and partner cards</li><li>Hotels and airport cabs in one place</li></ul></div>
+      <div><h3>Flying lighter</h3><p>Emission intensity fell by 18.9% between FY16 and FY26, helped by newer aircraft.</p><p>IndiGo also taxis on one engine, uses electric ground vehicles and saves water on board.</p></div>
+      <div><h3>Recognised for it</h3><ul><li>Best Airline in India and South Asia, Skytrax 2025</li><li>Airline of the Year 2024, CAPA</li><li>World’s youngest fleet of 100+ aircraft, ch-aviation, three years in a row</li></ul></div>
+    </div>
+    <p class="fine">Sources, seen on 29 December 2026: goindigo.in for today’s figures, awards and most milestones; Wikipedia for the founding, fleet dates, losses and the 2025 cancellations. <a href="https://www.goindigo.in/about-us.html" target="_blank" rel="noopener">IndiGo’s About page</a>, <a href="https://www.goindigo.in/info/20-years-in-20-frames.html" target="_blank" rel="noopener">20 years in 20 frames</a>, <a href="https://en.wikipedia.org/wiki/IndiGo" target="_blank" rel="noopener">Wikipedia</a></p>
+  </div>
+</section>
+
+<section class="ground after">
+  <div class="wrap offers">
+    <h2>Offers on now</h2>
+    <ul class="slips">
+      <li><a href="https://www.goindigo.in/campaigns/indigo-offers.html" target="_blank" rel="noopener"><strong>₹1,000 off</strong><b>Return trips</b><span>Save up to this much when you book there and back.</span></a></li>
+      <li><a href="https://www.goindigo.in/add-on-services/6e-fare-hold.html" target="_blank" rel="noopener"><strong>From ₹49</strong><b>6E Fare Hold</b><span>Hold today’s fare now and pay for it later.</span></a></li>
+      <li><a href="https://www.goindigo.in/campaigns/indigo-offers.html" target="_blank" rel="noopener"><strong>48 hours</strong><b>Free cancellation</b><span>Changed your mind? Cancel free for up to 48 hours.</span></a></li>
+      <li><a href="https://www.goindigo.in/add-on-services/student-discount.html" target="_blank" rel="noopener"><strong>10% off</strong><b>Student fare</b><span>Off the base fare, with 10 kg of extra baggage.</span></a></li>
+      <li><a href="https://www.goindigo.in/loyalty/tier-benefits.html" target="_blank" rel="noopener"><strong>50% more</strong><b>IndiGo BluChips</b><span>Earn half as many again when you book on goindigo.in.</span></a></li>
+      <li><a href="https://www.goindigo.in/add-on-services/lite-fare.html" target="_blank" rel="noopener"><strong>Lite</strong><b>IndiGo Lite fare</b><span>The lowest IndiGo fare, for people who travel light.</span></a></li>
+    </ul>
+    <p class="fine">As shown on goindigo.in on 29 December 2026. IndiGo’s terms apply. <a href="https://www.goindigo.in/campaigns/indigo-offers.html" target="_blank" rel="noopener">See all offers</a></p>
+  </div>
+  <div class="wrap two lower">
+    <div>
+      <h2>Already booked?</h2>
+      <ul class="tasks">
+        <li><a href="https://www.goindigo.in/check-flight-status.html" target="_blank" rel="noopener"><b>Flight status</b><span>See if your flight is on time</span></a></li>
+        <li><a href="https://www.goindigo.in/plan-b.html" target="_blank" rel="noopener"><b>Plan B</b><span>Change or refund a disrupted flight</span></a></li>
+        <li><a href="https://www.goindigo.in/" target="_blank" rel="noopener"><b>IndiGo BluChip</b><span>Log in to see and spend your BluChips</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Add to your trip</h2>
+      <dl class="extras">
+        <div><dt>Fast Forward</dt><dd>Priority check-in and anytime boarding</dd><dd class="cost">Up to 70% off</dd></div>
+        <div><dt>Extra baggage</dt><dd>Prepaid, by weight or by piece</dd><dd class="cost">From ₹1,515</dd></div>
+        <div><dt>Emergency XL seat</dt><dd>Extra legroom, window or aisle</dd><dd class="cost">From ₹500</dd></div>
+      </dl>
+      <p class="fine">Prices as shown on goindigo.in on 29 December 2026. They may have changed.</p>
+    </div>
+  </div>
+  <div class="wrap two lower">
+    <div>
+      <h2>Earn as you go</h2>
+      <ul class="tasks">
+        <li><a href="https://www.goindigo.in/loyalty/partners/qatar-airways.html" target="_blank" rel="noopener"><b>Qatar Airways</b><span>Earn BluChips on their flights</span></a></li>
+        <li><a href="https://www.goindigo.in/loyalty/partners/accor-hotels.html" target="_blank" rel="noopener"><b>ALL Accor</b><span>Hotel stays and flights reward each other</span></a></li>
+        <li><a href="https://www.goindigo.in/loyalty/partners/swiggy.html" target="_blank" rel="noopener"><b>Swiggy</b><span>Food at home that counts toward a flight</span></a></li>
+        <li><a href="https://www.goindigo.in/loyalty/partners/adani-duty-free-offer.html" target="_blank" rel="noopener"><b>Adani Duty Free</b><span>Airport shopping</span></a></li>
+      </ul>
+      <p class="fine"><a href="https://www.goindigo.in/loyalty/partners.html" target="_blank" rel="noopener">See every BluChip partner</a></p>
+    </div>
+    <div>
+      <h2>IndiGo news</h2>
+      <ul class="tasks news">
+        <li><a href="https://www.goindigo.in/info/20-years-in-20-frames.html" target="_blank" rel="noopener"><b>Twenty years in twenty frames</b><span>4 August 2026</span></a></li>
+        <li><a href="https://www.goindigo.in/press-releases/accor-indigo-bluchip-reciprocal-loyalty-partnership.html" target="_blank" rel="noopener"><b>ALL Accor and IndiGo BluChip become partners</b><span>13 July 2026</span></a></li>
+        <li><a href="https://www.goindigo.in/press-releases/indigo-launches-direct-flights-between-guwahati-and-deoghar.html" target="_blank" rel="noopener"><b>Direct flights between Guwahati and Deoghar</b><span>11 July 2026</span></a></li>
+      </ul>
+      <p class="fine"><a href="https://www.goindigo.in/press-releases.html" target="_blank" rel="noopener">See all press releases</a></p>
+    </div>
+  </div>
+  <nav class="wrap ways" aria-label="More on goindigo.in">
+    <div><h3>Help</h3><ul><li><a href="https://www.goindigo.in/contact-us.html" target="_blank" rel="noopener">Contact us</a></li><li><a href="https://www.goindigo.in/baggage.html" target="_blank" rel="noopener">Baggage</a></li><li><a href="https://www.goindigo.in/information/special-disability-assistance.html" target="_blank" rel="noopener">Special assistance</a></li><li><a href="https://www.goindigo.in/initiate-refund.html" target="_blank" rel="noopener">Refunds</a></li><li><a href="https://www.goindigo.in/travel-information/en.html" target="_blank" rel="noopener">Questions and answers</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="https://www.goindigo.in/about-us.html" target="_blank" rel="noopener">About IndiGo</a></li><li><a href="https://www.goindigo.in/information/investor-relations.html" target="_blank" rel="noopener">Investors</a></li><li><a href="https://www.goindigo.in/careers.html" target="_blank" rel="noopener">Careers</a></li><li><a href="https://www.goindigo.in/csr.html" target="_blank" rel="noopener">IndiGoReach</a></li><li><a href="https://www.goindigo.in/cargo.html" target="_blank" rel="noopener">IndiGo CarGo</a></li></ul></div>
+    <div><h3>Plan a trip</h3><ul><li><a href="https://www.goindigo.in/destinations.html" target="_blank" rel="noopener">Destinations</a></li><li><a href="https://www.goindigo.in/information/flight-schedule.html" target="_blank" rel="noopener">Flight schedule</a></li><li><a href="https://www.goindigo.in/add-on-services/food-menu.html" target="_blank" rel="noopener">In-flight menu</a></li><li><a href="https://www.goindigo.in/information/useful-tips-for-your-international-flight.html" target="_blank" rel="noopener">Travel tips</a></li><li><a href="https://www.goindigo.in/content/dam/s6web/in/en/assets/documents/tariff_sheet/IndiGo_Tariff_Sheet_IndiGo.pdf" target="_blank" rel="noopener">Tariff sheet</a></li></ul></div>
+    <div><h3>Follow IndiGo</h3><ul><li><a href="https://www.goindigo.in/information/mobile.html" target="_blank" rel="noopener">Get the app</a></li><li><a href="https://www.instagram.com/indigo.6e/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/IndiGo6E" target="_blank" rel="noopener">X</a></li><li><a href="https://www.facebook.com/goindigo.in" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/company/indigo-airlines" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+  </nav>
+</section>
+<footer class="apron">
+  <div class="view" aria-hidden="true">
+    <i class="puff a"></i><i class="puff b"></i><i class="puff c"></i><i class="puff d"></i>
+    <img class="tower" src="art/footer/tower.webp" alt="" loading="lazy" width="338" height="1216"><img class="hall" src="art/footer/terminal.webp" alt="" loading="lazy" width="1281" height="270">
+    <div class="tar far"><svg class="edge" viewBox="0 0 2600 60" preserveAspectRatio="xMidYMin slice"><path fill="#fff" d="M0,12.7 8.3,13.1 22,14.2 36.4,14.4 48.3,15.5 65.3,14 73.2,15.1 88.2,14.8 105.5,13.4 121.7,14.2 129.3,13.1 139.7,13.9 159,14.6 170.9,14.4 183.4,15.5 198.5,15 218,13.1 225.5,13.1 233,14.6 245.5,13.8 253.2,13.2 268.5,14.2 283,14.5 293.2,17.2 301.3,17.5 311.1,16 322.8,17.1 340.5,15.3 359.5,15.5 371.7,16.9 378.3,17.1 391,16.2 402.1,15.1 409.9,14.7 427.7,16.2 444.4,15.7 456.9,15.2 469.1,14.6 480.8,13.7 499.5,12.8 520.1,13.4 540.9,12.1 548.1,11.9 563.4,13.2 571.8,13 579.4,14.1 586.7,13.9 604.2,13.9 613,14.3 632.2,13 639.2,13.2 654.8,13 664.4,10.6 677.4,11.3 686.2,12.3 700.4,12 721.3,14.1 735.3,14.7 742.6,14.4 753.3,15.3 761.1,15.2 774.6,14.7 789.8,15.7 799.5,16.2 815,15.8 830.1,17 842.4,14.7 857.6,13.4 869.1,14.1 875.8,14.4 893.6,14 908.6,15.4 927.1,13.1 936.8,13.5 946.4,12.2 966.5,14 983.7,14.1 995.4,13.9 1005.5,13.8 1018.3,14.6 1026.1,15.4 1036.1,17.1 1045.6,15 1056.3,16.9 1074.2,17.7 1093.4,18.7 1101.1,16.6 1116.3,16.5 1134.9,15.7 1145.3,16 1160,14.9 1172.2,14.2 1186.5,14.2 1202.5,13 1213.8,12.8 1231.3,14.1 1240.7,13.5 1247.3,13.8 1266.3,13.9 1280.2,12.6 1290.7,11.6 1297.2,12.7 1305.7,11.9 1324.1,14.3 1336.2,15 1344.5,15.2 1354.8,14.5 1363.8,15.6 1378.5,13.7 1385.1,14 1401.4,14.9 1411.7,13.3 1428,12.3 1445.3,12.4 1459.6,12.6 1468.6,14.5 1476.3,12.6 1490.6,13.7 1499.9,14.5 1518.6,16.7 1535.4,14.9 1553.6,15.2 1569.2,16.5 1589,16.7 1600.5,18.7 1621,17 1641,17.1 1661.6,14.8 1680.5,15.1 1699,14.2 1709.7,13.3 1727.5,14.1 1734.4,11.7 1749.1,11.8 1763.1,12.5 1781,12.5 1792.9,14.2 1803.4,13.7 1822.2,13.8 1842.7,14.1 1858,15.4 1864.5,13.9 1878.6,14.6 1887.9,12.5 1896,11.6 1904.9,13.3 1916.6,12.6 1936.4,12.3 1953.6,11.5 1960.2,13.6 1971.8,13.8 1979.2,14.3 1999.4,12.8 2013.2,13.4 2029.2,14.5 2043.1,14.9 2063.7,14.9 2074.2,15.7 2091.5,15.1 2109.9,14.3 2120,13.8 2140.3,15 2149.3,15 2165.1,13.3 2177.8,14.6 2198.4,15.9 2207.2,13.2 2213.6,12.6 2222.9,12.6 2233.2,13.6 2252.5,14.4 2260.9,15.4 2270.1,14.8 2283.4,15.4 2294.3,16 2307.4,15.8 2320.7,14.1 2338.4,14 2351.7,15 2360.2,15.5 2374.4,16.4 2380.9,15.8 2388.4,16.9 2405.9,14.5 2425,15.1 2438.9,15.6 2456.6,15.5 2473.1,14 2492.4,13.9 2512.1,14.3 2530.1,15.5 2537.4,14.5 2555.7,13.5 2565.1,15.8 2579.8,14.3 2598.8,13.1 2600,13 L2600,60 0,60Z"/><path fill="#a9baf7" d="M0,15.7 8.3,16.1 22,17.2 36.4,17.4 48.3,18.5 65.3,17 73.2,18.1 88.2,17.8 105.5,16.4 121.7,17.2 129.3,16.1 139.7,16.9 159,17.6 170.9,17.4 183.4,18.5 198.5,18 218,16.1 225.5,16.1 233,17.6 245.5,16.8 253.2,16.2 268.5,17.2 283,17.5 293.2,20.2 301.3,20.5 311.1,19 322.8,20.1 340.5,18.3 359.5,18.5 371.7,19.9 378.3,20.1 391,19.2 402.1,18.1 409.9,17.7 427.7,19.2 444.4,18.7 456.9,18.2 469.1,17.6 480.8,16.7 499.5,15.8 520.1,16.4 540.9,15.1 548.1,14.9 563.4,16.2 571.8,16 579.4,17.1 586.7,16.9 604.2,16.9 613,17.3 632.2,16 639.2,16.2 654.8,16 664.4,13.6 677.4,14.3 686.2,15.3 700.4,15 721.3,17.1 735.3,17.7 742.6,17.4 753.3,18.3 761.1,18.2 774.6,17.7 789.8,18.7 799.5,19.2 815,18.8 830.1,20 842.4,17.7 857.6,16.4 869.1,17.1 875.8,17.4 893.6,17 908.6,18.4 927.1,16.1 936.8,16.5 946.4,15.2 966.5,17 983.7,17.1 995.4,16.9 1005.5,16.8 1018.3,17.6 1026.1,18.4 1036.1,20.1 1045.6,18 1056.3,19.9 1074.2,20.7 1093.4,21.7 1101.1,19.6 1116.3,19.5 1134.9,18.7 1145.3,19 1160,17.9 1172.2,17.2 1186.5,17.2 1202.5,16 1213.8,15.8 1231.3,17.1 1240.7,16.5 1247.3,16.8 1266.3,16.9 1280.2,15.6 1290.7,14.6 1297.2,15.7 1305.7,14.9 1324.1,17.3 1336.2,18 1344.5,18.2 1354.8,17.5 1363.8,18.6 1378.5,16.7 1385.1,17 1401.4,17.9 1411.7,16.3 1428,15.3 1445.3,15.4 1459.6,15.6 1468.6,17.5 1476.3,15.6 1490.6,16.7 1499.9,17.5 1518.6,19.7 1535.4,17.9 1553.6,18.2 1569.2,19.5 1589,19.7 1600.5,21.7 1621,20 1641,20.1 1661.6,17.8 1680.5,18.1 1699,17.2 1709.7,16.3 1727.5,17.1 1734.4,14.7 1749.1,14.8 1763.1,15.5 1781,15.5 1792.9,17.2 1803.4,16.7 1822.2,16.8 1842.7,17.1 1858,18.4 1864.5,16.9 1878.6,17.6 1887.9,15.5 1896,14.6 1904.9,16.3 1916.6,15.6 1936.4,15.3 1953.6,14.5 1960.2,16.6 1971.8,16.8 1979.2,17.3 1999.4,15.8 2013.2,16.4 2029.2,17.5 2043.1,17.9 2063.7,17.9 2074.2,18.7 2091.5,18.1 2109.9,17.3 2120,16.8 2140.3,18 2149.3,18 2165.1,16.3 2177.8,17.6 2198.4,18.9 2207.2,16.2 2213.6,15.6 2222.9,15.6 2233.2,16.6 2252.5,17.4 2260.9,18.4 2270.1,17.8 2283.4,18.4 2294.3,19 2307.4,18.8 2320.7,17.1 2338.4,17 2351.7,18 2360.2,18.5 2374.4,19.4 2380.9,18.8 2388.4,19.9 2405.9,17.5 2425,18.1 2438.9,18.6 2456.6,18.5 2473.1,17 2492.4,16.9 2512.1,17.3 2530.1,18.5 2537.4,17.5 2555.7,16.5 2565.1,18.8 2579.8,17.3 2598.8,16.1 2600,16 L2600,60 0,60Z"/></svg></div>
+    <div class="tar near"><svg class="edge" viewBox="0 0 2600 60" preserveAspectRatio="xMidYMin slice"><path fill="#fff" d="M0,12.2 13.4,11.2 28.8,13 40.6,11 50.7,11.5 66.1,10.9 72,13.9 88.4,12.7 97.9,12.9 115.3,12.4 131,12.8 142.1,11.8 153.6,10.1 169.9,10.9 177.9,13 192.8,13.3 207.4,11.7 223.2,11.7 239.8,10.4 250.9,11.5 261.2,8 275.6,10.9 287.2,11.8 295.4,11.9 308.6,10 318.4,12.1 331.3,10.9 337.5,13.6 347.6,14 364.3,14.9 382.2,16.8 398.7,16.1 407.2,16.7 413.5,18.8 425,18 433.7,17.7 441.2,15.6 457.9,18 469.3,17.3 481.3,15.8 489.4,18.4 505.9,17.6 518.6,18.3 530.7,18.1 536.2,18.8 541.9,18.1 558,17.2 568.5,19.9 575.6,16.3 581.3,15.9 597.6,16.2 609.8,16.1 618,14 628.2,15.5 634.2,16.7 649.4,15.6 660.6,15.5 668.2,15 682.4,13.7 692.7,14.8 701.8,14 719.1,12.6 730.9,14.3 740.2,14 752.7,13 770.4,11.5 788.3,9.7 794.6,12.4 805.6,11.3 819.1,12.3 829.4,11.3 835.4,11.2 849.7,13.5 860.8,11.8 872.3,13.6 878.8,12.5 893.2,14.5 906.5,15.1 922.7,15.7 931.2,16.4 944.3,18.5 962.2,15.1 971.5,14.1 983.9,12.9 1001.2,14.1 1008,16.1 1016,15.2 1030,14.9 1039.5,13.8 1046.8,13 1059.7,12.5 1077,12.6 1090.2,11.2 1100.4,10.6 1117.9,10.4 1135.1,9.6 1146.8,9.5 1161,7.5 1173.3,7.1 1184.4,9 1191.5,11.2 1203.6,8.4 1214.1,9 1229.6,11.9 1246.1,9.6 1252.5,11.7 1267.5,9.2 1283.2,11 1294.5,11.6 1303.3,11.1 1316.6,12 1322.9,13.4 1330.7,11.2 1336.6,12.6 1350.2,10.2 1367.3,11.2 1381.4,12.3 1387.8,12.8 1393.7,13 1407,12.2 1418.6,11.5 1434.2,12.7 1442.3,14.2 1454.4,15.7 1464.7,17.1 1480.1,13.9 1493.2,15.1 1506.8,14.2 1519,13.9 1537,15.2 1551.7,15.5 1558.1,14.6 1570.3,15.9 1577.4,14.2 1590.1,13 1598.2,12.2 1610.2,12.8 1617.1,11.7 1630.6,13.5 1644.2,11.9 1654.4,11.6 1666.6,11 1682.4,13 1697.1,14.3 1707.2,11.7 1721,13.3 1739,11.5 1753.7,13.2 1759.8,13.5 1771.5,12.4 1784.8,13.4 1801.1,13.6 1809.7,15.5 1826.8,14.4 1843.4,11.7 1856.8,11.7 1865.5,11.3 1873.6,10.8 1888,10.4 1897.6,10.4 1905.4,8.6 1919.6,8.7 1936.1,9.3 1950.6,10.7 1962.3,12.3 1975.7,12.8 1985.5,14.3 1996.7,13.4 2012,12.5 2023.1,11.5 2035.8,9.9 2043.3,10.8 2052.8,9.4 2060.6,9.6 2076.7,7.7 2088.8,7.4 2103.8,7.3 2116,5.3 2129,4.3 2141.7,6.7 2155.5,4.9 2164.9,7 2180.2,6.1 2196.8,7.7 2204.5,8.5 2222.1,11.1 2234.2,9.3 2248,10.2 2263.5,8.6 2270,9.3 2284.9,7.3 2291.7,8.6 2300,9.4 2310.8,9.8 2322.2,9.7 2330.1,9.7 2339.7,10.2 2350.5,7.5 2358.6,9.7 2372.4,9.7 2383.5,10.5 2393.6,10.1 2409.5,10.7 2419,13 2426.2,13.5 2440.1,15.4 2448.6,15.8 2458.8,16.9 2469.2,17.3 2478,18.7 2492.8,19.9 2509.5,20.8 2521.2,20.1 2538.8,19.9 2552.6,18 2562.9,16.1 2569.5,17.3 2575.5,16.1 2587.3,15.8 2600,13 L2600,60 0,60Z"/><path fill="#6a82ea" d="M0,15.2 13.4,14.2 28.8,16 40.6,14 50.7,14.5 66.1,13.9 72,16.9 88.4,15.7 97.9,15.9 115.3,15.4 131,15.8 142.1,14.8 153.6,13.1 169.9,13.9 177.9,16 192.8,16.3 207.4,14.7 223.2,14.7 239.8,13.4 250.9,14.5 261.2,11 275.6,13.9 287.2,14.8 295.4,14.9 308.6,13 318.4,15.1 331.3,13.9 337.5,16.6 347.6,17 364.3,17.9 382.2,19.8 398.7,19.1 407.2,19.7 413.5,21.8 425,21 433.7,20.7 441.2,18.6 457.9,21 469.3,20.3 481.3,18.8 489.4,21.4 505.9,20.6 518.6,21.3 530.7,21.1 536.2,21.8 541.9,21.1 558,20.2 568.5,22.9 575.6,19.3 581.3,18.9 597.6,19.2 609.8,19.1 618,17 628.2,18.5 634.2,19.7 649.4,18.6 660.6,18.5 668.2,18 682.4,16.7 692.7,17.8 701.8,17 719.1,15.6 730.9,17.3 740.2,17 752.7,16 770.4,14.5 788.3,12.7 794.6,15.4 805.6,14.3 819.1,15.3 829.4,14.3 835.4,14.2 849.7,16.5 860.8,14.8 872.3,16.6 878.8,15.5 893.2,17.5 906.5,18.1 922.7,18.7 931.2,19.4 944.3,21.5 962.2,18.1 971.5,17.1 983.9,15.9 1001.2,17.1 1008,19.1 1016,18.2 1030,17.9 1039.5,16.8 1046.8,16 1059.7,15.5 1077,15.6 1090.2,14.2 1100.4,13.6 1117.9,13.4 1135.1,12.6 1146.8,12.5 1161,10.5 1173.3,10.1 1184.4,12 1191.5,14.2 1203.6,11.4 1214.1,12 1229.6,14.9 1246.1,12.6 1252.5,14.7 1267.5,12.2 1283.2,14 1294.5,14.6 1303.3,14.1 1316.6,15 1322.9,16.4 1330.7,14.2 1336.6,15.6 1350.2,13.2 1367.3,14.2 1381.4,15.3 1387.8,15.8 1393.7,16 1407,15.2 1418.6,14.5 1434.2,15.7 1442.3,17.2 1454.4,18.7 1464.7,20.1 1480.1,16.9 1493.2,18.1 1506.8,17.2 1519,16.9 1537,18.2 1551.7,18.5 1558.1,17.6 1570.3,18.9 1577.4,17.2 1590.1,16 1598.2,15.2 1610.2,15.8 1617.1,14.7 1630.6,16.5 1644.2,14.9 1654.4,14.6 1666.6,14 1682.4,16 1697.1,17.3 1707.2,14.7 1721,16.3 1739,14.5 1753.7,16.2 1759.8,16.5 1771.5,15.4 1784.8,16.4 1801.1,16.6 1809.7,18.5 1826.8,17.4 1843.4,14.7 1856.8,14.7 1865.5,14.3 1873.6,13.8 1888,13.4 1897.6,13.4 1905.4,11.6 1919.6,11.7 1936.1,12.3 1950.6,13.7 1962.3,15.3 1975.7,15.8 1985.5,17.3 1996.7,16.4 2012,15.5 2023.1,14.5 2035.8,12.9 2043.3,13.8 2052.8,12.4 2060.6,12.6 2076.7,10.7 2088.8,10.4 2103.8,10.3 2116,8.3 2129,7.3 2141.7,9.7 2155.5,7.9 2164.9,10 2180.2,9.1 2196.8,10.7 2204.5,11.5 2222.1,14.1 2234.2,12.3 2248,13.2 2263.5,11.6 2270,12.3 2284.9,10.3 2291.7,11.6 2300,12.4 2310.8,12.8 2322.2,12.7 2330.1,12.7 2339.7,13.2 2350.5,10.5 2358.6,12.7 2372.4,12.7 2383.5,13.5 2393.6,13.1 2409.5,13.7 2419,16 2426.2,16.5 2440.1,18.4 2448.6,18.8 2458.8,19.9 2469.2,20.3 2478,21.7 2492.8,22.9 2509.5,23.8 2521.2,23.1 2538.8,22.9 2552.6,21 2562.9,19.1 2569.5,20.3 2575.5,19.1 2587.3,18.8 2600,16 L2600,60 0,60Z"/></svg></div>
+    <div class="jet"><svg class="shade" viewBox="0 0 1376 200"><path d="M150,92 L470,70 830,66 1140,80 1190,96 1120,112 880,120 640,190 520,194 600,122 330,116 190,128 120,122Z"/></svg><img src="art/aircraft/wheels.webp" alt="" loading="lazy" width="1376" height="768"><img src="art/aircraft/side-flying.webp" alt="" loading="lazy" width="1376" height="768"></div>
+  </div>
+  <img class="mark" src="art/footer/name.webp" alt="IndiGo" loading="lazy" width="1200" height="329">
+  <svg class="torn" viewBox="0 0 2600 60" preserveAspectRatio="xMidYMin slice"><path fill="#fff" d="M0,30.8 7.8,30.3 15.6,38.5 26.9,28.5 33.6,25.5 39.7,34 51.4,31.2 58.4,32.7 70.5,32.9 80.3,36.8 86,35.1 98.9,39.1 105.8,41.7 118.2,37.9 126.2,41.7 131.8,37.5 136.3,36.4 143,39.6 150.3,36.8 158.3,36.8 165,37.9 172.1,36.8 177.1,31.6 188.4,37.8 195.6,30.9 200.1,37.3 213.2,32.9 217.4,35 228.8,32.7 238.7,33.9 244.6,32.8 252.3,34.5 256.4,31.9 267.9,33.9 272.9,36.8 278.9,34.3 284.5,34.6 288.9,30.7 302.4,31.4 313.8,31 322.4,34 326.8,28.3 339.3,29.5 343.6,32.3 349.6,31.6 355,26.7 364.4,29.9 377,31.5 388.1,29.1 394.1,35 406.9,32.9 418.5,31.5 427.5,32.9 434.1,40 438.9,38.2 449.3,41 454.6,39.6 459.2,37.7 468.6,37.2 474.7,33.7 478.9,33.2 490.6,39.7 499.9,36.6 510.3,38.3 521.7,38.9 526,34.2 534.7,36.8 540.1,38.3 549.1,31.1 561,28.3 568.7,31.1 575,32.8 579.9,31.9 592.3,28.2 604.5,30.5 616.9,30.7 628.9,34.3 634.5,29.4 640,29.6 649.2,34.2 653.3,31.2 661.9,35.3 666.7,33.7 674.1,39.8 684.1,33.4 691.1,35.5 703.8,34.2 715.3,34.4 720.7,35.7 731,35.1 736.4,33 749,34.8 756.4,35.8 764.3,37.5 774.5,34.9 778.8,32.9 790.7,38.8 803.8,33.2 812.5,36.5 823.7,34 833.9,37 843.8,36.6 856.6,37.6 869.1,38.3 875.3,41.2 888.8,37.6 896.6,37.9 904.5,33 913.7,39.3 921.2,37.5 926.7,38.5 940.1,37.1 947.1,37.6 953.2,43.2 964.6,32.4 971.5,35.8 983,37.8 996.1,34.2 1001.6,30.8 1008.6,30.4 1022,32.3 1032.7,34.5 1045.8,37.2 1055.1,34.8 1064.4,35.7 1076.4,32.9 1082,37.3 1089.7,40.3 1096.9,35.8 1101.2,39 1114.3,34.9 1126.4,36.1 1135.7,37.9 1141.5,40.9 1152.2,40.7 1159.8,41.7 1169.4,40 1182.1,38.1 1194.6,34.5 1204.6,39.6 1214.9,33.4 1224.9,32.9 1237.4,38.7 1247.7,39.7 1256.7,39 1261.5,40.8 1270.7,39 1276.6,36.4 1289.2,37.5 1302.5,38.3 1306.6,40.8 1316.5,36.8 1320.9,36.3 1328.4,37.7 1340.2,36.1 1350,35.1 1363.3,41.1 1370.2,36.2 1380.9,36.5 1385.1,40 1391.8,37.5 1401.8,40.7 1411.7,42.3 1416,36.7 1428.7,34.8 1433.6,41.7 1438.5,35.6 1448.9,34.1 1454,32.8 1467.4,30.4 1479.4,32.3 1486.3,30.9 1498.9,30 1504.6,29.5 1515.9,27.6 1520.3,27.1 1533.6,32.8 1547,29 1560.1,37.3 1573.4,29.5 1584.1,31.7 1589.1,26.4 1597.7,29.1 1605.2,33.6 1616.4,25.3 1622.5,30.3 1628.4,27.4 1635.9,31 1641.8,29.8 1647.9,29.3 1659.8,32.6 1668.5,23.9 1679.3,25 1686.9,30.6 1695.2,21.9 1706.7,25 1711.8,27.4 1724.3,27.5 1733.3,28.6 1743,26.7 1747.3,27.4 1752.7,24.1 1759.4,22.4 1769.4,26.7 1779.8,24.9 1792.7,26.2 1801.8,25 1814,26.6 1819.2,25.3 1832.6,24 1842.3,25.9 1854.6,26.2 1866.1,28.8 1872.6,20.6 1884.8,21.8 1891.5,29.3 1903.9,22.9 1908,24.4 1920,19.6 1924.8,22 1931.5,23.5 1943.3,22.5 1956.1,23.3 1960.2,25.6 1968.3,24.6 1978.7,24.1 1987.9,30.2 1996.1,27.3 2007.4,27.1 2014.1,25.1 2024.2,24.3 2029.7,29.6 2037.8,23.5 2049,26.2 2055.4,27.9 2064,28.7 2073.5,27.7 2086.6,34.1 2099.7,27.7 2106.6,31.2 2113.6,26.6 2120.4,28.2 2127.4,30.6 2134.6,32.6 2139.6,36.2 2143.7,34.8 2153.9,36.5 2160.3,36 2166.6,38.5 2173.4,34.4 2178.4,34.9 2191.8,33.8 2201.1,31.8 2208.5,34.7 2216,36.1 2224.7,40.4 2235.7,37.4 2243.4,32.4 2250.2,31.8 2261.2,37.8 2268.3,36.2 2276.1,44.3 2288.9,39.5 2300.8,37 2311.6,42.3 2321.5,40.6 2328.7,42.3 2338.7,37.6 2344.5,37.8 2351.9,42.5 2363.9,36.5 2368.1,38.3 2376.6,37.7 2382,35.1 2392.8,36.7 2406.1,36.4 2419.3,39.2 2426.6,43.6 2438.1,42.1 2448.5,41.8 2454.3,37.4 2458.5,42 2465.4,40.3 2476.7,34.7 2488.7,35.6 2493.3,33.9 2504.2,34 2515.8,32.7 2521.5,28.7 2533.1,26 2541.7,28.8 2551.2,31.2 2558.4,27.2 2564.8,28.7 2572,30.1 2579.7,27 2588.4,31.6 2600,35.7 L2600,0 0,0Z"/><path fill="#000f5c" d="M0,23.5 7.8,21.8 15.6,26.3 26.9,24.2 33.6,21.4 39.7,25.9 51.4,25.5 58.4,27.8 70.5,27.6 80.3,29.5 86,27.8 98.9,30.8 105.8,32.6 118.2,33.6 126.2,33.4 131.8,33 136.3,29.8 143,29.3 150.3,30.6 158.3,30.1 165,29.5 172.1,30.1 177.1,25.7 188.4,26.2 195.6,25.3 200.1,27.6 213.2,28.9 217.4,27.8 228.8,27.3 238.7,26.8 244.6,26 252.3,28.8 256.4,25.8 267.9,25.4 272.9,28.2 278.9,24.7 284.5,25.9 288.9,26.1 302.4,25 313.8,26.1 322.4,23.1 326.8,22.4 339.3,25 343.6,23.1 349.6,23.9 355,22.1 364.4,23.2 377,25.3 388.1,23.3 394.1,27.7 406.9,26.1 418.5,27.3 427.5,27.7 434.1,30.5 438.9,32.6 449.3,29.8 454.6,31.2 459.2,29.2 468.6,31.1 474.7,28.4 478.9,27.6 490.6,31.2 499.9,30.7 510.3,31.6 521.7,30 526,27.7 534.7,29.4 540.1,29 549.1,26.7 561,23.7 568.7,24.6 575,26.6 579.9,23.7 592.3,23.4 604.5,23.8 616.9,23.1 628.9,24.4 634.5,24.5 640,25 649.2,28.2 653.3,26.6 661.9,27.5 666.7,27.2 674.1,28.9 684.1,28.5 691.1,30 703.8,30 715.3,29 720.7,29.9 731,26.9 736.4,28.6 749,28.9 756.4,27.8 764.3,30 774.5,29.2 778.8,28.6 790.7,29.5 803.8,27 812.5,28.4 823.7,28.1 833.9,30.6 843.8,30.6 856.6,30.7 869.1,30.5 875.3,30.3 888.8,31.3 896.6,32.1 904.5,28.9 913.7,30.9 921.2,32.8 926.7,31.3 940.1,32 947.1,28.5 953.2,32.3 964.6,28.3 971.5,30 983,31.7 996.1,30.1 1001.6,26.3 1008.6,24.4 1022,26 1032.7,26.5 1045.8,28.5 1055.1,29.4 1064.4,27.4 1076.4,26.9 1082,29.2 1089.7,31.6 1096.9,29.4 1101.2,29.8 1114.3,28.1 1126.4,29.7 1135.7,30.8 1141.5,32.9 1152.2,34.4 1159.8,35.3 1169.4,32.2 1182.1,30.9 1194.6,29.2 1204.6,30.2 1214.9,29.2 1224.9,28 1237.4,30.1 1247.7,30 1256.7,31.3 1261.5,32.4 1270.7,31.7 1276.6,30.8 1289.2,29.4 1302.5,31.9 1306.6,33.5 1316.5,31 1320.9,28.8 1328.4,32.3 1340.2,29.8 1350,27.3 1363.3,29.8 1370.2,30.3 1380.9,27.9 1385.1,31.9 1391.8,31.2 1401.8,32.3 1411.7,31.2 1416,29 1428.7,28.4 1433.6,28.8 1438.5,29.5 1448.9,29.9 1454,28.7 1467.4,26.2 1479.4,26.5 1486.3,26 1498.9,24.5 1504.6,23.2 1515.9,22.3 1520.3,22 1533.6,22.9 1547,21 1560.1,25 1573.4,23.6 1584.1,24.5 1589.1,21 1597.7,22.7 1605.2,25.1 1616.4,20.9 1622.5,21.2 1628.4,21.4 1635.9,24.6 1641.8,24.1 1647.9,19.6 1659.8,23.4 1668.5,19.5 1679.3,18.9 1686.9,19.8 1695.2,17.4 1706.7,20.2 1711.8,20.1 1724.3,21.7 1733.3,19.4 1743,20.7 1747.3,21.1 1752.7,17.3 1759.4,18 1769.4,17 1779.8,19.7 1792.7,17.1 1801.8,18 1814,17.4 1819.2,20.2 1832.6,19.3 1842.3,17.9 1854.6,16.9 1866.1,16.9 1872.6,15.2 1884.8,14.5 1891.5,17.7 1903.9,15.7 1908,17.9 1920,15.1 1924.8,17 1931.5,19.5 1943.3,18.5 1956.1,18.8 1960.2,19.7 1968.3,18.5 1978.7,19.3 1987.9,19.3 1996.1,18.1 2007.4,18.4 2014.1,18.6 2024.2,19.5 2029.7,20.1 2037.8,19 2049,20.2 2055.4,20.1 2064,22.3 2073.5,21.8 2086.6,24.6 2099.7,23.3 2106.6,22.4 2113.6,21.8 2120.4,22 2127.4,24.5 2134.6,24.4 2139.6,26.4 2143.7,28 2153.9,28.7 2160.3,31.3 2166.6,31.6 2173.4,29.5 2178.4,24.7 2191.8,26.6 2201.1,27.7 2208.5,27.4 2216,30.2 2224.7,31.7 2235.7,29.7 2243.4,27.7 2250.2,27 2261.2,29.5 2268.3,30.2 2276.1,29.6 2288.9,33.8 2300.8,32.7 2311.6,34.5 2321.5,35.1 2328.7,34 2338.7,32.4 2344.5,33.7 2351.9,31.5 2363.9,30.6 2368.1,31 2376.6,30.4 2382,29.3 2392.8,30.6 2406.1,32 2419.3,33.6 2426.6,33.2 2438.1,34.7 2448.5,32.6 2454.3,31.5 2458.5,35.4 2465.4,32.4 2476.7,30.4 2488.7,28.8 2493.3,26.9 2504.2,26.9 2515.8,25.8 2521.5,22.1 2533.1,20.4 2541.7,21.7 2551.2,24.1 2558.4,22.5 2564.8,23 2572,24.3 2579.7,21.2 2588.4,20.4 2600,26 L2600,-2 0,-2Z"/></svg>
+</footer>
+</main>
+</body>
+</html>

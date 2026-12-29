@@ -34,7 +34,7 @@ export default function EditorialHomePage({
         { val: 'Web', lbl: 'PLATFORM' },
         { val: p.date, lbl: 'DATE' },
         { val: p.client, lbl: 'CLIENT' },
-        { val: 'UI design', lbl: 'ROLE' }
+        { val: p.shortRole || 'UI design', lbl: 'ROLE' }
       ],
       imagePosition: p.imagePosition || ( p.image === '/editorial/project2.png' ? 'left top' : 'center top')
     }));
@@ -186,7 +186,7 @@ export default function EditorialHomePage({
 
         {WORK_COMING_SOON ? <EditorialWorkSoon /> : <>
         {/* 3 Featured Project Cards */}
-        <div className="editorial-project-grid teaser-grid">
+        <div className={`editorial-project-grid teaser-grid ${featuredProjects.length === 2 ? 'is-pair' : ''}`}>
           {featuredProjects.map((project) => (
             <EditorialTiltCard
               key={project.id}

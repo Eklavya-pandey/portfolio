@@ -1,14 +1,16 @@
 import React, { useRef, useState } from 'react';
 import Window from '../components/Window';
 import { FolderIconSmall } from '../components/Icons';
+import { CASE_STUDIES } from '../../../data/projectsData';
 import CaseStudyContent from '../../../components/CaseStudyContent';
 
 /**
- * Windows 98 Case Study Window for OneStepPrint
+ * One Windows 98 window for every case study
  * RULE: One source of truth. Renders the universal CaseStudyContent
  * inside authentic Windows 98 chrome and 3D beveled windows.
  */
-export default function OneStepPrintWindow({
+export default function CaseStudyWindow({
+  slug,
   isOpen,
   isActive,
   isMaximized,
@@ -51,8 +53,8 @@ export default function OneStepPrintWindow({
 
   return (
     <Window
-      id="onestepprint-window"
-      title="OneStepPrint website redesign - Case Study"
+      id={`${slug}-window`}
+      title={`${CASE_STUDIES[slug].title} - Case Study`}
       icon={<FolderIconSmall />}
       isOpen={isOpen}
       isActive={isActive}
@@ -98,7 +100,7 @@ export default function OneStepPrintWindow({
           }}
         >
           <CaseStudyContent
-            slug="onestepprint"
+            slug={slug}
             theme="win98"
             onBack={onClose}
             themeClass="win98-cs-theme"

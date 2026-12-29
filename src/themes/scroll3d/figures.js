@@ -50,12 +50,15 @@ async function loadPortrait(count) {
 }
 
 export function createFigures(count) {
-  const worker = new Worker(new URL('./figures.worker.js', import.meta.url), { type: 'module' });
+  // One worker prepares the stops ahead, the other is free for the stop the visitor jumps to
+  const hire = () => new Worker(new URL('./figures.worker.js', import.meta.url), { type: 'module' });
+  const [ahead, now] = [hire(), hire()];
   const made = new Map();
   const waiting = new Map();
-  worker.onmessage = ({ data }) => waiting.get(data.name)?.(data);
+  ahead.onmessage = ({ data }) => waiting.get(data.name)?.(data);
+  now.onmessage = ahead.onmessage;
   return {
-    get(name, night) {
+    get(name, night, early) {
       if (!made.has(name)) {
         made.set(
           name,
@@ -63,12 +66,12 @@ export function createFigures(count) {
             ? loadPortrait(count)
             : new Promise((resolve) => {
                 waiting.set(name, resolve);
-                worker.postMessage({ name, count, night });
+                (early ? ahead : now).postMessage({ name, count, night });
               })
         );
       }
       return made.get(name);
     },
-    destroy: () => worker.terminate()
+    destroy: () => [ahead, now].forEach((w) => w.terminate())
   };
 }

@@ -16,7 +16,11 @@ const FILTER_CHIPS = [
   { id: 'design-system', label: 'DESIGN SYSTEM' },
   { id: 'ai', label: 'AI' },
   { id: 'web', label: 'WEB' }
-];
+].filter((chip) => {
+  // A filter earns its place when it leaves something out
+  const kept = PROJECTS.filter((p) => (p.categories || []).some((c) => c.toLowerCase() === chip.id)).length;
+  return chip.id === 'all' || (kept > 0 && kept < PROJECTS.length);
+});
 
 export default function EditorialWorkPage({
   projects = PROJECTS,
@@ -67,10 +71,10 @@ export default function EditorialWorkPage({
           SELECTED WORK.
         </h1>
         <p className="editorial-work-hero-subline">
-          Trading apps, investment modules, design systems and internal tools.
+          Two to start with: a client website, and a concept made for fun. More are on the way.
         </p>
 
-        {!WORK_COMING_SOON && <>
+        {!WORK_COMING_SOON && FILTER_CHIPS.length > 1 && <>
         {/* Filter Strip */}
         <div className="editorial-filter-strip in-page">
           <div className="editorial-filter-pills">
@@ -98,7 +102,7 @@ export default function EditorialWorkPage({
 
       {/* 2. Full Projects Grid */}
       {WORK_COMING_SOON ? <EditorialWorkSoon withActions /> : (
-      <section className="editorial-project-grid all-projects-grid">
+      <section className={`editorial-project-grid all-projects-grid ${filteredProjects.length === 2 ? 'is-pair' : ''}`}>
         <EditorialCornerTicks />
         {filteredProjects.length === 0 ? (
           <div className="editorial-no-projects">

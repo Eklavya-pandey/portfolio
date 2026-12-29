@@ -1158,7 +1158,7 @@ export default function DesignFileTheme() {
         theme={THEMES.DESIGNFILE}
         title={<><img src="/assets/board/naveen-portrait.jpg" alt="" /><span>Naveen <small>just now</small></span></>}
         isBusy={() => Boolean((activePage === 'work' && caseSlug) || flight || isEditMode || isCommandPaletteOpen || isReloadingOverlay || isMobileSheetOpen || isTopMenuOpen || topOf('.bd-other') < window.innerHeight)} // that row shows the same four themes
-        isAtEnd={() => topOf('.bd-other') < window.innerHeight * 1.8}
+        isAtEnd={() => topOf('.bd') < 0 && topOf('.bd-other') < window.innerHeight * 1.8} // a short page starts near its end
       >
         <p>I made this portfolio four other ways too. Want to see one?</p>
       </WorldInvite>

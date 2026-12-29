@@ -105,7 +105,7 @@ export default function EditorialCaseStudyPage({
             </a>
             <span className="editorial-cs-breadcrumb-sep"> &gt; </span>
             <span className="editorial-cs-breadcrumb-current">
-              {project.id === 'onestepprint' ? 'OneStepPrint website redesign' : project.title}
+              {project.title}
             </span>
           </span>
         </div>

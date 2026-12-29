@@ -1,5 +1,5 @@
 import React, { useRef, useSyncExternalStore } from 'react';
-import { PROJECTS, WORK_ORDER } from '../designfileData';
+import { PROJECTS, WORK_FILTERS, WORK_ORDER } from '../designfileData';
 import { Chick, Cover, Egg, Goa, Hen } from './drawings';
 import { Count, follow, lean, useArrivals, useSlidingPill } from './motion';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
@@ -40,22 +40,6 @@ const useLights = () => [
   }
 ];
 
-const NAMES = {
-  'stock-trading-app': 'Stock trading app',
-  'investment-modules': 'Investment modules',
-  'markets-overview': 'Design system and infrastructure',
-  'internal-ai-chatbot': 'Internal AI chatbot',
-  'distributor-dashboard': 'Distributor invoicing dashboard',
-  onestepprint: 'OneStepPrint website redesign',
-  'pigeon-edu': 'Pigeon Edu platform revamp',
-  'ipo-application-flow': 'IPO application and bidding flow'
-};
-const RESULTS = {
-  'stock-trading-app': 'Android and iOS',
-  'investment-modules': 'Conversion 1.2% → 4.4%',
-  'markets-overview': '4 apps, one shared system'
-};
-const byId = (id) => PROJECTS.find((p) => p.id === id);
 
 /* One link or button as a layer of its own, so a click picks it and not the whole row */
 const part = (ctx, id, base, to, run) => ({
@@ -162,7 +146,6 @@ const Socials = ({ ctx, at }) => (
 );
 
 function ProjectCard({ project, ctx, as: Tag = 'article', to, rise, order = 0 }) {
-  const result = RESULTS[project.id];
   return (
     <Tag
       id={project.id}
@@ -173,11 +156,11 @@ function ProjectCard({ project, ctx, as: Tag = 'article', to, rise, order = 0 })
     >
       <div className="proj-head">
         <div>
-          <h3>{NAMES[project.id]}</h3>
+          <h3>{project.title}</h3>
           <p>{project.problemLine || project.description}</p>
         </div>
         {(project.hasCaseStudy || to) && (
-          <button type="button" className="proj-go" aria-label={project.hasCaseStudy ? `Read the ${NAMES[project.id]} case study` : `See ${NAMES[project.id]} in Work`} onClick={(e) => (project.hasCaseStudy ? ctx.openProject(project, e) : ctx.act(project.id, e, to))}>
+          <button type="button" className="proj-go" aria-label={project.hasCaseStudy ? `Read the ${project.title} case study` : `See ${project.title} in Work`} onClick={(e) => (project.hasCaseStudy ? ctx.openProject(project, e) : ctx.act(project.id, e, to))}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" /></svg>
           </button>
         )}
@@ -185,7 +168,7 @@ function ProjectCard({ project, ctx, as: Tag = 'article', to, rise, order = 0 })
       <div className={`mockup-frame is-${project.id}`}><Cover project={project} /></div>
       <p className="proj-foot">
         <span>{project.categories.join(', ')}</span>
-        <span>{result || (project.hasCaseStudy ? 'Case study' : 'Case study coming soon')}</span>
+        <span>{project.hasCaseStudy ? 'Case study' : 'Case study coming soon'}</span>
       </p>
       {!ctx.isMobile && (
         <span className="bd-peek" aria-hidden="true">
@@ -275,7 +258,7 @@ export function HomePage({ ctx }) {
           <a id="home-view-all-cta" className={ctx.cls('home-view-all-cta', 'btn')} href="#work" onClick={(e) => ctx.act('home-view-all-cta', e, 'work')}>View all work</a>
         </div>
         <div className="bd-projects">
-          {['onestepprint', 'stock-trading-app', 'investment-modules', 'markets-overview'].map((id, i) => <ProjectCard key={id} project={byId(id)} ctx={ctx} as="div" to="work" rise order={i} />)}
+          {PROJECTS.slice(0, 4).map((p, i) => <ProjectCard key={p.id} project={p} ctx={ctx} as="div" to="work" rise order={i} />)}
         </div>
         </>}
       </section>
@@ -323,7 +306,6 @@ function WorkSoon({ as: Heading, children }) {
   );
 }
 
-const FILTERS = [['ALL', 'All'], ['FINTECH', 'Fintech'], ['DESIGN SYSTEM', 'Design system'], ['AI', 'AI'], ['WEB', 'Web']];
 
 export function WorkPage({ ctx, filter, setFilter }) {
   if (WORK_COMING_SOON) {
@@ -346,17 +328,19 @@ export function WorkPage({ ctx, filter, setFilter }) {
       <section id="work-header" className={ctx.cls('work-header', 'bd-section bd-intro')} onClick={(e) => ctx.act('work-header', e)}>
         <h1 data-rise id="work-headline" className={ctx.cls('work-headline')} onClick={(e) => ctx.act('work-headline', e)}>
           <span className="bd-stack" aria-hidden="true">
-            {['pigeon-edu', 'stock-trading-app', 'investment-modules'].map((id) => <i key={id} className={`is-${id}`}><Cover project={byId(id)} /></i>)}
+            {PROJECTS.slice(0, 3).map((p) => <i key={p.id} className={`is-${p.id}`}><img src={p.image} alt="" /></i>)}
           </span>
           Selected work
         </h1>
-        <p id="work-intro" className={ctx.cls('work-intro', 'bd-tag')} onClick={(e) => ctx.act('work-intro', e)}>Trading apps, investment modules, design systems and internal tools.</p>
+        <p id="work-intro" className={ctx.cls('work-intro', 'bd-tag')} onClick={(e) => ctx.act('work-intro', e)}>Two to start with: a client website, and a concept made for fun. More are on the way.</p>
+        {WORK_FILTERS.length > 1 && <>
         <div id="work-filters" className={ctx.cls('work-filters', 'filter-row')} role="group" aria-label="Filter projects">
-          {FILTERS.map(([id, label]) => (
+          {WORK_FILTERS.map(([id, label]) => (
             <button key={id} type="button" className="filter-btn" aria-pressed={filter === id} onClick={(e) => { e.stopPropagation(); setFilter(id); }}>{label}</button>
           ))}
         </div>
         <p id="work-counter" className={ctx.cls('work-counter', 'bd-small')} role="status">Showing {shown.length} of {PROJECTS.length} projects</p>
+        </>}
       </section>
       <section id="work-grid" className={ctx.cls('work-grid', 'bd-section bd-projects')}>
         {shown.map((p, i) => <ProjectCard key={p.id} project={p} ctx={ctx} rise={i > 3} order={i} />)}

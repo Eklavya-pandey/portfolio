@@ -1945,3 +1945,9 @@ body[data-theme="windows98"] {
 @media (max-width: 380px) {
   .chess-layout > :first-child { zoom: 0.78; }
 }
+
+/* Links to the finished thing, under a case study's title */
+.win98-cs-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.win98-cs-links a { padding: 7px 14px; background: #C0C0C0; border: 2px solid; border-color: #FFF #000 #000 #FFF; color: #000; font-size: 12px; font-weight: bold; text-decoration: none; }
+.win98-cs-links a:active { border-color: #000 #FFF #FFF #000; }
+@media (max-width: 480px) { .win98-cs-path { display: none; } }
