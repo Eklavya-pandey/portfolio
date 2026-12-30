@@ -8,7 +8,8 @@ import { flights } from './search.js';
 import { hear, roomFor } from './sound.js';
 import { flightSounds } from './noises.js';
 
-// ---------- Settings: places of the story, in screens of scroll ----------
+// ---------- Settings: places of the story, in steps from 0 to TOTAL ----------
+const SCREENS = 24;      // how long the story is to scroll, in screens: more is slower
 const TOTAL = 35, DOWN = 31.1, FOLLOW = .11;
 const CHANGE = [6.75, 14.0, 21.2, 27.9], SPAN = .72;               // where cloud hides one place and shows the next, and how long that takes
 const STOPS = { start: 0, climb: 7.95, storm: 14.95, today: 22.2, landing: 28.75, end: TOTAL };      // DOWN: the wheels touch the runway
@@ -27,13 +28,13 @@ const TELL = ['2006: a white and indigo aircraft stands on the apron in Delhi on
 const $ = q => document.querySelector(q), stage = $('#stage'), journey = $('#journey'), canvas = $('#view'), load = $('.load'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = Math.min(screen.width, screen.height) < 500;
 const breathe = () => new Promise(go => { const c = new MessageChannel(); c.port1.onmessage = go; c.port2.postMessage(0); });
-journey.style.height = `${(TOTAL + 1) * 100}svh`;
+journey.style.height = `${SCREENS * 100}svh`; const STEP = TOTAL / (SCREENS - 1);      // steps of the story in one screen of scroll
 const text = words(stage, calm), inPlace = s => s < CHANGE[0] ? 0 : s < CHANGE[1] ? 1 : s < CHANGE[2] ? 2 : s < CHANGE[3] ? 3 : 4;
 
 // ---------- Scroll ----------
-const place = () => clamp(-journey.getBoundingClientRect().top / (stage.clientHeight || 1), 0, TOTAL);
+const place = () => clamp(-journey.getBoundingClientRect().top / (stage.clientHeight || 1) * STEP, 0, TOTAL);
 let at = place(), speed = 0, veil = 0;
-function flyTo(name) { const s = STOPS[name] ?? 0; scrollTo({ top: journey.offsetTop + s * stage.clientHeight, behavior: 'instant' }); at = s; speed = 0; veil = calm.matches ? 0 : 1; }
+function flyTo(name) { const s = STOPS[name] ?? 0; scrollTo({ top: journey.offsetTop + s / STEP * stage.clientHeight, behavior: 'instant' }); at = s; speed = 0; veil = calm.matches ? 0 : 1; }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), n = a && a.hash.slice(1); if (!a || !(n in STOPS)) return; e.preventDefault(); history.replaceState(null, '', a.hash); flyTo(n); });
 flights({ flyTo });
 const hint = $('.hint');
