@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import WorldInvite from '../../components/WorldInvite';
+import Assistant from '../../components/Assistant';
 import { useTheme, THEMES } from '../../context/ThemeContext';
 import { PROJECTS } from './editorialData';
 import { WORK_COMING_SOON } from '../../data/workStatus';
@@ -1096,6 +1097,24 @@ export default function EditorialTheme() {
         <p>&gt; Same Naveen, 4 more worlds.</p>
         <p>&gt; Pick one to load it.</p>
       </WorldInvite>
+
+      {/* Ready questions about Naveen */}
+      <Assistant
+        theme={THEMES.EDITORIAL}
+        title="ask about naveen"
+        launcher={<><b aria-hidden="true">&gt;_</b><span>Ask</span></>}
+        launcherLabel="Ask about Naveen"
+        isHidden={Boolean(activeCaseStudy || isCmdOpen || activeTool || isMobileNavOpen)}
+        onOpen={() => editorialAudio.playClick()}
+        onGo={(place, slug) => {
+          if (place === 'case') {
+            handleSelectCaseStudyById(slug);
+            return;
+          }
+          navigateTo(place === 'contact' ? '/contact.html' : '/about.html');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }}
+      />
 
       {/* System Toast Notification */}
       <EditorialToast toast={toast} />

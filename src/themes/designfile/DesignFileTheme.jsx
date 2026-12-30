@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import WorldInvite from '../../components/WorldInvite';
+import Assistant from '../../components/Assistant';
 import './designfile.css';
 import '../editorial/editorial.css';
 import './styles/figmaShell.css';
@@ -1162,6 +1163,17 @@ export default function DesignFileTheme() {
       >
         <p>I made this portfolio four other ways too. Want to see one?</p>
       </WorldInvite>
+
+      {/* Ready questions, answered by Naveen in a comment */}
+      <Assistant
+        theme={THEMES.DESIGNFILE}
+        voice={0}
+        title={<><img src="/assets/board/naveen-portrait.jpg" alt="" /><span>Naveen</span></>}
+        launcher={<><img src="/assets/board/naveen-portrait.jpg" alt="" draggable="false" /><span>Ask me</span></>}
+        launcherLabel="Ask Naveen a question"
+        isHidden={Boolean(flight || isEditMode || isCommandPaletteOpen || isReloadingOverlay || isMobileSheetOpen || isTopMenuOpen)}
+        onGo={(place, slug) => (place === 'case' ? handleOpenCaseStudy(slug) : handlePageChange(place))}
+      />
 
       {/* 3. Command Palette (⌘K) */}
       <CommandPalette

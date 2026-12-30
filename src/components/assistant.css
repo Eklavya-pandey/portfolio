@@ -1,0 +1,89 @@
+/* The assistant with ready questions. Shared bones first, then one skin per theme. */
+.as-launch, .as-panel { position: fixed; z-index: 690; box-sizing: border-box; }
+.as-launch { display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.as-panel { display: flex; flex-direction: column; width: 340px; max-width: calc(100vw - 24px); max-height: min(520px, calc(100dvh - 120px)); text-align: left; outline: none; user-select: text; animation: as-in .25s cubic-bezier(.2, .8, .2, 1) both; }
+.as-panel *, .as-panel *::before { box-sizing: border-box; }
+@keyframes as-in { from { opacity: 0; transform: translateY(12px); } }
+.as-panel header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.as-panel header strong { display: flex; align-items: center; gap: 8px; }
+.as-panel p { margin: 0; }
+.as-panel button, .as-panel a { margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; text-decoration: none; }
+.as-panel .as-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; }
+.as-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: 14px; padding: 12px 14px; }
+.as-log section { display: grid; gap: 8px; outline: none; }
+.as-answer { overflow-wrap: anywhere; }
+.as-actions, .as-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.as-pills { flex: none; padding: 4px 14px 14px; }
+.as-actions > *, .as-pills button { min-height: 36px; padding: 7px 12px; }
+.as-actions a { display: inline-flex; align-items: center; }
+
+/* Futuristic: a terminal prompt, bottom left because the music button sits bottom right */
+.as-launch-editorial { left: 28px; bottom: 24px; z-index: 890; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid #1A1A1A; background: #F7F7F5; color: #1A1A1A; font-size: 13px; font-weight: 700; }
+.as-launch-editorial b { color: #B23A0A; }
+.as-launch-editorial:hover, .as-launch-editorial:focus-visible { background: #1A1A1A; color: #FFFFFF; }
+.as-launch-editorial:hover b, .as-launch-editorial:focus-visible b { color: #FF8A54; }
+.as-editorial { left: 28px; bottom: 24px; z-index: 900; border: 1px solid #1A1A1A; background: #F7F7F5; color: #1A1A1A; font: 400 14px/1.5 var(--font-body, 'Chakra Petch', sans-serif); }
+.as-editorial header { padding-left: 14px; border-bottom: 1px solid #C9C9C5; }
+.as-editorial header strong { font-size: 13px; font-weight: 700; }
+.as-editorial header strong::before { content: ""; width: 9px; height: 9px; border: 1px solid #1A1A1A; background: #FF5E1F; }
+.as-editorial .as-ask { font-weight: 700; }
+.as-editorial .as-ask::before { content: "> "; color: #B23A0A; }
+.as-editorial .as-actions > *, .as-editorial .as-pills button { border: 1px solid #1A1A1A; background: #FFFFFF; font-weight: 600; }
+.as-editorial .as-actions > * { background: #FF5E1F; color: #1A1A1A; }
+.as-editorial .as-actions > *:hover, .as-editorial .as-pills button:hover { background: #1A1A1A; color: #FFFFFF; }
+.as-editorial :focus-visible, .as-launch-editorial:focus-visible { outline: 2px solid #FF5E1F; outline-offset: 2px; }
+.editorial-root[data-mode="blueprint"] :is(.as-editorial, .as-launch-editorial) { border-color: #4A4E59; background: #17181D; color: #EDEDED; }
+.editorial-root[data-mode="blueprint"] .as-editorial header { border-color: #383B44; }
+.editorial-root[data-mode="blueprint"] :is(.as-launch-editorial b, .as-editorial .as-ask::before) { color: #FF8A54; }
+.editorial-root[data-mode="blueprint"] .as-editorial .as-pills button { border-color: #4A4E59; background: #22242B; }
+.editorial-root[data-mode="blueprint"] :is(.as-launch-editorial, .as-editorial .as-pills button):hover { background: #EDEDED; color: #17181D; }
+
+/* Design File: Naveen's comment pin on the canvas */
+.as-launch-designfile { right: 264px; bottom: 24px; gap: 8px; height: 48px; padding: 4px 16px 4px 4px; border-radius: 24px 24px 24px 4px; background: #FFFFFF; color: #1E1E1E; font: 600 13px/1 Inter, system-ui, sans-serif; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 6px 18px rgba(0, 0, 0, .28); transition: transform .15s ease; }
+.as-launch-designfile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.as-launch-designfile:hover { transform: scale(1.06); }
+.as-launch-designfile:focus-visible { outline: 2px solid #0C8CE9; outline-offset: 3px; }
+.as-designfile { right: 264px; bottom: 84px; padding: 8px 0 0; border: 1px solid #444444; border-radius: 13px 13px 13px 3px; background: #2C2C2C; color: #FFFFFF; font: 400 13px/1.5 Inter, system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.df-minimized :is(.as-designfile, .as-launch-designfile) { right: 20px; }
+.as-designfile header { padding: 0 8px 0 14px; }
+.as-designfile header strong { font-weight: 600; }
+.as-designfile header img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.as-designfile .as-close { color: #B3B3B3; }
+.as-designfile .as-ask { justify-self: end; padding: 6px 10px; border-radius: 10px 10px 3px 10px; background: #0A6EBD; }
+.as-designfile .as-actions > *, .as-designfile .as-pills button { border: 1px solid #5A5A5A; border-radius: 18px; background: #383838; }
+.as-designfile .as-actions > * { border-color: #FFFFFF; background: #FFFFFF; color: #1E1E1E; font-weight: 500; }
+.as-designfile .as-pills button:hover { border-color: #0C8CE9; background: #444444; }
+.as-designfile .as-actions > *:hover { background: #E3E3E3; }
+.as-designfile :focus-visible { outline: 2px solid #0C8CE9; outline-offset: 2px; }
+
+/* Windows 98: a glass of chai on the desktop. It stays behind the windows, its note does not */
+.as-launch-windows98 { right: 20px; bottom: 48px; z-index: 20; flex-direction: column; gap: 4px; }
+.as-launch-windows98 span { padding: 3px 8px; border: 1px solid #000000; background: #FFFFE1; color: #000000; font: 12px/1.3 var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif); }
+.as-launch-windows98:hover svg { transform: translateY(-2px); }
+.as-launch-windows98:focus-visible { outline: 1px dotted #FFFFFF; outline-offset: 4px; }
+.as-windows98 { right: 12px; bottom: 42px; z-index: 8900; padding: 0 0 4px; border: 1px solid #000000; background: #FFFFE1; color: #000000; font: 13px/1.45 var(--win-font, 'W95FA', 'MS Sans Serif', Tahoma, sans-serif); animation: none; }
+.as-windows98 header { padding-left: 12px; }
+.as-windows98 .as-log { padding-top: 4px; }
+.as-windows98 .as-ask { font-weight: 700; }
+.as-windows98 .as-actions > *, .as-windows98 .as-pills button { border: 0; background: #C0C0C0; color: #000000; box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #000000, inset -2px -2px 0 #808080; }
+.as-windows98 .as-actions > *:active, .as-windows98 .as-pills button:active { box-shadow: inset 1px 1px 0 #000000, inset 2px 2px 0 #808080; }
+.as-windows98 :is(button, a):focus-visible { outline: 1px dotted #000000; outline-offset: -4px; }
+
+/* The invite to the other themes takes the same corner, so the button steps aside */
+.wi-editorial ~ .as-launch, .wi-windows98 ~ .as-launch { visibility: hidden; }
+
+@media (max-width: 1100px) {
+  .as-launch-designfile, .df-minimized .as-launch-designfile { right: 16px; bottom: 64px; }
+  .as-designfile, .df-minimized .as-designfile { right: 20px; bottom: 60px; }
+  .wi-designfile ~ .as-launch { visibility: hidden; }
+}
+@media (max-width: 600px), (max-height: 560px) {
+  .as-panel, .df-minimized .as-panel { left: 12px; right: 12px; width: auto; max-width: 480px; margin: 0 auto; }
+  .as-actions > *, .as-pills button { min-height: 44px; }
+  .as-launch-editorial { left: 16px; bottom: 16px; min-height: 44px; }
+  .as-editorial { bottom: 76px; }
+  .as-launch-windows98 { right: 14px; bottom: 84px; }
+  .as-windows98 { bottom: 40px; }
+}
+@media (max-height: 560px) { .as-panel { max-height: calc(100dvh - 60px); } .as-editorial { bottom: 12px; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .as-panel { animation: none; } .as-launch-designfile { transition: none; } }

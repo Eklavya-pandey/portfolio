@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import WorldInvite from '../../components/WorldInvite';
+import Assistant, { ChaiHelper } from '../../components/Assistant';
 import { THEMES } from '../../context/ThemeContext';
 import BiosScreen from './components/BiosScreen';
 import DesktopIcon from './components/DesktopIcon';
@@ -1442,6 +1443,16 @@ export default function Windows98Theme() {
           <b aria-hidden="true">i</b>
           <p>Windows found 4 more versions of Naveen. Which one do you want to open?</p>
         </WorldInvite>
+
+        {/* Ready questions about Naveen, answered by a glass of chai */}
+        <Assistant
+          theme={THEMES.WINDOWS98}
+          title={<><ChaiHelper size={26} /><span>Chai Assistant</span></>}
+          launcher={<><span>Ask me</span><ChaiHelper /></>}
+          launcherLabel="Ask about Naveen"
+          isHidden={!biosDone || showWelcome || isShutDownOpen || isStartMenuOpen}
+          onGo={(place, slug) => openWindow({ case: slug, experience: 'resume', contact: 'hello' }[place])}
+        />
 
         {/* Welcome Dialog */}
         <WelcomeDialog
