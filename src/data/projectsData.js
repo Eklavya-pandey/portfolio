@@ -70,7 +70,7 @@ export const CASE_STUDIES = {
       items: [
         { phase: 'Paint', detail: 'The art was made with an AI image tool from written prompts. The interface uses only IndiGo blue and white, so the paintings carry the colour.' },
         { phase: 'Direct', detail: 'At first the aircraft changed its angle in plain sight, and it looked like a trick. Now each place keeps one angle, and clouds hide the change. Day turns to night behind one of them.' },
-        { phase: 'Sound', detail: 'Engines at take-off, wind in the clouds and tyres on the runway follow the scroll. The music turns itself down for them.' },
+        { phase: 'Sound', detail: 'Music plays through the flight. When the wheels touch the runway, you hear the tyres.' },
         { phase: 'Board', detail: 'Search a route, pick a seat and see the view from its window. Then add your name and keep a boarding pass, clearly marked as a souvenir.' },
         { phase: 'Build', detail: 'Built with an AI coding assistant, in Three.js and GSAP. A second page shows IndiGo flights in the air, from open flight data.' }
       ]
