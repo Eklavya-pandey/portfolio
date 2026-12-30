@@ -5,7 +5,7 @@ import { aircraft, aircraftPaintings, FIT, GROUND } from './plane.js';
 import { col, v3, skyMaterial, delhi, cruise, leh, kochi, bombay, paintings } from './scenes.js';
 import { words } from './words.js';
 import { flights } from './search.js';
-import { hear, roomFor } from './sound.js';
+import { hear } from './sound.js';
 import { flightSounds } from './noises.js';
 
 // ---------- Settings: places of the story, in steps from 0 to TOTAL ----------
@@ -154,7 +154,7 @@ function step(now) {
   if (calm.matches) { at = to; speed = 0; } else {      // a soft spring: starts and stops gently, never swings over
     const w = 1.5 / FOLLOW, n = Math.ceil(dt / .008), h = dt / n; for (let i = 0; i < n; i++) { speed += (w * w * (to - at) - 2 * w * speed) * h; at += speed * h; } if (Math.abs(to - at) < .0002 && Math.abs(speed) < .002) { at = to; speed = 0; } time += dt; }
   veil = Math.max(0, veil - dt / .9); const k = inPlace(at); chrome(at); if (k !== told) { told = k; canvas.setAttribute('aria-label', TELL[k]); } text(at, TOTAL);
-  const inside = document.body.classList.contains('aboard'); roomFor(noises.follow(at, speed, onAir || inside, inside, dt)); if (inside) return;      // aboard: the window has its own picture
+  const inside = document.body.classList.contains('aboard'); noises.follow(at, speed, onAir && !inside); if (inside) return;      // aboard: the window has its own picture
   if (!ready || !onAir) return; if (calm.matches) { const now = `${at.toFixed(4)}`; if (now === drawnStill) return; drawnStill = now; }
   pose(at, time); R.setRenderTarget(target); R.render(scene, camera); R.setRenderTarget(null); R.render(postScene, postCam);
   // judged by the usual frame over two seconds, not by single hiccups.  A slower graphics card gets a slightly softer picture, never a blocky one, and gets the sharp one back when it copes again
