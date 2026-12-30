@@ -100,7 +100,7 @@ function InputWritr(settings) {
       if(use_label) alias = alias[code_label];
       
       // If there's a function under that alias, run it
-      if(!functions.hasOwnProperty(alias)) return;
+      if(!functions[alias]) return;
       
       history[Math.round(get_timestamp())] = [trigger, alias];
       call(functions[alias]);

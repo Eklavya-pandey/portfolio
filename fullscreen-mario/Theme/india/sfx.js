@@ -5,7 +5,11 @@
 (function() {
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   var ctx = null;
+  var SOUND_KEY = "naveen_game_sound"; // remembered between visits
   var isMuted = false;
+  try {
+    isMuted = localStorage.getItem(SOUND_KEY) === "off";
+  } catch(e) {}
   var bgmNode = null;
   var isBgmPlaying = false;
   var listeners = {};
@@ -549,28 +553,24 @@
     },
 
     toggleMute: function() {
-      isMuted = !isMuted;
-      if(isMuted) {
-        stopBgm();
-        stopLead();
-        stopSource(hitSource);
-        if(chaiAudio && !chaiAudio.paused) chaiAudio.pause();
-      } else {
-        startBgm();
-      }
+      this.setMuted(!isMuted);
       return isMuted;
     },
 
     setMuted: function(val) {
       isMuted = !!val;
+      try {
+        localStorage.setItem(SOUND_KEY, isMuted ? "off" : "on");
+      } catch(e) {}
       if(isMuted) {
         stopBgm();
         stopLead();
         stopSource(hitSource);
         if(chaiAudio && !chaiAudio.paused) chaiAudio.pause();
-      } else {
-        startBgm();
+      } else if(!window.paused) {
+        startBgm(); // while paused, the music waits for resume
       }
+      window.dispatchEvent(new Event("naveen_sound"));
     },
 
     getMuted: function() {

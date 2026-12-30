@@ -507,6 +507,13 @@ canvas {
   border: 2px solid #FFB300;
 }
 
+.hud-btn-sound {
+  min-inline-size: 104px; /* the same width for ON and OFF */
+  background: #1A0F0A;
+  color: #FFF1D0;
+  border: 2px solid #FFF1D0;
+}
+
 .hud-btn-recruiter {
   background: #B71C1C;
   color: #FFFFFF;
@@ -1167,6 +1174,7 @@ body:not(.india-can-duck) .dpad-down {
     inset: -4px;
   }
   #hud_buttons #btn_pause,
+  #hud_buttons #btn_sound,
   #hud_buttons #btn_india_map {
     left: max(4px, var(--safe-left, 0px));
   }
@@ -1178,9 +1186,15 @@ body:not(.india-can-duck) .dpad-down {
   #hud_buttons #btn_exit_portfolio {
     top: calc(max(6px, var(--safe-top, 0px)) + 48px);
   }
-  /* Takes the corner while Pause is hidden */
+  #hud_buttons #btn_sound {
+    top: calc(max(6px, var(--safe-top, 0px)) + 96px);
+  }
+  /* Both move up while Pause is hidden */
   body.india-on-title #hud_buttons #btn_india_map {
     top: max(6px, var(--safe-top, 0px));
+  }
+  body.india-on-title #hud_buttons #btn_sound {
+    top: calc(max(6px, var(--safe-top, 0px)) + 48px);
   }
   canvas {
     width: 100%;

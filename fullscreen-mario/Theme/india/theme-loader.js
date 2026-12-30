@@ -245,6 +245,7 @@
         <div id="hud_brand">NAVEEN PORTFOLIO</div>
         <div id="hud_actions">
           <button type="button" id="btn_pause" class="hud-btn hud-btn-pause" title="Pause Game (P)" aria-pressed="false">PAUSE</button>
+          <button type="button" id="btn_sound" class="hud-btn hud-btn-sound" title="Turn the sound on or off (M)">SOUND ON</button>
           <button type="button" id="btn_recruiter" class="hud-btn hud-btn-recruiter" title="Recruiter Dossier">RECRUITER DOSSIER</button>
           <button type="button" id="btn_exit_portfolio" class="hud-btn hud-btn-themes" title="Choose another theme">THEMES</button>
         </div>
@@ -340,7 +341,7 @@
             <button type="button" id="btn_close_pause" class="india-modal-close" aria-label="Resume Game">[X]</button>
           </div>
           <p class="india-dialog-body">CHAI BREAK. TAKE YOUR TIME.</p>
-          <p class="india-dialog-body india-controls-desktop">ARROWS OR WASD: MOVE<br>UP OR SPACE: JUMP<br>DOWN: ENTER A PIPE</p>
+          <p class="india-dialog-body india-controls-desktop">ARROWS OR WASD: MOVE<br>UP OR SPACE: JUMP<br>DOWN: ENTER A PIPE<br>M: SOUND ON OR OFF</p>
           <p class="india-dialog-body india-controls-touch">ARROWS: MOVE<br>A: JUMP, B: RUN<br>DOWN: ENTER A PIPE</p>
           <p class="india-credit">ENGINE BY JOSH GOLDBERG</p>
           <div class="india-btn-row">
@@ -543,6 +544,17 @@
     document.getElementById("btn_pause").addEventListener("click", function() {
       window.toggleIndiaPause();
     });
+    // The sound button and the M key share one switch, so the label always follows it
+    var soundBtn = document.getElementById("btn_sound");
+    function showSoundState() {
+      soundBtn.textContent = window.IndiaSFX && IndiaSFX.getMuted() ? "SOUND OFF" : "SOUND ON";
+    }
+    soundBtn.addEventListener("click", function(e) {
+      if(window.IndiaSFX) IndiaSFX.toggleMute();
+      if(e.detail) soundBtn.blur(); // or the next Space would press it again instead of jumping
+    });
+    window.addEventListener("naveen_sound", showSoundState);
+    showSoundState();
     document.getElementById("btn_close_pause").addEventListener("click", function() {
       closeDialog("pause_overlay", false);
     });
