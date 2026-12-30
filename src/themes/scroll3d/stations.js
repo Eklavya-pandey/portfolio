@@ -117,6 +117,18 @@ export const STATIONS = [
     didTitle: 'What is in it',
     did: ['Take off in Delhi by day, land in Mumbai at night', 'Pick a seat and see the view from its window', 'Keep a souvenir boarding pass'],
     caseSlug: 'indigo'
+  }, {
+    id: 'amul',
+    tick: '2026',
+    label: 'Amul',
+    title: 'AMUL',
+    figure: 'milkcan',
+    years: 'Just for fun',
+    role: 'Self-started concept, 2026',
+    heading: 'From one pail to your toast. You scroll, the milk runs.',
+    didTitle: 'What is in it',
+    did: ['Follow the milk from a village to breakfast', 'Red dots and painted drawings, as on Amul’s hoardings', 'Find a product and see what is in it'],
+    caseSlug: 'amul'
   }]),
   {
     id: 'contact',

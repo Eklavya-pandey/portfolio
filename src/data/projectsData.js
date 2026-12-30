@@ -224,6 +224,104 @@ export const CASE_STUDIES = {
         'Data and competitor review show where the real problems are.'
       ]
     }
+  },
+  amul: {
+    slug: 'amul',
+    title: 'Amul: follow the milk',
+    header: {
+      heroImage: '/assets/projects/amul/hero.jpg',
+      heroWebp: '/assets/projects/amul/hero.webp',
+      heroAlt: 'A drawn farmer milks her buffalo in a village, beside the words It starts with one pail',
+      heroLabel: 'First screen',
+      heroPosition: 'center top',
+      title: 'Amul: follow the milk',
+      meta: {
+        date: 'December 2026',
+        services: 'Concept, art direction, UI design',
+        client: 'None, a self-started concept',
+        deliverables: 'A working website'
+      }
+    },
+    links: [
+      { label: 'Follow the milk', href: 'https://amulmilk.vercel.app/' },
+      { label: 'See the shelf', href: 'https://amulmilk.vercel.app/products.html' }
+    ],
+    brief: {
+      label: 'BRIEF',
+      text: 'Everyone in India knows Amul’s butter. Fewer people know that farmers own the company. I wanted to tell that story in the style Amul already has: red dots, flat colour and hand-painted drawings. This is a concept made for fun. Amul did not ask for it and was not involved.'
+    },
+    challenge: {
+      label: 'CHALLENGE',
+      text: 'Show how milk from one pail becomes the butter on your toast, in one scroll.'
+    },
+    problem: {
+      label: 'WHAT I NOTICED',
+      heading: 'What I noticed on the real site',
+      items: [
+        'It opens with five sliding banners',
+        'The farmers’ story is far down the page, sorted by dates',
+        'The famous hoardings get one card, the topical of the day'
+      ]
+    },
+    audience: {
+      label: 'AUDIENCE',
+      items: [
+        'People who grew up with the Amul girl and never heard how Amul began',
+        'People who want to find a product, see what is in it and learn how to keep it',
+        'Anyone on a phone, where the same story works upright'
+      ]
+    },
+    concept: {
+      label: 'CONCEPT',
+      title: 'Follow the milk.',
+      intro: 'You scroll and the milk runs, from a village before sunrise to a breakfast table in the city. Every scene has one flat colour, like a painted hoarding.',
+      colors: ['#E2231A', '#FFC72C', '#1C8C4E', '#1B4DA1'],
+      steps: [
+        { num: 1, title: '1946, the strike:', desc: 'middlemen pay very little, so the farmers of Kaira stop selling.' },
+        { num: 2, title: 'Their own dairy:', desc: 'two villages start a union. In 1955 their butter reaches the first shop.' },
+        { num: 3, title: '1970, the milk train:', desc: 'the milk travels by night to more than 700 towns and cities.' },
+        { num: 4, title: 'This morning:', desc: 'a milkman rides past a hoarding to your street, and the butter is on your toast.' }
+      ]
+    },
+    video: null,
+    process: {
+      label: 'PROCESS',
+      heading: 'How it was made',
+      items: [
+        { phase: 'Dots', detail: 'Red dots on white are part of Amul’s branding. I used them as a tablecloth: under the toast, behind the recipes, on the shelf and in the footer.' },
+        { phase: 'Paint', detail: 'Amul’s hoardings have had their hand-painted look since 1966, and I tried to build the whole site in it. The art was made with an AI image tool. The first pictures did not look painted, so I wrote the style down and made them again.' },
+        { phase: 'Milk', detail: 'One white line runs along the ground. It goes through the pipes of the dairy, and at night it becomes the railway track.' },
+        { phase: 'Shelf', detail: 'In a hurry, you can skip the story. There are 49 real products, and their painted packs stand together on shelves. Search for one, or say what it is for, like breakfast or a cold drink. For some, like butter, milk and ghee, the pack changes with the size you choose. To buy, you go to Amul’s own shop.' },
+        { phase: 'Play', detail: 'You can write your own hoarding. Type a line in English or Hindi, see it on the board beside the Amul girl and save the picture.' },
+        { phase: 'Build', detail: 'Built with an AI coding assistant. The story is one long drawing on a canvas, and the scroll moves the camera along it.' }
+      ]
+    },
+    pagesHeading: 'Along the way',
+    pages: [
+      { src: '/assets/projects/amul/pages/strike.webp', label: 'The strike of 1946' },
+      { src: '/assets/projects/amul/pages/shop.webp', label: '1955, the butter reaches a shop' },
+      { src: '/assets/projects/amul/pages/train.webp', label: 'The milk train' },
+      { src: '/assets/projects/amul/pages/city.webp', label: 'Good moo-rning' },
+      { src: '/assets/projects/amul/pages/toast.webp', label: 'Butter on toast' },
+      { src: '/assets/projects/amul/pages/hoardings.webp', label: 'Amul’s own hoardings' },
+      { src: '/assets/projects/amul/pages/own.webp', label: 'Write your own hoarding' },
+      { src: '/assets/projects/amul/pages/rupee.webp', label: 'Where your rupee goes' },
+      { src: '/assets/projects/amul/pages/recipes.webp', label: 'Recipes on the red dots' },
+      { src: '/assets/projects/amul/pages/shelf.webp', label: 'The shelf' },
+      { src: '/assets/projects/amul/pages/product.webp', label: 'One product' }
+    ],
+    outcome: {
+      label: 'OUTCOME',
+      text: 'A working website for laptop and phone, with a scroll story, 49 products, recipes and a hoarding you can write yourself. The product facts were read on amul.com. It is a concept, so it has not been tested with shoppers.'
+    },
+    takeaways: {
+      label: 'TAKEAWAYS',
+      items: [
+        'Use what people already know. Red dots and a painted drawing say Amul before the logo does.',
+        'Stopping can tell the story too. The milk stops at the strike, because the farmers stopped selling.',
+        'A style needs rules. Once it was written down, the pictures looked like one family.'
+      ]
+    }
   }
 };
 
@@ -391,6 +489,33 @@ const ALL_PROJECTS = [
     imagePosition: 'center top',
     imageAlt: 'OneStepPrint website hero',
     caseStudyUrl: '/work/onestepprint',
+    hasCaseStudy: true,
+    cardLabel: 'VIEW CASE STUDY'
+  },
+  {
+    id: 'amul',
+    slug: 'amul',
+    name: 'Amul',
+    tag: 'CONCEPT',
+    category: 'concept',
+    categories: ['Web', 'Concept'],
+    title: 'Amul: follow the milk',
+    tagline: 'A playful concept: from one pail before sunrise to the butter on your toast.',
+    description: 'A playful concept: from one pail before sunrise to the butter on your toast.',
+    problemLine: 'You scroll and the milk runs, from a village in Gujarat to your breakfast table.',
+    metric: null,
+    stats: null,
+    role: 'Concept, art direction, UI design',
+    services: 'Concept, art direction, UI design',
+    shortRole: 'Art direction',
+    date: 'December 2026',
+    client: 'Self-started',
+    company: '',
+    cover: '/assets/projects/amul/hero.jpg',
+    image: '/assets/projects/amul/hero.webp',
+    imagePosition: 'center top',
+    imageAlt: 'A drawn farmer milks her buffalo in a village',
+    caseStudyUrl: '/work/amul',
     hasCaseStudy: true,
     cardLabel: 'VIEW CASE STUDY'
   },

@@ -9,6 +9,7 @@ import { useSound } from '../../../context/SoundContext';
 const NOTES = {
   indigo: { platform: 'Web, laptop and phone', focus: 'Scroll story, Art direction, Sound, Seat picker, Boarding pass', note: 'The only flight where you control the speed.' },
   onestepprint: { platform: 'Responsive Web', focus: 'Scroll Storytelling, CMYK Print Concept, Prototyping, Figma, Developer Build', note: 'Print, but make it scroll.' },
+  amul: { platform: 'Web, laptop and phone', focus: 'Scroll story, Art direction, Product search, Recipes', note: 'No buffalo was disturbed.' },
 };
 const FILES = PROJECTS.map((p) => ({ id: p.id, name: p.title, type: p.tag === 'CONCEPT' ? 'Concept' : 'Web', location: p.client, role: p.services, ...NOTES[p.id] }));
 

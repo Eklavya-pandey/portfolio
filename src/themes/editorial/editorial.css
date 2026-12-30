@@ -11830,3 +11830,7 @@ body[data-theme="editorial"]:has(.editorial-root[data-mode="blueprint"]) {
 
 /* Two projects fill the row instead of leaving a hole for a third */
 @media (min-width: 769px) { .editorial-project-grid.is-pair { grid-template-columns: repeat(2, 1fr); } }
+
+/* The tag under a neighbouring case study stays as wide as its word */
+.editorial-cs-nav-card .editorial-cs-nav-tag { align-self: flex-start; }
+.editorial-cs-nav-card.next-card .editorial-cs-nav-tag { align-self: flex-end; }

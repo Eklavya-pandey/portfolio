@@ -51,9 +51,9 @@
     "exp-4": { label: "NOW", title: "NEO WEALTH AND ASSET MANAGEMENT", photo: "/assets/logos/neo.webp", alt: "Neo logo", isLogo: true, body: "An AI voice-based trading app, a mutual fund portal in progress, and two internal tools: invoicing and an AI chatbot.", facts: [["ROLE", "Product Designer"], ["WHEN", "Dec 2025 to present"]] },
 
     "onestepprint": { label: "ONESTEPPRINT", title: "ONESTEPPRINT REDESIGN", photo: "/assets/projects/onestepprint/hero.webp", alt: "OneStepPrint website hero", tags: ["WEB"], body: "A single-page pamphlet site became a multi-page site where scrolling feels like watching a print job.", facts: [["CLIENT", "Viraj Patel"], ["SERVICES", "UI design and prototyping"]], caseSlug: "onestepprint" },
-    // The Work city has four blocks. The two after the finished projects keep a joke until the next case study is in
+    // The Work city has four blocks. The one after the finished projects keeps a joke until the next case study is in
     "stock-trading-app": { label: "INDIGO", title: "INDIGO, IF IT WERE AN ANIME", photo: "/assets/projects/indigo/hero.webp", alt: "A painted IndiGo aircraft on the runway", tags: ["CONCEPT", "WEB"], body: "Twenty years of the airline, told as one painted flight. You scroll and it flies. Made for fun, not for IndiGo.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], caseSlug: "indigo" },
-    "investment-modules": { label: "CHAI BREAK", title: "THE DESIGNER IS AT CHAI", pic: "picChai", body: "More case studies are on the way. Finished work only, no half plates." },
+    "investment-modules": { label: "AMUL", title: "AMUL: FOLLOW THE MILK", photo: "/assets/projects/amul/hero.webp", alt: "A drawn farmer milks her buffalo", tags: ["CONCEPT", "WEB"], body: "From one pail before sunrise to the butter on your toast. You scroll and the milk runs. Made for fun, not for Amul.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], caseSlug: "amul" },
     "design-system": { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "The next case study will hide in this block. Until then, my experience is in Jaipur." },
 
     "contact-email": { label: "EMAIL", title: "EMAIL NAVEEN", pic: "picMail", body: "naveen85pandey@gmail.com", isContact: "email" },

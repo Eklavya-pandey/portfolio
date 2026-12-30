@@ -197,6 +197,7 @@
 
 /* Projects */
 .bd-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bd-projects > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .proj { display: flex; flex-direction: column; padding: 10px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); transition: box-shadow .3s; }
 .proj:hover { box-shadow: var(--high); }
 .proj.has-case { cursor: pointer; }
@@ -218,6 +219,7 @@
 .mockup-frame .bd-browser img { height: auto; transition: none; }
 .is-onestepprint { background: #E2E2DF; }
 .is-indigo { background: #C9DDF3; }
+.is-amul { background: #F6DFA6; }
 .bd-stack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .is-investment-modules { background: #DCE8E1 !important; }
 .is-markets-overview { background: #DDE3F0 !important; }
