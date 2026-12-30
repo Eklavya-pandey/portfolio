@@ -1,6 +1,7 @@
 import React from 'react';
 import { CASE_STUDIES } from '../../../data/projectsData';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
+import { CaseShots, CaseTools } from '../../../components/CaseShots';
 import { Board } from './pages';
 import { ReadingText, Thing } from './play';
 
@@ -78,15 +79,30 @@ export function CasePage({ slug, ctx, onBack }) {
         <ol className="bd-steps">
           {c.process.items.map((s) => <li key={s.phase} data-rise><h3>{s.phase}</h3><p>{s.detail}</p></li>)}
         </ol>
+        {c.tools && <CaseTools tools={c.tools} className="bd-tools" />}
       </section>
+
+      {c.changes && (
+        <section className="bd-section">
+          <div className="bd-title" data-rise><h2>{c.changes.heading}</h2></div>
+          <div className="bd-pair bd-changes">
+            {c.changes.items.map((x, i) => <div key={x.title} className="bd-card" data-rise style={{ '--i': i % 2 }}><h3>{x.title}</h3><p>{x.text}</p></div>)}
+          </div>
+        </section>
+      )}
 
       <section className="bd-section">
         <div className="bd-title" data-rise><h2>{c.pagesHeading || 'The pages'}</h2></div>
-        <div className="bd-gallery">
-          {c.pages.map((p) => (
-            <figure key={p.src} className="bd-browser" data-rise><i aria-hidden="true" /><img src={p.src} alt={`${c.title}: ${p.label}`} loading="lazy" /></figure>
-          ))}
-        </div>
+        <CaseShots
+          className="bd-shots"
+          pages={c.pages}
+          frame={(p) => (
+            <figure>
+              <div className="bd-browser"><i aria-hidden="true" /><img src={p.src} alt={`${c.title}: ${p.label}`} loading="lazy" /></div>
+              <figcaption>{p.label}</figcaption>
+            </figure>
+          )}
+        />
       </section>
 
       <section className="bd-section">

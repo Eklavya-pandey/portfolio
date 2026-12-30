@@ -106,18 +106,6 @@ export const STATIONS = [
     did: ['AI voice-based trading app for Android and iOS', 'Mutual fund portal for the web, in progress', 'Design system across web and mobile', 'Two internal tools: invoicing, and an AI chatbot now live in the company']
   },
   ...(WORK_COMING_SOON ? [] : [{
-    id: 'indigo',
-    tick: '2026',
-    label: 'IndiGo',
-    title: 'INDIGO',
-    figure: 'aeroplane',
-    years: 'Just for fun',
-    role: 'Self-started concept, 2026',
-    heading: 'What if IndiGo were an anime? You scroll, it flies.',
-    didTitle: 'What is in it',
-    did: ['Take off in Delhi by day, land in Mumbai at night', 'Pick a seat and see the view from its window', 'Keep a souvenir boarding pass'],
-    caseSlug: 'indigo'
-  }, {
     id: 'amul',
     tick: '2026',
     label: 'Amul',
@@ -129,6 +117,18 @@ export const STATIONS = [
     didTitle: 'What is in it',
     did: ['Follow the milk from a village to breakfast', 'Red dots and painted drawings, as on Amul’s hoardings', 'Find a product and see what is in it'],
     caseSlug: 'amul'
+  }, {
+    id: 'indigo',
+    tick: '2026',
+    label: 'IndiGo',
+    title: 'INDIGO',
+    figure: 'aeroplane',
+    years: 'Just for fun',
+    role: 'Self-started concept, 2026',
+    heading: 'What if IndiGo were an anime? You scroll, it flies.',
+    didTitle: 'What is in it',
+    did: ['Take off in Delhi by day, land in Mumbai at night', 'Pick a seat and see the view from its window', 'Keep a souvenir boarding pass'],
+    caseSlug: 'indigo'
   }]),
   {
     id: 'contact',
@@ -145,6 +145,6 @@ export const STATIONS = [
 /* The other themes link here with their own addresses */
 export function stationFromPath(path) {
   const slug = path.match(/^\/work\/([\w-]+)/)?.[1];
-  const id = slug || (path.startsWith('/contact') ? 'contact' : path.startsWith('/work') ? 'onestepprint' : 'intro');
+  const id = slug || (path.startsWith('/contact') ? 'contact' : path.startsWith('/work') ? (WORK_COMING_SOON ? 'onestepprint' : 'amul') : 'intro');
   return Math.max(0, STATIONS.findIndex((s) => s.id === id));
 }

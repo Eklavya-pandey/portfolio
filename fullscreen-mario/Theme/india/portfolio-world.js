@@ -12,7 +12,7 @@
     2: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
     3: { city: "JAIPUR", title: "JAIPUR - EXPERIENCE", kind: "jaipur", keys: ["exp-1", "exp-2", "exp-3", "exp-4"] },
     4: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
-    5: { city: "DELHI", title: "DELHI - WORK", kind: "delhi", keys: ["onestepprint", "stock-trading-app", "investment-modules", "design-system"] },
+    5: { city: "DELHI", title: "DELHI - WORK", kind: "delhi", keys: ["investment-modules", "stock-trading-app", "onestepprint", "design-system"] },
     6: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
     7: { city: "GOA", title: "GOA - SECRET LAST MISSION", kind: "goa" },
     8: { city: "MATHURA", title: "MATHURA - HOME TOWN", kind: "road" },
@@ -51,7 +51,7 @@
     "exp-4": { label: "NOW", title: "NEO WEALTH AND ASSET MANAGEMENT", photo: "/assets/logos/neo.webp", alt: "Neo logo", isLogo: true, body: "An AI voice-based trading app, a mutual fund portal in progress, and two internal tools: invoicing and an AI chatbot.", facts: [["ROLE", "Product Designer"], ["WHEN", "Dec 2025 to present"]] },
 
     "onestepprint": { label: "ONESTEPPRINT", title: "ONESTEPPRINT REDESIGN", photo: "/assets/projects/onestepprint/hero.webp", alt: "OneStepPrint website hero", tags: ["WEB"], body: "A single-page pamphlet site became a multi-page site where scrolling feels like watching a print job.", facts: [["CLIENT", "Viraj Patel"], ["SERVICES", "UI design and prototyping"]], caseSlug: "onestepprint" },
-    // The Work city has four blocks. The one after the finished projects keeps a joke until the next case study is in
+    // The Work city has four blocks, newest project first (see keys above and maps.js). The one after the finished projects keeps a joke until the next case study is in
     "stock-trading-app": { label: "INDIGO", title: "INDIGO, IF IT WERE AN ANIME", photo: "/assets/projects/indigo/hero.webp", alt: "A painted IndiGo aircraft on the runway", tags: ["CONCEPT", "WEB"], body: "Twenty years of the airline, told as one painted flight. You scroll and it flies. Made for fun, not for IndiGo.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], caseSlug: "indigo" },
     "investment-modules": { label: "AMUL", title: "AMUL: FOLLOW THE MILK", photo: "/assets/projects/amul/hero.webp", alt: "A drawn farmer milks her buffalo", tags: ["CONCEPT", "WEB"], body: "From one pail before sunrise to the butter on your toast. You scroll and the milk runs. Made for fun, not for Amul.", facts: [["CLIENT", "None, self-started"], ["SERVICES", "Concept, art direction, UI design"]], caseSlug: "amul" },
     "design-system": { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "The next case study will hide in this block. Until then, my experience is in Jaipur." },
@@ -68,9 +68,9 @@
   if (window.WORK_COMING_SOON) {
     STAGE_META[5].title = "DELHI - WORK (COMING SOON)";
     ENTRANCE_PIPES[2].title = ["WORK", "COMING SOON"];
-    INFO_CONTENT["onestepprint"] = { label: "WORK?", title: "COMING SOON", pic: "picBridge", body: "The case studies are still under construction. In Delhi, that is normal." };
+    INFO_CONTENT["investment-modules"] = { label: "WORK?", title: "COMING SOON", pic: "picBridge", body: "The case studies are still under construction. In Delhi, that is normal." };
     INFO_CONTENT["stock-trading-app"] = { label: "TRAFFIC", title: "STUCK IN TRAFFIC", pic: "picWeb", body: "My projects left on time. They are now at a signal, two kilometres away." };
-    INFO_CONTENT["investment-modules"] = { label: "CHAI BREAK", title: "THE DESIGNER IS AT CHAI", pic: "picChai", body: "Finished work only, no half plates. It will be served hot." };
+    INFO_CONTENT["onestepprint"] = { label: "CHAI BREAK", title: "THE DESIGNER IS AT CHAI", pic: "picChai", body: "Finished work only, no half plates. It will be served hot." };
     INFO_CONTENT["design-system"] = { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "Real case studies will be hiding in these blocks. Until then, my experience is in Jaipur." };
   }
 
@@ -1092,12 +1092,14 @@
       ".ip-steps li{padding:14px 16px;background:#FFFFFF;border:3px solid #1C1430;font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
       ".ip-steps b{display:block;margin:0 0 6px;font-size:16px;line-height:1.35}",
       ".ip-steps li:last-child:nth-child(odd){grid-column:1/-1}",
-      ".ip-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}",
+      ".ip-shots{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}",
+      ".ip-tiles{display:grid;grid-template-columns:repeat(var(--tiles),minmax(0,1fr));gap:20px}",
+      ".ip-tiles img{aspect-ratio:16/10;object-fit:cover;object-position:center top}",
+      ".ip-case ul.ip-tools b{display:block}",
       ".ip-shots figure{margin:0}",
       ".ip-shots figcaption{margin:10px 0 0;font:15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
-      ".ip-shots figure:last-child:nth-child(odd){grid-column:1/-1}",
       "@media(max-height:500px){.is-case .ip-row{position:static}}",
-      "@media(max-width:600px){.is-case .ip-main{padding:20px 16px 28px}.is-case .ip-row{padding:12px 16px}.ip-case h2{font-size:16px}.ip-steps,.ip-shots{grid-template-columns:1fr}}"
+      "@media(max-width:600px){.is-case .ip-main{padding:20px 16px 28px}.is-case .ip-row{padding:12px 16px}.ip-case h2{font-size:16px}.ip-steps{grid-template-columns:1fr}.ip-tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.ip-tiles figure{flex:0 0 74%;scroll-snap-align:start}}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -1213,6 +1215,12 @@
     var list = function(items) { return "<ul>" + items.map(function(t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; };
     var steps = function(items) { return "<ol class='ip-steps'>" + items.map(function(s) { return "<li><b>" + esc(s[0]) + "</b>" + esc(s[1]) + "</li>"; }).join("") + "</ol>"; };
     var part = function(title, html) { return "<section><h3>" + esc(title) + "</h3>" + html + "</section>"; };
+    // The main screens large, the rest as a row of tiles
+    var shot = function(p) { return "<figure><img src='" + esc(p.src) + "' alt='' loading='lazy'><figcaption>" + esc(p.label) + "</figcaption></figure>"; };
+    var shots = function(pages) {
+      var tiles = pages.filter(function(p) { return !p.large; });
+      return "<div class='ip-shots'>" + pages.filter(function(p) { return p.large; }).map(shot).join("") + "<div class='ip-tiles' style='--tiles:" + tiles.length + "'>" + tiles.map(shot).join("") + "</div></div>";
+    };
     var h = c.header, m = h.meta;
     return "<article class='ip-case' tabindex='-1' autofocus>" +
       "<h2>" + esc(h.title) + "</h2>" +
@@ -1225,7 +1233,9 @@
       part("Who it is for", list(c.audience.items)) +
       part(c.concept.title, "<p>" + esc(c.concept.intro) + "</p>" + steps(c.concept.steps.map(function(s) { return [s.title.replace(/:$/, ""), s.desc.charAt(0).toUpperCase() + s.desc.slice(1)]; }))) +
       part(c.process.heading || "How it was made", steps(c.process.items.map(function(p) { return [p.phase, p.detail]; }))) +
-      part(c.pagesHeading || "The pages", "<div class='ip-shots'>" + c.pages.map(function(p) { return "<figure><img src='" + esc(p.src) + "' alt='' loading='lazy'><figcaption>" + esc(p.label) + "</figcaption></figure>"; }).join("") + "</div>") +
+      (c.tools ? part("Made with", "<ul class='ip-tools'>" + c.tools.map(function(t) { return "<li><b>" + esc(t.name) + "</b> " + esc(t.use) + "</li>"; }).join("") + "</ul>") : "") +
+      (c.changes ? part(c.changes.heading, steps(c.changes.items.map(function(x) { return [x.title, x.text]; }))) : "") +
+      part(c.pagesHeading || "The pages", shots(c.pages)) +
       part("How it turned out", "<p>" + esc(c.outcome.text) + "</p>") +
       part("What I took from it", list(c.takeaways.items)) +
       "</article>";

@@ -367,7 +367,15 @@
 .bd-steps li { counter-increment: s; display: grid; grid-template-columns: 60px 220px 1fr; padding: 22px 0; border-top: 1px solid var(--hair); }
 .bd-steps li::before { content: counter(s); color: var(--soft); }
 .bd-steps p { margin: 0; }
-.bd-gallery { display: grid; gap: 28px; }
+.bd-shots { --gap: 28px; }
+.bd-shots figure { margin: 0; }
+.bd-shots .bd-browser { box-shadow: 0 0 0 1px var(--hair); }
+.bd-shots figcaption { margin-top: 12px; color: var(--soft); }
+.bd-shots .case-tiles { padding-top: 1px; padding-left: 1px; }
+.bd-tools { margin-top: 12px; padding: 26px 0 0; border-top: 1px solid var(--hair); }
+.bd-tools span { color: var(--soft); }
+.bd-changes .bd-card { padding: 28px 30px; }
+.bd-changes p { margin-top: 8px; color: var(--soft); }
 
 /* A named cursor over the project cards */
 .proj { position: relative; }

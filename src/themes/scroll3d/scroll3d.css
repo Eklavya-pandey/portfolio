@@ -199,3 +199,7 @@
 
 .s3-case-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .s3-case-links a { padding: 10px 0; color: inherit; text-underline-offset: 4px; }
+
+.s3-shots { --gap: 16px; margin: 0 0 56px; }
+.s3-shots figure { margin: 0; }
+.s3-shots figcaption { margin-top: 8px; color: #A9A9A6; font-size: 14px; }

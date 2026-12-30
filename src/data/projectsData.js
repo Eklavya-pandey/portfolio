@@ -28,7 +28,7 @@ export const CASE_STUDIES = {
     ],
     brief: {
       label: 'BRIEF',
-      text: 'IndiGo’s website is made for booking, and it does that job. I wanted to play with the other side: what if the airline looked like an anime, and you flew through its twenty years by scrolling? This is a concept made for fun. IndiGo did not ask for it and was not involved.'
+      text: 'IndiGo’s website is made for booking, and it does that job. I wanted to play with the other side: what if the airline looked like an anime, and you flew through its twenty years by scrolling? It began in 2005 with an order for 100 aircraft and not one of its own, and today it is the largest airline in India. That is a good story, and I wanted people to feel it, not read a timeline. This is a concept made for fun. IndiGo did not ask for it and was not involved.'
     },
     challenge: {
       label: 'CHALLENGE',
@@ -68,23 +68,35 @@ export const CASE_STUDIES = {
       label: 'PROCESS',
       heading: 'How it was made',
       items: [
-        { phase: 'Paint', detail: 'The art was made with an AI image tool from written prompts. The interface uses only IndiGo blue and white, so the paintings carry the colour.' },
+        { phase: 'Research', detail: 'I went through the whole of IndiGo’s website and noted what a traveller needs: fares, travellers, offers, check-in and flight status. Then I collected the airline’s history, good years and bad, and cut it down to one short line for each stop.' },
+        { phase: 'Paint', detail: 'Every picture began as a written prompt, and the art was made in Google AI Studio. The aircraft took the most tries: a wrong angle, a wing that looked odd, a pink light on white paint. The interface uses only IndiGo blue and white, so the paintings carry the colour.' },
         { phase: 'Direct', detail: 'At first the aircraft changed its angle in plain sight, and it looked like a trick. Now each place keeps one angle, and clouds hide the change. Day turns to night behind one of them.' },
-        { phase: 'Sound', detail: 'Music plays through the flight. When the wheels touch the runway, you hear the tyres.' },
+        { phase: 'Sound', detail: 'Music plays through the flight. I tried more sound effects and took them out again. Only one stayed: the tyres, when the wheels touch the runway.' },
         { phase: 'Board', detail: 'Search a route, pick a seat and see the view from its window. Then add your name and keep a boarding pass, clearly marked as a souvenir.' },
-        { phase: 'Build', detail: 'Built with an AI coding assistant, in Three.js and GSAP. A second page shows IndiGo flights in the air, from open flight data.' }
+        { phase: 'Build', detail: 'I built it with Claude Code, in Three.js and GSAP. A second page shows IndiGo flights in the air right now, from open flight data.' }
       ]
     },
-    pagesHeading: 'Stops on the way',
+    tools: [
+      { name: 'Figma', use: 'Layout' },
+      { name: 'Photoshop', use: 'Picture editing' },
+      { name: 'Google AI Studio (Gemini)', use: 'Painted art, from written prompts' },
+      { name: 'Claude Code (Opus 5.6)', use: 'Code' }
+    ],
+    changes: {
+      heading: 'What I changed after seeing it',
+      items: [
+        { title: 'A button that promised too much', text: 'The sound button looked like a play button. Someone pressed it and waited for the page to play by itself. Now it only says sound on or off.' },
+        { title: 'A map nobody would find', text: 'The live flight map was far down the page. I moved it to the menu, so it is one tap away from the first screen.' },
+        { title: 'A bar with no job', text: 'A row of years stayed on the screen during the flight. I could not say what it was for, so I removed it.' },
+        { title: 'An aircraft that did not fit', text: 'On a phone, the aircraft was cut off in many scenes. They were framed again for a tall screen.' }
+      ]
+    },
+    pagesHeading: 'A look inside',
     pages: [
-      { src: '/assets/projects/indigo/pages/delhi.webp', label: 'Take-off from Delhi' },
-      { src: '/assets/projects/indigo/pages/storm.webp', label: 'The hard years' },
-      { src: '/assets/projects/indigo/pages/kochi.webp', label: 'Kochi, today' },
-      { src: '/assets/projects/indigo/pages/mumbai.webp', label: 'Night landing in Mumbai' },
+      { src: '/assets/projects/indigo/pages/live.webp', label: 'Live flight map', large: true },
       { src: '/assets/projects/indigo/pages/seat.webp', label: 'Choose your seat' },
-      { src: '/assets/projects/indigo/pages/pass.webp', label: 'A pass to keep' },
-      { src: '/assets/projects/indigo/pages/places.webp', label: 'New places to fly' },
-      { src: '/assets/projects/indigo/pages/live.webp', label: 'Live flight map' }
+      { src: '/assets/projects/indigo/pages/mumbai.webp', label: 'Night landing in Mumbai' },
+      { src: '/assets/projects/indigo/pages/pass.webp', label: 'A pass to keep' }
     ],
     outcome: {
       label: 'OUTCOME',
@@ -198,10 +210,15 @@ export const CASE_STUDIES = {
         }
       ]
     },
+    tools: [
+      { name: 'Figma', use: 'Wireframes, design and scroll prototype' },
+      { name: 'Photoshop', use: 'Picture editing' }
+    ],
     pages: [
       {
         src: '/assets/projects/onestepprint/pages/section-2.webp',
-        label: 'Homepage'
+        label: 'Homepage',
+        large: true
       },
       {
         src: '/assets/projects/onestepprint/pages/section-3.webp',
@@ -248,7 +265,7 @@ export const CASE_STUDIES = {
     ],
     brief: {
       label: 'BRIEF',
-      text: 'Everyone in India knows Amul’s butter. Fewer people know that farmers own the company. I wanted to tell that story in the style Amul already has: red dots, flat colour and hand-painted drawings. This is a concept made for fun. Amul did not ask for it and was not involved.'
+      text: 'Everyone in India knows Amul’s butter. Fewer people know that farmers own the company. It began with a strike: farmers who were paid too little for their milk stopped selling it, and then opened a dairy of their own. I wanted to tell that story in the style Amul already has: red dots, flat colour and hand-painted drawings. This is a concept made for fun. Amul did not ask for it and was not involved.'
     },
     challenge: {
       label: 'CHALLENGE',
@@ -288,27 +305,35 @@ export const CASE_STUDIES = {
       label: 'PROCESS',
       heading: 'How it was made',
       items: [
+        { phase: 'Research', detail: 'I read Amul’s website from top to bottom: the history, the products, what is in them and how to keep them. The product facts come from there.' },
         { phase: 'Dots', detail: 'Red dots on white are part of Amul’s branding. I used them as a tablecloth: under the toast, behind the recipes, on the shelf and in the footer.' },
-        { phase: 'Paint', detail: 'Amul’s hoardings have had their hand-painted look since 1966, and I tried to build the whole site in it. The art was made with an AI image tool. The first pictures did not look painted, so I wrote the style down and made them again.' },
-        { phase: 'Milk', detail: 'One white line runs along the ground. It goes through the pipes of the dairy, and at night it becomes the railway track.' },
-        { phase: 'Shelf', detail: 'In a hurry, you can skip the story. There are 49 real products, and their painted packs stand together on shelves. Search for one, or say what it is for, like breakfast or a cold drink. For some, like butter, milk and ghee, the pack changes with the size you choose. To buy, you go to Amul’s own shop.' },
+        { phase: 'Paint', detail: 'Amul’s hoardings have had their hand-painted look since 1966, and I tried to build the whole site in it. The first pictures from Google AI Studio did not look painted. So the style went into one written file, and I had them made again from it. For the packs, I showed it the real ones.' },
+        { phase: 'Shelf', detail: 'In a hurry, you can skip the story. There are 49 real products, and their painted packs stand together on shelves. Search for one, or say what it is for, like breakfast or a cold drink. To buy, you go to Amul’s own shop.' },
         { phase: 'Play', detail: 'You can write your own hoarding. Type a line in English or Hindi, see it on the board beside the Amul girl and save the picture.' },
-        { phase: 'Build', detail: 'Built with an AI coding assistant. The story is one long drawing on a canvas, and the scroll moves the camera along it.' }
+        { phase: 'Build', detail: 'I built it with Claude Code. The story is one long drawing, and the scroll moves the camera along it. A white line of milk joins the scenes: it runs through the pipes of the dairy, and at night it becomes the railway track.' }
       ]
     },
-    pagesHeading: 'Along the way',
+    tools: [
+      { name: 'Figma', use: 'Layout' },
+      { name: 'Photoshop', use: 'Picture editing' },
+      { name: 'Google AI Studio (Gemini)', use: 'Painted art, from written prompts' },
+      { name: 'Claude Code (Opus 5.6)', use: 'Code' }
+    ],
+    changes: {
+      heading: 'What I changed after seeing it',
+      items: [
+        { title: 'A farmer who was too big', text: 'In the first scene she and her buffalo filled the screen and touched the words. I made them smaller, and now the village is in the picture too.' },
+        { title: 'Three jars, one question', text: 'Three sizes of ghee stood in front of you, and it was not clear what to do with them. Now you choose a size and the pack changes.' },
+        { title: 'Pages that said too little', text: 'The product pages were too short to be useful. Now they tell you what is inside, how to keep it and what to do with it.' },
+        { title: 'A coin that became butter', text: 'The farmers’ share was a coin with a slice in it. Now it is a block of butter cut in two, and the farmers lean on the big piece.' }
+      ]
+    },
+    pagesHeading: 'A look inside',
     pages: [
+      { src: '/assets/projects/amul/pages/shelf.webp', label: 'The shelf', large: true },
       { src: '/assets/projects/amul/pages/strike.webp', label: 'The strike of 1946' },
-      { src: '/assets/projects/amul/pages/shop.webp', label: '1955, the butter reaches a shop' },
-      { src: '/assets/projects/amul/pages/train.webp', label: 'The milk train' },
-      { src: '/assets/projects/amul/pages/city.webp', label: 'Good moo-rning' },
-      { src: '/assets/projects/amul/pages/toast.webp', label: 'Butter on toast' },
-      { src: '/assets/projects/amul/pages/hoardings.webp', label: 'Amul’s own hoardings' },
-      { src: '/assets/projects/amul/pages/own.webp', label: 'Write your own hoarding' },
       { src: '/assets/projects/amul/pages/rupee.webp', label: 'Where your rupee goes' },
-      { src: '/assets/projects/amul/pages/recipes.webp', label: 'Recipes on the red dots' },
-      { src: '/assets/projects/amul/pages/shelf.webp', label: 'The shelf' },
-      { src: '/assets/projects/amul/pages/product.webp', label: 'One product' }
+      { src: '/assets/projects/amul/pages/own.webp', label: 'Write your own hoarding' }
     ],
     outcome: {
       label: 'OUTCOME',
@@ -326,6 +351,34 @@ export const CASE_STUDIES = {
 };
 
 const ALL_PROJECTS = [
+  // Newest first: every theme shows them in this order
+  {
+    id: 'amul',
+    slug: 'amul',
+    name: 'Amul',
+    tag: 'CONCEPT',
+    category: 'concept',
+    categories: ['Web', 'Concept'],
+    title: 'Amul: follow the milk',
+    tagline: 'A playful concept: from one pail before sunrise to the butter on your toast.',
+    description: 'A playful concept: from one pail before sunrise to the butter on your toast.',
+    problemLine: 'You scroll and the milk runs, from a village in Gujarat to your breakfast table.',
+    metric: null,
+    stats: null,
+    role: 'Concept, art direction, UI design',
+    services: 'Concept, art direction, UI design',
+    shortRole: 'Art direction',
+    date: 'December 2026',
+    client: 'Self-started',
+    company: '',
+    cover: '/assets/projects/amul/hero.jpg',
+    image: '/assets/projects/amul/hero.webp',
+    imagePosition: 'center top',
+    imageAlt: 'A drawn farmer milks her buffalo in a village',
+    caseStudyUrl: '/work/amul',
+    hasCaseStudy: true,
+    cardLabel: 'VIEW CASE STUDY'
+  },
   {
     id: 'indigo',
     slug: 'indigo',
@@ -350,6 +403,32 @@ const ALL_PROJECTS = [
     imagePosition: 'center top',
     imageAlt: 'A painted IndiGo aircraft on the runway in Delhi',
     caseStudyUrl: '/work/indigo',
+    hasCaseStudy: true,
+    cardLabel: 'VIEW CASE STUDY'
+  },
+  {
+    id: 'onestepprint',
+    slug: 'onestepprint',
+    name: 'OneStepPrint',
+    tag: 'WEB',
+    category: 'web',
+    categories: ['Web'],
+    title: 'OneStepPrint website redesign',
+    tagline: 'Scroll-led storytelling site for an online printing business.',
+    description: 'Scroll-led storytelling site for an online printing business.',
+    problemLine: 'A single-page pamphlet site needed to become a multi-page, immersive experience.',
+    metric: null, // No metric chip, number or stat
+    stats: null,
+    role: 'UI design and prototyping',
+    services: 'UI design and prototyping',
+    date: '3 August 2023',
+    client: 'Viraj Patel',
+    company: '', // Hide company row everywhere
+    cover: '/assets/projects/onestepprint/hero.jpg',
+    image: '/assets/projects/onestepprint/hero.jpg',
+    imagePosition: 'center top',
+    imageAlt: 'OneStepPrint website hero',
+    caseStudyUrl: '/work/onestepprint',
     hasCaseStudy: true,
     cardLabel: 'VIEW CASE STUDY'
   },
@@ -465,59 +544,6 @@ const ALL_PROJECTS = [
     caseStudyUrl: null,
     hasCaseStudy: false,
     cardLabel: null
-  },
-  {
-    id: 'onestepprint',
-    slug: 'onestepprint',
-    name: 'OneStepPrint',
-    tag: 'WEB',
-    category: 'web',
-    categories: ['Web'],
-    title: 'OneStepPrint website redesign',
-    tagline: 'Scroll-led storytelling site for an online printing business.',
-    description: 'Scroll-led storytelling site for an online printing business.',
-    problemLine: 'A single-page pamphlet site needed to become a multi-page, immersive experience.',
-    metric: null, // No metric chip, number or stat
-    stats: null,
-    role: 'UI design and prototyping',
-    services: 'UI design and prototyping',
-    date: '3 August 2023',
-    client: 'Viraj Patel',
-    company: '', // Hide company row everywhere
-    cover: '/assets/projects/onestepprint/hero.jpg',
-    image: '/assets/projects/onestepprint/hero.jpg',
-    imagePosition: 'center top',
-    imageAlt: 'OneStepPrint website hero',
-    caseStudyUrl: '/work/onestepprint',
-    hasCaseStudy: true,
-    cardLabel: 'VIEW CASE STUDY'
-  },
-  {
-    id: 'amul',
-    slug: 'amul',
-    name: 'Amul',
-    tag: 'CONCEPT',
-    category: 'concept',
-    categories: ['Web', 'Concept'],
-    title: 'Amul: follow the milk',
-    tagline: 'A playful concept: from one pail before sunrise to the butter on your toast.',
-    description: 'A playful concept: from one pail before sunrise to the butter on your toast.',
-    problemLine: 'You scroll and the milk runs, from a village in Gujarat to your breakfast table.',
-    metric: null,
-    stats: null,
-    role: 'Concept, art direction, UI design',
-    services: 'Concept, art direction, UI design',
-    shortRole: 'Art direction',
-    date: 'December 2026',
-    client: 'Self-started',
-    company: '',
-    cover: '/assets/projects/amul/hero.jpg',
-    image: '/assets/projects/amul/hero.webp',
-    imagePosition: 'center top',
-    imageAlt: 'A drawn farmer milks her buffalo in a village',
-    caseStudyUrl: '/work/amul',
-    hasCaseStudy: true,
-    cardLabel: 'VIEW CASE STUDY'
   },
   {
     id: 'pigeon-edu',

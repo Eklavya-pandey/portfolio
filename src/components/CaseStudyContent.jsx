@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CASE_STUDIES, PROJECTS, getProjectBySlug } from '../data/projectsData';
+import { CaseShots, CaseTools } from './CaseShots';
 
 /**
  * Universal Fixed Case Study Component
@@ -322,6 +323,26 @@ export default function CaseStudyContent({
                 </div>
               ))}
             </div>
+            {data.tools && <CaseTools tools={data.tools} className="editorial-cs-tools" />}
+          </section>
+        )}
+
+        {data.changes && (
+          <section className="editorial-cs-section">
+            <div className="editorial-cs-section-label">
+              <span className="editorial-cs-num">0{edSectionCount++}</span>
+              <h2 className="editorial-cs-section-heading">{data.changes.heading}</h2>
+            </div>
+            <div className="editorial-cs-deliverables-grid is-pairs">
+              {data.changes.items.map((item) => (
+                <div key={item.title} className="editorial-cs-deliverable-item">
+                  <div className="editorial-cs-deliverable-content">
+                    <strong className="editorial-cs-deliverable-phase">{item.title}</strong>
+                    <span className="editorial-cs-deliverable-text">{item.text}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 
@@ -333,26 +354,17 @@ export default function CaseStudyContent({
               <h2 className="editorial-cs-section-heading">{data.pagesHeading || 'Production Pages & Design Showcase'}</h2>
             </div>
 
-            <div className="editorial-cs-pages-grid">
-              {data.pages.map((page, idx) => {
-                const label = page.label || `Page ${idx + 1}`;
-                return (
-                  <div key={idx} className="editorial-cs-page-card">
-                    <div className="editorial-cs-page-banner">
-                      <span className="editorial-cs-page-banner-label">{label}</span>
-                    </div>
-                    <img
-                      src={page.src}
-                      alt={label}
-                      loading="lazy"
-                      width="1200"
-                      height="675"
-                      className="editorial-cs-page-img"
-                    />
+            <CaseShots
+              pages={data.pages}
+              frame={(page) => (
+                <div className="editorial-cs-page-card">
+                  <div className="editorial-cs-page-banner">
+                    <span className="editorial-cs-page-banner-label">{page.label}</span>
                   </div>
-                );
-              })}
-            </div>
+                  <img src={page.src} alt={page.label} loading="lazy" width="1600" height="1000" className="editorial-cs-page-img" />
+                </div>
+              )}
+            />
           </section>
         )}
 
@@ -856,6 +868,23 @@ export default function CaseStudyContent({
                 </div>
               ))}
             </div>
+            {data.tools && <CaseTools tools={data.tools} className="is-win98" />}
+          </fieldset>
+        )}
+
+        {data.changes && (
+          <fieldset style={{ border: '2px groove #C0C0C0', padding: '16px', margin: 0 }}>
+            <legend style={{ fontSize: '12px', fontWeight: 'bold', color: '#000080', padding: '0 6px' }}>
+              03 // {data.changes.heading.toUpperCase()}
+            </legend>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(min(100%, 230px), 34%), 1fr))', gap: '10px' }}>
+              {data.changes.items.map((item) => (
+                <div key={item.title} style={{ background: '#FFFFE1', border: '1px solid #808080', padding: '10px' }}>
+                  <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px' }}>{item.title}</div>
+                  <div style={{ fontSize: '12px', lineHeight: '16px', color: '#333' }}>{item.text}</div>
+                </div>
+              ))}
+            </div>
           </fieldset>
         )}
 
@@ -876,44 +905,19 @@ export default function CaseStudyContent({
                 padding: '0 6px'
               }}
             >
-              03 // {(data.pagesHeading || 'Production pages & design showcase').toUpperCase()}
+              {data.changes ? '04' : '03'} // {(data.pagesHeading || 'Production pages & design showcase').toUpperCase()}
             </legend>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {data.pages.map((page, idx) => {
-                const label = page.label || `Page ${idx + 1}`;
-                return (
-                  <div
-                    key={idx}
-                    style={{
-                      boxShadow: '1px 1px 0px 1px rgba(0, 0, 0, 0.40) inset, -1px -1px 0px white inset',
-                      background: '#DFDFDF',
-                      padding: '3px'
-                    }}
-                  >
-                    <div
-                      style={{
-                        background: '#000080',
-                        color: '#FFFFFF',
-                        padding: '3px 8px',
-                        fontSize: '12px',
-                        fontWeight: 'bold',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        marginBottom: '3px'
-                      }}
-                    >
-                      <span>{label}</span>
-                    </div>
-                    <img
-                      src={page.src}
-                      alt={label}
-                      style={{ width: '100%', display: 'block' }}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+            <CaseShots
+              className="is-win98"
+              pages={data.pages}
+              frame={(page) => (
+                <div style={{ boxShadow: '1px 1px 0px 1px rgba(0, 0, 0, 0.40) inset, -1px -1px 0px white inset', background: '#DFDFDF', padding: '3px' }}>
+                  <div style={{ background: '#000080', color: '#FFFFFF', padding: '3px 8px', fontSize: '12px', fontWeight: 'bold', marginBottom: '3px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{page.label}</div>
+                  <img src={page.src} alt={page.label} loading="lazy" />
+                </div>
+              )}
+            />
           </fieldset>
         )}
 
@@ -934,7 +938,7 @@ export default function CaseStudyContent({
                 padding: '0 6px'
               }}
             >
-              04 // OUTCOME &amp; KEY TAKEAWAYS
+              {data.changes ? '05' : '04'} // OUTCOME &amp; KEY TAKEAWAYS
             </legend>
 
             {data.outcome && (

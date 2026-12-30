@@ -332,7 +332,7 @@ export function WorkPage({ ctx, filter, setFilter }) {
           </span>
           Selected work
         </h1>
-        <p id="work-intro" className={ctx.cls('work-intro', 'bd-tag')} onClick={(e) => ctx.act('work-intro', e)}>Three to start with: a client website, and two concepts made for fun. More are on the way.</p>
+        <p id="work-intro" className={ctx.cls('work-intro', 'bd-tag')} onClick={(e) => ctx.act('work-intro', e)}>Three to start with: two concepts made for fun, and a client website. More are on the way.</p>
         {WORK_FILTERS.length > 1 && <>
         <div id="work-filters" className={ctx.cls('work-filters', 'filter-row')} role="group" aria-label="Filter projects">
           {WORK_FILTERS.map(([id, label]) => (

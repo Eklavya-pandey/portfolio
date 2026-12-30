@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { CASE_STUDIES } from '../../data/projectsData';
+import { CaseShots, CaseTools } from '../../components/CaseShots';
 
 /** A case study that slides over the room, so the visitor never loses their place. */
 export default function CasePanel({ slug, onClose }) {
@@ -12,7 +13,7 @@ export default function CasePanel({ slug, onClose }) {
   }, []);
 
   if (!c) return null;
-  const { header, links, brief, challenge, problem, audience, concept, process, pages, outcome, takeaways } = c;
+  const { header, links, brief, challenge, problem, audience, concept, process, tools, changes, pages, outcome, takeaways } = c;
   const close = () => {
     ref.current.classList.add('is-leaving');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,15 +73,24 @@ export default function CasePanel({ slug, onClose }) {
             </ol>
           </div>
         </section>
-        {pages.map((page) => (
-          <img key={page.src} src={page.src} alt={`${header.title}: ${page.label}`} loading="lazy" />
-        ))}
+        <CaseShots
+          className="s3-shots"
+          pages={pages}
+          frame={(page) => <figure><img src={page.src} alt={`${header.title}: ${page.label}`} loading="lazy" /><figcaption>{page.label}</figcaption></figure>}
+        />
         <section>
           <h3>Process</h3>
           <ul className="s3-case-steps">
             {process.items.map((p) => <li key={p.phase}><b>{p.phase}</b><span>{p.detail}</span></li>)}
           </ul>
         </section>
+        {tools && <section><h3>Made with</h3><CaseTools tools={tools} /></section>}
+        {changes && (
+          <section>
+            <h3>{changes.heading}</h3>
+            <ul>{changes.items.map((x) => <li key={x.title}><b>{x.title}</b><span>{x.text}</span></li>)}</ul>
+          </section>
+        )}
         <section>
           <h3>Outcome</h3>
           <div>

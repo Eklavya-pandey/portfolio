@@ -314,7 +314,7 @@ function resetMapsManager() {
         // Built from the street of the original 2-1
         {"location":5},
         {"macro":"Floor","width":736},
-        {"thing":"Block","x":72,"y":32,"infoKey":"onestepprint"},
+        {"thing":"Block","x":72,"y":32,"infoKey":"investment-modules"},
         {"thing":"Brick","x":120,"y":32},
         {"thing":"Brick","x":128,"y":32,"contents":"Mushroom"},
         {"thing":"Brick","x":136,"y":32},
@@ -341,7 +341,7 @@ function resetMapsManager() {
         {"thing":"Koopa","x":440,"y":44},
         {"thing":"Goomba","x":472,"y":8},
         {"thing":"Goomba","x":484,"y":8},
-        {"thing":"Block","x":512,"y":32,"infoKey":"investment-modules"},
+        {"thing":"Block","x":512,"y":32,"infoKey":"onestepprint"},
         {"thing":"Koopa","x":528,"y":12},
         {"macro":"Fill","thing":"Goomba","x":544,"y":8,"xnum":3,"xwidth":12},
         {"thing":"Brick","x":544,"y":32},

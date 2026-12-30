@@ -1,0 +1,16 @@
+.case-shots { --gap: 20px; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.case-tiles { display: grid; grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); gap: var(--gap); }
+.case-shots .case-large img { display: block; width: 100%; height: auto; margin: 0; }
+.case-shots .case-tile img { display: block; width: 100%; height: auto; margin: 0; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+
+/* Narrow: a row to swipe, with the edge of the next one in sight */
+@container (max-width: 560px) {
+  .case-tiles { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .case-tile { flex: 0 0 74%; scroll-snap-align: start; }
+}
+
+.case-tools { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 0; padding: 0; list-style: none; }
+.case-tools li { display: grid; gap: 2px; margin: 0; }
+
+.case-shots.is-win98 { --gap: 14px; }
+.case-tools.is-win98 { margin-top: 14px; font-size: 12px; }
