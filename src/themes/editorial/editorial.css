@@ -5240,12 +5240,11 @@
   overflow: hidden;
 }
 
-.editorial-cs-video {
-  width: 100%;
-  max-height: 640px;
-  object-fit: contain;
-  background: #000000;
-  display: block;
+.editorial-cs-video-frame figcaption {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-top: 1.5px solid #1A1A1A;
 }
 
 /* Deliverable Content */

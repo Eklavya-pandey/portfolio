@@ -1,9 +1,52 @@
 /* One stop on the scroll per entry. Dark and light rooms take turns. */
 import { WORK_COMING_SOON } from '../../data/workStatus';
+import { PROJECTS } from '../../data/projectsData';
 
 export const EMAIL = 'naveen85pandey@gmail.com';
 
-export const STATIONS = [
+/* What a project shows on its stop in Work. Projects can also carry their own `stop`. */
+const STOPS = {
+  amul: {
+    title: 'AMUL',
+    figure: 'milkcan',
+    heading: 'From one pail to your toast. You scroll, the milk runs.',
+    did: ['Follow the milk from a village to breakfast', 'Red dots and painted drawings, as on Amul’s hoardings', 'Find a product and see what is in it']
+  },
+  indigo: {
+    title: 'INDIGO',
+    figure: 'aeroplane',
+    heading: 'What if IndiGo were an anime? You scroll, it flies.',
+    did: ['Take off in Delhi by day, land in Mumbai at night', 'Pick a seat and see the view from its window', 'Keep a souvenir boarding pass']
+  },
+  onestepprint: {
+    title: 'ONESTEPPRINT',
+    figure: 'printer',
+    heading: 'A printing website that scrolls like a print job.',
+    did: ['One page became a multi-page site', 'Four CMYK dots carry the story', 'Built together with the developer']
+  }
+};
+
+/* The Work section: one stop per case study, newest first */
+const WORK = WORK_COMING_SOON ? [] : PROJECTS.map((p) => {
+  const stop = p.stop || STOPS[p.slug] || {};
+  const year = p.date.match(/\d{4}/)?.[0] || p.date;
+  return {
+    id: p.slug,
+    tick: year,
+    label: p.name,
+    title: stop.title || p.name.toUpperCase(),
+    figure: stop.figure || 'desk',
+    years: year,
+    role: p.tag === 'CONCEPT' ? 'Self-started concept' : `Client work, ${p.services}`,
+    heading: stop.heading || p.tagline,
+    didTitle: 'What is in it',
+    did: stop.did,
+    caseSlug: p.slug
+  };
+});
+
+/* The timeline: the career, in order */
+const TIMELINE = [
   {
     id: 'intro',
     tick: 'Hi',
@@ -48,29 +91,6 @@ export const STATIONS = [
     heading: 'A digital marketing agency. Five clients, one megaphone, no shouting.',
     did: ['Web design for 5 clients', '100% approval at first launch', 'Responsive design, prototyping and developer handoff']
   },
-  WORK_COMING_SOON ? {
-    id: 'onestepprint',
-    tick: 'Soon',
-    label: 'Work',
-    title: 'COMING SOON',
-    figure: 'printer',
-    years: 'Coming soon',
-    role: 'Case studies',
-    heading: 'The case studies are still printing. Please do not open the tray.',
-    text: 'I would rather show you finished work than half of it. Meanwhile, the next stops are real.'
-  } : {
-    id: 'onestepprint',
-    tick: 'Case',
-    label: 'OneStepPrint',
-    title: 'ONESTEPPRINT',
-    figure: 'printer',
-    years: 'Case study',
-    role: 'UI design and prototyping, 2023',
-    heading: 'A printing website that scrolls like a print job.',
-    didTitle: 'What happened',
-    did: ['One page became a multi-page site', 'Four CMYK dots carry the story', 'Built together with the developer'],
-    caseSlug: 'onestepprint'
-  },
   {
     id: 'bp',
     tick: '2024–25',
@@ -105,31 +125,29 @@ export const STATIONS = [
     heading: 'A trading app you can talk to. It even listens.',
     did: ['AI voice-based trading app for Android and iOS', 'Mutual fund portal for the web, in progress', 'Design system across web and mobile', 'Two internal tools: invoicing, and an AI chatbot now live in the company']
   },
-  ...(WORK_COMING_SOON ? [] : [{
-    id: 'amul',
-    tick: '2026',
-    label: 'Amul',
-    title: 'AMUL',
-    figure: 'milkcan',
-    years: 'Just for fun',
-    role: 'Self-started concept, 2026',
-    heading: 'From one pail to your toast. You scroll, the milk runs.',
-    didTitle: 'What is in it',
-    did: ['Follow the milk from a village to breakfast', 'Red dots and painted drawings, as on Amul’s hoardings', 'Find a product and see what is in it'],
-    caseSlug: 'amul'
-  }, {
-    id: 'indigo',
-    tick: '2026',
-    label: 'IndiGo',
-    title: 'INDIGO',
-    figure: 'aeroplane',
-    years: 'Just for fun',
-    role: 'Self-started concept, 2026',
-    heading: 'What if IndiGo were an anime? You scroll, it flies.',
-    didTitle: 'What is in it',
-    did: ['Take off in Delhi by day, land in Mumbai at night', 'Pick a seat and see the view from its window', 'Keep a souvenir boarding pass'],
-    caseSlug: 'indigo'
-  }]),
+  WORK_COMING_SOON ? {
+    id: 'work',
+    tick: 'Soon',
+    label: 'Work',
+    title: 'COMING SOON',
+    figure: 'printer',
+    years: 'Coming soon',
+    role: 'Case studies',
+    heading: 'The case studies are still printing. Please do not open the tray.',
+    text: 'I would rather show you finished work than half of it. Meanwhile, the next stop is real.'
+  } : {
+    id: 'work',
+    tick: 'Work',
+    label: 'Case studies',
+    title: 'WORK',
+    figure: 'gallery',
+    years: 'The work',
+    role: `${WORK.length} case studies`,
+    heading: 'The projects have a room of their own. Mind the step.',
+    didTitle: 'What is inside',
+    did: ['Websites and apps for real clients', 'Concepts I made for myself'],
+    opensWork: true
+  },
   {
     id: 'contact',
     tick: 'Now',
@@ -142,9 +160,32 @@ export const STATIONS = [
   }
 ].map((s, i) => ({ ...s, light: i % 2 === 1 && s.figure !== 'portrait' })); // the photo is made of light, so it needs the dark
 
+/* The scene knows one row of stops: first the timeline, then Work */
+export const STATIONS = [...TIMELINE, ...WORK.map((s, i) => ({ ...s, inWork: true, light: i % 2 === 1 }))];
+export const GATE = TIMELINE.findIndex((s) => s.id === 'work');
+export const CONTACT = TIMELINE.length - 1;
+export const FIRST_WORK = WORK.length ? TIMELINE.length : GATE;
+export const LAST = STATIONS.length - 1;
+
+/* One step on. Work is a side room: both of its ends lead back to the timeline. */
+export function stepFrom(index, dir) {
+  if (!STATIONS[index].inWork) return Math.min(CONTACT, Math.max(0, index + dir));
+  if (index === FIRST_WORK && dir < 0) return GATE;
+  if (index === LAST && dir > 0) return CONTACT;
+  return index + dir;
+}
+
 /* The other themes link here with their own addresses */
 export function stationFromPath(path) {
   const slug = path.match(/^\/work\/([\w-]+)/)?.[1];
-  const id = slug || (path.startsWith('/contact') ? 'contact' : path.startsWith('/work') ? (WORK_COMING_SOON ? 'onestepprint' : 'amul') : 'intro');
-  return Math.max(0, STATIONS.findIndex((s) => s.id === id));
+  const found = slug ? STATIONS.findIndex((s) => s.caseSlug === slug) : -1;
+  if (found >= 0) return found;
+  if (path.startsWith('/contact')) return CONTACT;
+  return path.startsWith('/work') ? FIRST_WORK : 0;
+}
+
+/* The case study an address opens, if there is one */
+export function caseFromPath(path) {
+  const slug = path.match(/^\/work\/([\w-]+)/)?.[1];
+  return STATIONS.some((s) => slug && s.caseSlug === slug) ? slug : null;
 }

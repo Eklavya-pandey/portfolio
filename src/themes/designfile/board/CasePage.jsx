@@ -1,7 +1,7 @@
 import React from 'react';
 import { CASE_STUDIES } from '../../../data/projectsData';
 import { WORK_COMING_SOON } from '../../../data/workStatus';
-import { CaseShots, CaseTools } from '../../../components/CaseShots';
+import { CaseShots, CaseTools, CaseVideo } from '../../../components/CaseShots';
 import { Board } from './pages';
 import { ReadingText, Thing } from './play';
 
@@ -46,6 +46,8 @@ export function CasePage({ slug, ctx, onBack }) {
         <h2>The brief</h2>
         <ReadingText>{c.brief.text}</ReadingText>
       </section>
+
+      {c.video && <section className="bd-section"><CaseVideo video={c.video} title={c.header.title} className="bd-video" /></section>}
 
       <section className="bd-section bd-pair">
         <div className="bd-card" data-rise>

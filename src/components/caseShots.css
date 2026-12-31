@@ -14,3 +14,9 @@
 
 .case-shots.is-win98 { --gap: 14px; }
 .case-tools.is-win98 { margin-top: 14px; font-size: 12px; }
+
+.case-video { margin: 0; }
+.case-video video { display: block; width: 100%; height: auto; background: #000; }
+.case-video figcaption { margin-top: 10px; }
+.case-video.is-win98 { margin-bottom: 16px; font-size: 12px; }
+.case-video.is-win98 figcaption { margin-top: 6px; }

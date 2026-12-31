@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { CASE_STUDIES } from '../../data/projectsData';
-import { CaseShots, CaseTools } from '../../components/CaseShots';
+import { CaseShots, CaseTools, CaseVideo } from '../../components/CaseShots';
 
 /** A case study that slides over the room, so the visitor never loses their place. */
 export default function CasePanel({ slug, onClose }) {
@@ -13,7 +13,7 @@ export default function CasePanel({ slug, onClose }) {
   }, []);
 
   if (!c) return null;
-  const { header, links, brief, challenge, problem, audience, concept, process, tools, changes, pages, outcome, takeaways } = c;
+  const { header, links, brief, video, challenge, problem, audience, concept, process, tools, changes, pages, outcome, takeaways } = c;
   const close = () => {
     ref.current.classList.add('is-leaving');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,6 +48,7 @@ export default function CasePanel({ slug, onClose }) {
         </dl>
         <p className="s3-case-lead">{brief.text}</p>
         {links && <p className="s3-case-links">{links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>}
+        <CaseVideo video={video} title={header.title} className="s3-case-video" />
         <section>
           <h3>{problem.heading || 'Challenge'}</h3>
           <div>

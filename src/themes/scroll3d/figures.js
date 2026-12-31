@@ -58,7 +58,8 @@ export function createFigures(count) {
   ahead.onmessage = ({ data }) => waiting.get(data.name)?.(data);
   now.onmessage = ahead.onmessage;
   return {
-    get(name, night, early) {
+    get(figure, night, early) {
+      const name = figure === 'portrait' ? figure : `${figure}-${night ? 'night' : 'day'}`; // shaded for its room
       if (!made.has(name)) {
         made.set(
           name,
@@ -66,7 +67,7 @@ export function createFigures(count) {
             ? loadPortrait(count)
             : new Promise((resolve) => {
                 waiting.set(name, resolve);
-                (early ? ahead : now).postMessage({ name, count, night });
+                (early ? ahead : now).postMessage({ name, figure, count, night });
               })
         );
       }

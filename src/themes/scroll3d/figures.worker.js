@@ -484,10 +484,235 @@ const FIGURES = {
       ball(on(0, 0.33, 0.09), [0.1, 0.1, 0.02], tilt, { ink: 0.95, dense: 1.5 }),
       ...bars
     ];
+  },
+
+  /* The way into Work: three pictures on easels */
+  gallery: () => [[-1.12, 0.9, 0.42, 0.32, 0], [0, 1.28, 0.56, 0.42, 1], [1.12, 0.9, 0.42, 0.32, 2]].flatMap(([x, y, w, h, n]) => {
+    const z = n === 1 ? -0.2 : 0.15;
+    const line = { ink: 0.95, dense: 1.6 };
+    const art = [
+      [ball([x + 0.02, y - 0.02, z + 0.06], [0.2, 0.2, 0.03], null, { hot: 1, ink: 0.7 }), box([x, y - 0.24, z + 0.06], [0.34, 0.014, 0.01], null, line)],
+      [
+        box([x, y + 0.29, z + 0.06], [0.46, 0.035, 0.01], null, { hot: 1, ink: 0.9 }),
+        box([x - 0.23, y - 0.06, z + 0.06], [0.2, 0.22, 0.01], null, { ink: 0.55 }),
+        ...[0.1, -0.02, -0.14].map((d, i) => box([x + 0.24, y + d, z + 0.06], [0.2 - i * 0.04, 0.02, 0.01], null, line))
+      ],
+      [0.1, 0.18, 0.13, 0.26].map((b, i) => box([x - 0.24 + i * 0.16, y - 0.2 + b, z + 0.06], [0.05, b, 0.01], null, { hot: i === 3 ? 1 : 0, ink: 0.85 }))
+    ][n];
+    return [
+      box([x, y, z], [w, h, 0.03], null, { ink: 0.02, shade: 0.1 }),
+      ...[-1, 1].flatMap((s) => [
+        box([x, y + s * h, z + 0.02], [w + 0.05, 0.04, 0.05], null, { ink: 0.85 }),
+        box([x + s * w, y, z + 0.02], [0.04, h, 0.05], null, { ink: 0.85 }),
+        bar(x + s * 0.08, y + h + 0.16, x + s * (w * 0.85), 0.02, 0.026, z - 0.12, { ink: 0.7 })
+      ]),
+      box([x, y - h - 0.07, z + 0.09], [w * 0.8, 0.025, 0.06], null, { ink: 0.6 }),
+      ...art
+    ];
+  }),
+
+  /* Better Life: a watch with a heart that beats inside a ring that fills */
+  watch: () => {
+    const beat = { act: [NOD, 0.4, 1.3] };
+    const red = { hot: RED, ink: 0.95, shade: 0.1, soft: true, dense: 1.6, ...beat };
+    return [
+      ...[-1, 1].flatMap((s) => [0, 1, 2, 3, 4].map((i) => box([0, 1.25 + s * (0.72 + i * 0.105), -0.05 - i * i * 0.028], [0.36 - i * 0.022, 0.058, 0.035], [s * i * -0.12, 0, 0], { ink: 0.3, shade: 0.6 }))),
+      box([0, 1.25, 0], [0.66, 0.68, 0.13], null, { ink: 0.35, shade: 0.7 }),
+      box([0, 1.25, 0.15], [0.59, 0.61, 0.02], null, { ink: 0.02, shade: 0.06 }),
+      cyl([0.71, 1.4, 0], [0.06, 0.09, 0.07], null, { hot: 1, ink: 0.8 }),
+      ...arc(0, 1.25, 0.44, 0.44, 0, Math.PI * 2, 34, 0.012, 0.18, { ink: 0.8, dense: 1.6 }),
+      ...arc(0, 1.25, 0.44, 0.44, Math.PI / 2, -Math.PI, 28, 0.045, 0.2, { hot: 1, ink: 0.95, soft: true }),
+      ...[-1, 1].map((s) => ball([s * 0.085, 1.3, 0.21], [0.11, 0.11, 0.03], null, red)),
+      box([0, 1.21, 0.21], [0.112, 0.112, 0.022], [0, 0, Math.PI / 4], red),
+      // the pulse runs out of the watch on both sides
+      ...[[-1.6, 1.25, -1.28, 1.25], [-1.28, 1.25, -1.18, 1.5], [-1.18, 1.5, -1.05, 0.98], [-1.05, 0.98, -0.96, 1.25], [-0.96, 1.25, -0.82, 1.25], [0.86, 1.25, 1.0, 1.25], [1.0, 1.25, 1.1, 1.62], [1.1, 1.62, 1.24, 0.9], [1.24, 0.9, 1.33, 1.25], [1.33, 1.25, 1.62, 1.25]].map(([a, b, c, d]) => bar(a, b, c, d, 0.024, 0, { hot: 1, ink: 1, dense: 1.5 }))
+    ];
+  },
+
+  /* Roomantique: a Dhokra camel, wound from thin metal wire */
+  camel: () => {
+    const wire = { ink: 0.12, shade: 0.75, stripes: 60 };
+    const nod = { act: [NOD, 1.4, 1.9] };
+    const leg = (x, z) => [
+      ball([x, 0.72, z], [0.12, 0.3, 0.12], null, { ...wire, stripes: 22 }),
+      cyl([x, 0.33, z], [0.06, 0.3, 0.06], null, { ...wire, stripes: 22 }),
+      ball([x + 0.03, 0.05, z], [0.12, 0.06, 0.1], null, { ink: 0.75 }),
+      cyl([x, 0.2, z], [0.075, 0.025, 0.075], null, { hot: 1, ink: 0.9 })
+    ];
+    return [
+      ball([-0.15, 1.08, 0], [0.74, 0.34, 0.32], null, { ...wire, stripes: 17 }),
+      ball([-0.2, 1.42, 0], [0.3, 0.36, 0.24], null, { ...wire, stripes: 14 }),
+      // the blanket and its bells
+      box([-0.2, 1.2, 0.31], [0.28, 0.22, 0.02], null, { hot: 1, ink: 0.45 }),
+      ...[-0.2, 0, 0.2].map((d) => ball([-0.2 + d, 0.93, 0.36], [0.045, 0.055, 0.045], null, { hot: 1, ink: 0.9 })),
+      ...arc(-0.2, 1.2, 0.12, 0.12, 0, 6.3, 14, 0.014, 0.35, { ink: 1, dense: 2 }),
+      // neck: a line of rings
+      ...Array.from({ length: 13 }, (_, i) => {
+        const t = i / 12;
+        return ball([0.52 + 0.42 * t + 0.12 * Math.sin(t * 3.1), 1.0 + 0.92 * t * t + 0.12 * t, 0.02], [0.15 - 0.045 * t, 0.075, 0.14 - 0.04 * t], [0, 0, -0.7 + t * 0.8], { ink: i % 3 ? 0.12 : 0.8, shade: 0.7, hot: i % 3 ? 0 : 1 });
+      }),
+      ball([1.06, 2.1, 0.02], [0.2, 0.14, 0.13], [0, 0, -0.12], { ink: 0.15, shade: 0.75, ...nod }),
+      ball([1.27, 2.03, 0.02], [0.13, 0.085, 0.09], [0, 0, -0.15], { ink: 0.2, shade: 0.75, ...nod }),
+      ball([1.08, 2.13, 0.15], [0.026, 0.03, 0.02], null, { ink: 1, soft: true, dense: 4, ...nod }),
+      ...[-0.05, 0.08].map((z) => ball([0.92, 2.25, z], [0.04, 0.09, 0.03], [0, 0, 0.35], { ink: 0.7, ...nod })),
+      ...[[-0.68, 0.17], [-0.48, -0.16], [0.26, 0.17], [0.44, -0.16]].flatMap(([x, z]) => leg(x, z)),
+      ...arc(-0.94, 0.9, 0.12, 0.3, 1.2, 3.3, 8, 0.024, 0, { ink: 0.9, act: [TAIL, 0, -0.85] })
+    ];
+  },
+
+  /* Wardrobe: the clothes on the rail are the bars of a sales chart */
+  rail: () => {
+    const top = 2.12;
+    return [
+      ...[-1.38, 1.38].flatMap((x) => [
+        cyl([x, 1.1, 0], [0.035, 1.05, 0.035], null, { ink: 0.75 }),
+        box([x, 0.09, 0], [0.04, 0.035, 0.4], null, { ink: 0.8 }),
+        ...[-0.36, 0.36].map((z) => ball([x, 0.04, z], [0.05, 0.05, 0.05], null, { ink: 1 }))
+      ]),
+      bar(-1.46, top, 1.46, top, 0.035, 0, { ink: 0.85 }),
+      bar(-1.38, 0.2, 1.38, 0.2, 0.022, 0, { ink: 0.7 }),
+      ...[0.38, 0.6, 0.48, 0.82, 0.68, 1.1].flatMap((len, i) => {
+        const x = -1.02 + i * 0.41;
+        const act = [NOD, i * 1.1, 1.4];
+        const hot = i === 5 ? 1 : 0;
+        const y = top - 0.36;
+        const look = { hot, ink: i % 2 || hot ? 0.45 : 0.08, shade: 0.6, act, ...(i === 2 ? { stripes: 34 } : {}) };
+        return [
+          ...arc(x, top + 0.03, 0.045, 0.05, -0.6, 3.6, 6, 0.011, 0.05, { ink: 1, dense: 2, act }),
+          bar(x, top - 0.02, x, top - 0.13, 0.01, 0.04, { ink: 1, dense: 2, act }),
+          ...[-1, 1].map((s) => bar(x, top - 0.13, x + s * 0.17, y + 0.09, 0.016, 0.04, { ink: 0.95, act })),
+          ...[-1, 1].map((s) => box([x + s * 0.155, y - 0.06, 0.05], [0.045, 0.15, 0.07], [0, 0, s * 0.28], look)),
+          box([x, y + 0.09 - len / 2, 0.05], [0.13, len / 2, 0.09], null, look),
+          box([x, y + 0.09 - len, 0.05], [0.145, 0.02, 0.1], null, { hot, ink: 0.95, act })
+        ];
+      })
+    ];
+  },
+
+  /* Bandra Streets: a loud shirt in front of a quiet skyline */
+  shirt: () => {
+    const sway = { act: [NOD, 1, 1.4] };
+    const cloth = { ink: 0.03, shade: 0.4, ...sway };
+    const seam = { ink: 1, dense: 1.6, ...sway };
+    const city = [[-1.45, 0.62, 0.17], [-1.08, 1.0, 0.16], [-0.72, 0.74, 0.17], [0.76, 0.86, 0.17], [1.12, 1.14, 0.15], [1.46, 0.6, 0.16]].flatMap(([x, h, w]) => [
+      box([x, h, -0.6], [w, h, 0.12], null, { ink: 0.16, shade: 0.25 }),
+      ...Array.from({ length: Math.floor(h * 5) }, (_, r) => [-0.07, 0.07].map((d) => box([x + d, 0.22 + r * 0.36, -0.47], [0.032, 0.055, 0.005], null, { ink: 0.85, dense: 1.4 }))).flat()
+    ]);
+    const print = [[-0.3, 1.72], [0.3, 1.6], [-0.36, 1.22], [0.34, 1.1], [-0.2, 0.8], [0.24, 0.72], [-0.44, 0.62], [-0.14, 1.46], [0.45, 1.36]];
+    return [
+      ...city,
+      box([0, 1.2, 0.05], [0.56, 0.74, 0.1], null, cloth),
+      ...[-1, 1].flatMap((s) => [
+        box([s * 0.7, 1.64, 0.04], [0.27, 0.2, 0.09], [0, 0, s * -0.72], cloth),
+        box([s * 0.87, 1.42, 0.05], [0.025, 0.2, 0.1], [0, 0, s * -0.72], { ...seam, hot: 1 }),
+        box([s * 0.13, 1.93, 0.13], [0.15, 0.05, 0.05], [0, 0, s * 0.55], { hot: 1, ink: 0.8, ...sway })
+      ]),
+      box([0, 1.16, 0.17], [0.012, 0.7, 0.01], null, seam),
+      ...[1.7, 1.42, 1.14, 0.86, 0.58].map((y) => ball([0.045, y, 0.18], [0.024, 0.024, 0.015], null, { ...seam, soft: true, dense: 4 })),
+      box([0, 0.47, 0.06], [0.57, 0.02, 0.11], null, seam),
+      // the print: flowers with five petals
+      ...print.flatMap(([x, y], i) => [
+        ...[0, 1, 2, 3, 4].map((k) => ball([x + Math.cos(k * 1.257 + i) * 0.072, y + Math.sin(k * 1.257 + i) * 0.072, 0.165], [0.046, 0.046, 0.012], null, { hot: i % 3 === 1 ? RED : 1, ink: 0.85, soft: true, dense: 1.4, ...sway })),
+        ball([x, y, 0.18], [0.03, 0.03, 0.012], null, { ink: 1, soft: true, dense: 3, ...sway })
+      ]),
+      ...arc(0, 2.17, 0.08, 0.08, -0.9, 3.4, 9, 0.016, 0.05, { ink: 1, dense: 2, ...sway })
+    ];
+  },
+
+  /* 1 Click Capital: one click, and the coins stack up */
+  coins: () => {
+    const stack = (x, n, z, last) => Array.from({ length: n }, (_, i) => [
+      cyl([x + Math.sin(i * 2.1) * 0.012, 0.07 + i * 0.13, z], [0.27, 0.052, 0.27], null, { ink: 0.06, shade: 0.65 }),
+      cyl([x + Math.sin(i * 2.1) * 0.012, 0.07 + i * 0.13, z], [0.274, 0.012, 0.274], null, { hot: last ? 1 : 0, ink: 0.95 })
+    ]).flat();
+    const press = { act: [NOD, 0, 1.2] };
+    // the pointer: its outline, filled with rows
+    const tip = [-0.98, 1.72];
+    const rows = Array.from({ length: 30 }, (_, i) => {
+      const t = i / 29;
+      const wide = t < 0.72 ? t * 0.62 : Math.max(0.02, 0.446 - (t - 0.72) * 1.55);
+      return box([tip[0] + wide / 2 + 0.01, tip[1] - t * 0.78, 0.42], [wide / 2 + 0.008, 0.0145, 0.05], null, { ink: 0.9, shade: 0, soft: true, ...press });
+    });
+    return [
+      ...stack(0.05, 4, -0.05), ...stack(0.68, 8, -0.15), ...stack(1.3, 13, -0.05, true),
+      // the button
+      box([-1.0, 1.66, 0.05], [0.56, 0.2, 0.09], null, { hot: 1, ink: 0.55, shade: 0.4 }),
+      ...[-1, 1].map((s) => cyl([-1.0 + s * 0.56, 1.66, 0.05], [0.2, 0.09, 0.2], [Math.PI / 2, 0, 0], { hot: 1, ink: 0.55, shade: 0.4 })),
+      ...rows,
+      box([tip[0] + 0.27, tip[1] - 0.83, 0.42], [0.052, 0.16, 0.05], [0, 0, 0.42], { ink: 0.9, shade: 0, ...press }),
+      // the click
+      ...[0.5, 1.05, 1.6, 2.15, 2.7].map((a) => bar(-1 + Math.cos(a) * 0.62, 1.8 + Math.sin(a) * 0.26, -1 + Math.cos(a) * 0.8, 1.8 + Math.sin(a) * 0.46, 0.02, 0.05, { ink: 1, dense: 1.6, ...press })),
+      // a coin on its way
+      cyl([1.3, 2.06, 0], [0.24, 0.045, 0.24], [1.25, 0, 0.2], { hot: 1, ink: 0.4, shade: 0.5, act: [NOD, 2.2, 2] })
+    ];
+  },
+
+  /* Shashank Mani: a lectern with microphones, and flags in the crowd */
+  stage: () => {
+    const flag = (x, h, phase) => [
+      cyl([x, h / 2, -0.35], [0.022, h / 2, 0.022], null, { ink: 0.85 }),
+      ...[0, 1, 2].map((i) => box([x + 0.31, h - 0.09 - i * 0.14, -0.35], [0.3, 0.068, 0.012], null, { ink: 0.12, shade: 0.3, soft: true, act: [NOD, phase, 1] }))
+    ];
+    const mic = (x, lean) => [
+      bar(x, 1.42, x + lean, 1.74, 0.018, 0.18, { ink: 0.95, dense: 1.4 }),
+      ball([x + lean * 1.2, 1.82, 0.2], [0.075, 0.1, 0.075], [0, 0, -lean], { ink: 0.7, shade: 0.4 }),
+      cyl([x + lean * 1.1, 1.75, 0.2], [0.06, 0.02, 0.06], [0, 0, -lean], { hot: 1, ink: 1 })
+    ];
+    return [
+      box([0, 0.06, 0], [1.1, 0.06, 0.5], null, { ink: 0.5 }),
+      box([0, 0.72, 0], [0.42, 0.6, 0.26], null, { ink: 0.05, shade: 0.4 }),
+      box([0, 1.37, 0.06], [0.56, 0.05, 0.34], [0.22, 0, 0], { ink: 0.75 }),
+      ball([0, 0.84, 0.27], [0.19, 0.19, 0.02], null, { hot: 1, ink: 0.7 }),
+      ...[0.5, 0.42].map((y, i) => box([0, y, 0.27], [0.26 - i * 0.08, 0.018, 0.01], null, { ink: 0.95, dense: 1.6 })),
+      ...mic(-0.2, -0.1), ...mic(0, 0), ...mic(0.2, 0.1),
+      // the words reach out to both sides
+      ...[0, 1, 2].flatMap((i) => [
+        ...arc(0, 1.86, 0.36 + i * 0.15, 0.36 + i * 0.13, -0.45, 0.6, 8, 0.02, 0.2, { hot: 1, ink: 1, dense: 1.4, act: [NOD, 5 - i * 0.7, 1.8] }),
+        ...arc(0, 1.86, 0.36 + i * 0.15, 0.36 + i * 0.13, Math.PI - 0.6, Math.PI + 0.45, 8, 0.02, 0.2, { hot: 1, ink: 1, dense: 1.4, act: [NOD, 5 - i * 0.7, 1.8] })
+      ]),
+      ...flag(-1.55, 1.75, 0.5), ...flag(0.98, 1.95, 2), // plain on purpose: no party
+      // the people in front
+      ...[-1.35, -0.92, 0.92, 1.35].flatMap((x, i) => [
+        ball([x, 0.62, 0.3], [0.13, 0.14, 0.13], null, { ink: 0.25, shade: 0.7, act: [NOD, i * 1.7, 0.6] }),
+        ball([x, 0.2, 0.3], [0.2, 0.3, 0.16], null, { hot: i % 2 ? 1 : 0, ink: 0.2, shade: 0.7, act: [NOD, i * 1.7, 0.6] })
+      ])
+    ];
+  },
+
+  /* Neko: a cat in a hoodie */
+  cat: () => {
+    const fur = { ink: 0.1, shade: 0.85 };
+    const nod = { act: [NOD, 0.6, 1.8] };
+    const dark = { ink: 1, soft: true, dense: 3, ...nod };
+    const y = 1.68;
+    return [
+      // hoodie, sleeves and paws
+      ball([0, 0.72, 0], [0.56, 0.7, 0.44], null, { hot: 1, ink: 0.18, shade: 0.7 }),
+      ball([0, 1.24, 0.06], [0.42, 0.14, 0.36], null, { hot: 1, ink: 0.6, shade: 0.4 }),
+      ...[-1, 1].flatMap((s) => [
+        ball([s * 0.22, 0.42, 0.36], [0.13, 0.36, 0.14], [0, 0, s * 0.06], { hot: 1, ink: 0.35, shade: 0.7 }),
+        ball([s * 0.21, 0.07, 0.46], [0.15, 0.08, 0.15], null, fur),
+        ball([s * 0.52, 0.12, 0.12], [0.24, 0.13, 0.28], null, fur),
+        bar(s * 0.09, 1.16, s * 0.1, 0.86, 0.014, 0.46, { ink: 1, dense: 2 })
+      ]),
+      // head and ears
+      ball([0, y, 0.08], [0.56, 0.45, 0.42], null, { ...fur, ...nod }),
+      ...[-1, 1].flatMap((s) => [
+        ...[0, 1, 2, 3, 4, 5, 6].map((i) => box([s * (0.36 + i * 0.018), y + 0.3 + i * 0.05, 0.06], [0.17 - i * 0.024, 0.027, 0.06], null, { ink: 0.75, shade: 0.2, soft: true, ...nod })),
+        ball([s * 0.21, y + 0.03, 0.46], [0.085, 0.105, 0.03], null, { hot: 1, ink: 0.7, soft: true, dense: 1.6, ...nod }),
+        ball([s * 0.21, y + 0.03, 0.5], [0.024, 0.088, 0.02], null, dark),
+        ...[-0.05, 0.02, 0.09].map((d) => bar(s * 0.3, y - 0.14 + d * 0.5, s * 0.78, y - 0.16 + d * 1.6, 0.008, 0.42, { ink: 1, dense: 3, ...nod })),
+        ...arc(s * 0.055, y - 0.17, 0.055, 0.045, Math.PI, Math.PI * 2, 5, 0.011, 0.5, dark)
+      ]),
+      ball([0, y - 0.1, 0.5], [0.042, 0.03, 0.03], null, { hot: RED, ink: 1, dense: 3, ...nod }),
+      ...[-0.12, 0, 0.12].map((x) => box([x, y + 0.32, 0.38], [0.02, 0.075, 0.03], [-0.5, 0, 0], { ink: 0.9, ...nod })),
+      // tail
+      ...arc(-0.75, 0.62, 0.36, 0.5, -Math.PI / 2 + 0.3, -Math.PI * 1.35, 16, 0.07, -0.1, { ink: 0.35, shade: 0.7, act: [TAIL, 0, -0.5] })
+    ];
   }
 };
 
-self.onmessage = ({ data: { name, count, night } }) => {
-  const f = sample(FIGURES[name](), count, night);
+self.onmessage = ({ data: { name, figure, count, night } }) => {
+  const f = sample((FIGURES[figure] || FIGURES.desk)(), count, night);
   self.postMessage({ name, ...f }, [f.pos.buffer, f.tone.buffer, f.hot.buffer, f.act.buffer]);
 };

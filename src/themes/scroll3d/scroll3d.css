@@ -203,3 +203,7 @@
 .s3-shots { --gap: 16px; margin: 0 0 56px; }
 .s3-shots figure { margin: 0; }
 .s3-shots figcaption { margin-top: 8px; color: #A9A9A6; font-size: 14px; }
+.s3-steps { display: flex; justify-content: space-between; gap: 16px; }
+.s3-top [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.s3-case-video { margin: 0 0 56px; }
+.s3-case-video figcaption { margin-top: 8px; color: #A9A9A6; font-size: 14px; }

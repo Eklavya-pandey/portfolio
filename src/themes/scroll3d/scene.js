@@ -239,9 +239,15 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
   const opening = await store.get(stations[first].figure, !stations[first].light);
   // The next stop first, then the rest, while the visitor looks around
   // The rest one by one, so a jump to a far stop waits for one figure at most
-  (async () => {
-    for (const s of stations) await store.get(s.figure, !s.light, true);
-  })();
+  const prepared = new Set();
+  const prepare = async (inWork) => {
+    if (prepared.has(inWork)) return;
+    prepared.add(inWork);
+    const here = stations.filter((s) => Boolean(s.inWork) === inWork);
+    const door = stations.find((s) => (inWork ? s.opensWork : s.inWork)); // the first stop on the other side
+    for (const s of [here[0], here[1], door, ...here.slice(2)]) if (s) await store.get(s.figure, !s.light, true);
+  };
+  prepare(Boolean(stations[first].inWork));
   // The opening shape: one line that weaves through itself, inside a thin shell of dust
   const HEART = 1.62;
   const knot = new Float32Array(COUNT * 3);
@@ -504,6 +510,7 @@ export async function createScene(canvas, stations, { still, first = 0, onLand, 
     asked = 1;
     const figure_ = await store.get(stations[to].figure, !stations[to].light);
     asked = 0;
+    prepare(Boolean(stations[to].inWork));
     if (trip) return false;
     bodies.release();
     halo.visible = false;

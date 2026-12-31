@@ -18,6 +18,19 @@ export function CaseShots({ pages, frame, className = '' }) {
   );
 }
 
+/* The design in motion. Nothing is downloaded until the visitor presses play. */
+export function CaseVideo({ video, title, className = '' }) {
+  if (!video) return null;
+  return (
+    <figure className={`case-video ${className}`}>
+      <video controls muted playsInline preload="none" poster={video.poster} width={video.width} height={video.height} aria-label={`${title}: ${video.caption}`}>
+        <source src={video.src} type="video/mp4" />
+      </video>
+      <figcaption>{video.caption}</figcaption>
+    </figure>
+  );
+}
+
 /* What it was made with */
 export function CaseTools({ tools, className = '' }) {
   return (

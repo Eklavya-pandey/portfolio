@@ -74,6 +74,16 @@
     INFO_CONTENT["design-system"] = { label: "NEXT", title: "COME BACK SOON", pic: "picPhone", body: "Real case studies will be hiding in these blocks. Until then, my experience is in Jaipur." };
   }
 
+  // More case studies than blocks: the last block of the Work city lists the rest
+  var moreCases = [];
+  try {
+    var ownBlock = Object.keys(INFO_CONTENT).map(function(k) { return INFO_CONTENT[k].caseSlug; });
+    moreCases = Object.keys(window.parent.NAVEEN_CASES || {}).filter(function(slug) { return ownBlock.indexOf(slug) < 0; });
+  } catch (e) {}
+  if (moreCases.length && !window.WORK_COMING_SOON) {
+    INFO_CONTENT["design-system"] = { label: "MORE", title: "MORE WORK", pic: "picPhone", body: "One block was not enough. Pick a case study.", more: moreCases };
+  }
+
   var DEATH_LINES = [
     "ARRE YAAR!",
     "CHAI BREAK?",
@@ -1096,8 +1106,9 @@
       ".ip-tiles{display:grid;grid-template-columns:repeat(var(--tiles),minmax(0,1fr));gap:20px}",
       ".ip-tiles img{aspect-ratio:16/10;object-fit:cover;object-position:center top}",
       ".ip-case ul.ip-tools b{display:block}",
-      ".ip-shots figure{margin:0}",
-      ".ip-shots figcaption{margin:10px 0 0;font:15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+      ".ip-shots figure,.ip-video{margin:0}",
+      ".ip-video{margin:24px 0}.ip-video video{display:block;width:100%;height:auto;background:#000}",
+      ".ip-shots figcaption,.ip-video figcaption{margin:10px 0 0;font:15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
       "@media(max-height:500px){.is-case .ip-row{position:static}}",
       "@media(max-width:600px){.is-case .ip-main{padding:20px 16px 28px}.is-case .ip-row{padding:12px 16px}.ip-case h2{font-size:16px}.ip-steps{grid-template-columns:1fr}.ip-tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.ip-tiles figure{flex:0 0 74%;scroll-snap-align:start}}"
     ].join("");
@@ -1228,6 +1239,7 @@
       "<p class='ip-lead'>" + esc(c.brief.text) + "</p>" +
       (c.links ? "<div class='ip-row-links'>" + c.links.map(function(l) { return "<a class='ip-btn' href='" + esc(l.href) + "' target='_blank' rel='noopener'>" + esc(l.label.toUpperCase()) + "</a>"; }).join("") + "</div>" : "") +
       "<dl class='ip-facts'>" + [["CLIENT", m.client], ["SERVICES", m.services], ["DATE", m.date]].map(function(f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      (c.video ? "<figure class='ip-video'><video controls muted playsinline preload='none' width='" + c.video.width + "' height='" + c.video.height + "' poster='" + esc(c.video.poster) + "' src='" + esc(c.video.src) + "' aria-label='" + esc(h.title + ": " + c.video.caption) + "'></video><figcaption>" + esc(c.video.caption) + "</figcaption></figure>" : "") +
       part("The challenge", "<p>" + esc(c.challenge.text) + "</p>") +
       part(c.problem.heading || "The problem", list(c.problem.items)) +
       part("Who it is for", list(c.audience.items)) +
@@ -1249,6 +1261,11 @@
     var item = INFO_CONTENT[key];
     if (!item) return;
     var body = itemHtml(item);
+    if (item.more) {
+      body += "<div class='ip-grid'>" + item.more.map(function(slug) {
+        return "<button type='button' class='ip-btn' data-keep data-case='" + esc(slug) + "'>" + esc(caseStudy(slug).header.title.split(",")[0].toUpperCase()) + "</button>";
+      }).join("") + "</div>";
+    }
     var pic = "";
     if (item.photo) {
       pic = "<img class='ip-pic" + (key === "about-1" ? " is-face" : "") + (item.isLogo ? " is-logo" : "") + "' src='" + item.photo + "' alt='" + item.alt + "'>";
@@ -1285,6 +1302,12 @@
         openCaseStudy(study);
       });
     }
+    modal.dlg.querySelectorAll("[data-case]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        modal.dlg.remove();
+        openCaseStudy(caseStudy(btn.getAttribute("data-case")));
+      });
+    });
     var copyBtn = modal.dlg.querySelector("#ip_copy_email");
     if (copyBtn) {
       copyBtn.addEventListener("click", function() {

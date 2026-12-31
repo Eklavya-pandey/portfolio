@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CASE_STUDIES, PROJECTS, getProjectBySlug } from '../data/projectsData';
-import { CaseShots, CaseTools } from './CaseShots';
+import { CaseShots, CaseTools, CaseVideo } from './CaseShots';
 
 /**
  * Universal Fixed Case Study Component
@@ -22,7 +22,6 @@ export default function CaseStudyContent({
   showTopBackBar = false
 }) {
   const [heroAvailable, setHeroAvailable] = useState(true);
-  const [videoAvailable, setVideoAvailable] = useState(true);
 
   // Fetch single source data
   const data = CASE_STUDIES[slug] || {};
@@ -198,6 +197,8 @@ export default function CaseStudyContent({
             </div>
           )}
 
+          <CaseVideo video={data.video} title={title} className="editorial-cs-video-frame" />
+
           {/* 2-Column Comparison Grid: Challenge & Friction vs Architecture & Solution */}
           <div className="editorial-cs-comparison-grid">
             {/* Challenge Box */}
@@ -276,28 +277,6 @@ export default function CaseStudyContent({
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Interactive Screen Demo / Video Frame */}
-          {videoAvailable && data.video?.src && (
-            <div className="editorial-cs-image-frame editorial-cs-video-frame">
-              <div className="editorial-cs-image-banner">
-                <span>
-                  {data.video.caption || 'Scroll walkthrough'}
-                </span>
-              </div>
-              <video
-                className="editorial-cs-video"
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                poster={data.video.poster || data.header?.heroImage}
-                onError={() => setVideoAvailable(false)}
-              >
-                <source src={data.video.src} type="video/mp4" />
-              </video>
             </div>
           )}
         </section>
@@ -671,6 +650,8 @@ export default function CaseStudyContent({
             </div>
           )}
 
+          <CaseVideo video={data.video} title={title} className="is-win98" />
+
           {/* 2-Column Problem & Architecture */}
           <div
             style={{
@@ -774,45 +755,6 @@ export default function CaseStudyContent({
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Video Walkthrough (if present) */}
-          {videoAvailable && data.video?.src && (
-            <div
-              style={{
-                marginTop: '14px',
-                boxShadow: '1px 1px 0px 1px rgba(0, 0, 0, 0.40) inset, -1px -1px 0px white inset',
-                background: '#DFDFDF',
-                padding: '3px'
-              }}
-            >
-              <div
-                style={{
-                  background: '#000080',
-                  color: '#FFFFFF',
-                  padding: '3px 8px',
-                  fontSize: '12px',
-                  fontWeight: 'bold',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginBottom: '3px'
-                }}
-              >
-                <span>DEMO.MP4 - WINDOWS MEDIA PLAYER</span>
-                <span>WALKTHROUGH</span>
-              </div>
-              <video
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                poster={data.video.poster || data.header?.heroImage}
-                style={{ width: '100%', display: 'block', maxHeight: '360px', background: '#000' }}
-                onError={() => setVideoAvailable(false)}
-              >
-                <source src={data.video.src} type="video/mp4" />
-              </video>
             </div>
           )}
         </fieldset>

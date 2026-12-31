@@ -372,7 +372,7 @@ const INITIAL_WINDOWS = {
     isOpen: false,
     isMinimized: false,
     isMaximized: false,
-    position: { x: 220 + i * 30, y: 40 + i * 24 },
+    position: { x: 220 + (i % 4) * 30, y: 40 + (i % 4) * 24 },
     zIndex: 30,
   }])),
   // Shell Apps

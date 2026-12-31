@@ -4,6 +4,12 @@
  * A theme changes styling and chrome only; content, copy and section order are identical everywhere.
  */
 
+import { MORE, newestFirst, toCase, toProject } from './moreCases';
+
+/* Unfinished case studies show while working on the site, never on the live one. The file may be missing. */
+const drafts = import.meta.env.DEV ? Object.values(import.meta.glob('./draftCases.js', { eager: true })).flatMap((m) => m.DRAFTS) : [];
+const more = newestFirst([...MORE, ...drafts]);
+
 export const CASE_STUDIES = {
   indigo: {
     slug: 'indigo',
@@ -180,7 +186,7 @@ export const CASE_STUDIES = {
         }
       ]
     },
-    video: null,
+    video: { src: '/assets/projects/onestepprint/video.mp4', poster: '/assets/projects/onestepprint/video.webp', caption: 'The print job, scrolled from start to finish, 1 minute 47 seconds', width: 1152, height: 644 },
     process: {
       label: 'PROCESS',
       items: [
@@ -347,7 +353,8 @@ export const CASE_STUDIES = {
         'A style needs rules. Once it was written down, the pictures looked like one family.'
       ]
     }
-  }
+  },
+  ...Object.fromEntries(more.map((d) => [d.slug, toCase(d)]))
 };
 
 const ALL_PROJECTS = [
@@ -406,6 +413,7 @@ const ALL_PROJECTS = [
     hasCaseStudy: true,
     cardLabel: 'VIEW CASE STUDY'
   },
+  ...more.map(toProject),
   {
     id: 'onestepprint',
     slug: 'onestepprint',
